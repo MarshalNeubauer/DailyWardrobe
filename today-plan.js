@@ -54,4 +54,4 @@ function planSnapSoon(){clearTimeout(planSnapT);planSnapT=setTimeout(()=>{const 
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,planRuns,planSig,get planSnapUsed(){return planSnapUsed},get cache(){return cache},set cache(v){cache=v},planStartDay,planMonth,PLAN_SNAP,hasOutfit,planDirty,planFor};
 export {cache,planDirty,planRuns,planMonth,planStartDay,planTrim,planFor,hasOutfit,PLAN_SNAP,strHash,planSig,planSnapUse,planSnapUsed,outSig,planSnapSoon};
-serve('plan-for',planFor);serve('has-outfit',hasOutfit);serve('plan-dirty',planDirty);serve('plan-snap',()=>PLAN_SNAP);serve('plan-snap-use',planSnapUse);   // the restructure S6b: what required and today-no-picture files ask of this file (bus.js need)
+serve('plan-dirty',planDirty);   // the restructure S6b: what required and today-no-picture files ask of this file (bus.js need)

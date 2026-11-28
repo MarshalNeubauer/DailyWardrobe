@@ -6,7 +6,7 @@
    - tell(message): a plain notice (a toast that stays long enough to read)
    - isConnected(), needConn(): what the buttons that need the server show while the app is not connected
    - advToggle(button), advClose(): the "Advanced" folds in Settings */
-import {on,ask,need,served,serve,register} from './bus.js';   // (the restructure S6f: what this file asks of later and optional files)
+import {on,ask,need,served,serve} from './bus.js';   // (the restructure S6f: what this file asks of later and optional files)
 import {ACTS,acts} from './act.js';
 import {toast} from './toast.js';
 import {backBorrow,backOn,backReturn,backSettled} from './back.js';
@@ -343,6 +343,3 @@ globalThis.HOOK={__proto__:globalThis.HOOK||null,closeupClose,get connBusy(){ret
 export {noMotion,asking,askAnswer,askConfirm,cuTouch,cuOpen,closeupBtn,cuGot,closeupPick,closeupClose,tell,layerFrom,layerInert,layerOpen,layerClose,netErr,plainErr,NEED_CONN,needConn,connSummary,connMsg,connBusy,renderConnUI,addGate,advClose,itemGoneTell,boxUnfold,foldEdge,boxFold,revealNeed,pageScroll,monthBelow,keepInView,foldQuiet,sheetSwipe,BOX_LIFT,boxStop};
 acts({advTap,askNoTap,askYesTap,cuBtnTap,connOwnTap,connLinkKey,connGoTap,connOffTap,addConnTap});
 serve('tell',tell);   // the restructure S6f: app.js, which loads before this file, tells of an ended invitation
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('ui',{'settings-open':()=>advClose(),   // the Advanced folds start closed every time Settings opens
-  'settings-draw':()=>renderConnUI(),'settings-summary':S=>{S.connected=isConnected;S.conn=connSummary}});

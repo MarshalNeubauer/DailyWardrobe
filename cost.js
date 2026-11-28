@@ -182,4 +182,4 @@ globalThis.HOOK={__proto__:globalThis.HOOK||null,cpwCleanYear,cpwCur,cpwHint,cpw
 export {cpwCur,cpwMoney,cpwParse,cpwOf,cpwCleanYear,cpwText,cpwHint,cpwSum,cpwBlock,cpwSetPrice,cpwQRow,cpwQSet,cpwSaveFields,cpwStatsCard,cpwSettingsUI};
 acts({cpwPriceType,cpwPriceDone,cpwBoughtPick,cpwCardField,cpwCareTap,cpwRowTap,cpwCostDone,cpwCurPick});
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('cost',{'settings-draw':()=>cpwSettingsUI(),'insights-cards':()=>({cpwStatsCard}),'item-sheet-parts':()=>({cpwBlock,cpwSum}),'add-card-sections':()=>({cpwQRow}),'card-saved':()=>({cpwSaveFields})});
+register('cost',{'insights-cards':()=>({cpwStatsCard}),'item-sheet-parts':()=>({cpwBlock,cpwSum}),'add-card-sections':()=>({cpwQRow}),'card-saved':()=>({cpwSaveFields})});

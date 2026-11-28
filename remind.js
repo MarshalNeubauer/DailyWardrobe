@@ -7,7 +7,7 @@
    switch follows the morning reminder's until it is set by itself (remindPrefs().care: undefined = as the morning reminder).
    Needs the connection, a phone that can receive Web Push (on an iPhone: the app on the Home Screen, iOS 16.4 or later) and the
    VAPID keys on the server. The choice is this phone's own (localStorage.remind {on, care, time}); each phone subscribes for itself. */
-import {askFor,serve,register} from './bus.js';
+import {askFor,serve} from './bus.js';
 import {acctBase,acctCall,acctEsc,homeShareShort,iosInSafari,isWorkday,isoKey,key,sentence,todayDate} from './core.js';
 import {piecesLine} from './month.js';
 import {planMonth} from './today-plan.js';
@@ -104,5 +104,3 @@ function remindTimePick(el){remindTime(el.value)}
 acts({remindSwTap,careRemSwTap,remindTimePick});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('remind-soon',remindSoon);
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('remind',{'settings-summary':()=>remindSoon(),'settings-parts':renderRemindUI});   // (drawn with the rest of Settings)

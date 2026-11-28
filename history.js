@@ -5,7 +5,7 @@
    scorecard.js and the cards' fold motion in boxfold.js, loaded right after this file.) */
 /* a change to the day shown says runHooks('day-changed') (bus.js; the restructure S3e, 2026-11-26): today.js pins renderToday for it, so
    this file, which runs before today.js, no longer calls it */
-import {ask,need,serve,served,runHooks,register} from './bus.js';
+import {ask,need,serve,served,runHooks} from './bus.js';
 import {afterScripts,metaGet,metaPut,sel} from './app.js';
 import {$,CASUAL_JACKETS,CASUAL_TOPS,DAY_NAMES,SLOTS,SLOT_TYPE,TYPES,dayRecs,di,handPickSlot,hasVest,inRotation,isCargo,isHandPick,isWorkday,itemTitle,items,key,keyDate,nm,occLabel,offName,phSm,sentence,settings,settingsOpen,shortDate,titleCls,todayDate,trueToday,esc} from './core.js';
 import {firstReal,missedNote} from './missed.js';
@@ -226,7 +226,4 @@ function pickNextTap(){pickNext()}
 function resetTap(){resetDay()}
 function pastEditTap(){togglePastEdit()}
 acts({pickBackdropTap,replanTap,pickItTap,pickCloseTap,pickNextTap,resetTap,pastEditTap});
-serve('when-pulled',whenPulled);   // the restructure S6b: what required and today-no-picture files ask of this file (bus.js need)
 serve('picker-close',closePicker);   // the restructure S6f: ui.js's Escape (it loads before this file)
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('history',{'start-checks':()=>({checkPlanRules,dropLearn}),'settings-rows':()=>({renderReplanUI})});

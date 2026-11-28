@@ -3,18 +3,48 @@
    (An ES module, at its place in index.html's order; split out of app.js on 2026-11-14;
    days off, weather, toasts, dates and the theme are in daysoff.js, weather.js, toast.js, locale.js and theme.js since 2026-11-17.)
    The categories other files draw (days off, weather, the dress code, own lists, Laundry, the connection, Backup, About, the calendar,
-   the account box, the reminder) are not named here: Settings runs the features' hooks (bus.js runHooks; N2, 2026-11-27: they were
-   notes on the notice board from restructure step 0's pilot, 2026-11-25) when it is drawn, opened, its summaries written, a category
-   opened or saved, and each of those files registered what it does then. It imports only the board: an import of core.js or back.js broke the offline deep link (the service worker
-   answers a file asked for under another folder with the root's copy, so an import resolved against the root ran the file a second
-   time; bus.js keeps nothing on the page, so a second copy of it is harmless). Everything else it still reads as globals. */
-import {on,emit,ask,served,serve,need,needFn,runHooks,slotsOf,hooked} from './bus.js';
-import {$,DAY_NAMES,MATERIALS_BY,applyCustom,dayRecs,inviteOver,isoKey,key,keyDate,keySettings,mergeSettings,nowMs,occOf,ownMats,setWardrobe,settings,settingsOpen,stampSettings,todayDate,wearsJacket,wearsTie} from './core.js';
-import {layerClose,layerOpen,tell} from './ui.js';
+   the account box, the reminder) draw themselves: Settings imports what each does when it is drawn, opened, its summaries written, a
+   category opened or saved, and calls it where it ran those files' hooks (A3, 2026-11-28: they were the moments settings-open,
+   settings-draw, settings-rows, settings-summary, settings-category, settings-parts, settings-saved, connection-saved, connection-typed
+   and pictures-switched on the notice board, N2, 2026-11-27), in the order the hooks ran (the files' load order). */
+import {on,emit,serve} from './bus.js';
+import {$,DAY_NAMES,MATERIALS_BY,applyCustom,dayRecs,inviteOver,isConnected,isoKey,key,keyDate,keySettings,mergeSettings,occOf,ownMats,setWardrobe,settings,settingsOpen,stampSettings,todayDate,wearsJacket,wearsTie} from './core.js';
+import {advClose,connSummary,layerClose,layerOpen,renderConnUI,tell} from './ui.js';
 import {backDrop,backKind,backPush} from './back.js';
 import {pagesOn,subShown} from './nav.js';
 import {toast} from './toast.js';
 import {acts} from './act.js';
+import {applyRole,isTester} from './who.js';
+import {picsDrawn} from './photo-keys.js';
+import {connKeep,metaGet,metaPut,sel} from './app.js';
+import {clearLocks} from './days.js';
+import {hasOutfit,planDirty,planFor} from './today-plan.js';
+import {asmEnsure,asmSync,renderAsmUI} from './asm-today.js';
+import {asmLive,renderItemPicUI,schedulePrefetch} from './photos.js';
+import {renderReplanUI} from './history.js';
+import {keepHome,renderToday} from './today.js';
+/* (the Add and item sheet group runs in its tags' order, entered through itemsheet.js as before: entered through own-lists.js below,
+   add-keep.js would run after add.js, and its import of add.js would be a data file's import of a later screen, which the load contract's
+   rule 1 refuses) */
+import './itemsheet.js';
+import {countryName,renderDaysOffUI,renderFormalUI} from './daysoff.js';
+import {renderWxLoc,unit} from './weather.js';
+import {dressSummary,renderDressUI} from './dress.js';
+import {renderCustomUI,renderOwnMatUI} from './own-lists.js';
+import {renderAdd} from './add.js';
+import {renderLookSetting} from './look.js';
+import {renderCare,renderCareUI} from './care.js';
+import {cpwSettingsUI} from './cost.js';
+import {scheduleSync,syncNow,syncPaused} from './sync.js';
+import {showSyncStatus} from './sync-status.js';
+import {loadSnapshots} from './snapshots.js';
+import {acctSettingsPart,acctTyped} from './account.js';
+import {calSummary,renderCalUI} from './calendar.js';
+import {remindSoon,renderRemindUI} from './remind.js';
+import {renderAbout} from './about.js';
+/* the parts other files draw, called one after another as the board's runHooks called them: one that throws doesn't stop the others, and
+   once all have run the first error is thrown on */
+function callEach(...fns){let err,bad=false;for(const fn of fns){try{fn()}catch(e){if(!bad){bad=true;err=e}}}if(bad)throw err}
 /* settings management */
 /* Settings: a full-screen page of categories that unfold like Today's cards; openSettings('weather') opens one directly */
 const SET_CATS=['laundry','schedule','daysoff','calendar','weather','care','photos','tagging','backup','connection','about'];
@@ -22,7 +52,7 @@ function setCatOpen(key,open,instant){const el=$('#sc-'+key);if(!el)return;el.cl
   el.classList.toggle('open',open);const b=el.querySelector('.scat-head');if(b)b.setAttribute('aria-expanded',open);
   // a category opened: Backup reads the daily backups list (snapshots.js), About draws itself only as it opens (CR-7-06: its header ran
   // it on closing too, and asked the server each time), Laundry & cleaning draws its lists (care.js)
-  if(open)runHooks('settings-category',key)}
+  if(open){if(key==='laundry')renderCare();if(key==='backup')loadSnapshots();if(key==='about')renderAbout()}}
 // a category unfolds where it is: no scroll to show what opened (the owner, 2026-11-17: "I want it to unfold and not scroll automatically at all")
 // the summaries (what was changed inside) are written once the fold has finished moving, not in its first frames
 /** @param {*} key */ function toggleCat(key){const el=$('#sc-'+key);if(!el)return;const open=!el.classList.contains('open');setCatOpen(key,open);
@@ -39,38 +69,38 @@ function backupSummary(w){if(!w)return 'Not backed up yet: needs a connection';
     return days<=0?'today':days===1?'yesterday':d.toLocaleDateString(undefined,{month:'short',day:'numeric'})};
   // (2026-11-15, the audit: "Backed up today" while the day's saves were used up and none of the new items was on the server)
   const pz=+localStorage.getItem('sync_pause')||0;
-  const R=slotsOf('settings-rows');if(R.syncPaused?R.syncPaused():pz>nowMs()){const p=pausedUntil(pz);return last?`Paused until ${p} · last saved ${when(last)}`:`Paused until ${p}: not backed up yet`}
+  if(syncPaused()){const p=pausedUntil(pz);return last?`Paused until ${p} · last saved ${when(last)}`:`Paused until ${p}: not backed up yet`}
   if(/^Backups held/.test(st))return 'Held: deleted from the server on another device';   // (sync.js syncWiped)
   if(/^Backing up/.test(st))return last?`Backing up photos · last saved ${when(last)}`:'Backing up photos: not finished yet';   // (photos going up in batches, sync-photos.js phBatch)
   if(/^Not backed up:/.test(st))return last?`Waiting for a connection · last saved ${when(last)}`:'Waiting for a connection: not backed up yet';
   if(/failed/i.test(st))return last?`Last backup failed · last saved ${when(last)}`:'Backup failed: not backed up yet';
   return last?`Backed up ${when(last)}`+(localStorage.getItem('sync_wait')&&!/^Syncing/.test(st)?' · newer changes waiting':''):'Not backed up yet'}
-/* the summaries: the files whose category a line describes fill in what only they know (S: the dress code's words, the country's
-   name, the calendar's line, the unit, whether connected, the connection's line), and the account and the reminder do what they do
-   whenever Settings changes (account.js applyRole, remind.js remindSoon); a part that isn't here leaves its line as Settings words it */
-function settingsSummaries(){const set=(k,t)=>{const e=$('#sum-'+k);if(e)e.textContent=t};const S={};runHooks('settings-summary',S);
+/* the summaries: the files whose category a line describes give what only they know (the dress code's words, the country's name, the
+   calendar's line, the unit, whether connected, the connection's line), and the account and the reminder do what they do whenever
+   Settings changes (who.js applyRole, remind.js remindSoon) */
+function settingsSummaries(){const set=(k,t)=>{const e=$('#sum-'+k);if(e)e.textContent=t};callEach(applyRole,remindSoon);
   // the days from the week's first one: the first day (Sunday first) whose day before isn't one of them, so Sun–Thu reads "Sun–Thu"
   // (sorted from Monday it read "Mon, Tue, Wed, Thu, Sun", audit 2026-11-13)
   const days=l=>{const has=new Set(l),s0=weekFirst(l),s=[...has].sort((a,b)=>((a-s0+7)%7)-((b-s0+7)%7)),n=i=>DAY_NAMES[i].slice(0,3);if(!s.length)return 'none';
     const run=s.length>2&&s.every((d,i)=>!i||(s[i-1]+1)%7===d);return run?`${n(s[0])}–${n(s[s.length-1])}`:s.map(n).join(', ')};
-  set('schedule',`${days(settings.workdays)} · ${scheduleWear(days,S)}`);
+  set('schedule',`${days(settings.workdays)} · ${scheduleWear(days)}`);
   const T=isoKey(todayDate()),h=settings.holidays,offs=(settings.daysOff||[]).filter(x=>x.d>=T).length,occ=Object.values(dayRecs).filter(r=>r.date&&keyDate(r.date)>=todayDate()&&occOf(r)).length;
-  set('daysoff',[h&&h.country?((h.list||[]).length?`${h.country} holidays`:`${S.country?S.country(h.country):h.country}: no holiday list`):'No holidays',`${offs} day${offs===1?'':'s'} off`,`${occ} occasion${occ===1?'':'s'}`].join(' · '));
-  if(S.calendar)set('calendar',S.calendar());   // (calendar.js)
-  if(S.unit)set('weather',`${settings.location?settings.location.name:'No location set'} · °${S.unit()}`);   // (weather.js; without it no line: the restructure S6h)
-  set('photos',need('pics-drawn')?'Drawing only':S.connected&&!S.connected()?'Painted pictures · needs a connection':'Painted pictures');   // (the masters come from the server)
+  set('daysoff',[h&&h.country?((h.list||[]).length?`${h.country} holidays`:`${countryName(h.country)}: no holiday list`):'No holidays',`${offs} day${offs===1?'':'s'} off`,`${occ} occasion${occ===1?'':'s'}`].join(' · '));
+  set('calendar',calSummary());   // (calendar.js)
+  set('weather',`${settings.location?settings.location.name:'No location set'} · °${unit()}`);   // (weather.js)
+  set('photos',picsDrawn()?'Drawing only':!isConnected()?'Painted pictures · needs a connection':'Painted pictures');   // (the masters come from the server)
   const own=Object.keys((settings.custom&&settings.custom.colors)||{}).length+Object.keys((settings.custom&&settings.custom.patterns)||{}).length;
   const om=Object.keys(MATERIALS_BY).reduce((n,t)=>n+ownMats(t).length,0);   // (own materials, 2026-11-16)
   set('tagging',`${own?own+' color'+(own===1?'':'s')+' & patterns of your own':'Your own colors & patterns'}${om?` · ${om} material${om===1?'':'s'}`:''}`);
-  const w=localStorage.getItem('worker_url');let host='';try{host=w?new URL(w).host:''}catch{}
-  set('backup',backupSummary(w));set('connection',S.conn?S.conn():host||'Not connected')}
+  const w=localStorage.getItem('worker_url');
+  set('backup',backupSummary(w));set('connection',connSummary())}
 /* the week's first day: the first workday (Sunday first) whose day before isn't one, so Sun–Thu starts on Sunday and Mon–Fri on Monday;
    the Schedule summary and the month's grid (month.js) both start there */
 const weekFirst=(l=settings.workdays)=>{const has=new Set(l||[]);return [0,1,2,3,4,5,6].find(d=>has.has(d)&&!has.has((d+6)%7))||0};
 /* the Schedule summary's dress part (audit 2026-11-15: with ties off it dropped the blazer days): blazer days whenever jackets are worn,
    the vest only with ties, as Settings shows them */
-function scheduleWear(days,S){const j=wearsJacket(),t=wearsTie();
-  if(!j)return S.dress?S.dress():'no jackets';const bl=settings.blazerDays.filter(d=>settings.workdays.includes(d));
+function scheduleWear(days){const j=wearsJacket(),t=wearsTie();
+  if(!j)return dressSummary();const bl=settings.blazerDays.filter(d=>settings.workdays.includes(d));
   return [bl.length?'blazers '+days(bl):'suits every day',t?'vest '+({auto:'on cooler suit days',always:'every suit day',never:'never'})[settings.vestMode||'auto']:'no ties'].join(' · ')}
 /** @param {*} [section] */ function openSettings(section){
   const already=settingsOpen(),subUnder=!already&&backKind()==='sub'&&subShown();
@@ -81,7 +111,7 @@ function scheduleWear(days,S){const j=wearsJacket(),t=wearsTie();
   try{if($('#cfg-url')) $('#cfg-url').value=localStorage.getItem('worker_url')||'';
     if($('#cfg-token')) $('#cfg-token').value=localStorage.getItem('app_token')||''}catch(e){console.warn('connection not read',e)}
   // Settings opening: the Advanced folds start closed every time (ui.js advClose), the Backup line is written (sync-status.js)
-  try{runHooks('settings-open')}catch(e){console.warn('backup line not drawn',e)}
+  try{callEach(advClose,showSyncStatus)}catch(e){console.warn('backup line not drawn',e)}
   try{renderSettingsExtras()}catch(e){console.warn('Settings drawn in part',e)}
   try{settingsSummaries()}catch(e){console.warn('Settings summaries not drawn',e)}
   if($('#settings-modal')){ $('#settings-modal').style.display='block'; $('#settings-modal').style.pointerEvents='auto'; }
@@ -103,7 +133,7 @@ function todayDirty(stale=true){todayStale=stale}
 let viewStale=null;   // the Wardrobe or stats page, when a sync brought changes while Settings was open (syncRedraw): redrawn once it closes
 /* a redraw from work done in the background (photos arriving, the weather, the plan rules check at start-up): while Settings is open
    it waits for Settings to close (todayStale), since drawing Today closes Settings, which snapped shut when opened right after launch */
-function refreshToday(){if(settingsOpen()){todayDirty();return}need('today-draw')}
+function refreshToday(){if(settingsOpen()){todayDirty();return}renderToday()}
 function closeSettings(){const was=settingsOpen();
   if($('#settings-modal')){ $('#settings-modal').style.display='none'; $('#settings-modal').style.pointerEvents='none'; }
   if($('#modal-backdrop')){ $('#modal-backdrop').style.display='none'; $('#modal-backdrop').style.pointerEvents='none'; }
@@ -113,7 +143,7 @@ function closeSettings(){const was=settingsOpen();
   if(was&&over){const k=backKind();if(k==='set'||!k&&subShown())backPush(over)}else backDrop('set');
   setLock(false);
   if(was)layerClose($('#settings-modal'));
-  if(todayStale){todayStale=false;need('today-home');need('today-draw')}   // (Today on the home day follows a workday taken away)
+  if(todayStale){todayStale=false;keepHome();renderToday()}   // (Today on the home day follows a workday taken away)
   // the Wardrobe or stats page a sync changed while Settings was open is drawn again if it is the page under Settings (nav.js show)
   const v=viewStale;viewStale=null;emit('settings-closed',v)
 }
@@ -123,16 +153,16 @@ function saveSettings(){
   // next sync merged this phone's wardrobe into the other account
   const tu=$('#cfg-url')?$('#cfg-url').value.trim():null,tt=$('#cfg-token')?$('#cfg-token').value.trim():null,cu=(localStorage.getItem('worker_url')||'').trim(),ct=(localStorage.getItem('app_token')||'').trim();
   // (CR-5-07, 2026-11-17) a first connection typed here too: it skipped the server's check of the code and "Add this phone's N pieces…?"
-  if(hooked('connection-typed')&&tu&&tt&&(!ct||!cu||tt!==ct||tu.replace(/\/*$/,'/')!==cu.replace(/\/*$/,'/'))){
-    closeSettings();runHooks('connection-typed',tu,tt);return}   // (account.js acctTyped)
+  if(tu&&tt&&(!ct||!cu||tt!==ct||tu.replace(/\/*$/,'/')!==cu.replace(/\/*$/,'/'))){
+    closeSettings();acctTyped(tu,tt).catch(e=>console.warn('connection not changed',e));return}   // (account.js)
   // full or blocked storage: Done still closes Settings (it threw before closing), and says the connection wasn't kept
   try{if($('#cfg-url')) localStorage.setItem('worker_url',$('#cfg-url').value.trim());
     if($('#cfg-token')) localStorage.setItem('app_token',$('#cfg-token').value.trim())}
   catch(e){console.warn('connection not saved',e);setTimeout(()=>toast('Couldn’t save the server address: this browser’s storage is full or blocked.',5000),0)}
-  need('conn-keep');   // the database's copy of the connection follows (app.js)
+  connKeep();   // the database's copy of the connection follows (app.js)
   closeSettings();
-  try{ask('add-draw')}catch(e){console.warn('Add page not drawn',e)}   // (N5, D1: without add.js nothing is drawn)
-  runHooks('connection-saved');   // a backup now (sync.js syncNow)
+  try{renderAdd()}catch(e){console.warn('Add page not drawn',e)}
+  syncNow().catch(e=>console.warn('sync not started',e));   // a backup now (sync.js)
 }
 
 /* another tab of the app (an invitation link tapped twice opens a second one) may have saved the settings since this page read them:
@@ -142,32 +172,31 @@ function saveSettings(){
    is written at once, as before (a read first delayed the write, and a reload right after a tap lost it) */
 let setSeen=0,setOther=false;
 const setChan=(()=>{try{const c=new BroadcastChannel('dw-settings');c.onmessage=e=>{if(e.data&&+e.data.u>setSeen)setOther=true};return c}catch{return null}})();
-async function saveUserSettings(){stampSettings(settings);need('plan-dirty');   // only the settings whose value changed get the new stamp (core.js)   // the settings have changed already: the cached plan is stale now, not only once they are stored
+async function saveUserSettings(){stampSettings(settings);planDirty();   // only the settings whose value changed get the new stamp (core.js)   // the settings have changed already: the cached plan is stale now, not only once they are stored
   if(setOther){setOther=false;
-    try{const st=await need('meta-get','settings');
+    try{const st=await metaGet('settings');
       if(st&&st.ks&&settings.ks&&(st.updated||0)>setSeen){setWardrobe({settings:mergeSettings(st,settings)});keySettings(settings);applyCustom(settings.custom);todayDirty()}}
     catch(e){console.warn('stored settings not read',e)}}
   setSeen=settings.updated||0;
-  await need('meta-put','settings',settings);need('plan-dirty');try{if(setChan)setChan.postMessage({u:setSeen})}catch{}runHooks('settings-saved')}   // (sync.js: a backup soon)
-/* testers have daily limits instead of costs: no "about 7¢" for them (account.js knows who is connected) */
-const showCost=()=>!(served('is-tester')&&ask('is-tester'));
-/* the parts of Settings drawn by later scripts (Round B, CR-7-11: account.js and remind.js replaced renderSettingsExtras with a wrapper
+  await metaPut('settings',settings);planDirty();try{if(setChan)setChan.postMessage({u:setSeen})}catch{}scheduleSync()}   // (sync.js: a backup soon)
+/* testers have daily limits instead of costs: no "about 7¢" for them (who.js knows who is connected) */
+const showCost=()=>!isTester();
+/* the parts of Settings drawn by other files (Round B, CR-7-11: account.js and remind.js replaced renderSettingsExtras with a wrapper
    at load, so a reader of this file couldn't see that every redraw also draws the account box, asks /me and draws the reminder):
-   each feature's 'settings-parts' hook (bus.js register; N2, 2026-11-27: it was settingsPart(fn), a note on the notice board), which
-   renderSettingsExtras runs last, in load order. Its 'settings-rows' slots (bus.js slots) are the rows drawn where main drew them:
-   item pictures and Start the plan over first, the painter's rows after Today's outfit, the backup's pause in the Backup line */
-/* Settings drawn: the parts other files own draw themselves on 'settings-draw' (dress.js the dress code, daysoff.js the occasions and
-   the days off, own-lists.js the own colors, patterns and materials, ui.js the connection, care.js the cleaning limits, weather.js the
-   location and units, cost.js the cleaning costs), in their load order; then what this file draws, then the summaries, then the parts
-   drawn last */
+   drawn last (look.js, account.js, calendar.js, remind.js); the rows drawn where main drew them: item pictures and Start the plan over
+   first, the painter's rows after Today's outfit, the backup's pause in the Backup line */
+/* Settings drawn: the parts other files own draw themselves first (ui.js the connection, daysoff.js the occasions and the days off,
+   weather.js the location and units, dress.js the dress code, own-lists.js the own colors, patterns and materials, care.js the cleaning
+   limits, cost.js the cleaning costs); then what this file draws, then the summaries, then the parts drawn last */
 function renderSettingsExtras(){
-  const R=slotsOf('settings-rows');R.renderItemPicUI?.();R.renderReplanUI?.();runHooks('settings-draw');
-  renderPicturesUI();if(R.renderAsmUI){R.renderAsmUI();if(need('asm-live'))R.asmSync?.()}
+  renderItemPicUI();renderReplanUI();
+  callEach(renderConnUI,()=>{renderFormalUI();renderDaysOffUI()},()=>{renderWxLoc();if($('#cfg-units'))$('#cfg-units').value=unit()},renderDressUI,()=>{renderCustomUI();renderOwnMatUI()},renderCareUI,cpwSettingsUI);
+  renderPicturesUI();renderAsmUI();if(asmLive())asmSync();
   const tog=(id,list)=>{const el=$(id);if(el)el.innerHTML=DAY_NAMES.map((n,i)=>`<button type="button" class="dtog ${list.includes(i)?'on':''}" data-act="dayTap" data-list="${id}" data-i="${i}" aria-pressed="${list.includes(i)}">${n.slice(0,3)}</button>`).join('')};
   tog('#cfg-workdays',settings.workdays);tog('#cfg-blazer',settings.blazerDays.filter(d=>settings.workdays.includes(d)));
   if($('#cfg-vest'))$('#cfg-vest').value=settings.vestMode||'auto';if($('#cfg-dark'))$('#cfg-dark').value=settings.darkShirts||'some';
   settingsSummaries();
-  runHooks('settings-parts');   // look.js renderLookSetting, account.js acctSettingsPart, calendar.js renderCalUI, remind.js renderRemindUI
+  callEach(renderLookSetting,acctSettingsPart,renderCalUI,renderRemindUI);
 }
 /* ---- Settings → Outfit pictures: "Painted pictures" (the default) or "Drawing only" (photos.js picsDrawn; settings.pictures, synced).
    For everyone, at the top of the category, not in the Advanced fold; drawn here rather than in index.html, like the other rows made
@@ -176,25 +205,25 @@ const PICS_HELP={painted:'Painted pictures: the outfit is painted in its own clo
   drawn:'Drawing only: the outfit is drawn, nothing is downloaded or painted; faster and uses less data.'};
 function renderPicturesUI(){const pan=$('#sp-photos .mpanel-in');if(!pan)return;let g=$('#pics-box');
   if(!g){g=document.createElement('div');g.id='pics-box';g.className='sgroup pics-box';pan.insertBefore(g,pan.firstChild)}
-  const v=need('pics-drawn')?'drawn':'painted';
+  const v=picsDrawn()?'drawn':'painted';
   g.innerHTML=`<div class="slabel">Today’s outfit</div><p class="shelp" id="pics-help">${PICS_HELP[v]}</p>
 <label class="srow">Show <select id="cfg-pictures" data-act-change="picsPick" aria-label="Today’s outfit" aria-describedby="pics-help"><option value="painted">Painted pictures</option><option value="drawn">Drawing only</option></select></label>`;
   $('#cfg-pictures').value=v}
-async function setPictures(v){const d=v==='drawn';if(d===need('pics-drawn'))return;settings.pictures=d?'drawn':'painted';await saveUserSettings();picsSwitched();
-  renderPicturesUI();slotsOf('settings-rows').renderAsmUI?.();settingsSummaries()}
+async function setPictures(v){const d=v==='drawn';if(d===picsDrawn())return;settings.pictures=d?'drawn':'painted';await saveUserSettings();picsSwitched();
+  renderPicturesUI();renderAsmUI();settingsSummaries()}
 /* the choice changed (here, or on another device: start.js onSyncedData): Today is drawn again (once Settings closes, refreshToday), and
    back on "Painted pictures" the day on screen is painted or downloaded at once, while Settings is still open, and building ahead resumes
    from asmEnsure; on "Drawing only" building ahead stops at its next look (asmAhead's stop) */
-function picsSwitched(){refreshToday();if(need('pics-drawn')||!need('asm-live'))return;
-  const P=slotsOf('pictures-switched');P.asmSync?.();const o=need('plan-for')[key(need('sel-day'))];if(o&&need('has-outfit',o))P.asmEnsure?.(o);P.schedulePrefetch?.()}
+function picsSwitched(){refreshToday();if(picsDrawn()||!asmLive())return;
+  asmSync();const o=planFor()[key(sel)];if(o&&hasOutfit(o))asmEnsure(o);schedulePrefetch()}
 /* (vest, workdays, blazer days and units are drawn on Today too: todayStale redraws it when Settings closes; it stayed stale until a restart, audit 2026-11-14) */
 function setVestMode(v){settings.vestMode=v;saveUserSettings();todayDirty();settingsSummaries()}
 /* how often dark shirts are planned (planner.js, darkMode): the coming week is planned again with the new choice */
 /* (fix round 2) saved before the week's locks are released, as setDress (dress.js): tapped then swiped away within ~100 ms, the change was lost */
-async function setDarkShirts(v){settings.darkShirts=v;todayDirty();settingsSummaries();await saveUserSettings();await need('locks-clear')}
+async function setDarkShirts(v){settings.darkShirts=v;todayDirty();settingsSummaries();await saveUserSettings();await clearLocks()}
 function toggleDay(id,i){const k=id==='#cfg-workdays'?'workdays':'blazerDays',l=new Set(settings[k]);l.has(i)?l.delete(i):l.add(i);
   if(k==='workdays'&&l.size===0){tell('At least one workday is needed: pick another day first.');return}settings[k]=[...l].sort();if(k==='workdays')settings.blazerDays=settings.blazerDays.filter(d=>l.has(d));
-  need('plan-dirty');todayDirty();renderSettingsExtras();return saveUserSettings().then(needFn('locks-clear'))}
+  planDirty();todayDirty();renderSettingsExtras();return saveUserSettings().then(clearLocks)}
 /* the markup's handlers (act.js): a day button of Workdays or Blazer days (data-list: its group's id, data-i: the weekday), and the
    Outfit pictures choice */
 function dayTap(el){toggleDay(el.dataset.list,+el.dataset.i)}
