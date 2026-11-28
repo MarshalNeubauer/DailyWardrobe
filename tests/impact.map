@@ -757,7 +757,7 @@ additemacts.test.js	index.html	<loaded>
 additemacts.test.js	item-photo.js	<loaded>	applyCrop	cropApply	cropDiscard	cropDiscardTap	cropDrag	cropEditor	cropGeom	cropZoom	get phEdit	layoutCrop	paperHint	paperLine	paperRetake	paperTip	paperTipTap	photoCrop	photoCuRemove	photoFile	photoRotate	photoTools	photoUndoAct	ptIcon	replacePhoto	rotatePhoto	setPhEdit	setPhoto	setPic	setTexture	smallPhotos	startCrop
 additemacts.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	@{constb$ivbody}>@b.addEventListenertouchstart	@{constb$ivbody}>@document.addEventListenerkeydown	@{constb$ivbody}>end	@{constb$ivbody}>inn	closeItem	dropItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 additemacts.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	@{constel$wardrobe}>@document.addEventListenerkeydown	@{constel$wardrobe}>@el.addEventListenertouchstart	@{constel$wardrobe}>end	E	clearStripes	itemArrives	itemBody	itemDelete	itemDetails	itemDup	itemGeneric	itemPause	itemPick	itemReadPat	ivCareSum	ivDetailSum	ivSummary	page-shown	patSummary	redetect	renderWardrobe	rm	setItemArrives	sete	togglePause	wardChip
-additemacts.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekitquiet	get kit	homeAbout	homeLabel	kitBs	kitClose	kitClothPic	kitDraw	kitDuplicate	kitEl	kitFixOldImports	kitHasSample	kitHist	kitInert	kitOpen	kitSampleBanner	kitSampleMigrate	kitSampleNote	kitSaved	kitStartRow	kitUserEdit	pic	setKitNoMine	start-checks	start-safety	today-parts
+additemacts.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekitquiet	@servepapertip	get kit	homeAbout	homeLabel	kitBs	kitClose	kitClothPic	kitDraw	kitDuplicate	kitEl	kitFixOldImports	kitHasSample	kitHist	kitInert	kitOpen	kitSampleBanner	kitSampleMigrate	kitSampleNote	kitSaved	kitStartRow	kitUserEdit	pic	setKitNoMine	start-checks	start-safety	today-parts
 additemacts.test.js	locale.js	<loaded>	appLocale
 additemacts.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
 additemacts.test.js	look-base.js	<loaded>	lookCu	lookHasPat	lookOn
@@ -2959,7 +2959,7 @@ backgesture-item.test.js	index.html	<loaded>
 backgesture-item.test.js	item-photo.js	<loaded>	applyCrop	cropDirty	cropDiscard	cropDiscardTap	cropEditor	cropGeom	cropKeep	cropUndo	cropZoom	get phEdit	layoutCrop	paperHint	paperLine	paperRetake	paperTip	photoTools	picUndo	ptIcon	setPhEdit	setPhoto	setPic	startCrop	undoPhoto
 backgesture-item.test.js	item-view.js	<loaded>	@backLand	@backOnitem	@serveitemopen	@{constb$ivbody}	@{constb$ivbody}>@document.addEventListenerkeydown	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 backgesture-item.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	@{constel$wardrobe}>@document.addEventListenerkeydown	E	itemBody	ivCareSum	ivDetailSum	ivSummary	page-shown	renderWardrobe
-backgesture-item.test.js	kit.js	<loaded>	@addEventListenerkeydown	@backOnkit	@servekitquiet	get kit	homeAbout	homeLabel	kitBs	kitClose	kitClothPic	kitDraw	kitEl	kitHasSample	kitHist	kitInert	kitOpen	kitSampleBanner	kitSampleNote	kitShut	kitStartRow	kitUserEdit	pic	start-checks	start-safety	today-parts
+backgesture-item.test.js	kit.js	<loaded>	@addEventListenerkeydown	@backOnkit	@servekitquiet	@servepapertip	get kit	homeAbout	homeLabel	kitBs	kitClose	kitClothPic	kitDraw	kitEl	kitHasSample	kitHist	kitInert	kitOpen	kitSampleBanner	kitSampleNote	kitShut	kitStartRow	kitUserEdit	pic	start-checks	start-safety	today-parts
 backgesture-item.test.js	locale.js	<loaded>	appLocale
 backgesture-item.test.js	locks.js	<loaded>
 backgesture-item.test.js	look-base.js	<loaded>	lookCu	lookHasPat	lookOn
@@ -3003,6 +3003,7 @@ backgesture-item.test.js	tests/backgesture-parts.js	<any>
 backgesture-item.test.js	tests/fixedplan.js	<any>
 backgesture-item.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 backgesture-item.test.js	tests/fixtures/suit-mink.jpg	<loaded>
+backgesture-item.test.js	tests/webkit.js	<any>
 backgesture-item.test.js	theme.js	<loaded>	applyTheme
 backgesture-item.test.js	toast.js	<loaded>	toast	undoHere
 backgesture-item.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -3105,6 +3106,7 @@ backgesture-over.test.js	tests/backgesture-parts.js	<any>
 backgesture-over.test.js	tests/fixedplan.js	<any>
 backgesture-over.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 backgesture-over.test.js	tests/fixtures/suit-mink.jpg	<loaded>
+backgesture-over.test.js	tests/webkit.js	<any>
 backgesture-over.test.js	theme.js	<loaded>	applyTheme
 backgesture-over.test.js	toast.js	<loaded>	toastDrop	undoOff
 backgesture-over.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -3878,7 +3880,6 @@ bus.test.js	sync.js	<any>
 bus.test.js	tag-request.js	<any>
 bus.test.js	tagging.js	<any>
 bus.test.js	tests/appsrc.js	<any>
-bus.test.js	tests/webkit.js	<any>
 bus.test.js	theme.js	<any>
 bus.test.js	toast.js	<any>
 bus.test.js	today-gestures.js	<any>
@@ -4971,7 +4972,7 @@ closeupsheet.test.js	index.html	<loaded>
 closeupsheet.test.js	item-photo.js	<loaded>	paperHint	paperLine	paperRetake	paperTip	paperTipTap	photoCuFile	photoCuRemove	photoTools	picUndo	ptIcon	replaceTexture	setPhEdit	setPic	setTexture	undoPhoto
 closeupsheet.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 closeupsheet.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	E	itemBody	ivCareSum	ivDetailSum	ivSummary	page-shown	renderWardrobe
-closeupsheet.test.js	kit.js	<loaded>	@servekitquiet	homeAbout	homeLabel	kitBs	kitClose	kitClothPic	kitDraw	kitEl	kitHasSample	kitHist	kitInert	kitOpen	kitSampleBanner	kitSampleNote	kitShut	kitStartRow	kitUserEdit	pic	start-checks	start-safety	today-parts
+closeupsheet.test.js	kit.js	<loaded>	@servekitquiet	@servepapertip	homeAbout	homeLabel	kitBs	kitClose	kitClothPic	kitDraw	kitEl	kitHasSample	kitHist	kitInert	kitOpen	kitSampleBanner	kitSampleNote	kitShut	kitStartRow	kitUserEdit	pic	start-checks	start-safety	today-parts
 closeupsheet.test.js	locale.js	<loaded>	appLocale
 closeupsheet.test.js	locks.js	<loaded>
 closeupsheet.test.js	look-base.js	<loaded>	lookCu	lookHasPat	lookOn
@@ -9787,7 +9788,7 @@ kit.test.js	index.html	<loaded>
 kit.test.js	item-photo.js	<loaded>	paperHint	paperTip	paperTipTap	photoTools	ptIcon	setPhEdit	smallPhotos
 kit.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	@{constb$ivbody}>@document.addEventListenerkeydown	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 kit.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	@{constel$wardrobe}>@document.addEventListenerkeydown	E	itemBody	itemDup	ivCareSum	ivDetailSum	ivSummary	page-shown	patSummary	renderWardrobe
-kit.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekithomeclose	@servekitquiet	get body	get kitImp	get kitImpBusy	get kitSampling	homeAbout	homeLabel	importOpenTap	kitAdds	kitAdopt	kitApply	kitAsNew	kitAsNewTap	kitBackTap	kitBd	kitBs	kitBsAway	kitClose	kitCloseupGuide	kitClothPic	kitColList	kitColour	kitCols	kitDayOwn	kitDecode	kitDelMany	kitDiff	kitDiffText	kitDraw	kitDupKey	kitDupMark	kitDuplicate	kitEdited	kitEl	kitFail	kitFixOldImports	kitFree	kitGo	kitGuideTap	kitHasSample	kitHead	kitHist	kitImpBtn	kitImpTap	kitImpTick	kitImportFile	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitInert	kitItem	kitKeepSample	kitKeepTap	kitLastImp	kitLastRow	kitLeather	kitLeft	kitMaterial	kitMetal	kitNear	kitNextTap	kitNorm	kitOpen	kitPasteFocus	kitPasteShow	kitPasteType	kitPatWords	kitPattern	kitPatternPic	kitPrevDraw	kitQtyIn	kitQtyOut	kitRead	kitReadList	kitRow	kitSampleBanner	kitSampleBusy	kitSampleCards	kitSampleDay	kitSampleDone	kitSampleLoad	kitSampleMigrate	kitSampleNote	kitSampleRemove	kitSampleRemoveTap	kitSampleSig	kitSampleTag	kitSampleTap	kitSaved	kitScorePic	kitSetupSampleTap	kitShadePic	kitSplit	kitStartRow	kitStore	kitTemplate	kitTickPick	kitTombs	kitTx	kitType	kitTypeNear	kitTypeOne	kitUnimport	kitUnimportTap	kitUnsave	kitUpds	kitUserEdit	kitWears	kitWords	pic	start-checks	start-safety	today-parts	tourOpen
+kit.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekithomeclose	@servekitquiet	@servepapertip	get body	get kitImp	get kitImpBusy	get kitSampling	homeAbout	homeLabel	importOpenTap	kitAdds	kitAdopt	kitApply	kitAsNew	kitAsNewTap	kitBackTap	kitBd	kitBs	kitBsAway	kitClose	kitCloseupGuide	kitClothPic	kitColList	kitColour	kitCols	kitDayOwn	kitDecode	kitDelMany	kitDiff	kitDiffText	kitDraw	kitDupKey	kitDupMark	kitDuplicate	kitEdited	kitEl	kitFail	kitFixOldImports	kitFree	kitGo	kitGuideTap	kitHasSample	kitHead	kitHist	kitImpBtn	kitImpTap	kitImpTick	kitImportFile	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitInert	kitItem	kitKeepSample	kitKeepTap	kitLastImp	kitLastRow	kitLeather	kitLeft	kitMaterial	kitMetal	kitNear	kitNextTap	kitNorm	kitOpen	kitPasteFocus	kitPasteShow	kitPasteType	kitPatWords	kitPattern	kitPatternPic	kitPrevDraw	kitQtyIn	kitQtyOut	kitRead	kitReadList	kitRow	kitSampleBanner	kitSampleBusy	kitSampleCards	kitSampleDay	kitSampleDone	kitSampleLoad	kitSampleMigrate	kitSampleNote	kitSampleRemove	kitSampleRemoveTap	kitSampleSig	kitSampleTag	kitSampleTap	kitSaved	kitScorePic	kitSetupSampleTap	kitShadePic	kitSplit	kitStartRow	kitStore	kitTemplate	kitTickPick	kitTombs	kitTx	kitType	kitTypeNear	kitTypeOne	kitUnimport	kitUnimportTap	kitUnsave	kitUpds	kitUserEdit	kitWears	kitWords	pic	start-checks	start-safety	today-parts	tourOpen
 kit.test.js	locale.js	<loaded>	appLocale
 kit.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
 kit.test.js	look-base.js	<loaded>	lookCu	lookHasPat	lookOn
@@ -10685,7 +10686,6 @@ modload.test.js	sync.js	<any>	<loaded>	@addEventListenerpagehide	@connRestored.t
 modload.test.js	tag-request.js	<any>	<loaded>	tagStatsCard
 modload.test.js	tagging.js	<any>	<loaded>
 modload.test.js	tests/load-contract.json	<any>
-modload.test.js	tests/webkit.js	<any>
 modload.test.js	theme.js	<any>	<loaded>	applyTheme	cycleTheme	themeTap
 modload.test.js	toast.js	<any>	<loaded>	toast	toastOff
 modload.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	todayBusy	todayCovered
@@ -12981,7 +12981,7 @@ paperstatus.test.js	index.html	<loaded>
 paperstatus.test.js	item-photo.js	<loaded>	get phEdit	paperHint	paperLine	paperRetake	paperTip	paperTipTap	photoCuFile	photoTools	picUndo	ptIcon	replaceTexture	setPhEdit	setPic	setTexture	undoPhoto
 paperstatus.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 paperstatus.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	E	itemBody	ivCareSum	ivDetailSum	ivSummary	page-shown	renderWardrobe
-paperstatus.test.js	kit.js	<loaded>	@servekitquiet	homeAbout	homeLabel	kitBs	kitClose	kitCloseupGuide	kitClothPic	kitDraw	kitEl	kitGuideTap	kitHasSample	kitHist	kitInert	kitOpen	kitSampleBanner	kitSampleNote	kitShut	kitStartRow	kitUserEdit	pic	start-checks	start-safety	today-parts
+paperstatus.test.js	kit.js	<loaded>	@servekitquiet	@servepapertip	homeAbout	homeLabel	kitBs	kitClose	kitCloseupGuide	kitClothPic	kitDraw	kitEl	kitGuideTap	kitHasSample	kitHist	kitInert	kitOpen	kitSampleBanner	kitSampleNote	kitShut	kitStartRow	kitUserEdit	pic	start-checks	start-safety	today-parts
 paperstatus.test.js	locale.js	<loaded>	appLocale
 paperstatus.test.js	locks.js	<loaded>
 paperstatus.test.js	look-base.js	<loaded>	lookCu	lookHasPat	lookOn
