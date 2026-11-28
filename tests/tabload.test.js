@@ -41,7 +41,8 @@ async function run(eng,browser,{ok,url,settle}){
   const load=async taps=>{errs.length=0;hold=new Promise(r=>open=r);const hits0=hits;
     await p.goto(url,{waitUntil:'commit'});
     await p.waitForFunction(()=>'tabTap' in HOOK&&typeof HOOK.tabTap==='function'&&'todayTabTap' in HOOK&&typeof HOOK.todayTabTap==='function'&&!!document.querySelector('#n-stats'),null,{polling:50});   // (not polled by animation frame, the default: WebKit draws no frame while a script is awaited)
-    const before={late:await p.evaluate(()=>!window.dwEntry&&!window.appReady),net:hits-hits0};
+    const before={late:await p.evaluate(()=>!window.dwEntry&&!window.appReady),net:hits-hits0,
+      ran:await p.evaluate(()=>'wardKeep' in HOOK&&'renderStats' in HOOK)};   // (start.js imports wardrobe.js and stats.js: they have run before a tab's handler is there)
     // Chromium: a finger at the tab's middle. WebKit: the tab's click (as tests/webkit.js's touches end): Playwright's WebKit takes no
     // input while a script is awaited (page.tap and touchscreen.tap never return; no animation frame is drawn either)
     for(const id of taps){
@@ -57,6 +58,7 @@ async function run(eng,browser,{ok,url,settle}){
   const held=(r,what)=>ok(r.before.net===1&&r.before.late,T+what+`: ${HELD} was asked of the network and held, start-up not run when tapped (${HELD} requests ${r.before.net}, held ${r.before.late})`);
   let r=await load(['#n-wardrobe']);held(r,'Wardrobe tapped');
   ok(r.before.late,T+`the later scripts (${HELD} on) and start-up have not run when the tab is tapped`);
+  ok(r.before.ran,T+'and wardrobe.js and stats.js, which the Wardrobe and Insights draw with, have run before the tabs\' handler is there (start.js imports them: the 2026-11-22 page error has no way back)');
   ok(r.before.errs.length===0,T+`Wardrobe tapped while the later scripts load: no page error (${r.before.errs.join(' | ')||'none'})`);
   ok(r.after.shown==='wardrobe'&&r.after.on==='n-wardrobe'&&r.after.cur==='n-wardrobe',T+`after start-up the app is on the Wardrobe, its tab marked (${JSON.stringify(r.after)})`);
   ok(r.after.n===2&&r.after.wtext>0&&await p.evaluate(()=>['tl-shirt','tl-tie'].every(id=>document.querySelector('#wardrobe').innerHTML.includes(id))),T+'the Wardrobe shows the stored pieces, not an empty wardrobe');
