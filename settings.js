@@ -7,11 +7,11 @@
    category opened or saved, and calls it where it ran those files' hooks (A3, 2026-11-28: they were the moments settings-open,
    settings-draw, settings-rows, settings-summary, settings-category, settings-parts, settings-saved, connection-saved, connection-typed
    and pictures-switched on the notice board, N2, 2026-11-27), in the order the hooks ran (the files' load order). */
-import {on,emit,serve} from './bus.js';
+import {on,serve} from './bus.js';
 import {$,DAY_NAMES,MATERIALS_BY,applyCustom,dayRecs,inviteOver,isConnected,isoKey,key,keyDate,keySettings,mergeSettings,occOf,ownMats,setWardrobe,settings,settingsOpen,stampSettings,todayDate,wearsJacket,wearsTie} from './core.js';
 import {advClose,connSummary,layerClose,layerOpen,renderConnUI,tell} from './ui.js';
 import {backDrop,backKind,backPush} from './back.js';
-import {pagesOn,subShown} from './nav.js';
+import {pagesOn,settingsClosed,subShown} from './nav.js';
 import {toast} from './toast.js';
 import {acts} from './act.js';
 import {applyRole,isTester} from './who.js';
@@ -23,19 +23,17 @@ import {asmEnsure,asmSync,renderAsmUI} from './asm-today.js';
 import {asmLive,renderItemPicUI,schedulePrefetch} from './photos.js';
 import {renderReplanUI} from './history.js';
 import {keepHome,renderToday} from './today.js';
-/* (the Add and item sheet group runs in its tags' order, entered through itemsheet.js as before: entered through own-lists.js below,
-   add-keep.js would run after add.js, and its import of add.js would be a data file's import of a later screen, which the load contract's
-   rule 1 refuses) */
-import './itemsheet.js';
+/* (sync.js first: it imports start.js, so start.js and what it imports run before the Add group's other ways in below; see start.js's
+   import of add.js) */
+import {scheduleSync,syncNow,syncPaused} from './sync.js';
+import {renderAdd} from './add.js';
 import {countryName,renderDaysOffUI,renderFormalUI} from './daysoff.js';
 import {renderWxLoc,unit} from './weather.js';
 import {dressSummary,renderDressUI} from './dress.js';
 import {renderCustomUI,renderOwnMatUI} from './own-lists.js';
-import {renderAdd} from './add.js';
 import {renderLookSetting} from './look.js';
 import {renderCare,renderCareUI} from './care.js';
 import {cpwSettingsUI} from './cost.js';
-import {scheduleSync,syncNow,syncPaused} from './sync.js';
 import {showSyncStatus} from './sync-status.js';
 import {loadSnapshots} from './snapshots.js';
 import {acctSettingsPart,acctTyped} from './account.js';
@@ -145,7 +143,7 @@ function closeSettings(){const was=settingsOpen();
   if(was)layerClose($('#settings-modal'));
   if(todayStale){todayStale=false;keepHome();renderToday()}   // (Today on the home day follows a workday taken away)
   // the Wardrobe or stats page a sync changed while Settings was open is drawn again if it is the page under Settings (nav.js show)
-  const v=viewStale;viewStale=null;emit('settings-closed',v)
+  const v=viewStale;viewStale=null;settingsClosed(v)
 }
 function saveSettings(){
   // (audit 2026-11-15, W1-7-02) another address or code typed while connected moves this phone to another account: it goes through the

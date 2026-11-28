@@ -24,6 +24,10 @@ import {errNote,safetyStart,storageDown} from './safety.js';
 import {dressSynced,migrateVests} from './dress.js';
 import {remakeAfterPull} from './migrate.js';
 import {smallPhotos} from './item-photo.js';
+/* (the Add group is entered through add.js, before add-more.js below: add-keep.js then runs before add.js, so its import of add.js stays a
+   cycle's way back (load contract rule 1 refuses a data file's import of a later screen), and colpick.js, in the group, runs before kit.js,
+   so its window Escape listener still comes before kit.js's, as on main) */
+import './add.js';
 import {checkArrivals} from './add-more.js';
 import {wardSynced} from './wardrobe.js';
 import {kitFixOldImports,kitSampleMigrate} from './kit.js';

@@ -49,10 +49,11 @@ module.exports=async({ok,engines,url,settle})=>{
   // rule 2: no import cycle runs code at load: an import of a file that runs later (a cycle's way back) is used only inside functions
   const used=ord.back.filter(b=>b.used.length);
   ok(ord.back.length>0&&!used.length,`rule 2: no import cycle runs code at load: the ${ord.back.length} imports of a file that runs later (${ord.back.map(b=>b.from+' → '+b.to).join(', ')}) read none of their names at load${used.length?'; read at load: '+used.map(b=>b.from+' '+b.used.join(' ')).join('; '):''}`);
-  {// the check itself: a name of a later file read at load is caught (colpick.js reading look.js's lookUsePick as it runs)
-    const PN=['look','Use','Pick'].join('');   // (spelled in parts: tests/bridge.test.js would read a whole name in a string as a test's read of it)
-    const pl=runOrder(ROOT,page,{'colpick.js':s=>s+`\nconst __plant=${PN};\n`}).back.filter(b=>b.used.length);
-    ok(pl.length===1&&pl[0].from==='colpick.js'&&pl[0].used.join()===PN,`planted: a later file's name read at load is caught (${pl.map(b=>b.from+' '+b.used.join(' ')).join('; ')||'nothing caught'})`)}
+  {// the check itself: a name of a later file read at load is caught (the first way back that imports a name, its first name read as the
+    // file runs; it was colpick.js reading look.js's lookUsePick until A3 moved look.js before colpick.js in the run order)
+    const wb=ord.back.find(b=>b.names.length),PN=wb&&wb.names[0];
+    const pl=wb?runOrder(ROOT,page,{[wb.from]:s=>s+`\nconst __plant=${PN};\n`}).back.filter(b=>b.used.length):[];
+    ok(!!wb&&pl.length===1&&pl[0].from===wb.from&&pl[0].used.join()===PN,`planted: a later file's name read at load is caught (${wb?wb.from+' reading '+wb.to+'\'s '+PN:'no way back'}: ${pl.map(b=>b.from+' '+b.used.join(' ')).join('; ')||'nothing caught'})`)}
   // rule 3: the workers' limits: a module worker's closure (its imports, theirs, and so on) is its listed files and `also`, nothing else
   {const bad=workerBad(C,ROOT,imports);
     ok(Object.keys(C.workers).length>0&&!bad.length,`rule 3: ${Object.entries(C.workers).map(([w,e])=>`${w} runs only its ${e.files.length} files, ${e.also.join(' and ')}`).join('; ')}${bad.length?': '+bad.join('; '):''}`);
@@ -121,7 +122,7 @@ function runOrder(root,page,plant={}){const acorn=require('acorn'),imp={},ast={}
       if(n.type==='Identifier'&&names.has(n.name))used.add(n.name);
       for(const k in n){if((k==='key'&&n.type==='Property'||k==='property'&&n.type==='MemberExpression')&&!n.computed)continue;const x=n[k];if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x.type==='string')walk(x)}};
     ast[f].body.forEach(walk);
-    for(const i of later)back.push({from:f,to:i.to,used:i.names.filter(x=>used.has(x))})}
+    for(const i of later)back.push({from:f,to:i.to,names:i.names,used:i.names.filter(x=>used.has(x))})}
   return {order,back}}
 
 /* ---- with every file there: each page script runs to its end (`__ran`, its last line, added as it is served), in the order worked
