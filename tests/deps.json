@@ -1,6 +1,6 @@
 {
  "note": "Which file uses which other file's top-level names (tests/deps.test.js). It may only shrink: `node tests/deps.test.js --update` takes off what went away; a new edge is added by hand, with the reason in the pull request.",
- "edges": 706,
+ "edges": 747,
  "files": {
   "about.js": ["act.js","app.js","bus.js","core.js","toast.js","ui.js"],
   "account.js": ["act.js","app.js","back.js","bus.js","core.js","merge.js","settings.js","sync.js","toast.js","ui.js","who.js"],
@@ -76,12 +76,12 @@
   "remind.js": ["act.js","bus.js","core.js","month.js","today-plan.js"],
   "safety.js": ["act.js","app.js","bus.js","core.js","toast.js","ui.js"],
   "scorecard.js": ["act.js","app.js","bus.js","core.js","days.js","draw.js","history.js","month.js","planner.js","toast.js","today-plan.js","ui.js"],
-  "settings.js": ["act.js","back.js","bus.js","core.js","nav.js","toast.js","ui.js"],
+  "settings.js": ["about.js","account.js","act.js","add.js","app.js","asm-today.js","back.js","bus.js","calendar.js","care.js","core.js","cost.js","days.js","daysoff.js","dress.js","history.js","look.js","nav.js","own-lists.js","photo-keys.js","photos.js","remind.js","snapshots.js","sync-status.js","sync.js","toast.js","today-plan.js","today.js","ui.js","weather.js","who.js"],
   "setup.js": ["act.js","app.js","back.js","bus.js","core.js","days.js","merge.js","nav.js","settings.js","today.js","ui.js"],
   "shop.js": ["act.js","analysis.js","app.js","back.js","bus.js","core.js","draw.js","planner.js","settings.js","toast.js","today-plan.js","ui.js"],
-  "snapshots.js": ["act.js","app.js","bus.js","core.js","merge.js","sync.js","toast.js","ui.js"],
+  "snapshots.js": ["act.js","app.js","core.js","merge.js","sync.js","toast.js","ui.js"],
   "srgb.js": [],
-  "start.js": ["act.js","back.js","bus.js","core.js","nav.js","settings.js","toast.js"],
+  "start.js": ["act.js","add-more.js","app.js","asm-today.js","back.js","core.js","daysoff.js","dress.js","history.js","item-photo.js","kit.js","migrate.js","month.js","nav.js","photo-keys.js","photos.js","remind.js","safety.js","settings.js","setup.js","toast.js","today-plan.js","today.js","wardrobe.js","weather.js"],
   "stats.js": ["act.js","app.js","bus.js","core.js","draw.js","month.js","nav.js","photo-keys.js","photos.js","planner.js","settings.js","today-plan.js"],
   "sync-photos.js": ["bus.js","sync.js"],
   "sync-status.js": ["app.js","bus.js","core.js","settings.js","sync.js"],

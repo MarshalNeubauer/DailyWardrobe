@@ -85,9 +85,10 @@ async function run(eng,browser,{ok,url,page,src,S}){
 
   /* ---- the retry ---- */
   // a 404 on the first load only (a deploy under way): one reload, then the app starts, and the stamp is cleared
+  // (the error report names the first tags that failed: about.js's own, or since A3 settings.js's, which imports it and comes first)
   {const c=await open({fix:{'about.js':{status:404,once:true}}});
     try{await c.p.goto(url);const s=await until(c.p,s=>s.ready,25000);
-      ok(s.ready&&!s.card&&s.loads.length===2&&s.stamp===null&&s.log.length===1&&/^Start-up: reloaded once: .*not loaded: about\.js/.test(s.log[0]),
+      ok(s.ready&&!s.card&&s.loads.length===2&&s.stamp===null&&s.log.length===1&&/^Start-up: reloaded once: .*not loaded: (?:about|settings)\.js/.test(s.log[0]),
         T+`about.js missing on the first load only: one reload, then the app starts, the stamp is cleared and the error report has "reloaded once" (${s.loads&&s.loads.length} loads; ${(s.log||[]).join(' | ')})`)}
     finally{await c.ctx.close()}}
   // a lasting 404: one reload, then the card at once, with its words, and nothing reloads again (the loop check); Try again starts
@@ -96,7 +97,7 @@ async function run(eng,browser,{ok,url,page,src,S}){
   {const c=await open({fix:{'about.js':{status:404}}});
     try{await c.p.goto(url);let s=await until(c.p,s=>!!s.card,25000);const L=await loops(c,3000);s=L.s;
       ok(s.card===CARD&&s.btn==='Try again'&&s.loads.length===2&&L.more===0&&!s.ready,T+`about.js missing for good: one reload, then the start-up card with its words, and no other reload in the next 3 s (${s.loads.length} loads, ${L.more} more; "${s.card}")`);
-      ok(s.log.length===2&&/^Start-up: reloaded once: /.test(s.log[0])&&/^Start-up: the app didn’t start: .*not loaded: about\.js/.test(s.log[1])&&!!s.stamp,T+`the error report has one line per attempt (${s.log.join(' | ')}), and the stamp stays while the card shows`);
+      ok(s.log.length===2&&/^Start-up: reloaded once: /.test(s.log[0])&&/^Start-up: the app didn’t start: .*not loaded: (?:about|settings)\.js/.test(s.log[1])&&!!s.stamp,T+`the error report has one line per attempt (${s.log.join(' | ')}), and the stamp stays while the card shows`);
       const tab=await c.ctx.newPage();await tab.goto(url);let t=await until(tab,s=>!!s.card,25000);
       const st=await tab.evaluate(()=>JSON.parse(localStorage.getItem('__a1loads')).length);
       ok(!!t.card&&st===4,T+`a new tab (a relaunched Home Screen app: its sessionStorage starts empty) gets its own one reload, then the card (${st-2} loads there)`);

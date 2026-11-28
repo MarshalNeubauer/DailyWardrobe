@@ -240,9 +240,9 @@ const SOCKETS={
 /* moment -> {run: the files that run it (runHooks, slotsOf), register: the features (each its file) with a hook for it,
    in load order}. What each moment means, and which are run and which are slots, is tools/sockets-dts.js HOOKS (types/sockets.d.ts Hooks) */
 const HOOKS={
-  'start-safety':{run:['safety.js'],register:['wardrobe.js','add-keep.js','kit.js']},
+  'start-safety':{run:['safety.js'],register:['add-keep.js','wardrobe.js','kit.js']},
   'synced':{run:['sync.js'],register:['item-view.js']},
-  'page-shown':{run:['nav.js'],register:['stats.js','item-view.js','itemsheet.js','add-sheet.js','setup.js','pack.js','shop.js']},
+  'page-shown':{run:['nav.js'],register:['stats.js','add-sheet.js','item-view.js','itemsheet.js','setup.js','pack.js','shop.js']},
   'today-parts':{run:['today.js'],register:['today-picture.js','weather.js','care.js','kit.js','setup.js','calendar.js','fav.js']},
   'today-fold':{run:['today.js'],register:['today-picture.js']},
   'day-changed':{run:['month.js','history.js'],register:['today.js']},
@@ -250,8 +250,8 @@ const HOOKS={
   'item-sheet-parts':{run:['itemsheet.js'],register:['care.js','cost.js','kit.js','fav.js']},
   'wardrobe-tile':{run:['wardrobe.js'],register:['care.js','kit.js','setup.js']},
   'wardrobe-changed':{run:['app.js','pattern-read.js','checklist.js','photos.js','colpick.js','add-card.js','look.js','fav.js','item-photo.js','item-view.js','wardrobe.js','care.js','shop.js','sync.js','kit.js'],register:['itemsheet.js']},
-  'add-card-sections':{run:['add-card.js'],register:['dress.js','look.js','cost.js']},
-  'card-saved':{run:['add-save.js'],register:['dress.js','look.js','cost.js','kit.js']},
+  'add-card-sections':{run:['add-card.js'],register:['look.js','dress.js','cost.js']},
+  'card-saved':{run:['add-save.js'],register:['look.js','dress.js','cost.js','kit.js']},
   'sync-send':{run:['sync.js'],register:['kit.js']},
   'invite-ended':{run:['app.js'],register:['sync-status.js','account.js']},
 };

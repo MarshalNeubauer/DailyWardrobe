@@ -173,10 +173,10 @@ async function run(eng,browser,{ok,url,settle,ord}){
   const c=await open({bypassCSP:true});   // (the module this page is handed below is inline: index.html's security policy refuses it, tests/csp.test.js)
   const sw=await c.p.evaluate(async()=>({root:(await fetch('./',{cache:'no-store'})).status,ctl:!!(navigator.serviceWorker&&navigator.serviceWorker.controller),reg:!!(navigator.serviceWorker&&await navigator.serviceWorker.getRegistration())}));
   ok(sw.root===200&&!sw.ctl&&!sw.reg,T+`the test server serves the folder's address (./, ${sw.root}) as on every system, and no service worker is in the way of the routes (controlled ${sw.ctl}, registered ${sw.reg})`);
-  // the script right after act.js (add.js until the restructure S3a moved the ui kit and logic there), and the first that runs after
-  // start.js, settings.js and theme.js (the gear's and the theme button's handlers; settings.js runs after start.js since A3)
+  // the script right after act.js (add.js until the restructure S3a moved the ui kit and logic there), and the first that runs after every
+  // file a tag up to start.js's runs (so start.js, settings.js and theme.js have run: settings.js runs after start.js since A3)
   const order=[...fs.readFileSync(path.join(ROOT,'index.html'),'utf8').replace(/<!--[\s\S]*?-->/g,'').matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(m=>m[1]);
-  const afterAct=order[order.indexOf('act.js')+1],afterStart=ord.order[Math.max(...['start.js','settings.js','theme.js'].map(f=>ord.order.indexOf(f)))+1];
+  const afterAct=order[order.indexOf('act.js')+1],afterStart=ord.order[Math.max(...order.slice(0,order.indexOf('start.js')+1).map(f=>ord.order.indexOf(f)))+1];
   await held(c,afterAct,()=>'ACTS' in HOOK&&typeof HOOK.ACTS==='object');
   const st0=await c.p.evaluate(()=>({n:Object.keys(HOOK.ACTS).length,rs:document.readyState,nav:!!document.querySelector('#n-stats'),late:!('show' in HOOK)&&!('startUp' in HOOK)}));
   ok(st0.n===0&&st0.late&&st0.nav,T+`with ${afterAct}, the script after act.js, held the page is drawn and act.js listens, but no script has registered a handler yet (${JSON.stringify(st0)})`);

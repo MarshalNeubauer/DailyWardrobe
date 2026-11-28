@@ -72,7 +72,7 @@ a11y.test.js	planner.js	<loaded>	accFams	clothesScore	colsOf	colsOf0	dCol	darkSh
 a11y.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 a11y.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 a11y.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	setScoreOpen	swapsHtml	toggleScore	weekOf	weekVariety	weeksHtml	whyText	wxLine
-a11y.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	scheduleWear	setCatOpen	setLock	setOpenTap	setSetSeen	setWanted	settingsSummaries	weekFirst
+a11y.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	scheduleWear	setCatOpen	setLock	setOpenTap	setSetSeen	setWanted	settingsSummaries	weekFirst
 a11y.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 a11y.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	@serveshopopen	closeShop	openShop	page-shown	renderShop	set shopBusy	shopBusyText	shopFresh	shopGate	shopSwipe
 a11y.test.js	snapshots.js	<loaded>	loadSnapshots	snapsRead
@@ -170,7 +170,7 @@ about.test.js	planner.js	<loaded>
 about.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 about.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errReport	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 about.test.js	scorecard.js	<loaded>
-about.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
+about.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
 about.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 about.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 about.test.js	snapshots.js	<loaded>
@@ -366,7 +366,7 @@ accounts.test.js	planner.js	<loaded>	dCol	favLookOf	favRead	jacketGroup	pairSeen
 accounts.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 accounts.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	@servetagnetlast	@servetagwhy	db.then.dbDown	errList	errMsg	errNoise	errNote	errReporting	errSend	errSoon	errWhere	guardUnsaved	pruneTagImgs	safetyStart	tagFailText	tagFailed
 accounts.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-accounts.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
+accounts.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
 accounts.test.js	setup.js	<loaded>	@servesetupconndraw	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 accounts.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 accounts.test.js	snapshots.js	<loaded>
@@ -479,7 +479,7 @@ acts.test.js	planner.js	<any>	<loaded>	dCol	favLookOf	favRead	jacketGroup	lockSt
 acts.test.js	remind.js	<any>	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 acts.test.js	safety.js	<any>	<loaded>	@addEventListenererror	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errMsg	errNoise	errNote	errReporting	errSend	errSoon	errTell	errWhere	pruneTagImgs	safetyStart
 acts.test.js	scorecard.js	<any>	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-acts.test.js	settings.js	<any>	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	dayTap	openSettings	picsPick	picsSwitched	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setPictures	setSetSeen	setWanted	settingsSummaries	todayDirty	toggleDay	weekFirst
+acts.test.js	settings.js	<any>	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	dayTap	openSettings	picsPick	picsSwitched	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setPictures	setSetSeen	setWanted	settingsSummaries	todayDirty	toggleDay	weekFirst
 acts.test.js	setup.js	<any>	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 acts.test.js	shop.js	<any>	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	page-shown
 acts.test.js	snapshots.js	<any>	<loaded>
@@ -583,7 +583,7 @@ actsindex.test.js	planner.js	<any>	<loaded>	accFams	beltFit	blackOnBlack	clothes
 actsindex.test.js	remind.js	<any>	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 actsindex.test.js	safety.js	<any>	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 actsindex.test.js	scorecard.js	<any>	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-actsindex.test.js	settings.js	<any>	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	catTap	closeSettings	darkPick	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setBackdropTap	setCatOpen	setDarkShirts	setDoneTap	setLock	setOpenTap	setSetSeen	setVestMode	setWanted	settingsSummaries	todayDirty	toggleCat	vestPick	weekFirst
+actsindex.test.js	settings.js	<any>	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	catTap	closeSettings	darkPick	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setBackdropTap	setCatOpen	setDarkShirts	setDoneTap	setLock	setOpenTap	setSetSeen	setVestMode	setWanted	settingsSummaries	todayDirty	toggleCat	vestPick	weekFirst
 actsindex.test.js	setup.js	<any>	<loaded>	page-shown	setupAgainTap	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 actsindex.test.js	shop.js	<any>	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	analyzeWardrobe	closeShop	insights-cards	openShop	page-shown	renderShop	shopBackdropTap	shopBusyText	shopButton	shopCat	shopFindIn	shopFresh	shopGate	shopHid	shopKeep	shopLeft	shopPlanned	shopRec	shopRecs	shopSig	shopSwipe
 actsindex.test.js	snapshots.js	<any>	<loaded>	loadSnapshots	rollBackTap	snapFocus	snapsRead
@@ -683,7 +683,7 @@ addcards.test.js	planner.js	<loaded>	pairSeen	shirtGroup
 addcards.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 addcards.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	@servetagnetlast	@servetagwhy	db.then.dbDown	errList	errMsg	errNoise	errNote	errReporting	errSend	errSoon	errWhere	get tagWhy	guardUnsaved	pruneTagImgs	safetyStart	tagFailText	tagFailed	tagReason
 addcards.test.js	scorecard.js	<loaded>
-addcards.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
+addcards.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
 addcards.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 addcards.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 addcards.test.js	snapshots.js	<loaded>	errWords	loadSnapshots	snapsRead
@@ -1288,7 +1288,7 @@ asmaheadonce.test.js	planner.js	<loaded>	dCol	favLookOf	favRead	jacketGroup	lock
 asmaheadonce.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 asmaheadonce.test.js	safety.js	<loaded>	db.then.dbDown	errSoon	pruneTagImgs	safetyStart
 asmaheadonce.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-asmaheadonce.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
+asmaheadonce.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
 asmaheadonce.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 asmaheadonce.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	page-shown
 asmaheadonce.test.js	snapshots.js	<loaded>
@@ -1595,7 +1595,7 @@ asmcolor.test.js	planner.js	<loaded>	dCol	favLookOf	favRead	jacketGroup	pairSeen
 asmcolor.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 asmcolor.test.js	safety.js	<loaded>	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 asmcolor.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-asmcolor.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
+asmcolor.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
 asmcolor.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 asmcolor.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 asmcolor.test.js	snapshots.js	<loaded>
@@ -2776,7 +2776,7 @@ assemble.test.js	planner.js	<loaded>
 assemble.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 assemble.test.js	safety.js	<loaded>	db.then.dbDown	errSoon	pruneTagImgs	safetyStart
 assemble.test.js	scorecard.js	<loaded>
-assemble.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
+assemble.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
 assemble.test.js	setup.js	<loaded>	page-shown	setupAuto	setupClose	setupDraw	setupDress	setupEl	setupInert	setupNeeds	setupOpen	setupResume	setupShown	setupStart	setupStep	setupToday	setupYield	today-parts	tzCountry
 assemble.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 assemble.test.js	snapshots.js	<loaded>
@@ -2887,7 +2887,7 @@ back.test.js	planner.js	<loaded>	accFams	beltFit	beltWait	blackOnBlack	clothesSc
 back.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 back.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 back.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-back.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageback	@onpageshowing	@onsubback	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
+back.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageback	@onpageshowing	@onsubback	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
 back.test.js	setup.js	<loaded>	@backOnsetup	get SETUP_STEPS	get setup	page-shown	setupAuto	setupBack	setupBefore	setupCityOpen	setupClose	setupConnected	setupDays	setupDraw	setupDress	setupEl	setupFinish	setupGo	setupGoDouble	setupHolCountry	setupHolidays	setupHtml	setupInert	setupKeep	setupNeeds	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupSwitch	setupTapGuard	setupToday	setupVestChosen	setupWardEmpty	setupWx	setupYield	today-parts	tzCountry	wardrobe-tile
 back.test.js	shop.js	<loaded>	@backOnshop	@db.then	@db.thenmetaGetshop.then	closeShop	get shopOpen	insights-cards	openShop	page-shown	renderShop	set shopBusy	shopBusyText	shopButton	shopFresh	shopGate	shopRecs	shopSwipe
 back.test.js	snapshots.js	<loaded>	loadSnapshots	snapsRead
@@ -3003,6 +3003,7 @@ backgesture-item.test.js	tests/backgesture-parts.js	<any>
 backgesture-item.test.js	tests/fixedplan.js	<any>
 backgesture-item.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 backgesture-item.test.js	tests/fixtures/suit-mink.jpg	<loaded>
+backgesture-item.test.js	tests/webkit.js	<any>
 backgesture-item.test.js	theme.js	<loaded>	applyTheme
 backgesture-item.test.js	toast.js	<loaded>	toast	undoHere
 backgesture-item.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -3088,7 +3089,7 @@ backgesture-over.test.js	planner.js	<loaded>	dCol	favItemSet	favLookOf	favRead	i
 backgesture-over.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 backgesture-over.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 backgesture-over.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-backgesture-over.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
+backgesture-over.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
 backgesture-over.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 backgesture-over.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 backgesture-over.test.js	snapshots.js	<loaded>	errWords	loadSnapshots	snapsRead
@@ -3105,6 +3106,7 @@ backgesture-over.test.js	tests/backgesture-parts.js	<any>
 backgesture-over.test.js	tests/fixedplan.js	<any>
 backgesture-over.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 backgesture-over.test.js	tests/fixtures/suit-mink.jpg	<loaded>
+backgesture-over.test.js	tests/webkit.js	<any>
 backgesture-over.test.js	theme.js	<loaded>	applyTheme
 backgesture-over.test.js	toast.js	<loaded>	toastDrop	undoOff
 backgesture-over.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -3189,7 +3191,7 @@ backgesture.test.js	planner.js	<loaded>	accFams	beltFit	blackOnBlack	clothesScor
 backgesture.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 backgesture.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 backgesture.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-backgesture.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageback	@onpageshowing	@onsubback	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
+backgesture.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageback	@onpageshowing	@onsubback	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
 backgesture.test.js	setup.js	<loaded>	@backOnsetup	page-shown	setupAuto	setupBack	setupBefore	setupCancel	setupClose	setupConnected	setupDraw	setupDress	setupEl	setupHtml	setupInert	setupKeep	setupNeeds	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupTapGuard	setupToday	setupWx	setupYield	today-parts	tzCountry	wardrobe-tile
 backgesture.test.js	shop.js	<loaded>	@backOnshop	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	closeShop	get shopOpen	insights-cards	openShop	page-shown	renderShop	set shopBusy	shopBusyText	shopButton	shopCloseTap	shopFresh	shopGate	shopRecs	shopSwipe
 backgesture.test.js	snapshots.js	<loaded>	errWords	loadSnapshots	snapsRead
@@ -3290,7 +3292,7 @@ backup-storage.test.js	planner.js	<loaded>	idsAhead	lockStale	pairSeen	shirtGrou
 backup-storage.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 backup-storage.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart	set storeToldAt	setStoreToldAt	syncStoreTell
 backup-storage.test.js	scorecard.js	<loaded>
-backup-storage.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	pausedUntil	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
+backup-storage.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	pausedUntil	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
 backup-storage.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 backup-storage.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	page-shown
 backup-storage.test.js	snapshots.js	<loaded>	loadSnapshots	rollBack	rollBackState	rollSay	snapCount	snapDay	snapLabel	snapPreSetup	snapsRead
@@ -3967,7 +3969,7 @@ calendar.test.js	planner.js	<loaded>
 calendar.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 calendar.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 calendar.test.js	scorecard.js	<loaded>
-calendar.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
+calendar.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
 calendar.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts
 calendar.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	page-shown
 calendar.test.js	snapshots.js	<loaded>
@@ -4073,7 +4075,7 @@ calfeed.test.js	planner.js	<loaded>
 calfeed.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 calfeed.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 calfeed.test.js	scorecard.js	<loaded>
-calfeed.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
+calfeed.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
 calfeed.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 calfeed.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	page-shown
 calfeed.test.js	snapshots.js	<loaded>
@@ -4480,7 +4482,7 @@ care.test.js	planner.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	blackOnBlac
 care.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 care.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 care.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-care.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	catTap	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	toggleCat	weekFirst
+care.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	catTap	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	toggleCat	weekFirst
 care.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 care.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown	shopButton	shopRecs
 care.test.js	snapshots.js	<loaded>
@@ -4686,7 +4688,7 @@ claudepattern.test.js	planner.js	<loaded>	favItemSet	favRead	isFavItem
 claudepattern.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 claudepattern.test.js	safety.js	<loaded>	db.then.dbDown	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 claudepattern.test.js	scorecard.js	<loaded>
-claudepattern.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setViewStale	setWanted	settingsSummaries	showCost	weekFirst
+claudepattern.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setViewStale	setWanted	settingsSummaries	showCost	weekFirst
 claudepattern.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 claudepattern.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown	shopButton	shopRecs
 claudepattern.test.js	snapshots.js	<loaded>
@@ -5306,7 +5308,7 @@ colnew.test.js	planner.js	<loaded>	favItemSet	favRead	isFavItem
 colnew.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 colnew.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 colnew.test.js	scorecard.js	<loaded>
-colnew.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
+colnew.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
 colnew.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 colnew.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 colnew.test.js	snapshots.js	<loaded>
@@ -5931,7 +5933,7 @@ connkeep.test.js	planner.js	<loaded>
 connkeep.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindKeep	remindLines	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 connkeep.test.js	safety.js	<loaded>	db.then.dbDown	errSoon	pruneTagImgs	safetyStart
 connkeep.test.js	scorecard.js	<loaded>
-connkeep.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
+connkeep.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
 connkeep.test.js	setup.js	<loaded>	@servesetupconndraw	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 connkeep.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 connkeep.test.js	snapshots.js	<loaded>
@@ -6128,7 +6130,7 @@ costwear.test.js	planner.js	<loaded>	beltFit	beltWait	blackOnBlack	dCol	darkShir
 costwear.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 costwear.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 costwear.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-costwear.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
+costwear.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
 costwear.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 costwear.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	closeShop	insights-cards	page-shown	shopButton	shopGate
 costwear.test.js	snapshots.js	<loaded>
@@ -6241,7 +6243,7 @@ csp.test.js	planner.js	<any>	<loaded>	accFams	accMetal	aheadShirt	aheadTie	beltF
 csp.test.js	remind.js	<any>	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	remindSub	remindSwTap	remindSwitch	renderRemindUI
 csp.test.js	safety.js	<any>	<loaded>	@addEventListenererror	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errMsg	errNoise	errNote	errReport	errReporting	errSend	errSoon	errTell	errWhere	guardUnsaved	pruneTagImgs	safetyStart
 csp.test.js	scorecard.js	<any>	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	itemWord	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	scoreTap	swapsHtml	toggleScore	weekOf	weekVariety	weeksHtml	whyText	wxLine
-csp.test.js	settings.js	<any>	<loaded>	@constsetChan{try}	@onpageback	@onpageshowing	@onsubopening	backupSummary	catTap	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setOpenTap	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	toggleCat	weekFirst
+csp.test.js	settings.js	<any>	<loaded>	@constsetChan{try}	@onpageback	@onpageshowing	@onsubopening	backupSummary	callEach	catTap	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setOpenTap	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	toggleCat	weekFirst
 csp.test.js	setup.js	<any>	<loaded>	page-shown	setupAuto	setupBefore	setupCityOpen	setupClose	setupConnected	setupDays	setupDraw	setupDress	setupEl	setupGo	setupGoDouble	setupHtml	setupInert	setupKeep	setupNeeds	setupNextTap	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupToday	setupWx	setupYield	today-parts	wardrobe-tile
 csp.test.js	shop.js	<any>	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	analyzeWardrobe	closeShop	insights-cards	openShop	page-shown	renderShop	shopBusyText	shopButton	shopCat	shopFindIn	shopFresh	shopGate	shopHid	shopKeep	shopLeft	shopPlanned	shopRec	shopRecs	shopSig	shopSwipe
 csp.test.js	snapshots.js	<any>	<loaded>	loadSnapshots	snapCount	snapDay	snapLabel	snapsRead
@@ -6414,7 +6416,7 @@ daysoff.test.js	planner.js	<loaded>	dCol	favLookOf	favRead	idsAhead	jacketGroup	
 daysoff.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 daysoff.test.js	safety.js	<loaded>	@addEventListenerunhandledrejection	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errMsg	errNoise	errNote	errReporting	errSend	errSoon	errTell	errWhere	pruneTagImgs	safetyStart
 daysoff.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	setScoreOpen	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-daysoff.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
+daysoff.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
 daysoff.test.js	setup.js	<loaded>	page-shown	setupAuto	setupClose	setupDraw	setupDress	setupEl	setupInert	setupNeeds	setupOpen	setupResume	setupShown	setupStart	setupStep	setupToday	setupYield	today-parts	tzCountry
 daysoff.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 daysoff.test.js	snapshots.js	<loaded>
@@ -6652,7 +6654,7 @@ drawnonly.test.js	planner.js	<loaded>	dCol	favLookOf	favRead	jacketGroup	pairSee
 drawnonly.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 drawnonly.test.js	safety.js	<loaded>	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 drawnonly.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	setScoreOpen	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-drawnonly.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	picsPick	picsSwitched	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setPictures	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
+drawnonly.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	picsPick	picsSwitched	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setPictures	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
 drawnonly.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 drawnonly.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 drawnonly.test.js	snapshots.js	<loaded>
@@ -6769,7 +6771,7 @@ dress.test.js	planner.js	<any>	<loaded>	accFams	accMetal	aheadShirt	aheadTie	bel
 dress.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 dress.test.js	safety.js	<loaded>	@addEventListenererror	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errMsg	errNoise	errNote	errReporting	errSend	errSoon	errTell	errWhere	pruneTagImgs	safetyStart
 dress.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	itemWord	lowFirst	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	set scoreOpen	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-dress.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
+dress.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
 dress.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 dress.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	analyzeWardrobe	closeShop	get shopWorker	page-shown	set shop	set shopWorker	shopBought	shopButton	shopFind	shopHid	shopPlanned	shopRecs	shopSig
 dress.test.js	snapshots.js	<loaded>
@@ -8901,7 +8903,7 @@ homescreen.test.js	planner.js	<loaded>
 homescreen.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 homescreen.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errSoon	pruneTagImgs	safetyStart
 homescreen.test.js	scorecard.js	<loaded>
-homescreen.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
+homescreen.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
 homescreen.test.js	setup.js	<loaded>	get SETUP_STEPS	get home	page-shown	setupAuto	setupCityOpen	setupClose	setupConnected	setupDays	setupDraw	setupDress	setupEl	setupGo	setupGoDouble	setupHtml	setupInert	setupKeep	setupNeeds	setupNextTap	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupToday	setupWx	setupYield	today-parts	tzCountry
 homescreen.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 homescreen.test.js	snapshots.js	<loaded>
@@ -9202,7 +9204,7 @@ invite.test.js	planner.js	<loaded>	idsAhead	lockStale
 invite.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 invite.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errReport	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart	tagFailed
 invite.test.js	scorecard.js	<loaded>
-invite.test.js	settings.js	<loaded>	@constsetChan{try}	@constsetChan{try}>@c.onmessage	@onpageshowing	backupSummary	closeSettings	get setOther	openSettings	pausedUntil	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
+invite.test.js	settings.js	<loaded>	@constsetChan{try}	@constsetChan{try}>@c.onmessage	@onpageshowing	backupSummary	callEach	closeSettings	get setOther	openSettings	pausedUntil	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
 invite.test.js	setup.js	<loaded>	@servesetupconndraw	page-shown	setupAuto	setupConnected	setupDraw	setupDress	setupEl	setupHtml	setupInert	setupKeep	setupNeeds	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupToday	setupWx	setupYield	today-parts	tzCountry
 invite.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 invite.test.js	snapshots.js	<loaded>
@@ -9216,6 +9218,7 @@ invite.test.js	sync.js	<loaded>	@addEventListeneronline	@addEventListenerpagehid
 invite.test.js	tag-request.js	<loaded>	customForTag	ownMatsForTag	tagExtras	tagFixes
 invite.test.js	tagging.js	<loaded>
 invite.test.js	tests/fixedplan.js	<any>
+invite.test.js	tests/webkit.js	<any>
 invite.test.js	theme.js	<loaded>	applyTheme
 invite.test.js	toast.js	<loaded>	toast	toastOff
 invite.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -9307,7 +9310,7 @@ itempics.test.js	planner.js	<loaded>	dCol	favItemSet	favLookOf	favRead	isFavItem
 itempics.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 itempics.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart	storageDown
 itempics.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-itempics.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setViewStale	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
+itempics.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setViewStale	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
 itempics.test.js	setup.js	<loaded>	page-shown	setupAuto	setupClose	setupDraw	setupDress	setupEl	setupInert	setupNeeds	setupOpen	setupResume	setupShown	setupStart	setupStep	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 itempics.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 itempics.test.js	snapshots.js	<loaded>
@@ -9708,7 +9711,7 @@ keptphotos.test.js	planner.js	<loaded>	dCol	favLookOf	favRead	jacketGroup	pairSe
 keptphotos.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 keptphotos.test.js	safety.js	<loaded>	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 keptphotos.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-keptphotos.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
+keptphotos.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
 keptphotos.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 keptphotos.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	page-shown
 keptphotos.test.js	snapshots.js	<loaded>
@@ -9912,7 +9915,7 @@ kitsetup-taps.test.js	planner.js	<loaded>	dCol	favItemSet	favLookOf	favRead	isFa
 kitsetup-taps.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 kitsetup-taps.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 kitsetup-taps.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-kitsetup-taps.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setLock	setSetSeen	setVestMode	setWanted	settingsSummaries	todayDirty	toggleDay	weekFirst
+kitsetup-taps.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setLock	setSetSeen	setVestMode	setWanted	settingsSummaries	todayDirty	toggleDay	weekFirst
 kitsetup-taps.test.js	setup.js	<loaded>	get setup	page-shown	setupAddTap	setupAuto	setupBackTap	setupBefore	setupCancel	setupCancelTap	setupCityKey	setupCityOpen	setupCityTap	setupCityType	setupClose	setupConnect	setupConnectTap	setupConnected	setupDay	setupDayTap	setupDays	setupDraw	setupDress	setupEl	setupFindTap	setupFinish	setupGeoTap	setupGo	setupGoDouble	setupHolCountry	setupHolidays	setupHtml	setupInert	setupKeep	setupLinkChecking	setupLinkKey	setupLinkWaiting	setupLocate	setupNeeds	setupNextTap	setupOpen	setupPick	setupResume	setupSample	setupSave	setupSearch	setupSetDress	setupShown	setupSkipTap	setupStart	setupStep	setupStepsNow	setupSwTap	setupSwitch	setupTapGuard	setupToday	setupUnitTap	setupUnits	setupVest	setupVestChosen	setupVestPick	setupWardEmpty	setupWx	setupYield	today-parts	tzCountry	wardrobe-tile	wemptyImportTap	wemptySampleTap
 kitsetup-taps.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	@serveshopopen	closeShop	page-shown
 kitsetup-taps.test.js	snapshots.js	<loaded>
@@ -10023,7 +10026,7 @@ lookbeta.test.js	planner.js	<loaded>	accFams	accMetal	aheadShirt	aheadTie	beltFi
 lookbeta.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 lookbeta.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 lookbeta.test.js	scorecard.js	<loaded>
-lookbeta.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
+lookbeta.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
 lookbeta.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 lookbeta.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	closeShop	page-shown
 lookbeta.test.js	snapshots.js	<loaded>
@@ -10685,7 +10688,6 @@ modload.test.js	sync.js	<any>	<loaded>	@addEventListenerpagehide	@connRestored.t
 modload.test.js	tag-request.js	<any>	<loaded>	insights-cards	tagStatsCard
 modload.test.js	tagging.js	<any>	<loaded>
 modload.test.js	tests/load-contract.json	<any>
-modload.test.js	tests/webkit.js	<any>
 modload.test.js	theme.js	<any>	<loaded>	applyTheme	cycleTheme	themeTap
 modload.test.js	toast.js	<any>	<loaded>	toast	toastOff
 modload.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	todayBusy	todayCovered
@@ -11231,7 +11233,7 @@ month.test.js	planner.js	<loaded>	dCol	favLookOf	favRead	idsAhead	jacketGroup	lo
 month.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 month.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 month.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	get scoreOpen	ordinal	outfitKey	rankFor	rankLine	scoreCard	setScoreOpen	swapsHtml	toggleScore	weekOf	weekVariety	weeksHtml	whyText	wxLine
-month.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
+month.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
 month.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 month.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 month.test.js	snapshots.js	<loaded>
@@ -11552,7 +11554,7 @@ mqcloth.test.js	planner.js	<loaded>	dCol	favLookOf	favRead	jacketGroup	pairSeen	
 mqcloth.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 mqcloth.test.js	safety.js	<loaded>	db.then.dbDown	errSoon	pruneTagImgs	safetyStart
 mqcloth.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-mqcloth.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	get todayStale	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
+mqcloth.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	get todayStale	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
 mqcloth.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 mqcloth.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 mqcloth.test.js	snapshots.js	<loaded>
@@ -11855,7 +11857,7 @@ newuser.test.js	planner.js	<any>	<loaded>	accFams	aheadShirt	aheadTie	beltFit	bl
 newuser.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 newuser.test.js	safety.js	<loaded>	db.then.dbDown	errSoon	pruneTagImgs	safetyStart	tagFailText	tagReason
 newuser.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	setScoreOpen	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-newuser.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
+newuser.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
 newuser.test.js	setup.js	<loaded>	get SETUP_STEPS	get setup	page-shown	setupAuto	setupCityOpen	setupClose	setupConnected	setupDraw	setupDress	setupEl	setupFinish	setupGo	setupGoDouble	setupHolCountry	setupHolidays	setupHtml	setupInert	setupKeep	setupLinkChecking	setupLinkWaiting	setupNeeds	setupOpen	setupResume	setupSave	setupSearch	setupShown	setupStart	setupStep	setupStepsNow	setupTapGuard	setupToday	setupVestChosen	setupWx	setupYield	today-parts	tzCountry
 newuser.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 newuser.test.js	snapshots.js	<loaded>
@@ -11953,7 +11955,7 @@ occasions.test.js	planner.js	<any>	<loaded>	accFams	accMetal	aheadShirt	aheadTie
 occasions.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 occasions.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 occasions.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	itemWord	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-occasions.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
+occasions.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
 occasions.test.js	setup.js	<loaded>	page-shown	setupAuto	setupClose	setupDraw	setupDress	setupEl	setupInert	setupNeeds	setupOpen	setupResume	setupShown	setupStart	setupStep	setupToday	setupYield	today-parts	tzCountry
 occasions.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 occasions.test.js	snapshots.js	<loaded>
@@ -12517,7 +12519,7 @@ ownmaterials.test.js	planner.js	<loaded>	favItemSet	favRead	isFavItem
 ownmaterials.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 ownmaterials.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 ownmaterials.test.js	scorecard.js	<loaded>
-ownmaterials.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
+ownmaterials.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
 ownmaterials.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 ownmaterials.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 ownmaterials.test.js	snapshots.js	<loaded>
@@ -12615,7 +12617,7 @@ ownnames.test.js	planner.js	<loaded>	dCol	favItemSet	favLookOf	favRead	isFavItem
 ownnames.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 ownnames.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 ownnames.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-ownnames.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
+ownnames.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
 ownnames.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 ownnames.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 ownnames.test.js	snapshots.js	<loaded>
@@ -12716,7 +12718,7 @@ pack.test.js	planner.js	<any>	<loaded>	accFams	aheadShirt	aheadTie	beltFit	beltW
 pack.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 pack.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 pack.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	itemWord	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-pack.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubback	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
+pack.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubback	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
 pack.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDraw	setupDress	setupEl	setupInert	setupNeeds	setupOpen	setupResume	setupShown	setupStart	setupStep	setupToday	setupYield	today-parts	tzCountry
 pack.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 pack.test.js	snapshots.js	<loaded>
@@ -12814,7 +12816,7 @@ packcare-taps.test.js	planner.js	<any>	<loaded>	accFams	aheadShirt	aheadTie	belt
 packcare-taps.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 packcare-taps.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 packcare-taps.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	failText	itemWord	lowFirst	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-packcare-taps.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
+packcare-taps.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
 packcare-taps.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 packcare-taps.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	@serveshopopen	analyzeWardrobe	closeShop	get shop	get shopForm	get shopOpen	get shopShown	insights-cards	openShop	page-shown	renderShop	set shop	set shopShown	shopAgainTap	shopBought	shopBoughtTap	shopBusyText	shopButton	shopCancelTap	shopCat	shopCloseTap	shopFind	shopFindIn	shopFormTap	shopFresh	shopGate	shopGo	shopGoTap	shopHid	shopHide	shopHideTap	shopKeep	shopKeyName	shopOpenTap	shopPlanned	shopRec	shopRecTap	shopRecs	shopSamples	shopSig	shopSwipe	shopToggle	shopUnhide
 packcare-taps.test.js	snapshots.js	<loaded>
@@ -13108,7 +13110,7 @@ paste.test.js	planner.js	<loaded>
 paste.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 paste.test.js	safety.js	<loaded>	@addEventListenerkeydown	@addEventListenerunhandledrejection	@forconstkofpointerupclickaddEventListenerk	@servetagnetlast	@servetagwhy	db.then.dbDown	errList	errMsg	errNoise	errNote	errSoon	errWhere	guardUnsaved	pruneTagImgs	safetyStart	tagFailText	tagFailed	tagReason
 paste.test.js	scorecard.js	<loaded>
-paste.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
+paste.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
 paste.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 paste.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	closeShop	page-shown
 paste.test.js	snapshots.js	<loaded>
@@ -13308,7 +13310,7 @@ pickbugs.test.js	planner.js	<loaded>	favItemSet	favRead	isFavItem
 pickbugs.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 pickbugs.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 pickbugs.test.js	scorecard.js	<loaded>
-pickbugs.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
+pickbugs.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
 pickbugs.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 pickbugs.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	closeShop	page-shown
 pickbugs.test.js	snapshots.js	<loaded>
@@ -13897,7 +13899,7 @@ planner-rules.test.js	planner.js	<any>	<loaded>	accFams	accMetal	aheadShirt	ahea
 planner-rules.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 planner-rules.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 planner-rules.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	failText	itemWord	lowFirst	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	setScoreOpen	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-planner-rules.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
+planner-rules.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
 planner-rules.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 planner-rules.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	insights-cards	page-shown	set shopBusy	shopBusyText	shopButton	shopGate	shopLeft	shopRecs
 planner-rules.test.js	snapshots.js	<loaded>
@@ -14296,7 +14298,7 @@ remind.test.js	planner.js	<loaded>	accFams	clothesScore	colsOf	colsOf0	dCol	dark
 remind.test.js	remind.js	<loaded>	careRemSwTap	careRemindOff	careRemindOn	get remindBusy	outfitLine	remindAny	remindCall	remindCan	remindCareOn	remindHidden	remindKeep	remindKey	remindLines	remindLost	remindOff	remindOn	remindPost	remindPrefs	remindRefresh	remindSave	remindSig	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	remindSub	remindSwTap	remindSwitch	remindTime	remindTimePick	remindTz	renderRemindUI
 remind.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errSoon	pruneTagImgs	safetyStart
 remind.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-remind.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
+remind.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
 remind.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 remind.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 remind.test.js	snapshots.js	<loaded>
@@ -14402,7 +14404,7 @@ restacts.test.js	planner.js	<loaded>	dCol	favItemSet	favLookOf	favRead	isFavItem
 restacts.test.js	remind.js	<loaded>	careRemSwTap	careRemindOff	careRemindOn	get remindBusy	outfitLine	remindAny	remindCall	remindCan	remindCareOn	remindHidden	remindKeep	remindKey	remindLines	remindOff	remindOn	remindPost	remindPrefs	remindRefresh	remindSave	remindSig	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	remindSub	remindSwTap	remindSwitch	remindTime	remindTimePick	remindTz	renderRemindUI
 restacts.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 restacts.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-restacts.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
+restacts.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
 restacts.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 restacts.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	closeShop	page-shown
 restacts.test.js	snapshots.js	<loaded>
@@ -14615,7 +14617,7 @@ rollback.test.js	planner.js	<loaded>	idsAhead	lockStale	pairSeen	shirtGroup
 rollback.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 rollback.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errReport	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 rollback.test.js	scorecard.js	<loaded>
-rollback.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	toggleCat	weekFirst
+rollback.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	toggleCat	weekFirst
 rollback.test.js	setup.js	<loaded>	@servesetupconndraw	get setup	page-shown	set setup	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupVestChosen	setupYield	today-parts	tzCountry
 rollback.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 rollback.test.js	snapshots.js	<loaded>	loadSnapshots	rollBack	rollBackState	rollSay	snapCount	snapDay	snapFocus	snapLabel	snapPreSetup	snapsRead
@@ -16768,7 +16770,7 @@ server-limits.test.js	planner.js	<loaded>	idsAhead	lockStale
 server-limits.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 server-limits.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 server-limits.test.js	scorecard.js	<loaded>
-server-limits.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	pausedUntil	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
+server-limits.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	pausedUntil	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
 server-limits.test.js	setup.js	<loaded>	@servesetupconndraw	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 server-limits.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	page-shown
 server-limits.test.js	snapshots.js	<loaded>	loadSnapshots	snapsRead
@@ -17100,7 +17102,7 @@ settingsin.test.js	planner.js	<loaded>	beltFit	blackOnBlack	dCol	darkMode	darkSh
 settingsin.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 settingsin.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 settingsin.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-settingsin.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	catTap	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setOpenTap	setSetSeen	setWanted	settingsSummaries	todayDirty	toggleCat	weekFirst
+settingsin.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	catTap	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setOpenTap	setSetSeen	setWanted	settingsSummaries	todayDirty	toggleCat	weekFirst
 settingsin.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 settingsin.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	analyzeWardrobe	closeShop	insights-cards	openShop	page-shown	renderShop	set shop	set shopBusy	set shopWorker	shopBusyText	shopButton	shopCat	shopFind	shopFresh	shopGate	shopHid	shopKeep	shopKeyName	shopOpenTap	shopPlanned	shopRec	shopRecs	shopSig	shopSwipe	shopUnhide
 settingsin.test.js	snapshots.js	<loaded>	loadSnapshots	snapsRead
@@ -17303,7 +17305,7 @@ settingsui.test.js	planner.js	<loaded>	dCol	favLookOf	favRead	jacketGroup	pairSe
 settingsui.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 settingsui.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errSoon	pruneTagImgs	safetyStart
 settingsui.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-settingsui.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	toggleCat	weekFirst
+settingsui.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	toggleCat	weekFirst
 settingsui.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 settingsui.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	page-shown
 settingsui.test.js	snapshots.js	<loaded>	loadSnapshots	snapsRead
@@ -17402,7 +17404,7 @@ setup.test.js	planner.js	<loaded>	dCol	favItemSet	favLookOf	favRead	idsAhead	jac
 setup.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 setup.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 setup.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-setup.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	dayTap	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setDarkShirts	setLock	setOpenTap	setSetSeen	setVestMode	setWanted	settingsSummaries	todayDirty	toggleDay	weekFirst
+setup.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	dayTap	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setDarkShirts	setLock	setOpenTap	setSetSeen	setVestMode	setWanted	settingsSummaries	todayDirty	toggleDay	weekFirst
 setup.test.js	setup.js	<loaded>	@servesetupconndraw	page-shown	setupAddTap	setupAgainTap	setupAuto	setupBackTap	setupBefore	setupCancel	setupCancelTap	setupCityOpen	setupCityTap	setupCityType	setupClose	setupConnect	setupConnectTap	setupConnected	setupDay	setupDayTap	setupDays	setupDraw	setupDress	setupEl	setupFindTap	setupFinish	setupGeoTap	setupGo	setupGoDouble	setupHolCountry	setupHolidays	setupHomeLink	setupHtml	setupInert	setupKeep	setupLinkChecking	setupLinkWaiting	setupLocate	setupNeeds	setupNextTap	setupOpen	setupPick	setupResume	setupSample	setupSave	setupSearch	setupSetDress	setupShown	setupSkipTap	setupStart	setupStep	setupStepsNow	setupSwTap	setupSwitch	setupTapGuard	setupToday	setupUnitTap	setupUnits	setupVest	setupVestChosen	setupVestPick	setupWardEmpty	setupWx	setupYield	today-parts	tzCountry	wardrobe-tile
 setup.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	@serveshopopen	closeShop	page-shown	shopButton
 setup.test.js	snapshots.js	<loaded>
@@ -18032,7 +18034,7 @@ shellfix.test.js	planner.js	<loaded>	dCol	favItemSet	favLookOf	favRead	isFavItem
 shellfix.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 shellfix.test.js	safety.js	<loaded>	@addEventListenerunhandledrejection	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errMsg	errNoise	errNote	errReporting	errSend	errSoon	errTell	errWhere	pruneTagImgs	safetyStart	storageDown
 shellfix.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-shellfix.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageback	@onpageshowing	@onsubopening	backupSummary	catTap	closeSettings	openSettings	pausedUntil	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setOpenTap	setSetSeen	setWanted	settingsSummaries	toggleCat	weekFirst
+shellfix.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageback	@onpageshowing	@onsubopening	backupSummary	callEach	catTap	closeSettings	openSettings	pausedUntil	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setOpenTap	setSetSeen	setWanted	settingsSummaries	toggleCat	weekFirst
 shellfix.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 shellfix.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 shellfix.test.js	snapshots.js	<loaded>
@@ -19050,7 +19052,7 @@ stats.test.js	planner.js	<any>	<loaded>	accFams	aheadShirt	aheadTie	beltFit	belt
 stats.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 stats.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errSoon	pruneTagImgs	safetyStart
 stats.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	itemWord	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	setScoreOpen	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-stats.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	get todayStale	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	toggleDay	weekFirst
+stats.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	get todayStale	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	toggleDay	weekFirst
 stats.test.js	setup.js	<loaded>	page-shown	setupAuto	setupClose	setupDraw	setupDress	setupEl	setupInert	setupNeeds	setupOpen	setupResume	setupShown	setupStart	setupStep	setupToday	setupYield	today-parts	tzCountry
 stats.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	insights-cards	page-shown	shopButton	shopGate
 stats.test.js	snapshots.js	<loaded>
@@ -19151,7 +19153,7 @@ stylea11y.test.js	planner.js	<any>	<loaded>	beltFit	blackOnBlack	dCol	darkMode	d
 stylea11y.test.js	remind.js	<any>	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 stylea11y.test.js	safety.js	<any>	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 stylea11y.test.js	scorecard.js	<any>	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	scoreTap	swapsHtml	toggleScore	weekOf	weekVariety	weeksHtml	whyText	wxLine
-stylea11y.test.js	settings.js	<any>	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
+stylea11y.test.js	settings.js	<any>	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
 stylea11y.test.js	setup.js	<any>	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 stylea11y.test.js	shop.js	<any>	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	@serveshopopen	analyzeWardrobe	closeShop	get shopBusy	insights-cards	openShop	page-shown	renderShop	set shop	shopBusyText	shopButton	shopCat	shopFindIn	shopFresh	shopGate	shopHid	shopKeep	shopLeft	shopOpenTap	shopPlanned	shopRec	shopRecs	shopSig	shopSwipe
 stylea11y.test.js	snapshots.js	<any>	<loaded>
@@ -19465,7 +19467,7 @@ sync.test.js	planner.js	<loaded>	favItemSet	favRead	idsAhead	isFavItem	lockStale
 sync.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 sync.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 sync.test.js	scorecard.js	<loaded>
-sync.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	get todayStale	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setViewStale	setWanted	settingsSummaries	todayDirty	weekFirst
+sync.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	get todayStale	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setViewStale	setWanted	settingsSummaries	todayDirty	weekFirst
 sync.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 sync.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown	shopButton	shopRecs
 sync.test.js	snapshots.js	<loaded>	loadSnapshots	snapCount	snapDay	snapLabel	snapsRead
@@ -19569,7 +19571,7 @@ syncwrite.test.js	planner.js	<loaded>	lockStale	pairSeen
 syncwrite.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 syncwrite.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 syncwrite.test.js	scorecard.js	<loaded>
-syncwrite.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
+syncwrite.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
 syncwrite.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 syncwrite.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 syncwrite.test.js	snapshots.js	<loaded>	loadSnapshots	snapsRead
@@ -19669,7 +19671,7 @@ tabload.test.js	pattern-read.js	<loaded>
 tabload.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	lookSig	picsDrawn	shirtPatterned	shirtTextured	workerBase
 tabload.test.js	photos.js	<loaded>	asmLive	fetchRemoteRender	fixItemBackdrops	prefetchRenders	renderFor	schedulePrefetch	wardPic
 tabload.test.js	pickscore.js	<loaded>
-tabload.test.js	planner.js	<loaded>	darkShirt	darkUnderLight	fam	favItemSet	favLooks	favRead	isFavItem	lockStale	pairSeen	patInfo	patsHard	patsOf	pcol	rateOutfit	shirtGroup	shirtJacketHard	tieAsShirt	tieFlat
+tabload.test.js	planner.js	<loaded>
 tabload.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindHidden	remindPrefs	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
 tabload.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errSoon	pruneTagImgs	safetyStart
 tabload.test.js	scorecard.js	<loaded>
@@ -19976,7 +19978,7 @@ tagging.test.js	planner.js	<loaded>	favItemSet	favLooks	favRead	pairSeen
 tagging.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 tagging.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 tagging.test.js	scorecard.js	<loaded>
-tagging.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
+tagging.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
 tagging.test.js	setup.js	<loaded>	page-shown	setupAuto	setupClose	setupDraw	setupDress	setupEl	setupInert	setupKeep	setupNeeds	setupOpen	setupResume	setupShown	setupStart	setupStep	setupToday	setupYield	today-parts	tzCountry
 tagging.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	insights-cards	page-shown	shopButton	shopGate
 tagging.test.js	snapshots.js	<loaded>
@@ -21098,7 +21100,7 @@ todayedges.test.js	planner.js	<loaded>	accFams	clothesScore	colsOf	colsOf0	dCol	
 todayedges.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 todayedges.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 todayedges.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	setScoreOpen	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-todayedges.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setOpenTap	setSetSeen	setWanted	settingsSummaries	weekFirst
+todayedges.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setOpenTap	setSetSeen	setWanted	settingsSummaries	weekFirst
 todayedges.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 todayedges.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	@serveshopopen	closeShop	page-shown
 todayedges.test.js	snapshots.js	<loaded>
@@ -21494,7 +21496,7 @@ ui.test.js	planner.js	<loaded>	dCol	favItemSet	favLookOf	favRead	isFavItem	jacke
 ui.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 ui.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 ui.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-ui.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	toggleCat	weekFirst
+ui.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	toggleCat	weekFirst
 ui.test.js	setup.js	<loaded>	page-shown	setupAuto	setupCityOpen	setupConnected	setupDays	setupDraw	setupDress	setupEl	setupGo	setupGoDouble	setupHtml	setupInert	setupKeep	setupLinkChecking	setupLinkWaiting	setupNeeds	setupNextTap	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupSwitch	setupToday	setupVestChosen	setupWardEmpty	setupWx	setupYield	today-parts	tzCountry	wardrobe-tile
 ui.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown	shopButton	shopGate	shopRecs
 ui.test.js	snapshots.js	<loaded>	loadSnapshots	snapsRead
@@ -21592,7 +21594,7 @@ uipages.test.js	planner.js	<loaded>	beltFit	blackOnBlack	dCol	darkShirt	darkUnde
 uipages.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 uipages.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 uipages.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-uipages.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	catTap	closeSettings	dayTap	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	toggleCat	toggleDay	weekFirst
+uipages.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	catTap	closeSettings	dayTap	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	toggleCat	toggleDay	weekFirst
 uipages.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 uipages.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	insights-cards	page-shown	shopButton	shopGate	shopRecs
 uipages.test.js	snapshots.js	<loaded>	loadSnapshots	snapsRead
@@ -21790,7 +21792,7 @@ wardfab.test.js	planner.js	<loaded>	accFams	beltFit	blackOnBlack	clothesScore	co
 wardfab.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 wardfab.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 wardfab.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-wardfab.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
+wardfab.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
 wardfab.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 wardfab.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	closeShop	insights-cards	page-shown	shopButton	shopGate	shopRecs
 wardfab.test.js	snapshots.js	<loaded>
@@ -22295,7 +22297,7 @@ weather.test.js	planner.js	<any>	<loaded>	accFams	accMetal	aheadShirt	aheadTie	b
 weather.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 weather.test.js	safety.js	<loaded>	@addEventListenerunhandledrejection	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errMsg	errNoise	errNote	errReporting	errSend	errSoon	errTell	errWhere	pruneTagImgs	safetyStart
 weather.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	itemWord	lowFirst	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	setScoreOpen	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-weather.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
+weather.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
 weather.test.js	setup.js	<loaded>	page-shown	setupAuto	setupClose	setupDraw	setupDress	setupEl	setupInert	setupNeeds	setupOpen	setupResume	setupShown	setupStart	setupStep	setupToday	setupYield	today-parts	tzCountry
 weather.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	analyzeWardrobe	closeShop	page-shown	set shopBusy	shopSig
 weather.test.js	snapshots.js	<loaded>
@@ -22393,7 +22395,7 @@ weeklock.test.js	planner.js	<any>	<loaded>	accFams	aheadShirt	aheadTie	beltFit	b
 weeklock.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 weeklock.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errSoon	pruneTagImgs	safetyStart
 weeklock.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	itemWord	lowFirst	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
-weeklock.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	darkPick	dayTap	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setDarkShirts	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	toggleDay	weekFirst
+weeklock.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	darkPick	dayTap	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setDarkShirts	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	toggleDay	weekFirst
 weeklock.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry	wardrobe-tile
 weeklock.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 weeklock.test.js	snapshots.js	<loaded>
