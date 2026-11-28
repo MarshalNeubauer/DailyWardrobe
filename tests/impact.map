@@ -9217,7 +9217,6 @@ invite.test.js	sync.js	<loaded>	@addEventListeneronline	@addEventListenerpagehid
 invite.test.js	tag-request.js	<loaded>	customForTag	ownMatsForTag	tagExtras	tagFixes
 invite.test.js	tagging.js	<loaded>
 invite.test.js	tests/fixedplan.js	<any>
-invite.test.js	tests/webkit.js	<any>
 invite.test.js	theme.js	<loaded>	applyTheme
 invite.test.js	toast.js	<loaded>	toast	toastOff
 invite.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -9739,7 +9738,7 @@ keptphotos.test.js	worker.js	<loaded>	corsFor	fetch	serve
 keptphotos.test.js	worker/items.js	<loaded>	ITEM_BG	ITEM_REF_PROMPT	itemPhoto	kvIsFull	renderItem
 keptphotos.test.js	worker/links.js	<loaded>	readCapped
 keptphotos.test.js	worker/people.js	<loaded>	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	spendEach	usedOf	utcDay	whoIs
-keptphotos.test.js	worker/photostore.js	<loaded>	handleSync
+keptphotos.test.js	worker/photostore.js	handleSync
 keptphotos.test.js	worker/records.js	<loaded>	getRender	putRender	renderId	renderTtl
 keptphotos.test.js	worker/render.js	<loaded>	dataUrlToBlob	handleRender
 keptphotos.test.js	worker/tag.js	<loaded>	accOpts	colorText	knownOf	knowsCoat	knowsCombat	knowsSock	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	readAiBody	tagRules	tagTypes
@@ -14526,6 +14525,7 @@ retry.test.js	tag-request.js	<any>	<loaded>
 retry.test.js	tagging.js	<any>	<loaded>
 retry.test.js	tests/fixedplan.js	<any>
 retry.test.js	tests/safeport.js	<any>
+retry.test.js	tests/webkit.js	<any>
 retry.test.js	theme.js	<any>	<loaded>	applyTheme
 retry.test.js	toast.js	<any>	<loaded>	loadFailed	set loadTold	toast
 retry.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constroot$today}
@@ -19528,7 +19528,7 @@ syncwrite.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@whenPu
 syncwrite.test.js	care.js	<loaded>	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI	today-parts
 syncwrite.test.js	checklist.js	<loaded>
 syncwrite.test.js	colpick.js	<loaded>
-syncwrite.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	applyCustom	arriveN	camoPat	careLimit	careWashed	casualTop	cleanDay	cleanRecord	cleanSettings	cleanState	colName	colOf	colorDesc	dayClimate	dayFields	desc	di	esc	get clockSkew	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	lum	mergeSettings	mergeState	metalWord	mix	nameHtml	needsTie	nextStamp	nm	noBidi	now	nowMs	occOf	offDays	offName	ownMats	patBase	patLabel	patName	primaryCol	recClean	recCol	recFree	rgbHex	sentence	set items	setClockSkew	setDays	setList	setWardrobe	settingsOpen	shortCol	shortDesc	sockPatterned	stampSettings	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	wearsJacket	wearsTie
+syncwrite.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	acctCall	acctEsc	applyCustom	arriveN	camoPat	careLimit	careWashed	casualTop	cleanDay	cleanRecord	cleanSettings	cleanState	colName	colOf	colorDesc	dayClimate	dayFields	desc	di	esc	get clockSkew	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	lum	mergeSettings	mergeState	metalWord	mix	nameHtml	needsTie	nextStamp	nm	noBidi	now	nowMs	occOf	offDays	offName	ownMats	patBase	patLabel	patName	primaryCol	recClean	recCol	recFree	rgbHex	sentence	set items	setClockSkew	setDays	setList	setWardrobe	settingsOpen	shortCol	shortDesc	sockPatterned	stampSettings	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	wearsJacket	wearsTie
 syncwrite.test.js	cost.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwCur	cpwCurOk	cpwFlush	cpwFmt	cpwRegion	cpwSettingsUI	cpwSym	cpwWashLine	cpwWashed
 syncwrite.test.js	days.js	<loaded>	idsOf	lockIds	releaseLocks	saveDay
 syncwrite.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolidays	renderDaysOffUI	renderFormalUI
@@ -19593,7 +19593,7 @@ syncwrite.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	a
 syncwrite.test.js	ui.js	<loaded>	advClose	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	renderConnUI	tell	uiEsc
 syncwrite.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 syncwrite.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-syncwrite.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	set acct	setAcct
+syncwrite.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole	set acct	setAcct
 syncwrite.test.js	worker.js	<loaded>	corsFor	fetch	serve
 syncwrite.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	hold	isParted	isPhoto	keepSnapshots	kseOver	kvMeta	liteSig	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	phCollect	putStored	readText	sampleOnly	saveLock	splitPhotos	storedVersion	syncLiteGet	syncLitePost	syncLiteSave	syncVersion	writeBudget
 syncwrite.test.js	worker/people.js	<loaded>	countWrites	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	spendUpTo	unspend	usedOf	utcDay	whoIs
