@@ -84,7 +84,5 @@ export {renderDressUI,newSuitVest,dressSummary,dressWhyUnused,vestMigrating,migr
 acts({dressSwTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('dress-new-item',dressNewItem);
-serve('dress-why-unused',dressWhyUnused);   // the restructure S6b: what required and today-no-picture files ask of this file (bus.js need)
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('dress',{'start-checks':()=>({migrateVests}),'synced':()=>({dressSynced}),'settings-draw':()=>renderDressUI(),'settings-summary':S=>{S.dress=dressSummary},
-  'add-card-sections':()=>({newSuitVest}),'card-saved':()=>({newSuitVest})});
+register('dress',{'start-checks':()=>({migrateVests}),'synced':()=>({dressSynced}),'settings-draw':()=>renderDressUI(),'settings-summary':S=>{S.dress=dressSummary}});

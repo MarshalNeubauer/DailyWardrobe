@@ -15,8 +15,6 @@ export interface Sockets {
   'plan-build': typeof import('../planner.js').buildPlan;
   /** the shared simulation of the months ahead (planSim) (the restructure S6f) (planner.js) */
   'plan-sim': typeof import('../planner.js').planSim;
-  /** the workdays Insights and What to buy measure (horizonKeys) (analysis.js) */
-  'horizon-keys': typeof import('../analysis.js').horizonKeys;
   /** a reading's key (settSig), in a shirt's or a piece's picture key (the restructure S6f) (detect.js) */
   'sett-sig': typeof import('../detect.js').settSig;
   /** a piece's reading if it can be drawn (usableSett), for a shirt's picture key (the restructure S6f) (detect.js) */
@@ -87,8 +85,6 @@ export interface Sockets {
   'plan-snap': () => typeof import('../today-plan.js').PLAN_SNAP;
   /** the stored plan snapshot taken at start-up (planSnapUse) (today-plan.js) */
   'plan-snap-use': typeof import('../today-plan.js').planSnapUse;
-  /** the locks made while a piece was away released (careUnlock) (locks.js) */
-  'care-unlock': typeof import('../locks.js').careUnlock;
   /** the coming days' locks that clash with a changed day let go (unlockClash) (locks.js) */
   'unlock-clash': typeof import('../locks.js').unlockClash;
   /** the coming week locked after Today records its days (lockUpcoming) (locks.js) */
@@ -191,8 +187,6 @@ export interface Sockets {
   'asm-cm-tile': typeof import('../asm-cm-job.js').asmCmTile;
   /** whether a shirt is painted as herringbone (asmHbShirt) (asm-cm-job.js) */
   'asm-hb-shirt': typeof import('../asm-cm-job.js').asmHbShirt;
-  /** the item sheet's "Outfit pictures: …" line (asmGapNote) (asm-cm-job.js) */
-  'asm-gap-note': typeof import('../asm-cm-job.js').asmGapNote;
   /** the masters' manifest (asmCmMfGet) (asm-cm-page.js) */
   'asm-cm-mf-get': typeof import('../asm-cm-page.js').asmCmMfGet;
   /** a master's records brought onto the device (asmCmGet) (asm-cm-page.js) */
@@ -259,8 +253,6 @@ export interface Sockets {
   'today-dirty': typeof import('../settings.js').todayDirty;
   /** the work week's first day (weekFirst) (the restructure S6f) (settings.js) */
   'week-first': typeof import('../settings.js').weekFirst;
-  /** a day off added (dayOffAdd) (daysoff.js) */
-  'day-off-add': typeof import('../daysoff.js').dayOffAdd;
   /** Settings' occasions drawn again (renderFormalUI) (the restructure S6f) (daysoff.js) */
   'formal-ui': typeof import('../daysoff.js').renderFormalUI;
   /** the countries with a holiday list (COUNTRY_CODES) (the restructure S6g) (daysoff.js) */
@@ -289,10 +281,6 @@ export interface Sockets {
   'err-note': typeof import('../safety.js').errNote;
   /** a failed save on this phone told (saveFailed) (safety.js) */
   'save-failed': typeof import('../safety.js').saveFailed;
-  /** a card's failed tagging noted on it (tagFailed) (safety.js) */
-  'tag-failed': typeof import('../safety.js').tagFailed;
-  /** the warning before the tab closes over unsaved cards (guardUnsaved) (safety.js) */
-  'guard-unsaved': typeof import('../safety.js').guardUnsaved;
   /** the problems noted on this phone, for Feedback (errReport) (safety.js) */
   'err-report': typeof import('../safety.js').errReport;
   /** a storage failure during a sync told (syncStoreTell) (safety.js) */
@@ -309,20 +297,8 @@ export interface Sockets {
   'safety-start': typeof import('../safety.js').safetyStart;
   /** the dress code looked at again after a new item (dressNewItem) (dress.js) */
   'dress-new-item': typeof import('../dress.js').dressNewItem;
-  /** why shoes are never worn, without jackets (dressWhyUnused) (dress.js) */
-  'dress-why-unused': typeof import('../dress.js').dressWhyUnused;
-  /** the days really worn, for the wears since cleaning (wornDays; care.js asks: with an import, a missing stats.js left care.js unrun and Today drew its picture, where main's contract says none) (stats.js) */
-  'worn-days': typeof import('../stats.js').wornDays;
-  /** a piece's small picture in Laundry & cleaning (statPic) (stats.js) */
-  'stat-pic': typeof import('../stats.js').statPic;
-  /** whether the Wardrobe shows the favorite pieces (fav.js) */
-  'fav-ward': () => boolean;
   /** a favorite's heart on its tile (favMark) (fav.js) */
   'fav-mark': typeof import('../fav.js').favMark;
-  /** the Wardrobe's Favorites chip (favChip) (fav.js) */
-  'fav-chip': typeof import('../fav.js').favChip;
-  /** the Favorites chip let go (favOff) (fav.js) */
-  'fav-off': typeof import('../fav.js').favOff;
   /** the picker's favorite looks strip (favStrip) (the restructure S6f) (fav.js) */
   'fav-strip': typeof import('../fav.js').favStrip;
   /** a favorite look's pieces (favPieces) (the restructure S6f) (fav.js) */
@@ -331,16 +307,10 @@ export interface Sockets {
   'fav-undo-ms': () => typeof import('../fav.js').FAV_UNDO_MS;
   /** the score card's "a favorite look" line (favWhy) (the restructure S6f) (fav.js) */
   'fav-why': typeof import('../fav.js').favWhy;
-  /** a trip set (packSetTrip) (pack.js) */
-  'pack-set-trip': typeof import('../pack.js').packSetTrip;
-  /** the packing list opened (openPack) (pack.js) */
-  'pack-open': typeof import('../pack.js').openPack;
   /** the photo editor's state (phEdit): a crop under way holds the Wardrobe's redraw (item-photo.js) */
   'ph-edit': () => typeof import('../item-photo.js').phEdit;
   /** the Add cards kept now (addKeep) (add-keep.js) */
   'add-keep': typeof import('../add-keep.js').addKeep;
-  /** the Add cards kept soon (addKeepSoon) (add-keep.js) */
-  'add-keep-soon': typeof import('../add-keep.js').addKeepSoon;
   /** the pieces on order that arrived put in rotation (checkArrivals) (add-more.js) */
   'check-arrivals': typeof import('../add-more.js').checkArrivals;
   /** the piece the "Add without a photo" sheet is open for (npsId) (the restructure S6f) (add-sheet.js) */
@@ -357,12 +327,6 @@ export interface Sockets {
   'item-open': () => typeof import('../app.js').editing;
   /** the item sheet is drawn again, or put away when nothing is open (renderItem) (item-view.js) */
   'item-draw': typeof import('../item-view.js').renderItem;
-  /** a piece opened in the item sheet (openItem) (item-view.js) */
-  'item-show': typeof import('../item-view.js').openItem;
-  /** a piece back from the cleaner noted in its record (careLog) (care.js) */
-  'care-log': typeof import('../care.js').careLog;
-  /** the toast for pieces back from the cleaner (careBackText) (care.js) */
-  'care-back-text': typeof import('../care.js').careBackText;
   /** the cleaning banner's cut follows the swatches (careBandSoon) (care.js) */
   'care-band-soon': typeof import('../care.js').careBandSoon;
   /** the cleaning reminders for the days ahead (careReminders) (care.js) */
@@ -411,10 +375,6 @@ export interface Sockets {
   'kit-quiet': () => typeof import('../kit.js').kitQuiet;
   /** the white paper tip opened (kitOpen([PAPER_CARD])) (kit.js) */
   'paper-tip': () => void;
-  /** a piece duplicated (kitDuplicate) (kit.js) */
-  'kit-duplicate': typeof import('../kit.js').kitDuplicate;
-  /** a change that doesn't make a sample piece his, on and off (setKitNoMine) (kit.js) */
-  'kit-no-mine': typeof import('../kit.js').setKitNoMine;
   /** whether the kit's sheet is open (kit.js) */
   'kit-shown': () => boolean;
   /** the Home Screen sheet opened (homeOpen) (kit.js) */
@@ -435,8 +395,6 @@ export interface Sockets {
   'kit-sample-load': typeof import('../kit.js').kitSampleLoad;
   /** the spreadsheet import opened (kitImportOpen) (kit.js) */
   'kit-import-open': typeof import('../kit.js').kitImportOpen;
-  /** a walkthrough opened over the app (kitOpen) (kit.js) */
-  'kit-open': typeof import('../kit.js').kitOpen;
   /** About's Add to Home Screen button (homeAbout) (kit.js) */
   'home-about': typeof import('../kit.js').homeAbout;
   /** an edit in the item sheet makes a sample piece his (kitUserEdit) (the restructure S6f) (kit.js) */
@@ -451,8 +409,6 @@ export interface Sockets {
   'setup-sample': typeof import('../setup.js').setupSample;
   /** the setup's Connection and All set steps drawn again, when showing (setup.js) */
   'setup-conn-draw': () => void;
-  /** the country of the phone's time zone (tzCountry) (setup.js) */
-  'tz-country': typeof import('../setup.js').tzCountry;
   /** the reminders sent again soon (remindSoon) (remind.js) */
   'remind-soon': typeof import('../remind.js').remindSoon;
   /** this phone cleared (wipeDevice) (about.js) */
@@ -468,7 +424,6 @@ export interface Needs {
   'plan-start': Sockets['plan-start'];
   'plan-build': Sockets['plan-build'];
   'plan-sim': Sockets['plan-sim'];
-  'horizon-keys': Sockets['horizon-keys'];
   'sett-sig': Sockets['sett-sig'];
   'usable-sett': Sockets['usable-sett'];
   'stripe-pats': Sockets['stripe-pats'];
@@ -578,18 +533,8 @@ export interface Hooks {
   'today-fold': () => Partial<Slots['today-fold']>;
   /** the day shown or its record changed (a day opened from the month, a swap, a pick, a mark, an occasion, Reset): Today is drawn again */
   'day-changed': () => void;
-  /** Insights is drawn: What to buy's button, the favorites', the cost per wear's and the tagging's cards */
-  'insights-cards': () => Partial<Slots['insights-cards']>;
-  /** the item sheet is drawn: the favorite's row, the cleaning state and card, the cost per wear, the sample's note */
-  'item-sheet-parts': () => Partial<Slots['item-sheet-parts']>;
-  /** a Wardrobe tile is drawn: the cleaning tag and badge, the sample's tag; the empty Wardrobe's card */
-  'wardrobe-tile': () => Partial<Slots['wardrobe-tile']>;
   /** a piece changed (or the Wardrobe's filter): the Wardrobe and the item sheet are drawn again */
   'wardrobe-changed': () => void;
-  /** an Add card's sections are drawn: the suit's vest, the Look section, the cost per wear's row */
-  'add-card-sections': () => Partial<Slots['add-card-sections']>;
-  /** an Add card is saved as a piece: the suit's vest, the price, the Look's fields, Saved with Undo */
-  'card-saved': () => Partial<Slots['card-saved']>;
   /** a sync is sending: the kit's share filter and stamps (not the sample wardrobe) */
   'sync-send': () => Partial<Slots['sync-send']>;
   /** the invitation this phone uses has ended: the Backup line, then the account box, say so */
@@ -701,58 +646,6 @@ export interface Slots {
     zoomOut: typeof import('../today-picture.js').zoomOut;
     /** (today-picture.js) */
     swClose: typeof import('../today-picture.js').swClose;
-  };
-  'insights-cards': {
-    /** (tag-request.js) */
-    tagStatsCard: typeof import('../tag-request.js').tagStatsCard;
-    /** (fav.js) */
-    favStatsCard: typeof import('../fav.js').favStatsCard;
-    /** (cost.js) */
-    cpwStatsCard: typeof import('../cost.js').cpwStatsCard;
-    /** (shop.js) */
-    shopButton: typeof import('../shop.js').shopButton;
-  };
-  'item-sheet-parts': {
-    /** (fav.js) */
-    favItemRow: typeof import('../fav.js').favItemRow;
-    /** (care.js) */
-    careState: typeof import('../care.js').careState;
-    /** (care.js) */
-    careCard: typeof import('../care.js').careCard;
-    /** (cost.js) */
-    cpwBlock: typeof import('../cost.js').cpwBlock;
-    /** (cost.js) */
-    cpwSum: typeof import('../cost.js').cpwSum;
-    /** (kit.js) */
-    kitSampleNote: typeof import('../kit.js').kitSampleNote;
-  };
-  'wardrobe-tile': {
-    /** (care.js) */
-    careTag: typeof import('../care.js').careTag;
-    /** (care.js) */
-    careBadge: typeof import('../care.js').careBadge;
-    /** (kit.js) */
-    kitSampleTag: typeof import('../kit.js').kitSampleTag;
-    /** (setup.js) */
-    setupWardEmpty: typeof import('../setup.js').setupWardEmpty;
-  };
-  'add-card-sections': {
-    /** (dress.js) */
-    newSuitVest: typeof import('../dress.js').newSuitVest;
-    /** (look.js) */
-    lookSection: typeof import('../look.js').lookSection;
-    /** (cost.js) */
-    cpwQRow: typeof import('../cost.js').cpwQRow;
-  };
-  'card-saved': {
-    /** (dress.js) */
-    newSuitVest: typeof import('../dress.js').newSuitVest;
-    /** (look.js) */
-    lookSave: typeof import('../look.js').lookSave;
-    /** (cost.js) */
-    cpwSaveFields: typeof import('../cost.js').cpwSaveFields;
-    /** (kit.js) */
-    kitSaved: typeof import('../kit.js').kitSaved;
   };
   'sync-send': {
     /** (kit.js) */

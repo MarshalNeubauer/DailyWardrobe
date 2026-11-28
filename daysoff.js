@@ -158,7 +158,6 @@ globalThis.HOOK={__proto__:globalThis.HOOK||null,addDayOff,builtinHolidays,holYe
 export {COUNTRY_CODES,countryName,holidayMsg,nagerKeep,builtinHolidays,holYears,setHolidayCountry,refreshHolidays,toggleHoliday,addDayOff,dayOffAdd,renderDaysOffUI,renderFormalUI};
 acts({occClear,countryPick,dayOffAddTap,occAddTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('day-off-add',dayOffAdd);
 serve('formal-ui',renderFormalUI);   // the restructure S6f: history.js redraws Settings' occasions
 serve('country-codes',()=>COUNTRY_CODES);serve('holiday-country-set',setHolidayCountry);   // the restructure S6g: setup.js's holidays (without this file the setup fetches none)
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */

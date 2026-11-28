@@ -4,7 +4,7 @@
    measure.js (white balance, paper, measuring, colour verdicts); just after it: own-lists.js (own colours, patterns and materials) and
    pattern-read.js (pattern readings, camouflage). */
 /* a card changed: add.js redraws Add on it (bus.js 'card-changed'; the restructure S3c, 2026-11-26: this file loads before add.js) */
-import {emit,askFor} from './bus.js';
+import {emit} from './bus.js';
 import {COLORS,COLS_BY,FABRIC,PATS_BY,TEXTURE_TYPES,TYPES,accentsFor,accentsOf,colName,colsFor,dE00,isConnected,matsFor,normColFor,normPat,oneStop,ownMatName,patBase,patName,esc} from './core.js';
 import {BLUR_SHARP,FAR_DE,MEAS_GAP,aiSignals,colRef,colourVerdicts,measHint,measKL,measureCard,undoMeasured} from './measure.js';
 import {ask,cardAt,cardIx,cardOf,generateSwatch,queue} from './app.js';
@@ -16,6 +16,7 @@ import {lookOn} from './look-base.js';
 import {acts} from './act.js';
 import {openColForm,openPatForm} from './colpick.js';
 import {addKeep} from './add-keep.js';
+import {errNote} from './safety.js';
 
 /* ---- tagging again once the close-up is in: both photos and the measurement go to the tagger; fields the owner has set by
    hand stay, the rest take the new answer, and the card says what changed ---- */
@@ -37,17 +38,17 @@ function takeMaterial(q,ai){const m=ai&&ai.material,l=matsFor(q.type);delete q.m
   q.material=m.key;q.matAI={key:m.key,conf:m.conf,why:m.why||''}}
 const REFINE_FAIL='Tagging again from the close-up didn’t work; the first tags stay.';
 async function refineFromCloseup(i){const q=queue[i];if(!q||!q.raw||!q.raw.tex)return;
-  try{measureCard(q)}catch(e){console.warn('close-up not measured',e);askFor('err-note',e,'Close-up measuring')}   // (a phone out of picture memory: read anyway, unmeasured)
+  try{measureCard(q)}catch(e){console.warn('close-up not measured',e);errNote(e,'Close-up measuring')}   // (a phone out of picture memory: read anyway, unmeasured)
   if(!q.tagImg||!localStorage.getItem('worker_url')){readAbort(q);emit('card-changed');addKeep();return}
   const me=readBegin(q,'refine');q.refining=1;emit('card-changed');addKeep();   // the close-up kept at once, as a reading under way (add-keep.js keeps it as cut off: refineCut)
   /* whatever happens from here, the card is drawn again when the reading ends (2026-11-16, a tester: a step that threw after the flag was
      cleared left Confirm switched off until something else redrew the card, so it took "Bought, on the way" to save) */
   // forType: Claude's colours are fitted to the card's own type, not to the type Claude guessed from the close-up (CR-2-04: a burgundy
   // blazer Claude called a suit came back brown); out: this reading's own reason when it fails (CR-2-07: not another card's)
-  let ai=null,hint=null;const out={};try{hint=measHint(q.meas);ai=await ask(q.tagImg,{closeup:await closeTagImg(q),measured:hint,wb:!!(q.wb&&!q.wbOff),forType:q.type,out,...(me.ac?{signal:me.ac.signal}:{})})}catch(e){console.warn('close-up reading failed',e);askFor('err-note',e,'Close-up reading')}
+  let ai=null,hint=null;const out={};try{hint=measHint(q.meas);ai=await ask(q.tagImg,{closeup:await closeTagImg(q),measured:hint,wb:!!(q.wb&&!q.wbOff),forType:q.type,out,...(me.ac?{signal:me.ac.signal}:{})})}catch(e){console.warn('close-up reading failed',e);errNote(e,'Close-up reading')}
   if(!readEnd(q,'refine',me))return;   // a newer close-up, Skip or Remove took over: this answer is not used, and the flag is theirs
   const k=queue.indexOf(q);q.refining=0;
-  try{refineApply(q,ai,hint,k,out.err)}catch(e){console.warn('close-up answer not applied',e);askFor('err-note',e,'Close-up answer not applied ('+q.type+')');q.refineNote=REFINE_FAIL;if(queue.includes(q)){emit('card-changed');addKeep()}}}
+  try{refineApply(q,ai,hint,k,out.err)}catch(e){console.warn('close-up answer not applied',e);errNote(e,'Close-up answer not applied ('+q.type+')');q.refineNote=REFINE_FAIL;if(queue.includes(q)){emit('card-changed');addKeep()}}}
 function refineApply(q,ai,hint,k,err){
   // the card is already filled in: its own wording, not the first tag's "Photo tagging failed: … Fill in the details below." (CR-2-07)
   if(!ai||!ai.type){q.refineNote=err&&err.why?`Tagging again from the close-up didn’t work: ${oneStop(err.why)}. The first tags stay.`:REFINE_FAIL;if(k>=0){emit('card-changed');addKeep()}return}

@@ -16,7 +16,6 @@ const ROOT=path.resolve(__dirname,'..'),OUT='types/sockets.d.ts';
 
 /* inline answers whose type can't be read from an export: written out */
 const WRITTEN={
-  'fav-ward':'() => boolean',
   'sync-stop':'() => void',
   'paper-tip':'() => void',
   'kit-shown':'() => boolean',
@@ -50,12 +49,7 @@ const HOOKS=[
   ['today-parts','slots','Today is drawn: the favorite\'s icon and pill, the cleaning frame and note, the weather, the setup\'s and the sample\'s banners, the calendar\'s, the open swatch'],
   ['today-fold','slots','Today folds everything (another day, a swipe): the zoom and the open swatch close'],
   ['day-changed','() => void','the day shown or its record changed (a day opened from the month, a swap, a pick, a mark, an occasion, Reset): Today is drawn again'],
-  ['insights-cards','slots','Insights is drawn: What to buy\'s button, the favorites\', the cost per wear\'s and the tagging\'s cards'],
-  ['item-sheet-parts','slots','the item sheet is drawn: the favorite\'s row, the cleaning state and card, the cost per wear, the sample\'s note'],
-  ['wardrobe-tile','slots','a Wardrobe tile is drawn: the cleaning tag and badge, the sample\'s tag; the empty Wardrobe\'s card'],
   ['wardrobe-changed','() => void','a piece changed (or the Wardrobe\'s filter): the Wardrobe and the item sheet are drawn again'],
-  ['add-card-sections','slots','an Add card\'s sections are drawn: the suit\'s vest, the Look section, the cost per wear\'s row'],
-  ['card-saved','slots','an Add card is saved as a piece: the suit\'s vest, the price, the Look\'s fields, Saved with Undo'],
   ['sync-send','slots','a sync is sending: the kit\'s share filter and stamps (not the sample wardrobe)'],
   ['invite-ended','() => void','the invitation this phone uses has ended: the Backup line, then the account box, say so'],
 ];

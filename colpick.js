@@ -4,7 +4,7 @@
    type allows as a chip with its name, grouped by family and light to dark. A tap on a chip only shows it beside the photo; "Use …"
    saves it (setq on the Add card, sete in the editor). */
 /* a card changed: add.js redraws Add on it (bus.js 'card-changed'; the restructure S3c, 2026-11-26: this file loads before add.js) */
-import {emit,askFor,runHooks} from './bus.js';
+import {emit,runHooks} from './bus.js';
 import {$,COLORS,COLOR_OPTS,COLS_BY,CUSTOM_COL,CUSTOM_PAT,DIAL_COLS,LUMS,PATS_BY,TEXTURE_TYPES,TYPES,accentsFor,accentsOf,colBaseFor,colName,colNameTaken,colsFor,dE00,hexRgb,isConnected,items,labOf,matTypeOne,matTypeWord,matsFor,normPat,ownColFind,ownMatName,ownMats,ownNameClean,ownNameShort,ownPatFind,paperCloth,patBase,patName,patNameTaken,patOf,primaryCol,rgbLab,settings,shadeHex,shadeName,sockPatterned,sockToeKey,soleStyle,strapBand,esc} from './core.js';
 import {srcOk} from './photo-keys.js';
 import {ask,cap1,cardOf,editing,generateSwatch,imgOf,keepFocus,put,queue,refreshSwatch} from './app.js';
@@ -30,6 +30,7 @@ import {addTexture} from './add.js';
 import {replaceTexture} from './item-photo.js';
 import {setItemField} from './wardrobe.js';
 import {sete} from './itemsheet.js';
+import {acct} from './who.js';
 /** @type {{src: string, ref: any, k: string, from?: any, cur?: string, sel?: string, view?: string, [k: string]: any}} */
 let colPick=null;   // {src:'q'|'e', ref: queue index or item id, k: field, cur, sel, view:'tex'|'photo'}
 const COL_FAMS=['Whites, grays & blacks','Creams, tans & browns','Greens & olives','Blues','Reds, pinks & purples'];
@@ -359,7 +360,7 @@ function cnWithPat(it,nc,fn){const P='own-cnprev';CUSTOM_PAT[P]={key:P,name:nc.n
 const cnColBase=(it,nc)=>nc.base&&COLORS[nc.base]&&!CUSTOM_COL[nc.base]?nc.base:nc.res&&nc.res.plansAs&&COLORS[nc.res.plansAs]?nc.res.plansAs:colBaseFor(nc.hex,it.type,nc.accent)||'grey';
 const cnPatBase=(it,nc)=>{const l=(PATS_BY[it.type]||['solid']).filter(p=>!CUSTOM_PAT[p]),b=nc.base||(nc.res&&nc.res.plansAs)||patBase(normPat(it.type,it.pattern))||'solid';return l.includes(b)?b:'solid'};
 /* what a lookup costs: the owner sees cents (describeEstimate), a tester the lookups left today (no costs for testers: showCost) */
-function cnLeft(){const m=askFor('acct-me');return m&&m.caps&&m.caps.describe!=null?{left:Math.max(0,m.caps.describe-(+(m.used&&m.used.describe)||0)),cap:m.caps.describe}:null}
+function cnLeft(){const m=acct.me;return m&&m.caps&&m.caps.describe!=null?{left:Math.max(0,m.caps.describe-(+(m.used&&m.used.describe)||0)),cap:m.caps.describe}:null}
 function cnCost(kind,close){if(!isConnected())return NEED_CONN;
   if(!showCost()){const l=cnLeft();return l?`${l.left} of ${l.cap} lookup${l.cap===1?'':'s'} left today`:'Counts toward today’s lookups'}
   return `About ${Math.max(1,Math.round(describeEstimate(kind,close)*100))}¢${close?' with the close-up':''}`}
@@ -450,7 +451,7 @@ async function describeAsk(){const nc=colPick&&colPick.newc,it=colTarget();if(!n
   const w=localStorage.getItem('worker_url')||'';let r=null,j={};
   try{r=await fetch(new URL('describe',w.replace(/\/*$/,'/')).href,{method:'POST',headers:{'content-type':'application/json','x-app-token':localStorage.getItem('app_token')||''},body:JSON.stringify(body)});j=await r.json().catch(()=>({}))}catch(e){r=null}
   if(!colPick||colPick.newc!==nc)return;   // closed meanwhile
-  {const me=askFor('acct-me');if(r&&r.ok&&me&&me.used)me.used.describe=(+me.used.describe||0)+1}
+  {const me=acct.me;if(r&&r.ok&&me&&me.used)me.used.describe=(+me.used.describe||0)+1}
   if(r&&r.status===429){nc.state='limit';nc.limit=j.message||'Today’s color and pattern lookups are used up. They start again at midnight UTC.'}
   else if(!r||!r.ok){nc.state='err';nc.detail=showCost()&&(j.detail||j.message)||''}
   else if(pat?j.kind==='pattern':j.kind==='colour'||j.kind==='several'){nc.res=j;nc.base=null;nc.sent=sent;
@@ -606,7 +607,7 @@ async function rdRun(src,id){const it=rdItem(src,id);if(!it||!it.texture)return;
   const w=localStorage.getItem('worker_url')||'';let r=null,j={};
   try{r=await fetch(new URL('describe',w.replace(/\/*$/,'/')).href,{method:'POST',headers:{'content-type':'application/json','x-app-token':localStorage.getItem('app_token')||''},body:JSON.stringify(body),...(me.ac?{signal:me.ac.signal}:{})});j=await r.json().catch(()=>({}))}catch(e){r=null}
   if(rd!==me)return;   // closed or Stopped meanwhile: nothing changes
-  {const me=askFor('acct-me');if(r&&r.ok&&me&&me.caps&&me.used)me.used.describe=(+me.used.describe||0)+(j.lookups!=null?+j.lookups||0:RD_LOOKUPS)}
+  {const me=acct.me;if(r&&r.ok&&me&&me.caps&&me.used)me.used.describe=(+me.used.describe||0)+(j.lookups!=null?+j.lookups||0:RD_LOOKUPS)}
   if(r&&r.status===429){me.state='limit';me.limit=j.message||'Today’s color and pattern lookups are used up. They start again at midnight UTC.'}
   else if(!r||!r.ok||!j.colour||!j.pattern){me.state='err';me.detail=showCost()&&(j.detail||j.message)||''}
   else{const now=rdItem(src,id)||it;me.state='result';me.c=rdColOf(j.colour);me.p=rdPatOf(now,j.pattern);me.m=rdMatOf(now,j.pattern&&j.pattern.material);me.a=rdAccOf(now,j.colour)}

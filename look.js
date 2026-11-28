@@ -5,7 +5,7 @@
    (Photo tagging → Beta features) turns it on for this phone only (localStorage beta_look, not synced); off, the app is exactly as before.
    Both UIs read and write the same item fields; the beta's own fields (lookOk, lookHint, leatherOwn, metalOwn) are ignored by the old UI.
    Loaded after checklist.js (an ES module since 2026-11-23); nothing runs at load but Settings' registration. */
-import {served,ask,askFor,runHooks,register} from './bus.js';   // the Wardrobe's redraw: itemsheet.js, loaded after this file, pins renderWardrobe for 'wardrobe-changed'
+import {runHooks,register} from './bus.js';   // the Wardrobe's redraw: itemsheet.js, loaded after this file, pins renderWardrobe for 'wardrobe-changed'
 import {addTexture,renderAdd} from './add.js';
 import {RD_LOOKUPS,SOCK_THIRD,SW_GRAB,closeColPick,cnHex,cnLeft,colHas,colNear,colPick,colPickSel,colTarget,lookShadeOk,openColForm,openColNew,openColPick,openPatForm,openPatNew,patChoices,patVar,rdCost,rdOff,renderColPick,useColPick} from './colpick.js';
 import {addOwnMaterial,groupOf,matOffer,newColHex,removeOwnMaterial,renderOwnMatUI} from './own-lists.js';
@@ -28,6 +28,8 @@ import {tagImgOf} from './tag-request.js';
 import {acts} from './act.js';
 import {LOOK_CLIP_METALS,LOOK_COATS,LOOK_CU,LOOK_ENAMEL,LOOK_LS,LOOK_METALT,LOOK_SHIRT_AS,LOOK_SHIRT_CLOTHS,LOOK_SHIRT_FIBERS,lookBuiltins,lookClipMetal,lookCu,lookCur,lookHasPat,lookOn,lookVal,setLookMemo} from './look-base.js';
 import {sete,patSummary,redetect,clearStripes} from './itemsheet.js';
+import {acct} from './who.js';
+import {asmGapNote} from './asm-cm-job.js';
 
 /* ---- the switch ---- */
 /* flipping it redraws what is open (Add, the no-photo sheet, the item sheet); nothing is saved or lost either way */
@@ -346,7 +348,7 @@ function lookSum(src,it,ch){const t=it.type,en=t==='tieclip'?lookCur(it,'enamel'
 /* the item sheet's pattern reading (Pattern layout, Read pattern from photo) and the outfit pictures' note stay under the Pattern row */
 function lookPatExtras(i){const id=i.id,fab=FABRIC.includes(i.type);
   const layout=fab&&(DETECT_PATS.includes(patBase(i.pattern))||settable(i.type,i.pattern,i.weave)||claudeOnly(i.type,i.pattern)||i.sett)?`<div class="ivpat"><p class="shelp">Pattern layout: ${patSummary(i)}</p><div class="btns">${!i.photo&&!i.texture?'<p class="shelp nopatpic">Add a photo above to read its pattern from it.</p>':claudeOnly(i.type,i.pattern)&&!isConnected()?'':`<button id="readpat-btn" data-id="${esc(id)}" data-how="${i.texture||i.pbox||claudeOnly(i.type,i.pattern)?'reread':'detect'}" data-act="lkReread">Read pattern from photo</button>`}${i.stripes||i.sett?`<button data-id="${esc(id)}" data-act="lkClearStripes">Use generic</button>`:''}</div></div>`:'';
-  return layout+(served('asm-gap-note')?ask('asm-gap-note',i):'')}
+  return layout+asmGapNote(i)}
 /* the item sheet's "Looks right": kept on the item (lookOk, synced); a later edit leaves it (the owner's question 4: it stays) */
 async function lookCheck(id){const it=items.find(x=>x.id===id);if(!it){itemGoneTell(id);return}if(it.lookOk)delete it.lookOk;else it.lookOk=1;await put(it);runHooks('wardrobe-changed')}
 /* the item sheet opens Look unfolded every time an item is opened (itemsheet.js itemBody, a new phEdit) */
@@ -379,7 +381,7 @@ async function lookRead(src,id){const it=lookItem(src,id);if(!it)return;const ke
   try{r=await fetch(new URL('describe',w.replace(/\/*$/,'/')).href,{method:'POST',headers:{'content-type':'application/json','x-app-token':localStorage.getItem('app_token')||''},body:JSON.stringify(body),...(me.ac?{signal:me.ac.signal}:{})});j=await r.json().catch(()=>({}))}catch(e){r=null}
   if(LOOK_RD[key]!==me)return;   // stopped meanwhile: nothing changes
   me.busy=false;delete me.ac;
-  {const me=askFor('acct-me');if(r&&r.ok&&me&&me.caps&&me.used)me.used.describe=(+me.used.describe||0)+(j.lookups!=null?+j.lookups||0:RD_LOOKUPS)}
+  {const me=acct.me;if(r&&r.ok&&me&&me.caps&&me.used)me.used.describe=(+me.used.describe||0)+(j.lookups!=null?+j.lookups||0:RD_LOOKUPS)}
   if(r&&r.status===429){me.err=j.message||'Today’s readings are used up. They start again at midnight UTC.';lookRedraw(src,id);return}
   if(!r||!r.ok||!j.colour){me.err=r&&!r.ok&&showCost()&&(j.detail||j.message)?`Claude couldn’t read it this time (${j.detail||j.message}).`:'Claude couldn’t read it this time. Try again.';lookRedraw(src,id);return}
   me.err='';await lookApplyRead(src,id,j,me)}
@@ -451,4 +453,4 @@ export {lookSet,lookOwnMats,LOOK_OTHER,lookWrite,lookOwnMatUI,lookSetMat,lookSet
 acts({lkSwitch,lkAddChip,lkUse,lkOwnRm,lkOwnAdd,lkOwnCancel,lkOwnOpen,lkSel,lkClose,lkOther,lkSaveOther,lkNewName,lkNewAdd,lkNewOpen,lkUsePick,lkShade,lkRow,lkUndoMeas,lkStop,lkRead,lkCheck,lkReread,lkClearStripes,lkNewCol,lkNewPat,lkCuFileQ});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('look',{'settings-parts':renderLookSetting,'add-card-sections':()=>({lookSection}),'card-saved':()=>({lookSave})});
+register('look',{'settings-parts':renderLookSetting});
