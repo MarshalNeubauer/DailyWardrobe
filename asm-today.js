@@ -12,7 +12,7 @@ import {asmCmAny,asmCmHeld,asmCmKey,asmCmUse,asmDrawn,asmFresh,asmFullWins,asmLi
 import {asmNkBaseOf} from './asm-color.js';
 import {asmCmBgGet,asmKindOf} from './asm-cm-job.js';
 import {asmCmEnsure,asmCmGet,asmCmMfGet,asmCmUI,asmCmWarm} from './asm-cm-page.js';
-import {ask,register} from './bus.js';
+import {ask} from './bus.js';
 /* look for the outfit's colour-coded master on the worker, once a session: in the worker's list (one small request), else by downloading it */
 const asmCmLook=async o=>{if(!ASM_ON)return;const k=asmKindOf(o);if(!k)return;
   await asmCmMfGet();   // the masters' manifest first: it may outdate a photo held here, and its dates are in the look's key
@@ -98,6 +98,3 @@ function renderAsmUI(){const on=ASM_ON&&!asmDrawn(),grp=$('#asm-group');if(grp)g
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,get asmAhead(){return asmAhead},set asmAhead(v){asmAhead=v},get asmAheadSoon(){return asmAheadSoon},set asmAheadSoon(v){asmAheadSoon=v},asmBlobUp,asmCmLook,get asmSyncing(){return asmSyncing},asmEnsure,asmFor,asmGetPre,asmLoad,asmShow,asmShown,asmSync,renderAsmUI};
 export {asmCmLook,asmFor,asmShown,asmGetPre,asmLoad,asmKeepOut,asmBlobUp,asmEnsure,asmShow,asmSync,renderAsmUI,asmSyncing,asmAheadSoon,asmAhead};
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-/* (start-up and Settings, settings.js and start.js, required, may not import this file: the restructure S6p) */
-register('asm-today',{'start-jobs':()=>({asmLoad,asmSync}),'settings-rows':()=>({renderAsmUI,asmSync}),'pictures-switched':()=>({asmSync,asmEnsure})});
