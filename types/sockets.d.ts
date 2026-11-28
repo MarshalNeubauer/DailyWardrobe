@@ -9,40 +9,18 @@ export type Args<F> = F extends (...a: infer P) => any ? {[I in keyof P]: unknow
 
 /** every socket: serve, ask, askFor and served take these names */
 export interface Sockets {
-  /** the first day a month's plan starts from (planStart) (the restructure S6f) (planner.js) */
-  'plan-start': typeof import('../planner.js').planStart;
-  /** a month planned alone (buildPlan) (the restructure S6f) (planner.js) */
-  'plan-build': typeof import('../planner.js').buildPlan;
-  /** the shared simulation of the months ahead (planSim) (the restructure S6f) (planner.js) */
-  'plan-sim': typeof import('../planner.js').planSim;
   /** the workdays Insights and What to buy measure (horizonKeys) (analysis.js) */
   'horizon-keys': typeof import('../analysis.js').horizonKeys;
-  /** a reading's key (settSig), in a shirt's or a piece's picture key (the restructure S6f) (detect.js) */
-  'sett-sig': typeof import('../detect.js').settSig;
-  /** a piece's reading if it can be drawn (usableSett), for a shirt's picture key (the restructure S6f) (detect.js) */
-  'usable-sett': typeof import('../detect.js').usableSett;
-  /** the striped patterns (STRIPE_PATS), for a shirt's picture key (the restructure S6f) (detect.js) */
-  'stripe-pats': () => typeof import('../detect.js').STRIPE_PATS;
-  /** the checked patterns (CHECK_PATS), for a shirt's picture key (the restructure S6f) (detect.js) */
-  'check-pats': () => typeof import('../detect.js').CHECK_PATS;
-  /** the role this phone is connected as: owner, tester or null (acctRole) (who.js) */
-  'acct-role': typeof import('../who.js').acctRole;
   /** the account the server answered (acct.me), whose lookups count is kept up to date (who.js) */
   'acct-me': () => typeof import('../who.js').acct['me'];
   /** whether this phone is a tester's (isTester) (the restructure S6f) (who.js) */
   'is-tester': typeof import('../who.js').isTester;
-  /** the page follows who is connected (applyRole) (the restructure S6f) (who.js) */
-  'apply-role': typeof import('../who.js').applyRole;
   /** whether "Drawing only" is chosen (picsDrawn) (photo-keys.js) */
   'pics-drawn': typeof import('../photo-keys.js').picsDrawn;
   /** the kept pictures read at start-up (loadRenders) (photo-keys.js) */
   'renders-load': typeof import('../photo-keys.js').loadRenders;
   /** the kept pictures (renders) (photo-keys.js) */
   'renders': () => typeof import('../photo-keys.js').renders;
-  /** what a tag request sends beside the photo (tagExtras) (the restructure S6f) (tag-request.js) */
-  'tag-extras': typeof import('../tag-request.js').tagExtras;
-  /** words read out by the live region (announce): the Undo button's (app.js) */
-  'announce': typeof import('../app.js').announce;
   /** the database's copy of the connection follows (connKeep) (app.js) */
   'conn-keep': typeof import('../app.js').connKeep;
   /** a value read from the database's meta store (metaGet): the stored settings, the plan snapshot (app.js) */
@@ -99,10 +77,6 @@ export interface Sockets {
   'load-failed': typeof import('../toast.js').loadFailed;
   /** a plain notice (ui.js tell), for app.js, which loads before it (the restructure S6f) (ui.js) */
   'tell': typeof import('../ui.js').tell;
-  /** whether a piece's pattern can be read, for Painted plain (readable; the painter may not import the Add group) (pattern-read.js) */
-  'pattern-readable': typeof import('../pattern-read.js').readable;
-  /** Read N patterns: a piece's pattern read again (rereadSett) (pattern-read.js) */
-  'pattern-reread': typeof import('../pattern-read.js').rereadSett;
   /** whether the Look beta is on (lookOn), for what a tag request names (core.js tagTypesNow; the restructure S6f) (look-base.js) */
   'look-on': typeof import('../look-base.js').lookOn;
   /** the words when the belt has to stay (BELT_STUCK) (pickscore.js) */
@@ -135,74 +109,22 @@ export interface Sockets {
   'suggest-clean': typeof import('../pickscore.js').suggestClean;
   /** a suit's own pants follow its jacket (suitPants) (pickscore.js) */
   'suit-pants': typeof import('../pickscore.js').suitPants;
-  /** where the pocket square sits, for the drawn mannequin (asmPocketQuad) (asm-pocket.js) */
-  'asm-pocket-quad': typeof import('../asm-pocket.js').asmPocketQuad;
-  /** one picture painted on the page, where no worker can (asmBuild; the restructure S6p, 2026-11-27: moved into asm-color.js, which assemble.js, today-no-picture, may not import) (asm-color.js) */
-  'asm-build': typeof import('../asm-color.js').asmBuild;
-  /** whether the masters are being warmed, so the worker is not let go (asmCmWarming, for asmIdle) (asm-color.js) */
-  'asm-cm-warming': () => typeof import('../asm-color.js').asmCmWarming;
-  /** the color-coded master a look takes, or null (asmCmKind): the mannequin drawn, the picture asked for (asm-color.js) */
-  'asm-cm-kind': typeof import('../asm-color.js').asmCmKind;
-  /** a new garment's base master (asmNkBaseOf) (asm-color.js) */
-  'asm-nk-base-of': typeof import('../asm-color.js').asmNkBaseOf;
-  /** the painter's own button color, for the drawn mannequin (asmCmBtnCol) (asm-color.js) */
-  'asm-cm-btn-col': typeof import('../asm-color.js').asmCmBtnCol;
   /** the close-up block's version (ASM_CU.v), in the mannequin's and the swatch's cloth keys (asm-color.js) */
   'asm-cu-v': () => typeof import('../asm-color.js').ASM_CU['v'];
-  /** the worsted tile's version (ASM_WT.v), in the mannequin's cloth key (asm-color.js) */
-  'asm-wt-v': () => typeof import('../asm-color.js').ASM_WT['v'];
   /** the herringbone shirt's lift and row (ASM_HB_COL_LIFT, ASM_HB_SHIRT_Y), in the swatch's key (asm-color.js) */
   'asm-hb-lift': () => [number, number];
-  /** the page's graphics state let go with the worker (asmGlFree) (asm-gl.js) */
-  'asm-gl-free': typeof import('../asm-gl.js').asmGlFree;
-  /** which painter painted a picture, for Settings' line (asmGlNote) (asm-gl.js) */
-  'asm-gl-note': typeof import('../asm-gl.js').asmGlNote;
-  /** whether a covered look is drawn on the page's chip (asmGlOnPage) (asm-gl.js) */
-  'asm-gl-on-page': typeof import('../asm-gl.js').asmGlOnPage;
-  /** the page's graphics state (asmGlState), for asmRunPage (asm-gl.js) */
-  'asm-gl-state': () => any;
-  /** the page's draw of a covered look (asmGlPage) (asm-gl.js) */
-  'asm-gl-page': typeof import('../asm-gl.js').asmGlPage;
-  /** a new garment's base master (asmNkBase; asm-kinds.js loads after asm-color.js) (asm-kinds.js) */
-  'asm-nk-base': typeof import('../asm-kinds.js').asmNkBase;
-  /** the uniform blouse's tapes and rank painted on the finished picture (asmOcpPaint) (asm-ocp.js) */
-  'asm-ocp-paint': typeof import('../asm-ocp.js').asmOcpPaint;
-  /** everything a look's painting needs, as plain data, or null (asmJob) (asm-cm-job.js) */
-  'asm-job': typeof import('../asm-cm-job.js').asmJob;
-  /** a look's master kind, the new garments' included (asmKindOf) (asm-cm-job.js) */
-  'asm-kind-of': typeof import('../asm-cm-job.js').asmKindOf;
-  /** a look's picture key (asmCmOutKey) (asm-cm-job.js) */
-  'asm-cm-out-key': typeof import('../asm-cm-job.js').asmCmOutKey;
-  /** the newest record date a look is painted from (asmCmStamp) (asm-cm-job.js) */
-  'asm-cm-stamp': typeof import('../asm-cm-job.js').asmCmStamp;
-  /** the masters' background brought onto the device (asmCmBgGet) (asm-cm-job.js) */
-  'asm-cm-bg-get': typeof import('../asm-cm-job.js').asmCmBgGet;
   /** how the painter lays a piece's cloth (asmCmRoute) (asm-cm-job.js) */
   'asm-cm-route': typeof import('../asm-cm-job.js').asmCmRoute;
   /** whether the painter takes the close-up block (asmCuWants) (asm-cm-job.js) */
   'asm-cu-wants': typeof import('../asm-cm-job.js').asmCuWants;
-  /** whether the painter takes the worsted tile (asmWtWants) (asm-cm-job.js) */
-  'asm-wt-wants': typeof import('../asm-cm-job.js').asmWtWants;
   /** the close-up block (asmCuTile) (asm-cm-job.js) */
   'asm-cu-tile': typeof import('../asm-cm-job.js').asmCuTile;
-  /** the worsted tile (asmWorstedTile) (asm-cm-job.js) */
-  'asm-worsted-tile': typeof import('../asm-cm-job.js').asmWorstedTile;
   /** a shirt's painted cloth tile, for its swatch (asmCmTile) (asm-cm-job.js) */
   'asm-cm-tile': typeof import('../asm-cm-job.js').asmCmTile;
   /** whether a shirt is painted as herringbone (asmHbShirt) (asm-cm-job.js) */
   'asm-hb-shirt': typeof import('../asm-cm-job.js').asmHbShirt;
   /** the item sheet's "Outfit pictures: …" line (asmGapNote) (asm-cm-job.js) */
   'asm-gap-note': typeof import('../asm-cm-job.js').asmGapNote;
-  /** the masters' manifest (asmCmMfGet) (asm-cm-page.js) */
-  'asm-cm-mf-get': typeof import('../asm-cm-page.js').asmCmMfGet;
-  /** a master's records brought onto the device (asmCmGet) (asm-cm-page.js) */
-  'asm-cm-get': typeof import('../asm-cm-page.js').asmCmGet;
-  /** a look's picture painted, kept and shown (asmCmEnsure) (asm-cm-page.js) */
-  'asm-cm-ensure': typeof import('../asm-cm-page.js').asmCmEnsure;
-  /** the coming looks' masters set up ahead (asmCmWarm) (asm-cm-page.js) */
-  'asm-cm-warm': typeof import('../asm-cm-page.js').asmCmWarm;
-  /** Settings' Pictures ahead and Painted plain rows (asmCmUI) (asm-cm-page.js) */
-  'asm-cm-ui': typeof import('../asm-cm-page.js').asmCmUI;
   /** whether the painter is on (asmLive) (photos.js) */
   'asm-live': typeof import('../photos.js').asmLive;
   /** the one-time gray backdrops of item pictures (fixItemBackdrops) (photos.js) */
@@ -275,10 +197,6 @@ export interface Sockets {
   'tag-failed': typeof import('../safety.js').tagFailed;
   /** the warning before the tab closes over unsaved cards (guardUnsaved) (safety.js) */
   'guard-unsaved': typeof import('../safety.js').guardUnsaved;
-  /** the problems noted on this phone, for Feedback (errReport) (safety.js) */
-  'err-report': typeof import('../safety.js').errReport;
-  /** a storage failure during a sync told (syncStoreTell) (safety.js) */
-  'sync-store-tell': typeof import('../safety.js').syncStoreTell;
   /** why the last tag request failed (safety.js tagWhy) (the restructure S6f) (safety.js) */
   'tag-why': () => typeof import('../safety.js').tagWhy;
   /** whether the last tag request failed on the network (tagNetLast) (the restructure S6f) (safety.js) */
@@ -347,8 +265,6 @@ export interface Sockets {
   'care-back-text': typeof import('../care.js').careBackText;
   /** the cleaning banner's cut follows the swatches (careBandSoon) (care.js) */
   'care-band-soon': typeof import('../care.js').careBandSoon;
-  /** the cleaning reminders for the days ahead (careReminders) (care.js) */
-  'care-reminders': typeof import('../care.js').careReminders;
   /** whether What to buy is open (shopOpen) (shop.js) */
   'shop-open': () => typeof import('../shop.js').shopOpen;
   /** how the backup stands, in words, for the setup's Connection step (backedUpWords) (sync.js) */
@@ -359,24 +275,12 @@ export interface Sockets {
   'sync-now': typeof import('../sync.js').syncNow;
   /** a sync's redraw of a page, which waits while Settings is open (syncRedraw) (sync.js) */
   'sync-redraw': typeof import('../sync.js').syncRedraw;
-  /** whether this phone must pull first, before remaking pictures (syncNeedsPull) (sync.js) */
-  'sync-needs-pull': typeof import('../sync.js').syncNeedsPull;
   /** the redraw a gesture or the item sheet held back runs now (syncLaterRun) (sync.js) */
   'sync-later-run': typeof import('../sync.js').syncLaterRun;
-  /** the backup that was due is called off (clearTimeout(syncTimer)), before the device is wiped (sync.js) */
-  'sync-stop': () => void;
-  /** the backup under way, if any (syncRun) (sync.js) */
-  'sync-running': () => any;
   /** a call once the first pull is merged (afterPull) (the restructure S6f) (sync.js) */
   'after-pull': typeof import('../sync.js').afterPull;
   /** whether the first pull is merged (pulledYet) (the restructure S6f) (sync.js) */
   'pulled-yet': typeof import('../sync.js').pulledYet;
-  /** a pulled backup's photos put back from their references (phIn) (sync-photos.js) */
-  'ph-in': typeof import('../sync-photos.js').phIn;
-  /** the next batch an upload carries (phBatch) (sync-photos.js) */
-  'ph-batch': typeof import('../sync-photos.js').phBatch;
-  /** an upload's photos sent as references (phOut) (sync-photos.js) */
-  'ph-out': typeof import('../sync-photos.js').phOut;
   /** whether an invitation link is being checked (inviteChecking) (account.js) */
   'invite-checking': () => typeof import('../account.js').inviteChecking;
   /** why the last invitation link didn't connect (acctWhy) (account.js) */
@@ -397,8 +301,6 @@ export interface Sockets {
   'kit-no-mine': typeof import('../kit.js').setKitNoMine;
   /** a walkthrough opened over the app (kitOpen) (kit.js) */
   'kit-open': typeof import('../kit.js').kitOpen;
-  /** About's Add to Home Screen button (homeAbout) (kit.js) */
-  'home-about': typeof import('../kit.js').homeAbout;
   /** an edit in the item sheet makes a sample piece his (kitUserEdit) (the restructure S6f) (kit.js) */
   'kit-user-edit': typeof import('../kit.js').kitUserEdit;
   /** what the wardrobe still needs before a day can be dressed (setupNeeds), for Insights (setup.js) */
@@ -413,18 +315,10 @@ export interface Sockets {
 
 /** the sockets asked with need or needFn, which take only these names (a required call stays visible) */
 export interface Needs {
-  'plan-start': Sockets['plan-start'];
-  'plan-build': Sockets['plan-build'];
-  'plan-sim': Sockets['plan-sim'];
   'horizon-keys': Sockets['horizon-keys'];
-  'sett-sig': Sockets['sett-sig'];
-  'usable-sett': Sockets['usable-sett'];
-  'stripe-pats': Sockets['stripe-pats'];
-  'check-pats': Sockets['check-pats'];
   'pics-drawn': Sockets['pics-drawn'];
   'renders-load': Sockets['renders-load'];
   'renders': Sockets['renders'];
-  'announce': Sockets['announce'];
   'conn-keep': Sockets['conn-keep'];
   'meta-get': Sockets['meta-get'];
   'meta-put': Sockets['meta-put'];
