@@ -1,4 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
+# tested	a82caa642bd2b78fa5e9
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	settings-category	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI	settings-summary
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -3878,7 +3879,6 @@ bus.test.js	sync.js	<any>
 bus.test.js	tag-request.js	<any>
 bus.test.js	tagging.js	<any>
 bus.test.js	tests/appsrc.js	<any>
-bus.test.js	tests/webkit.js	<any>
 bus.test.js	theme.js	<any>
 bus.test.js	toast.js	<any>
 bus.test.js	today-gestures.js	<any>
@@ -4752,7 +4752,7 @@ clock.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@whenPulled
 clock.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	today-parts
 clock.test.js	checklist.js	<loaded>
 clock.test.js	colpick.js	<loaded>
-clock.test.js	core.js	$	<any>	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	applyCustom	camoPat	careLimit	casualTop	cleanDay	cleanRecord	cleanSettings	cleanState	colName	colOf	colorDesc	dayClimate	dayFields	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	lum	mergeSettings	mergeState	metalWord	mix	nameHtml	needsTie	nextStamp	nm	noBidi	now	nowMs	occOf	offDays	offName	patBase	patLabel	patName	primaryCol	recClean	recCol	recFree	rgbHex	sentence	set clockSkew	set items	setClockSkew	setDays	setList	setWardrobe	settingsOpen	shortCol	shortDate	shortDesc	sockPatterned	stampSettings	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	wearsTie
+clock.test.js	core.js	$	<any>	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	acctCall	acctEsc	applyCustom	camoPat	careLimit	casualTop	cleanDay	cleanRecord	cleanSettings	cleanState	colName	colOf	colorDesc	dayClimate	dayFields	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	lum	mergeSettings	mergeState	metalWord	mix	nameHtml	needsTie	nextStamp	nm	noBidi	now	nowMs	occOf	offDays	offName	patBase	patLabel	patName	primaryCol	recClean	recCol	recFree	rgbHex	sentence	set clockSkew	set items	setClockSkew	setDays	setList	setWardrobe	settingsOpen	shortCol	shortDate	shortDesc	sockPatterned	stampSettings	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	wearsTie
 clock.test.js	cost.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwFlush
 clock.test.js	days.js	<loaded>	idsOf	lockIds	releaseLocks	saveDay
 clock.test.js	daysoff.js	<loaded>	refreshHolidays	start-jobs
@@ -4818,7 +4818,7 @@ clock.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	addFo
 clock.test.js	ui.js	<loaded>	layerInert	layerUp	netErr
 clock.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	synced	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 clock.test.js	weather.js	<loaded>	loadWeather	today-parts
-clock.test.js	who.js	<loaded>	acctRole	applyRole	isTester
+clock.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 clock.test.js	worker.js	<loaded>	corsFor	fetch	serve
 clock.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsClamp	fsOver	give	hold	isParted	isPhoto	keepSnapshots	kseOver	kvMeta	liteSig	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	phCollect	putStored	readText	sampleOnly	saveLock	splitPhotos	storedVersion	syncLiteGet	syncLitePost	syncLiteSave	syncVersion	writeBudget
 clock.test.js	worker/people.js	<loaded>	countWrites	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	spendUpTo	unspend	usedOf	utcDay	whoIs
@@ -6314,6 +6314,7 @@ csp.test.js	tests/fixtures/cm/vest/part-lapelL.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-lapelR.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-sleeveL.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-sleeveR.png	<any>
+csp.test.js	tests/webkit.js	<any>
 csp.test.js	theme.js	<any>	<loaded>	applyTheme
 csp.test.js	toast.js	<any>	<loaded>	toast	toastDrop	toastOff	undoOff
 csp.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayFree
@@ -6409,7 +6410,7 @@ daysoff.test.js	pattern-read.js	<loaded>
 daysoff.test.js	photo-keys.js	<loaded>	@serverenders	comboKey	comboSig	fnv64	listPaused	loadRenders	lookSig	picsDrawn	shirtPatterned	shirtTextured	workerBase	workerList
 daysoff.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	remoteHold	remoteList	renderFor	renderItemPicUI	schedulePrefetch	settings-rows
 daysoff.test.js	pickscore.js	<loaded>
-daysoff.test.js	planner.js	<loaded>	dCol	favLookOf	favRead	idsAhead	jacketGroup	lockStale	pairSeen	shirtGroup	spokenCol	tieGroup
+daysoff.test.js	planner.js	<loaded>	dCol	favLookOf	favRead	jacketGroup	lockStale	pairSeen	shirtGroup	spokenCol	tieGroup
 daysoff.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI	settings-summary
 daysoff.test.js	safety.js	<loaded>	@addEventListenerunhandledrejection	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errMsg	errNoise	errNote	errReporting	errSend	errSoon	errTell	errWhere	pruneTagImgs	safetyStart
 daysoff.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	setScoreOpen	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
@@ -9646,7 +9647,7 @@ keptphotos.test.js	add-save.js	<loaded>
 keptphotos.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 keptphotos.test.js	add.js	<loaded>
 keptphotos.test.js	analysis.js	<loaded>
-keptphotos.test.js	app.js	<any>	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	@document.addEventListenervisibilitychange	@serveconnrestored	@serveselday	addEventListener.once	afterDom	afterScripts	announce	atomic	busyLabelFor	cap1	cleanStored	cleanStoredSettings	connKeep	connNow	cropSwatch	dbLive	dbOpen	dbRetry	deadCanvas	endedAnswer	fitNav	fitNavSoon	fixupRedraw	focusWatch	get sel	keepFocus	metaGet	metaPut	put	refreshSwatch	set sel	set view	setEditing	setSel	setView	stillCur	storeFailure	texSwatches	tx	txFail	txs	window.fetch
+keptphotos.test.js	app.js	<any>	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	@document.addEventListenervisibilitychange	@serveconnrestored	@serveselday	addEventListener.once	afterDom	afterScripts	announce	atomic	busyLabelFor	cap1	cleanStored	cleanStoredSettings	connKeep	connNow	cropSwatch	dbLive	dbOpen	dbRetry	deadCanvas	endedAnswer	fitNav	fitNavSoon	fixupRedraw	focusWatch	get sel	imgOf	keepFocus	metaGet	metaPut	put	refreshSwatch	set sel	set view	setEditing	setSel	setView	stillCur	storeFailure	texSwatches	tx	txFail	txs	window.fetch
 keptphotos.test.js	asm-cm-job.js	<loaded>	asmCmRoute	asmHbShirt	asmWtWants
 keptphotos.test.js	asm-cm-page.js	<loaded>
 keptphotos.test.js	asm-color.js	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmBtnCol	asmCmKind	asmCmPref	asmPileKind
@@ -9666,9 +9667,9 @@ keptphotos.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@whenP
 keptphotos.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI	settings-category	settings-draw	today-parts
 keptphotos.test.js	checklist.js	<loaded>
 keptphotos.test.js	colpick.js	<loaded>
-keptphotos.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	acctCall	acctEsc	applyCustom	camoPat	careLimit	careWashed	casualTop	colBase	colName	colOf	colorDesc	dayClimate	dayFields	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	leatherWord	lum	metalWord	mix	nameHtml	needsTie	nextStamp	nm	nowMs	occOf	offDays	offName	ownMats	patBase	patLabel	patName	patOf	planCol	primaryCol	rgbHex	sentence	set TODAY_OVERRIDE	set dayRecs	set items	setWardrobe	settingsOpen	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	watchOpts	watchText	wearsJacket	wearsTie
+keptphotos.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	acctCall	acctEsc	applyCustom	askPersist	camoPat	careLimit	careWashed	casualTop	colBase	colName	colOf	colorDesc	dayClimate	dayFields	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	leatherWord	lum	metalWord	mix	nameHtml	needsTie	nextStamp	nm	nowMs	occOf	offDays	offName	ownMats	patBase	patLabel	patName	patOf	phSigOf	planCol	primaryCol	rgbHex	sentence	set TODAY_OVERRIDE	set dayRecs	set items	setWardrobe	settingsOpen	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	watchOpts	watchText	wearsJacket	wearsTie
 keptphotos.test.js	cost.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwCur	cpwCurOk	cpwFlush	cpwFmt	cpwRegion	cpwSettingsUI	cpwSym	cpwWashLine	cpwWashed	settings-draw
-keptphotos.test.js	days.js	<loaded>	idsOf
+keptphotos.test.js	days.js	<loaded>	idsOf	lockIds	saveDay
 keptphotos.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolidays	renderDaysOffUI	renderFormalUI	settings-draw	settings-summary	start-jobs
 keptphotos.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 keptphotos.test.js	draw.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	fabricDef	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	leatherLayers	sockPat	swatchSVG
@@ -9686,7 +9687,7 @@ keptphotos.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
 keptphotos.test.js	look-base.js	<loaded>	lookOn
 keptphotos.test.js	look.js	<loaded>	renderLookSetting
 keptphotos.test.js	mannequin.js	<loaded>	@{}	@{}>btnCol	@{}>esc	@{}>mqData	@{}>outfitMannequinSvg	@{}>pattern	@{}>pocketSvg	@{}>shirtButton
-keptphotos.test.js	measure.js	<loaded>
+keptphotos.test.js	measure.js	<loaded>	makeSmall
 keptphotos.test.js	merge.js	<loaded>	dayFlat	dayStamp	fieldStamp	fsOk	fsPack	sameVal	setEntries	setHash	setKeys	setStampOf	stamp	subOk
 keptphotos.test.js	migrate.js	<loaded>	blackBackdrop	fixBlackBackdrops	recolourSpecSetts	remakeAfterPull	remakeLeft	remakeOn	remakeRead	remakeSpend	upgradeCloseups	upgradePhotos
 keptphotos.test.js	missed.js	<loaded>	firstReal	missedCard	missedNote	missedOpen
@@ -9703,7 +9704,7 @@ keptphotos.test.js	pattern-read.js	<loaded>
 keptphotos.test.js	photo-keys.js	<loaded>	@serverenders	comboKey	comboSig	fnv64	get renders	keepRender	listPaused	loadRenders	lookSig	picsDrawn	shareRender	shirtPatterned	shirtTextured	srcOk	workerBase	workerList
 keptphotos.test.js	photos.js	<any>	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	figureLabel	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	remoteHold	remoteList	renderFor	renderItemPicUI	schedulePrefetch	settings-rows	shareLocalPics
 keptphotos.test.js	pickscore.js	<loaded>
-keptphotos.test.js	planner.js	<loaded>	dCol	favLookOf	favRead	jacketGroup	pairSeen	shirtGroup	spokenCol	tieGroup
+keptphotos.test.js	planner.js	<loaded>	dCol	favLookOf	favRead	idsAhead	jacketGroup	lockStale	pairSeen	shirtGroup	spokenCol	tieGroup
 keptphotos.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI	settings-summary
 keptphotos.test.js	safety.js	<loaded>	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 keptphotos.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
@@ -9736,7 +9737,7 @@ keptphotos.test.js	worker.js	<loaded>	corsFor	fetch	serve
 keptphotos.test.js	worker/items.js	<loaded>	ITEM_BG	ITEM_REF_PROMPT	itemPhoto	kvIsFull	renderItem
 keptphotos.test.js	worker/links.js	<loaded>	readCapped
 keptphotos.test.js	worker/people.js	<loaded>	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	spendEach	usedOf	utcDay	whoIs
-keptphotos.test.js	worker/photostore.js	handleSync
+keptphotos.test.js	worker/photostore.js	<loaded>	handleSync
 keptphotos.test.js	worker/records.js	<loaded>	getRender	putRender	renderId	renderTtl
 keptphotos.test.js	worker/render.js	<loaded>	dataUrlToBlob	handleRender
 keptphotos.test.js	worker/tag.js	<loaded>	accOpts	colorText	knownOf	knowsCoat	knowsCombat	knowsSock	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	readAiBody	tagRules	tagTypes
@@ -19526,7 +19527,7 @@ syncwrite.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@whenPu
 syncwrite.test.js	care.js	<loaded>	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI	settings-category	settings-draw	today-parts
 syncwrite.test.js	checklist.js	<loaded>
 syncwrite.test.js	colpick.js	<loaded>
-syncwrite.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	applyCustom	arriveN	camoPat	careLimit	careWashed	casualTop	cleanDay	cleanRecord	cleanSettings	cleanState	colName	colOf	colorDesc	dayClimate	dayFields	desc	di	esc	get clockSkew	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	lum	mergeSettings	mergeState	metalWord	mix	nameHtml	needsTie	nextStamp	nm	noBidi	now	nowMs	occOf	offDays	offName	ownMats	patBase	patLabel	patName	primaryCol	recClean	recCol	recFree	rgbHex	sentence	set items	setClockSkew	setDays	setList	setWardrobe	settingsOpen	shortCol	shortDesc	sockPatterned	stampSettings	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	wearsJacket	wearsTie
+syncwrite.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	acctCall	acctEsc	applyCustom	arriveN	camoPat	careLimit	careWashed	casualTop	cleanDay	cleanRecord	cleanSettings	cleanState	colName	colOf	colorDesc	dayClimate	dayFields	desc	di	esc	get clockSkew	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	lum	mergeSettings	mergeState	metalWord	mix	nameHtml	needsTie	nextStamp	nm	noBidi	now	nowMs	occOf	offDays	offName	ownMats	patBase	patLabel	patName	primaryCol	recClean	recCol	recFree	rgbHex	sentence	set items	setClockSkew	setDays	setList	setWardrobe	settingsOpen	shortCol	shortDesc	sockPatterned	stampSettings	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	wearsJacket	wearsTie
 syncwrite.test.js	cost.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwCur	cpwCurOk	cpwFlush	cpwFmt	cpwRegion	cpwSettingsUI	cpwSym	cpwWashLine	cpwWashed	settings-draw
 syncwrite.test.js	days.js	<loaded>	idsOf	lockIds	releaseLocks	saveDay
 syncwrite.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolidays	renderDaysOffUI	renderFormalUI	settings-draw	settings-summary	start-jobs
@@ -19591,7 +19592,7 @@ syncwrite.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	a
 syncwrite.test.js	ui.js	<loaded>	advClose	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	renderConnUI	settings-draw	settings-open	settings-summary	tell	uiEsc
 syncwrite.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	synced	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 syncwrite.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	settings-draw	settings-summary	today-parts	unit	unitCC
-syncwrite.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	set acct	setAcct
+syncwrite.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole	set acct	setAcct
 syncwrite.test.js	worker.js	<loaded>	corsFor	fetch	serve
 syncwrite.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	hold	isParted	isPhoto	keepSnapshots	kseOver	kvMeta	liteSig	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	phCollect	putStored	readText	sampleOnly	saveLock	splitPhotos	storedVersion	syncLiteGet	syncLitePost	syncLiteSave	syncVersion	writeBudget
 syncwrite.test.js	worker/people.js	<loaded>	countWrites	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	spendUpTo	unspend	usedOf	utcDay	whoIs
