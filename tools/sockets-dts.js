@@ -19,9 +19,6 @@ const WRITTEN={
   'fav-ward':'() => boolean',
   'sync-stop':'() => void',
   'paper-tip':'() => void',
-  'kit-shown':'() => boolean',
-  'kit-home-close':'() => void',
-  'setup-conn-draw':'() => void',
   'asm-hb-lift':'() => [number, number]',
 };
 

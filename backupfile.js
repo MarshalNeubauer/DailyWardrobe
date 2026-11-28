@@ -1,6 +1,5 @@
 /* Daily Wardrobe: download and restore a backup file (split from sync.js, 2026-11-17); works without a connection (saves to Files on
    iPhone) */
-import {serve} from './bus.js';
 import {cleanState,itemName,items,nm,nowMs,stampAllSettings} from './core.js';
 import {applyMerged,localState,scheduleSync} from './sync.js';
 import {tell} from './ui.js';
@@ -38,5 +37,3 @@ function backupFilePick(el){restoreBackup(el.files[0]);el.value=''}
 globalThis.HOOK={__proto__:globalThis.HOOK||null,restoreBackup};
 export {downloadBackup,restoreBackup};
 acts({backupSaveTap,backupFilePick});
-/* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('backup-download',downloadBackup);

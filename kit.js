@@ -32,13 +32,19 @@ function kitHist(){if(kit&&kit.hist===undefined)kit.hist=backBorrow('kit')}
 /* the setters other files call to assign these lets (restructure S1a, 2026-11-25): once files import each other an imported binding is read-only */
 function setKitNoMine(v){kitNoMine=v}
 /* the notice board (bus.js): "Try a sample wardrobe" on an empty Insights or Packing list (stats.js no longer names this file) */
-import {on,askFor,served,serve,runHooks,register} from './bus.js';
+import {on,serve,runHooks,register} from './bus.js';
 import {savedTitle} from './add-save.js';
 import {addKeep,addRevive} from './add-keep.js';
 import {multiMsg,renderAdd} from './add.js';
 import {WARD_MAX,wardSaveFields} from './fields.js';
 import {openItem} from './item-view.js';
 import {goToday,recordRun} from './today.js';
+import {saveFailed} from './safety.js';
+import {dressNewItem} from './dress.js';
+import {scheduleSync,syncNow} from './sync.js';
+import {setupFinish,setupSample,setupShown} from './setup.js';
+import {acctRole} from './who.js';
+import {downloadBackup} from './backupfile.js';
 on('sample-asked',kitSampleLoad);
 backOn('kit',()=>{if(kit)kitClose(true)});
 /** @param {*} cards @param {*} [then] */ function kitOpen(cards,then){const prev=kit?kit.hist:undefined;kit={cards,at:0,then:then||null,from:document.activeElement};if(prev!==undefined)kit.hist=prev;kitBs(false);kitDraw();kitEl().classList.add('on');kitInert(true);kitHist();
@@ -144,7 +150,7 @@ const kitTx=(stores,f)=>dbRetry('readwrite',d=>new Promise((ok,no)=>{const t=d.t
 function kitTombs(t,ids,now){if(!ids.length)return;const m=t.objectStore('meta'),q=m.get('tombstones');
   q.onsuccess=()=>{const v={...(q.result&&q.result.v||{})};for(const id of ids)v[id]=Math.max(v[id]||0,now);m.put({k:'tombstones',v})}}
 /* a failed write is said, as Confirm says it (add-save.js save) */
-function kitFail(e){console.warn('save failed',e);if(storeFailure(e))askFor('save-failed',e);else toast('Couldn’t save: '+String(e&&e.message||e).replace(/\.$/,'')+'. Try again.',7000)}
+function kitFail(e){console.warn('save failed',e);if(storeFailure(e))saveFailed(e);else toast('Couldn’t save: '+String(e&&e.message||e).replace(/\.$/,'')+'. Try again.',7000)}
 /* an item made from a card with no photo, as add-save.js saveCard makes one (a hand-added card: the fields it keeps for each type) */
 function kitItem(c){const f=hasPat(c.type),it={id:c.id||crypto.randomUUID(),type:c.type,primaryColor:c.primaryColor,secondaryColor:c.secondaryColor||null,tertiaryColor:c.tertiaryColor||null,pattern:f?c.pattern||'solid':'solid',added:nowMs()};
   {const a=accentsOf(c);if(a.length)it.accents=a}   // an import's "Also has" colours
@@ -167,14 +173,14 @@ function kitItem(c){const f=hasPat(c.type),it={id:c.id||crypto.randomUUID(),type
 async function kitStore(list,prog,upd){upd=upd||[];if(!list.length&&!upd.length)return true;const now=nowMs();let k=0;
   try{await kitTx(['items'],t=>{const s=t.objectStore('items');for(const it of list){it.updated=now;const r=s.put(it);if(prog)r.onsuccess=()=>prog(++k,list.length)}
     for(const it of upd){it.updated=nextStamp(stamp(it));const g=s.get(it.id);g.onsuccess=()=>{itemFields(it,g.result);s.put(it)}}})}catch(e){kitFail(e);return false}
-  items.push(...list);for(const it of upd){const j=items.findIndex(x=>x.id===it.id);if(j>=0)items[j]=it}planDirty();todayDirty();if(list.length)askFor('dress-new-item');
-  askFor('sync-soon');askPersist();return true}
+  items.push(...list);for(const it of upd){const j=items.findIndex(x=>x.id===it.id);if(j>=0)items[j]=it}planDirty();todayDirty();if(list.length)dressNewItem();
+  scheduleSync();askPersist();return true}
 /* delete items (each with a tombstone, as Delete does), with changed items (put) and day records (days) in the same transaction */
 async function kitDelMany(ids,put=[],days=[]){ids=[...new Set(ids)];const now=nowMs(),gone=new Set(ids);
   await kitTx(['items','meta','days'],t=>{const s=t.objectStore('items');for(const id of ids)s.delete(id);for(const it of put){it.updated=now;s.put(it)}
     const d=t.objectStore('days');for(const r of days){if(r.updated!==KIT_YIELD)r.updated=now;delete r.lockOnly;delete r.base;d.put(r)}kitTombs(t,ids,now)});   // (KIT_YIELD: a sample-only day keeps its stamp of 1, kitSampleRemove)
   setWardrobe({items:items.filter(x=>!gone.has(x.id))});for(const it of put){const k=items.findIndex(x=>x.id===it.id);if(k>=0)items[k]=it}
-  for(const r of days)dayRecs[r.date]=r;planDirty();todayDirty();askFor('sync-soon')}
+  for(const r of days)dayRecs[r.date]=r;planDirty();todayDirty();scheduleSync()}
 
 /* ---- Duplicate (the item sheet): the same piece again, with a new id and no history, opened for any difference ---- */
 const KIT_NO_COPY=['id','added','updated','paused','order','arrives','away','cleaned','cleans','sample','sampleMine'];
@@ -544,7 +550,7 @@ async function kitFixOldImports(){const list=settings.custom&&Array.isArray(sett
 /* the last import taken out again, after its Undo has gone (from the import sheet) */
 /* (fix round 3, W1-6-05: judged on this phone's copy alone, a piece renamed on another phone went too) a connected phone syncs first, so
    "changed since" counts changes made anywhere; offline it goes on with what it has */
-async function kitUnimport(){if(syncUrl()&&localStorage.getItem('app_token')&&!inviteOver())try{await askFor('sync-now')}catch{}
+async function kitUnimport(){if(syncUrl()&&localStorage.getItem('app_token')&&!inviteOver())try{await syncNow()}catch{}
   const l=kitLastImp();if(!l){const r=$('#kit-last');if(r)r.remove();return}
   if(!await askConfirm(`Take out the ${l.ids.length} item${l.ids.length===1?'':'s'} of your last import?\n\nAnything you added another way stays${l.kept?`, and so ${l.kept===1?'does the imported piece':`do the ${l.kept} imported pieces`} you changed since`:''}.`,{ok:'Take them out',danger:true}))return;
   try{await kitDelMany(l.ids)}catch(e){kitFail(e);return}
@@ -585,7 +591,7 @@ async function kitSampleMigrate(){try{if(localStorage.getItem('kit_mine'))return
   if(l.length){const now=Date.now();
     try{await kitTx(['items'],t=>{const s=t.objectStore('items');for(const it of l){it.updated=now;s.put(it)}})}catch(e){console.warn('sample pieces not kept as his',e);return}
     for(const it of l){const k=items.findIndex(x=>x.id===it.id);if(k>=0)items[k]=it}
-    planDirty();todayDirty();askFor('sync-soon');
+    planDirty();todayDirty();scheduleSync();
     toast(`${l.length===1?'The sample piece':`The ${l.length} sample pieces`} you changed ${l.length===1?'is':'are'} yours: Remove the sample keeps ${l.length===1?'it':'them'}.`,6000)}
   try{localStorage.setItem('kit_mine','1')}catch{}}
 /* does a day's record, with the sample's pieces taken out (kitSampleDay), still hold anything of his? His own pieces, a pick, the week's
@@ -617,7 +623,7 @@ async function kitSampleLoad(){if(kitSampling)return;kitSampling=true;kitSampleB
     toast(have.size?`The rest of the sample wardrobe is here: ${missing.length} more piece${missing.length===1?'':'s'}.`:`A sample wardrobe of ${missing.length} pieces: swipe through the days to see outfits.`,4500)}
   finally{kitSampling=false;kitSampleBusy(false)}}
 /* then Today on the next workday; from the setup's last step the setup finishes first, as Skip and "Add my first item" finish it */
-function kitSampleDone(){if(askFor('setup-shown'))askFor('setup-finish',false);
+function kitSampleDone(){if(setupShown())setupFinish(false);
   planDirty();todayDirty();show('today');goToday()}   // on a weekend, the next workday's outfit
 /* Remove the sample: every sample piece the owner didn't change goes, with what the days recorded of them (worn days, locks, picks;
    occasions stay), in one transaction; a changed one stays as his */
@@ -636,7 +642,7 @@ async function kitSampleRemove(quiet){if(kitSampling)return;   // quiet: already
     await kitDelMany([...ids],mine,days);await clearLocks();
     undo.wrote=Object.fromEntries(days.map(c=>[c.date,c.updated]));kitRmUndo=undo;
     // connected: the account's records of those days come in before Today records anything from the plan (kitSampleUndo)
-    if(isConnected()&&served('sync-now'))await Promise.race([askFor('sync-now').catch(()=>{}),new Promise(r=>setTimeout(r,KIT_RM_SYNC))])}
+    if(isConnected())await Promise.race([syncNow().catch(()=>{}),new Promise(r=>setTimeout(r,KIT_RM_SYNC))])}
   catch(e){kitFail(e);return}finally{kitSampling=false;kitSampleBusy(false)}
   if(quiet){planDirty();todayDirty();if(!$('#today').hidden)refreshToday();return}
   show(items.length?'today':'wardrobe');toast(kn?`The sample wardrobe is gone. The ${kn===1?'piece':`${kn} pieces`} you changed stayed.`:'The sample wardrobe is gone.',8000,{label:'Undo',fn:kitSampleUndo})}
@@ -649,7 +655,7 @@ async function kitSampleUndo(){const u=kitRmUndo;if(!u||kitSampling)return;kitRm
     const days=u.days.filter(r=>dayRecs[r.date]&&dayRecs[r.date].updated===u.wrote[r.date]).map(r=>({...r,updated:u.wrote[r.date]===KIT_YIELD?r.updated:now}));
     await kitTx(['items','days'],t=>{const s=t.objectStore('items'),d=t.objectStore('days');for(const it of its)s.put(it);for(const r of days)d.put(r)});
     const back=new Map(its.map(i=>[i.id,i]));setWardrobe({items:items.filter(i=>!back.has(i.id)).concat(its)});for(const r of days)dayRecs[r.date]=r;
-    planDirty();todayDirty();askFor('sync-soon')}
+    planDirty();todayDirty();scheduleSync()}
   catch(e){kitFail(e);return}finally{kitSampling=false;kitSampleBusy(false)}
   show('today');toast('The sample wardrobe is back.',3000)}
 /* a day's record with the sample's pieces taken out (re-audit 2026-11-15, N2: the record was cut to its occasion, and history.js recordDays
@@ -735,7 +741,7 @@ function kitAddOwnTap(){openAdd()}
 function kitSampleRemoveTap(){kitSampleRemove()}
 function kitTourTap(){tourOpen()}
 function kitSampleTap(){kitSampleLoad()}
-function kitSetupSampleTap(el,ev){askFor('setup-sample',ev)}
+function kitSetupSampleTap(el,ev){setupSample(ev)}
 
 let homeEvt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();homeEvt=e;homeSync()});
@@ -769,7 +775,7 @@ function homeStepsAndroid(inSetup){
 /* (audit 2026-11-15, H12) the one explanation of the Home Screen app on an iPhone: the setup's step, About's button and the sheet a tester
    gets after connecting from a link (account.js homeScreenGuide) all show this. iOS 26's Safari shows ⋯ at the bottom (Share is in its
    menu); the Home Screen app keeps its own storage and starts unconnected, so a tester copies the invitation link here to paste there */
-const homeTester=()=>askFor('acct-role')==='tester'&&!!myInviteLink();
+const homeTester=()=>acctRole()==='tester'&&!!myInviteLink();
 const homeCopyBtn=()=>'<p class="home-cta"><button type="button" class="pri home-copy" data-act="homeCopyTap">Copy my invitation link</button></p><input type="text" class="home-mylink" readonly hidden aria-label="Your invitation link">';
 async function homeCopy(){const l=myInviteLink();if(!l)return false;
   try{await navigator.clipboard.writeText(l);toast('Your invitation link is copied. Paste it in the Home Screen app.',4500);return true}
@@ -797,19 +803,21 @@ const SAFARI_MIN=10,SAFARI_EVERY=30*864e5;
 function safariRemind(){try{if(!homeIOS()||homeStandalone()||isConnected())return false;
   if(items.filter(i=>!i.sample).length<SAFARI_MIN||localStorage.getItem('last_sync')||localStorage.getItem('backup_file_at'))return false;
   if(Date.now()-(+localStorage.getItem('safari_remind')||0)<SAFARI_EVERY)return false;
-  if(askFor('setup-shown'))return false;
+  if(setupShown())return false;
   const t=$('#toast');if(t&&t.classList.contains('on')){setTimeout(safariRemind,6000);return false}   // (not over another message)
   localStorage.setItem('safari_remind',String(Date.now()));
-  toast(`Your ${items.filter(i=>!i.sample).length} items are only in ${homeBrowser()} on this ${homeIPad()?'iPad':'iPhone'}, and ${homeBrowser()} can clear a website’s data. Download a backup to keep a copy in Files.`,12000,{label:'Download backup',fn:()=>askFor('backup-download')});return true}
+  toast(`Your ${items.filter(i=>!i.sample).length} items are only in ${homeBrowser()} on this ${homeIPad()?'iPad':'iPhone'}, and ${homeBrowser()} can clear a website’s data. Download a backup to keep a copy in Files.`,12000,{label:'Download backup',fn:()=>downloadBackup()});return true}
   catch{return false}}
 const homeLabel=()=>homeAndroid()?'Install the app':'Add to Home Screen';
 const HOME_CARD={key:'home',get title(){return homeLabel()},pic:()=>'',last:'Got it',get body(){return homeSteps(false)}};
 function homeOpen(){kitOpen([HOME_CARD])}
+/* the setup opens (setup.js setupOpen): it has its own Home Screen step, so this sheet's Home Screen card closes */
+function kitHomeClose(){if(kit&&kit.cards[0]===HOME_CARD)kitClose()}
 /* Settings → About: the button only where it helps */
 function homeAbout(){const b=$('#home-again');if(b){b.hidden=!homeNeeded();b.textContent=homeLabel()}}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,KIT_IMP_LAST,KIT_IMP_UNDO_MS,KIT_MINE_CUT,KIT_TEMPLATE,KIT_YIELD,homeAgain,kitDelMany,kitDraw,kitDupMark,kitEdited,kitEl,get kitImp(){return kitImp},get kitImpBusy(){return kitImpBusy},kitImportFile,kitImportGo,kitImportText,kitItem,kitLastImp,kitRead,kitSampleRemove,kitSampleSig,get kitSampling(){return kitSampling},get kitSdNew(){return kitSdNew},set kitSdNew(v){kitSdNew=v},kitSends,kitStore,kitTemplate,kitTx,kitType,kitUnimport,kitUnsave,tourAgain,homeOpen,homeSteps,get kit(){return kit},kitClose,kitFixOldImports,kitImportOpen,kitSampleLoad,kitSampleMigrate,kitShareDone,kitShareFilter,kitUserEdit,safariRemind,tourOpen};
-export {kit,kitImpBusy,kitEl,kitOpen,kitClose,kitDraw,tourOpen,tourAgain,homeAgain,PAPER_CARD,kitQuiet,kitSaved,kitUnsave,kitTx,kitItem,kitStore,kitDelMany,kitDuplicate,kitType,kitRead,KIT_TEMPLATE,kitTemplate,kitImp,KIT_IMP_LAST,KIT_IMP_UNDO_MS,kitLastImp,kitImportOpen,kitImportFile,kitDupMark,kitImportText,kitImportGo,kitFixOldImports,kitUnimport,kitNoMine,kitUserEdit,kitEdited,KIT_MINE_CUT,kitSampleMigrate,KIT_YIELD,kitSampleSig,kitSampling,kitSampleLoad,kitSampleRemove,kitSdNew,kitShareDone,kitSentStamp,kitSends,kitShareFilter,kitSampleTag,kitSampleNote,kitSampleBanner,kitStartRow,homeTester,homeCopyBtn,homeSteps,safariRemind,HOME_CARD,homeOpen,homeAbout,setKitNoMine};
+export {kit,kitImpBusy,kitEl,kitOpen,kitClose,kitDraw,tourOpen,tourAgain,homeAgain,PAPER_CARD,kitQuiet,kitSaved,kitUnsave,kitTx,kitItem,kitStore,kitDelMany,kitDuplicate,kitType,kitRead,KIT_TEMPLATE,kitTemplate,kitImp,KIT_IMP_LAST,KIT_IMP_UNDO_MS,kitLastImp,kitImportOpen,kitImportFile,kitDupMark,kitImportText,kitImportGo,kitFixOldImports,kitUnimport,kitNoMine,kitUserEdit,kitEdited,KIT_MINE_CUT,kitSampleMigrate,KIT_YIELD,kitSampleSig,kitSampling,kitSampleLoad,kitSampleRemove,kitSdNew,kitShareDone,kitSentStamp,kitSends,kitShareFilter,kitSampleTag,kitSampleNote,kitSampleBanner,kitStartRow,homeTester,homeCopyBtn,homeSteps,safariRemind,HOME_CARD,homeOpen,kitHomeClose,homeAbout,setKitNoMine};
 homeAbout();   // (once at start: the device doesn't change; Settings can open straight on About, where renderAbout doesn't run)
 /* the Home Screen step's Install and "Copy my invitation link" (act.js) */
 function homeInstallTap(){homeInstall()}
@@ -822,7 +830,7 @@ acts({kitShut,kitBackTap,kitNextTap,kitGuideTap,kitUnimportTap,kitTemplateTap,ki
   kitKeepTap,kitAddOwnTap,kitSampleRemoveTap,kitTourTap,kitSampleTap,kitSetupSampleTap,homeInstallTap,homeCopyTap,
   importOpenTap,tourAgainTap,homeAgainTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('kit-quiet',()=>kitQuiet);serve('paper-tip',()=>kitOpen([PAPER_CARD]));serve('kit-duplicate',kitDuplicate);serve('kit-no-mine',setKitNoMine);serve('kit-shown',()=>!!kit);serve('home-open',homeOpen);serve('kit-home-close',()=>{if(kit&&kit.cards[0]===HOME_CARD)kitClose()});serve('tour-open',tourOpen);serve('home-steps',homeSteps);serve('kit-start-row',kitStartRow);serve('home-tester',homeTester);serve('home-copy-btn',homeCopyBtn);serve('kit-sample-load',kitSampleLoad);serve('kit-import-open',kitImportOpen);serve('kit-open',kitOpen);serve('home-about',homeAbout);
+serve('kit-quiet',()=>kitQuiet);serve('paper-tip',()=>kitOpen([PAPER_CARD]));serve('kit-duplicate',kitDuplicate);serve('kit-no-mine',setKitNoMine);serve('kit-open',kitOpen);serve('home-about',homeAbout);
 serve('kit-user-edit',kitUserEdit);   // the restructure S6f: what required and today-no-picture files ask of this file
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
 register('kit',{'start-checks':()=>({kitFixOldImports,kitSampleMigrate}),'start-safety':()=>({safariRemind}),'today-parts':()=>({kitSampleBanner}),
