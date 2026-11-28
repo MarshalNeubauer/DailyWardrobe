@@ -23,8 +23,8 @@ import {asmEnsure,asmSync,renderAsmUI} from './asm-today.js';
 import {asmLive,renderItemPicUI,schedulePrefetch} from './photos.js';
 import {renderReplanUI} from './history.js';
 import {keepHome,renderToday} from './today.js';
-/* (sync.js first: it imports start.js, so start.js and what it imports run before the Add group's other ways in below; see start.js's
-   import of add.js) */
+/* (sync.js first: it imports start.js, so start.js and what it imports run before the Add group's other ways in below; start.js
+   enters the group through add.js) */
 import {scheduleSync,syncNow,syncPaused} from './sync.js';
 import {renderAdd} from './add.js';
 import {countryName,renderDaysOffUI,renderFormalUI} from './daysoff.js';
