@@ -31,7 +31,11 @@ async function record(root) {
   Math.random = rnd;
   Object.defineProperty(globalThis.crypto, 'getRandomValues', { configurable: true, writable: true,
     value: a => { const b = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); for (let i = 0; i < b.length; i++) b[i] = Math.floor(rnd() * 256); return a; } });
-  const logLine = (...a) => rec({ log: a.map(x => typeof x === 'string' ? x : x instanceof Error ? String(x.stack || x.message) : JSON.stringify(x)).join(' ').replace(/\n\s+at [^\n]*/g, '') });
+  // (Node's own warnings, '(node:<pid>) …', come through console.error too, on Linux after the import: not the worker's)
+  const logLine = (...a) => {
+    const t = a.map(x => typeof x === 'string' ? x : x instanceof Error ? String(x.stack || x.message) : JSON.stringify(x)).join(' ').replace(/\n\s+at [^\n]*/g, '');
+    if (!/^\(node:\d+\) |\[MODULE_TYPELESS_PACKAGE_JSON\]/.test(t)) rec({ log: t });
+  };
 
   // ---- the outside world, stood in for. plan.<host>: what the next calls answer (else the default)
   const plan = { anthropic: [], openai: [], ai: [] };
