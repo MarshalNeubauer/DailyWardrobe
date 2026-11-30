@@ -9,8 +9,8 @@ import {afterScripts,metaGet,metaPut,sel} from './app.js';
 import {$,CASUAL_JACKETS,CASUAL_TOPS,DAY_NAMES,SLOTS,SLOT_TYPE,TYPES,dayRecs,di,handPickSlot,hasVest,inRotation,isCargo,isHandPick,isWorkday,isoKey,itemTitle,items,key,keyDate,nm,occLabel,offName,phSm,sentence,settings,settingsOpen,shortDate,titleCls,todayDate,trueToday,workOnDay,esc} from './core.js';
 import {firstReal,missedNote} from './missed.js';
 import {clearLocks,idsOf,notAhead,saveDay} from './days.js';
-import {PLAN_RULES,favLookKey,favLooks,idsAhead} from './planner.js';
-import {cache,planDirty,planFor} from './today-plan.js';
+import {PLAN_RULES,RR_MAX,favLookKey,favLooks,idsAhead} from './planner.js';
+import {cache,hasOutfit,planDirty,planFor} from './today-plan.js';
 import {srcOk} from './photo-keys.js';
 import {aAn,itemPic} from './photos.js';
 import {itemThumb} from './draw.js';
@@ -126,6 +126,7 @@ async function pickItem(slot,id){const k=key(sel),o=planFor()[k];if(!o)return;cl
   const rec={...(dayRecs[k]||{date:k}),ids:idsOf(o),suitDay:o.suitDay,vestOn:!!o.vest},follow=FOLLOW[slot]||[],force={};
   for(const s of SLOTS)if(s!==slot&&!follow.includes(s)&&o[s]&&!(s==='bot'&&o.suitDay))force[s]=o[s].id;
   force[slot]=id;suitPants(force,slot,o);keepHand(force,slot,o);bootsOff(force,slot,o);keepOff(force,k,slot);const skip={...(rec.skip||{})};delete skip[slot];rec.force=force;rec.skip=skip;delete rec.lock;notAhead(rec,k);pocketOn(rec,slot);
+  ownSet(rec,force[slot]===id?{[slot]:id}:{});   // the piece chosen is the owner's own pick ("Another outfit" keeps it: ownPicks)
   if(slot==='belt'&&beltless(k,rec)){swapMsg='That belt needs shoes that don’t suit this outfit, so the belt stays as it was.';renderToday();return}
   swapMsg='';await saveDay(rec);await unlockClash(k);renderToday()}
 /* wear a favorite look (fav.js, the picker's "Favorite looks" strip) on the day shown: its jacket, shirt and tie become the owner's own
@@ -136,9 +137,50 @@ async function wearFav(k){const dk=key(sel),o=planFor()[dk],l=favLooks().find(x=
   const was=dayRecs[dk]?{...dayRecs[dk]}:{date:dk},rec={...was,ids:idsOf(o),suitDay:o.suitDay,vestOn:!!o.vest},follow=new Set(['top','shirt','tie',...FOLLOW.top,...FOLLOW.shirt,...FOLLOW.tie]),force={};
   for(const s of SLOTS)if(!follow.has(s)&&o[s]&&!(s==='bot'&&o.suitDay))force[s]=o[s].id;
   if(p.j){force.top=p.j.id;if(!isHandPick(p.j))rec.kind=p.j.type==='suit'?'suit':'blazer'}force.shirt=p.sh.id;if(p.tie)force.tie=p.tie.id;
-  rec.force=force;delete rec.skip;delete rec.lock;delete rec.off;notAhead(rec,dk);
+  rec.force=force;delete rec.skip;delete rec.lock;delete rec.off;notAhead(rec,dk);ownSet(rec,{top:force.top,shirt:force.shirt,tie:force.tie});
   swapMsg='';await saveDay(rec);await unlockClash(dk);renderToday();
   toast(`Wearing a favorite look ${dayWord()==='today'?'today':'on '+shortDate(sel)}.`,FAV_UNDO_MS,{label:'Undo',fn:async()=>{await saveDay({...was});renderToday()}})}
+/* ---- "Another outfit" (2026-11-30, the owner's placement B: the first row of the score card's swaps, scorecard.js rerollHtml) ----
+   A tap throws the day's outfit out for a whole new one, which the planner picks under all its rules and around the coming days
+   (planner.js rerollPick: no look turned down that day, in the top half of the day's outfits on looks). The look shown joins the day's
+   turned-down looks (rec.reroll, read for that day only), and the day keeps only the owner's own choices: his picks (ownPicks), the pieces
+   he took off (rec.off), the vest and the occasion; its lock, skips and the pieces pinned around an earlier change go. A long press (all)
+   replaces his picks too. The record from before the first tap is kept in rec.rerollPrev, which "Back to plan" puts back; each tap and
+   "Back to plan" has Undo. Reset, an occasion and Start the plan over drop it all (rerollDrop). rec.reroll, rec.rerollPrev and rec.own
+   are plain day fields: synced and merged as one value each (merge.js dayFlat), cleaned by core.js cleanDay and the worker's dayWrong */
+const RR_UNDO_MS=8000;
+/* the owner's own picks on a day: the pieces he chose by hand (the picker, a favorite look worn: rec.own) that the day still pins
+   (rec.force). The rest of force only holds the outfit around a change (a pick pins every other piece shown), so it isn't his */
+const ownPicks=r=>{const o={};if(r&&r.own&&typeof r.own==='object'&&r.force)for(const [s,id] of Object.entries(r.own))if(id&&r.force[s]===id)o[s]=id;return o};
+/* rec.own after a change: the picks still pinned, plus these */
+function ownSet(rec,add){const o={...ownPicks(rec)};for(const [s,id] of Object.entries(add||{}))if(id&&rec.force&&rec.force[s]===id)o[s]=id;if(Object.keys(o).length)rec.own=o;else delete rec.own}
+const rerollDrop=r=>{delete r.reroll;delete r.rerollPrev;delete r.own};
+/* the day shown can be given another outfit: today or a coming workday with an outfit that can still change (not worn, not a past day), not
+   a formal day, a wedding, a funeral, a day in uniform or a kept trip (its suitcase may be packed) */
+const RR_NO=['wedding','funeral'];
+/** @param {*} o */ function rerollOk(o){const r=dayRecs[key(sel)]||{};return !!o&&hasOutfit(o)&&!o.frozen&&canPick(o)&&isWorkday(sel)&&+dayOnly(sel)>=+todayDate()&&!o.formal&&!RR_NO.includes(o.occasion)&&!(o.top&&o.top.type==='blouse')&&!r.trip&&r.worn!==true}
+/* the look shown, as rec.reroll keeps it: the pieces a person sees (no jacket when it is taken off) */
+const lookOf=o=>{const l={};for(const s of ['top','shirt','tie','bot'])if(o[s])l[s]=o[s].id;return l};
+/* a day's record as it was, to put back (rec.rerollPrev): everything but its date, stamps and the lock's save bookkeeping */
+const rrKeep=r=>{const c={...(r||{})};for(const k of ['date','updated','fs','lockOnly','base','reroll','rerollPrev'])delete c[k];return c};
+const rrWhen=()=>dayWord()==='today'?'today':shortDate(sel);
+let rrBusy=false;
+/** @param {*} [all] */ async function rerollWear(all){if(rrBusy)return;rrBusy=true;try{const k=key(sel),o=planFor()[k];if(!rerollOk(o))return;
+  const was=dayRecs[k]?{...dayRecs[k]}:{date:k},rec={...was},mine=ownPicks(was),had=Object.keys(mine).length>0;
+  rec.rerollPrev=was.rerollPrev&&typeof was.rerollPrev==='object'?was.rerollPrev:rrKeep(was);
+  rec.reroll=[...(Array.isArray(was.reroll)?was.reroll:[]),lookOf(o)].slice(-RR_MAX);
+  if(had&&!all){rec.force=mine;rec.own=mine}else{delete rec.force;delete rec.own}
+  delete rec.skip;delete rec.lock;
+  if(!(rec.force&&rec.force.top)&&!(rec.off&&rec.off.top))delete rec.kind;   // (the suit or blazer a pick or a jacket taken off pinned stays)
+  notAhead(rec,k);swapMsg='';await saveDay(rec);await unlockClash(k);renderToday();
+  const now=planFor()[k],w=rrWhen(),rep=all&&had?', your picks replaced':'';
+  toast(now&&now.rerollLow?`No more strong outfits for ${w}${rep}: this is the best one left.`:`New outfit for ${w}${rep}.`,RR_UNDO_MS,{label:'Undo',fn:()=>rerollPut(k,was)})}finally{rrBusy=false}}
+/* put a day's record back (Undo, Back to plan) and let the coming days that now clash with it go (unlockClash) */
+async function rerollPut(k,r){swapMsg='';await saveDay({...r,date:k});await unlockClash(k);renderToday()}
+async function rerollBack(){if(rrBusy)return;rrBusy=true;try{const k=key(sel),r=dayRecs[k];if(!r||!r.reroll)return;const was={...r};
+  let n;if(r.rerollPrev&&typeof r.rerollPrev==='object')n={...r.rerollPrev,updated:r.updated};else{n={...r};rerollDrop(n);delete n.lock}
+  await rerollPut(k,n);
+  toast('Back to the planned outfit.',RR_UNDO_MS,{label:'Undo',fn:()=>rerollPut(k,was)})}finally{rrBusy=false}}
 /* ---- correcting a past day: what was really worn replaces what was planned, so rest and "last worn" stay true ---- */
 function togglePastEdit(){const k=key(sel);pastEdit=pastEdit===k?null:k;if(pastEdit)setListOpen(true);swapMsg='';renderToday()}
 async function correctPast(slot,it,picked){const k=key(sel),r=dayRecs[k],o=planFor()[k];if(!r||!r.ids||!o||(pastEdit!==k&&!picked))return;   // (picked: from the picker, pickItem)
@@ -154,8 +196,8 @@ async function correctPast(slot,it,picked){const k=key(sel),r=dayRecs[k],o=planF
 const setFormal=(v,k)=>setOccasion(v?'formal':null,k);
 /* give a day an occasion (or none): its swaps are dropped, since the outfit is chosen afresh for the occasion, and the coming days are
    released so they are planned around it (the suit that is right for the occasion may be locked on the day before) */
-async function setOccasion(occ,k){k=k||key(sel);const r={...(dayRecs[k]||{date:k})};delete r.force;delete r.off;delete r.roll;delete r.skip;delete r.uniPrev;delete r.vest;delete r.formal;delete r.occasion;delete r.lock;delete r.kind;if(occ==='formal')r.formal=true;else if(occ)r.occasion=occ;if(k===key(sel))swapMsg='';await clearLocks();await saveDay(r);if(settingsOpen()){todayDirty();renderFormalUI()}else renderToday()}   // (kind too: a piece taken off, a moved outfit or a favorite worn pinned the blazer, and a funeral set later stayed a blazer day, the 2026-11-24 review's R4 N-1)
-async function resetDay(){const k=key(sel),r=dayRecs[k];if(!r)return;const n={...r};delete n.off;delete n.roll;delete n.force;delete n.uniPrev;delete n.skip;delete n.worn;delete n.vest;delete n.lock;delete n.kind;notAhead(n,k);swapMsg='';await saveDay(n);renderToday()}   // (kind too: a piece taken off or a moved outfit pinned the suit or blazer, CR-4-07)
+async function setOccasion(occ,k){k=k||key(sel);const r={...(dayRecs[k]||{date:k})};delete r.force;delete r.off;delete r.roll;delete r.skip;delete r.uniPrev;rerollDrop(r);delete r.vest;delete r.formal;delete r.occasion;delete r.lock;delete r.kind;if(occ==='formal')r.formal=true;else if(occ)r.occasion=occ;if(k===key(sel))swapMsg='';await clearLocks();await saveDay(r);if(settingsOpen()){todayDirty();renderFormalUI()}else renderToday()}   // (kind too: a piece taken off, a moved outfit or a favorite worn pinned the blazer, and a funeral set later stayed a blazer day, the 2026-11-24 review's R4 N-1)
+async function resetDay(){const k=key(sel),r=dayRecs[k];if(!r)return;const n={...r};delete n.off;delete n.roll;delete n.force;delete n.uniPrev;rerollDrop(n);delete n.skip;delete n.worn;delete n.vest;delete n.lock;delete n.kind;notAhead(n,k);swapMsg='';await saveDay(n);renderToday()}   // (kind too: a piece taken off or a moved outfit pinned the suit or blazer, CR-4-07)
 async function setWorn(v){const k=key(sel),o=planFor()[k];if(!o)return;const r=dayRecs[k]||{date:k};await saveDay({...r,ids:r.ids&&o.frozen?r.ids:idsOf(o),suitDay:o.suitDay,vestOn:o.frozen?!!r.vestOn:!!o.vest,worn:v});renderToday()}
 /* clear what swaps and vest choices pinned on days after today, so the planner picks those days again; formal days stay.
    rules (new PLAN_RULES): only what the app chose goes, the week's locks (rec.lock) and pieces it recorded by itself (rec.auto);
@@ -165,7 +207,7 @@ async function setWorn(v){const k=key(sel),o=planFor()[k];if(!o)return;const r=d
    Schedule, the owner's ask 2026-11-14: "let me completely redo the plan, throwing out my locks and changes") clears today and every
    coming day not marked worn: locks, swaps, picks, the vest, pieces taken off, the suit or blazer chosen; occasions stay (and days off,
    which are settings), and the past */
-const dayChanged=(r,today)=>!!(r.force||r.skip||(!today&&r.ids)||typeof r.vest==='boolean'||(r.off&&(r.off.top||r.off.tie))||r.kind||(!today&&r.vestOn!==undefined)||(!today&&r.auto));
+const dayChanged=(r,today)=>!!(r.force||r.skip||r.reroll||(!today&&r.ids)||typeof r.vest==='boolean'||(r.off&&(r.off.top||r.off.tie))||r.kind||(!today&&r.vestOn!==undefined)||(!today&&r.auto));
 async function replanFuture(rules){const T=todayDate();let n=0;
   for(const r of Object.values(dayRecs)){const d=keyDate(r.date);if((rules?d<=T:d<T)||r.worn===true)continue;
     if(rules){if((!r.lock||r.trip)&&!r.auto)continue;const keep={...r};if(!r.trip)delete keep.lock;if(keep.auto){delete keep.auto;delete keep.ids;delete keep.suitDay;delete keep.vestOn}await saveDay(keep,true);n++;continue}   // (a kept trip's lock stays)
@@ -225,8 +267,8 @@ function dayActions(o){
   return offNote+(h?`<div class="dayact">${h}</div>`:'')+(past&&o.frozen&&pastEdit===key(sel)?'<p class="mut"><small>Tap ⇄ beside a piece to set what you really wore. The planner then counts that, not what was planned.</small></p>':past&&o.frozen&&o.worn!==true?'<p class="mut"><small>Past day: kept as it was planned.</small></p>':'')+(swapMsg?`<p class="mut"><small>${swapMsg}</small></p>`:'');
 }
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
-globalThis.HOOK={__proto__:globalThis.HOOK||null,correctPast,planRulesNote,replanFuture,resetDay,setFormal,swapSlot,togglePastEdit,get pastEdit(){return pastEdit},set pastEdit(v){pastEdit=v},get swapMsg(){return swapMsg},set swapMsg(v){swapMsg=v},openPicker,pickItem,recordDays,setOccasion,setWorn,checkPlanRules,closePicker,dropLearn,get picker(){return picker},whenPulled};
-export {swapMsg,todayPullWait,whenPulled,recordDays,swapSlot,dropLearn,picker,pastEdit,canPick,slotLabel,openPicker,closePicker,pickItem,wearFav,togglePastEdit,correctPast,setFormal,setOccasion,resetDay,setWorn,replanFuture,checkPlanRules,planRulesNote,renderReplanUI,setVest,resetCard,dayActions,setPastEdit,setSwapMsg,setTodayPullWait};
+globalThis.HOOK={__proto__:globalThis.HOOK||null,correctPast,planRulesNote,replanFuture,resetDay,setFormal,swapSlot,togglePastEdit,get pastEdit(){return pastEdit},set pastEdit(v){pastEdit=v},get swapMsg(){return swapMsg},set swapMsg(v){swapMsg=v},openPicker,pickItem,recordDays,setOccasion,setWorn,checkPlanRules,closePicker,dropLearn,get picker(){return picker},whenPulled,rerollWear,rerollBack,rerollOk,ownPicks,setVest};
+export {rerollWear,rerollBack,rerollOk,ownPicks,swapMsg,todayPullWait,whenPulled,recordDays,swapSlot,dropLearn,picker,pastEdit,canPick,slotLabel,openPicker,closePicker,pickItem,wearFav,togglePastEdit,correctPast,setFormal,setOccasion,resetDay,setWorn,replanFuture,checkPlanRules,planRulesNote,renderReplanUI,setVest,resetCard,dayActions,setPastEdit,setSwapMsg,setTodayPullWait};
 /* index.html's (act.js): the piece picker's backdrop, and Settings' "Start the plan over" */
 function pickBackdropTap(){closePicker()}
 function replanTap(){replanButton()}

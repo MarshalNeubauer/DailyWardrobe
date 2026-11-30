@@ -13,7 +13,7 @@ import {idsOf} from './days.js';
 import {cache,hasOutfit,planFor} from './today-plan.js';
 import {dayOnly,dayWord,planOn,recentWork} from './month.js';
 import {DIAL_KEYS,DIAL_NAMES,DIAL_OF_CHECK,DIAL_RULES,dCol,dialFreshness,dialHarmony,dialInterest,dialOccasion,dialTexture,dialVariety,jacketGroup,pairSeen,rankLooks,rateOutfit,shirtGroup,tieGroup} from './planner.js';
-import {canPick,pickItem,slotLabel} from './history.js';
+import {canPick,ownPicks,pickItem,rerollBack,rerollOk,rerollWear,slotLabel} from './history.js';
 import {swatchSVG} from './draw.js';
 import {acts} from './act.js';
 import {loadFailed} from './toast.js';
@@ -67,7 +67,9 @@ function rankFor(o){if(!o||!hasOutfit(o))return null;if(window.TEST_PLAN)return 
 /* the rank's answer arrived: put it into the card on screen, if it is still this outfit's */
 function rankFill(){const box=$('#sbox');if(!box||box.dataset.rk!==rankMemo.k||!rankMemo.v)return;const o=planFor()[key(sel)];if(!o)return;
   const D=dialsFor(o),R=rankMemo.v,put=(s,h)=>{const e=box.querySelector(s);if(e)e.innerHTML=h};
-  put('#srank',rankLine(R,D));put('#swhy',whyText(o,D,R));put('#sswaps',swapsHtml(o,D,R));box.classList.add('ranked');
+  // ("Another outfit"'s row stays the same node when it reads the same: a finger may be holding it)
+  const rw=box.querySelector('#sswaps>.rrwrap');put('#srank',rankLine(R,D));put('#swhy',whyText(o,D,R));put('#sswaps',swapsHtml(o,D,R));box.classList.add('ranked');
+  const nw=rw&&box.querySelector('#sswaps>.rrwrap');if(nw&&nw.dataset.s===rw.dataset.s)nw.replaceWith(rw);
   const b=box.querySelector('.month-link');if(b)b.setAttribute('aria-label',cardLabel(D,R))}
 function rankLine(R,D){if(!R)return `<span class="mut">Ranking ${dayWord()==='today'?'today’s':'this day’s'} outfits…</span>`;const w=dayWord();
   if(!R.n)return `No outfit you own meets every rule ${w}`;
@@ -87,10 +89,21 @@ function whyText(o,D,R){const w=dayWord(),hard=D.r.checks.filter(c=>c.hard);
   const tail=wk.v<70&&weak!==best?' '+(wk.weak?`But ${lowFirst(wk.weak)}.`:wk.why):'';
   if(R&&R.rank>1&&D.f.v>=75&&D.f.most)return esc(`Picked because the ${D.f.most.piece} had rested ${D.f.most.rest>=60?'60+':D.f.most.rest} days.`+(weak!=='f'?tail:''));
   return esc((D[best].good?D[best].good+'.':D[best].why)+tail)}
-function swapsHtml(o,D,R){if(o.frozen||!canPick(o))return '';if(!R)return '';const hard=D.r.hard.length>0;
+/* ---- "Another outfit" (2026-11-30, the owner's placement B, mockup C:\code\audit-2026-11-13\reroll): the swaps' first row, shaped like a
+   swap with a dashed accent outline: "A whole new outfit" (↻ next best); after a tap "Another" ((n+1), n tried) with "Back to plan" beside
+   it. A tap: history.js rerollWear (his picks kept); a press held RR_HOLD ms: the same with his picks replaced too; while his picks are
+   kept, a line says so with a button that replaces them (the hold's path for a keyboard or a screen reader). Where it shows: rerollOk */
+const RR_ICON='<svg class="rric" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.4 13.6A7.6 7.6 0 1 1 17.2 6.6"/><path d="M18.2 2.9v4.4h-4.4"/></svg>';
+const RR_BACK='<svg class="rric" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+function rerollHtml(o){if(!rerollOk(o))return '';const r=dayRecs[key(sel)]||{},n=Array.isArray(r.reroll)?r.reroll.length:0,mine=Object.keys(ownPicks(r)).length>0,w=dayWord()==='today'?'today':'this day';
+  const label=(n?`Another outfit, ${n} tried ${w}`:`A whole new outfit for ${w}`)+(mine?'. Keeps your picks: press and hold to replace them too':'');
+  return `<div class="rrwrap sli" style="--i:3" data-s="${n}${mine?'p':''}"><div class="rrrow"><button type="button" class="rrbtn" data-act="rerollTap" data-act-pointerdown="rerollDown" aria-label="${esc(label)}"><span class="rrdot" aria-hidden="true">${RR_ICON}</span><span class="rrnm" aria-hidden="true">${n?'Another':'A whole new outfit'}</span><b class="rrside" aria-hidden="true">${n?`(${n+1})<small>${n} tried</small>`:'↻<small>next best</small>'}</b></button>`
+    +(n?`<button type="button" class="rrback" data-act="rerollBackTap">${RR_BACK}Back to plan</button>`:'')+'</div>'
+    +(mine?'<p class="rrhint">Keeps your picks · <button type="button" class="rrall" data-act="rerollAllTap">Replace them too</button></p>':'')+'</div>'}
+function swapsHtml(o,D,R){const rr=rerollHtml(o);if(o.frozen||!canPick(o))return rr;if(!R)return rr;const hard=D.r.hard.length>0;
   const head=`<p class="ssec">${hard?'These would put it right':'These would rank higher'}</p>`;
-  if(!R.swaps.length)return head+`<p class="snone">${hard?'Nothing you own puts it right with one swap.':`Nothing you own makes a better look ${dayWord()}.`}</p>`;
-  return head+R.swaps.map(s=>{const it=items.find(i=>i.id===s.id);if(!it)return '';const gain=R.rank-s.rank,place=s.rank>R.n?'meets every rule':s.rank===1?'best':ordinal(s.rank)+' best',w=itemWord(it,s.slot,o);
+  if(!R.swaps.length)return rr+head+`<p class="snone">${hard?'Nothing you own puts it right with one swap.':`Nothing you own makes a better look ${dayWord()}.`}</p>`;
+  return rr+head+R.swaps.map(s=>{const it=items.find(i=>i.id===s.id);if(!it)return '';const gain=R.rank-s.rank,place=s.rank>R.n?'meets every rule':s.rank===1?'best':ordinal(s.rank)+' best',w=itemWord(it,s.slot,o);
     return `<button type="button" class="sfixbtn${s.fix?' fix':''}" data-act="scoreFixTap" data-slot="${esc(s.slot)}" data-id="${esc(s.id)}" aria-label="${s.fix?'Fix it: wear the ':'Wear the '}${esc(w)}: ${gain>0?gain+' place'+(gain===1?'':'s')+' higher, ':''}${place}"><span class="dot" aria-hidden="true">${swatchSVG(it,true)}</span><span class="sfixnm">${s.fix?'Fix it: ':'Wear the '}${esc(w)}</span><b>${gain>0?`+${gain} place${gain===1?'':'s'}`:''}<small>${place}</small></b></button>`}).join('')}
 function applyFix(slot,id){return pickItem(slot,id)}
 function cardLabel(D,R){return DIAL_KEYS.map(k=>`${DIAL_NAMES[k]} ${D.bad[k]?'broken rule':D[k].v}`).join(', ')+'. '+(R?rankLine(R,D).replace(/<[^>]+>/g,'')+'. ':'')+(D.r.hard.length?`${D.r.hard.length} thing${D.r.hard.length===1?'':'s'} to fix`:'All rules met')+'. '+(scoreOpen?'Fold away':'Show why')}
@@ -163,4 +176,17 @@ export {scoreOpen,dialsFor,rankMemo,rankW,rankPools,rankFor,dialHtml,scoreCard,t
 function scoreTap(){toggleScore()}
 function scoreSwapsTap(el,ev){ev.stopPropagation()}
 function scoreFixTap(el,ev){ev.stopPropagation();applyFix(el.dataset.slot,el.dataset.id)}
-acts({scoreTap,scoreSwapsTap,scoreFixTap});
+/* "Another outfit": a tap (a click: a finger, the mouse, Enter or Space) keeps his picks; a press held RR_HOLD ms (still within RR_SLOP px)
+   replaces them too, at once, and the click that may follow the lift is then dropped (rrHeld). The row takes no callout or text selection
+   (styles.css .rrbtn) and the hold's context menu is refused (a phone's long press) */
+const RR_HOLD=500,RR_SLOP=10;
+let rrPress=null,rrHeld=0;
+function rrStop(){const p=rrPress;if(!p)return;rrPress=null;clearTimeout(p.t);p.el.classList.remove('pressed');for(const [t,f] of p.ls)removeEventListener(t,f,true)}
+function rerollDown(el,ev){if(ev.button>0)return;rrStop();rrHeld=0;const x=ev.clientX,y=ev.clientY,p={el,t:0,ls:[]};rrPress=p;el.classList.add('pressed');
+  const move=e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>RR_SLOP)rrStop()};
+  p.ls=[['pointerup',rrStop],['pointercancel',rrStop],['pointermove',move],['contextmenu',e=>e.preventDefault()]];for(const [t,f] of p.ls)addEventListener(t,f,true);
+  p.t=setTimeout(()=>{if(rrPress!==p)return;el.classList.remove('pressed');rrHeld=Date.now();rerollWear(true)},RR_HOLD)}
+function rerollTap(el,ev){ev.stopPropagation();const held=rrHeld&&Date.now()-rrHeld<3000;rrHeld=0;if(!held)rerollWear(false)}
+function rerollAllTap(el,ev){ev.stopPropagation();rerollWear(true)}
+function rerollBackTap(el,ev){ev.stopPropagation();rerollBack()}
+acts({scoreTap,scoreSwapsTap,scoreFixTap,rerollDown,rerollTap,rerollAllTap,rerollBackTap});

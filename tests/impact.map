@@ -1,5 +1,4 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	b064cb2405931abc3792
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -14493,6 +14492,107 @@ remind.test.js	worker/people.js	<loaded>	allCaps	capOf	cleanCaps	dropPrev	dropPu
 remind.test.js	worker/photostore.js	<loaded>	gcDue
 remind.test.js	worker/remind.js	<loaded>	b64u	dueDay	handlePush	localNow	pushReady	pushTo	sendReminders	subId	unb64u	vapidAuth
 remind.test.js	worker/render.js	<loaded>	hubOf	logHub
+reroll.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
+reroll.test.js	account.js	<loaded>	acctStart
+reroll.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
+reroll.test.js	add-card.js	<loaded>
+reroll.test.js	add-ids.js	<loaded>
+reroll.test.js	add-keep.js	<loaded>	addKeep	addRestore	start-safety
+reroll.test.js	add-more.js	<loaded>	checkArrivals
+reroll.test.js	add-paste.js	<loaded>
+reroll.test.js	add-save.js	<loaded>
+reroll.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
+reroll.test.js	add.js	<loaded>	@document.addEventListenerclick
+reroll.test.js	analysis-worker.js	<any>
+reroll.test.js	analysis.js	<any>	<loaded>
+reroll.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	afterDom	afterScripts	announce	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	fitNav	fitNavSoon	focusActs	focusAt	focusFind	focusKey	focusOpens	focusSafe	focusWatch	get sel	keepFocus	metaGet	metaPut	set sel	set view	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
+reroll.test.js	asm-cm-job.js	<loaded>	asmCmRoute	asmWtWants
+reroll.test.js	asm-cm-page.js	<loaded>
+reroll.test.js	asm-color.js	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmBtnCol	asmCmKind	asmCmPref	asmPileKind
+reroll.test.js	asm-gl.js	<loaded>
+reroll.test.js	asm-keys.js	<loaded>
+reroll.test.js	asm-kinds.js	<loaded>
+reroll.test.js	asm-look.js	<loaded>	asmMicroKind	asmSuitBands	asmSuitWeave
+reroll.test.js	asm-ocp.js	<loaded>
+reroll.test.js	asm-pocket.js	<loaded>
+reroll.test.js	asm-today.js	<loaded>
+reroll.test.js	asm-watch.js	<loaded>
+reroll.test.js	assemble.js	<loaded>	@
+reroll.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
+reroll.test.js	backupfile.js	<loaded>
+reroll.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	slotsOf
+reroll.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
+reroll.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+reroll.test.js	checklist.js	<loaded>
+reroll.test.js	colpick.js	<loaded>
+reroll.test.js	core.js	$	<any>	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	LUM	accentOf	acctBase	applyCustom	camoPants	camoPat	careLimit	cleanDay	cleanState	colBase	colName	colOf	colourNameRe	dE00	dayClimate	dayFields	di	esc	get dayRecs	get items	get settings	handPickSlot	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isOcp	isWorkday	isoKey	itemName	itemSeason	itemTitle	key	keyDate	keySettings	keySplit	labOf	leatherWord	lum	lumCol	matSeason	metalWord	mix	nameHtml	needsJacket	needsTie	nextStamp	nm	nowMs	occLabel	occOf	ocpImage	offDays	offName	patBase	patLabel	patName	patOf	planCol	prettyCols	primaryCol	pw	recClean	recFree	rgbHex	rgbLab	seasonFit	sentence	set TODAY_OVERRIDE	set climate	set dayRecs	set items	set settings	set weather	setWardrobe	settingsOpen	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trouserKind	trueToday	typeWord	watchOpts	wearsJacket	wearsTie	workOnDay
+reroll.test.js	cost.js	<loaded>
+reroll.test.js	days.js	<loaded>	clearLocks	idsOf	lockIds	notAhead	releaseLocks	saveDay
+reroll.test.js	daysoff.js	<loaded>	refreshHolidays
+reroll.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ocpSett	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
+reroll.test.js	draw.js	<loaded>	cargoPockets	drawBelt	drawShoePair	drawShoeSide	drawSock	fabricDef	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	leatherLayers	ocpTileUrl	pantsFabric	pantsMarks	sockPat	swatchSVG	trouserMarks
+reroll.test.js	dress.js	<loaded>	migrateVests
+reroll.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
+reroll.test.js	fields.js	<loaded>
+reroll.test.js	history.js	<loaded>	canPick	checkPlanRules	closePicker	dayActions	dayChanged	dropLearn	lookOf	ownPicks	ownSet	pickItem	planRulesCheck	planRulesLs	planRulesNote	recordDays	replanFuture	rerollBack	rerollDrop	rerollOk	rerollPut	rerollWear	resetCard	resetDay	rrKeep	rrWhen	setOccasion	setSwapMsg	setVest	setWorn	slotLabel	whenPulled
+reroll.test.js	index.html	<loaded>
+reroll.test.js	item-photo.js	<loaded>	smallPhotos
+reroll.test.js	item-view.js	<loaded>	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
+reroll.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	page-shown
+reroll.test.js	kit.js	<loaded>	@servekitquiet	homeAbout	homeLabel	kitFixOldImports	kitHasSample	kitSampleBanner	kitSampleMigrate	kitStartRow	start-safety
+reroll.test.js	locale.js	<loaded>	appLocale
+reroll.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming	unlockClash
+reroll.test.js	look-base.js	<loaded>
+reroll.test.js	look.js	<loaded>
+reroll.test.js	mannequin.js	<loaded>	@{}	@{}>btnCol	@{}>esc	@{}>hex	@{}>mqData	@{}>outfitMannequinSvg	@{}>pattern	@{}>pocketSvg	@{}>shirtButton
+reroll.test.js	measure.js	<loaded>
+reroll.test.js	merge.js	<any>	<loaded>	dayFlat	dayStamp	dayWins	fieldStamp	fsOk	fsPack	mergeDay	sameVal	setEntries	setHash	setKeys	setStampOf	stamp	subOk
+reroll.test.js	migrate.js	<loaded>	fixBlackBackdrops	recolourSpecSetts	remakeAfterPull	upgradeCloseups	upgradePhotos
+reroll.test.js	missed.js	<loaded>	firstReal	missedCard	missedNote	missedOpen	missedTell
+reroll.test.js	month.js	<loaded>	dayMarks	dayOnly	dayWord	homeDay	monthFill	monthFillSoon	monthGridHtml	monthLink	monthPlan	mvSig	piecesLine	piecesParts	planOn	recentWork	shirtWords	shortRest	shortTop	stackSVG	tieWord	wardShort
+reroll.test.js	mq/shirt-open.js	<loaded>
+reroll.test.js	mq/shirt-tie.js	<loaded>
+reroll.test.js	mq/suit-open.js	<loaded>
+reroll.test.js	mq/suit.js	<loaded>
+reroll.test.js	mq/vest.js	<loaded>
+reroll.test.js	nav.js	<loaded>	pageIn	setPagesOn	settingsClosed	show	showWanted
+reroll.test.js	own-lists.js	<loaded>
+reroll.test.js	pack.js	<loaded>	packShow	page-shown
+reroll.test.js	pattern-read.js	<loaded>
+reroll.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	lookSig	picsDrawn	shirtPatterned	shirtTextured	workerBase
+reroll.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	renderFor	schedulePrefetch
+reroll.test.js	pickscore.js	<loaded>	bootsOff	keepHand	keepOff	pocketOn	suitPants
+reroll.test.js	planner.js	<any>	<loaded>	accFams	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	camoUniform	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesHard	clothesPick	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	dCol	dJacket	dLin	dPiece	dStretch	dWhen	darkJkt	darkShirt	darkUnderLight	dayPools	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalShirt	formalTie	formalTop	frozenOutfit	groupsNear	idsAhead	intChr	intHx	intLabs	isCamo	jacketGroup	leatherGroup	leatherPick	lockStale	lookLeather	lookRepeat	lookSet	lowFirstD	metalOf	metalSame	metalsWhy	nearCost	occTop	oneColor	outfit	outfitNotes	outfitScore	pairRepeat	pairScore	pairSeen	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	planLook	planSim	planStart	rankLooks	rateOutfit	rerollOf	rerollPick	rerollTiers	rrFloor	shirt	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockBright	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	surfOf	surfWord	takeClothes	takeOff	tie	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	top	topGw	uniformSplit	wardStart	watchFit	withColRun
+reroll.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go
+reroll.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
+reroll.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	itemWord	lowFirst	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	rerollAllTap	rerollBackTap	rerollDown	rerollHtml	rerollTap	rrStop	scoreCard	set scoreOpen	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
+reroll.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	refreshToday	setLock	setSetSeen	setWanted	weekFirst
+reroll.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield
+reroll.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	page-shown
+reroll.test.js	snapshots.js	<loaded>
+reroll.test.js	srgb.js	<loaded>	linSrgb	srgbLin	srgbLin8
+reroll.test.js	start.js	<loaded>	applyStored	loadStored	retryDone	startChecks	startJobs	startUp
+reroll.test.js	stats.js	<loaded>	@afterScripts	page-shown	statsMonths	statsPlan	statsPlanned	wornDays
+reroll.test.js	styles.css	#col-backdrop	#col-sheet	#item-backdrop	#item-view	#mannequin-container	#mbox .mhead	#mbox .mswipe	#modal-backdrop	#modal-backdrop,#settings-modal	#mpanel-in .mc[data-mv]	#nps-backdrop,#shop-backdrop	#nps-sheet,#shop-sheet	#pick-backdrop	#pick-backdrop,#ask-backdrop,#col-backdrop,#cu-backdrop,#rd-backdrop,#kit-backdrop,#item-backdrop,#modal-backdrop,#nps-backdrop,#shop-backdrop	#pick-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet	#sbox .month-link	#settings-modal	#settings-modal,#setup,#kitsheet	#shop-sheet	#spanel .mpanel-in	#toast	#toast button	#toast button::after	#toast,body.iv-on #toast	#toast.act	#toast.on	#toast:not(.on)	#today	#today .plegend	#today .plegend span	#today .plegrow	#today .plegrow .plegend	#today .row	#today .row .dot	#today .row>.mut:first-child	#undo-fab	#ward-add	#wardrobe	#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal	*	.b-good	.b-low,.b-bad	.b-ok	.bbox	.bbox .rpanel-in	.below	.below .tile	.below .tile .ph.thumb	.below .tile small	.below .tile svg	.c-good	.c-low,.c-bad	.c-ok	.cap	.day h2	.day h2 .dshort	.day h2 .wx	.day h2 .wx .wxc	.day h2 .wx a	.day h2 .wx.haspill	.day h2 .wx.haspill .wxc	.day h2 .wx.haspill:has(.wpgrp)	.dayact	.dial	.dial .darc	.dial .dtrack	.dial small	.dial svg	.dial text	.dial.d-good	.dial.d-low,.dial.d-bad	.dial.d-ok	.dialrow	.dot	.dot svg	.dot,.shop-rechead .rec-img .thumb,.shop-toprow .rec-img .thumb,.st-pic,.pick-pic	.favic	.fig	.fig .cband	.fig .cband .cdots	.fig .cband .cdots em	.fig .cband .cdots i	.fig .cband .cdots i.on	.fig .cband .crow	.fig .cband .ctxt	.fig .cband .ctxt b	.fig .cband path	.fig .cband svg	.fig .cframe	.fig .lastworn	.fig .wornbar	.fig .wornbar .lastworn:only-child	.fig .wornbar>*	.fig.cb	.fig.cb .wornbar	.fig.cb.care-last,.fig.cb.care-over	.fig>svg	.firstrun	.firstrun h3	.foldbar	.foldbar .fchev	.fr-add	.fr-it	.fr-it:first-child	.fr-list	.fr-st	.fr-sub	.fr-t	.fr-t small	.fr-tick	.ftag	.hbtns	.hgear	.ibox	.ibox .list	.ibox .row>.mut:first-child	.ibox .rpanel-in	.kit-start	.linkbtn	.linkbtn,.day h2 .wx a,.sicw	.linkbtn::after	.list	.list .ritem	.list .ritem:last-child	.list .ritem>.row	.mbox	.mbox .chev	.mbox.instant .mpanel,.mbox.instant .mpanel-in,.mbox.instant .chev	.mbox.open .chev	.mbox.open .mpanel	.mbox.open .mpanel-in	.mc	.mc .dn	.mc.rest	.mc.today	.mc.worn	.mdow	.mgrid	.mhead	.mhead h3	.mli	.mli .stack	.mli small	.mlstrip	.mlstrip,.pstrip	.mltxt	.month-link	.month-link .chev	.mpanel	.mpanel-in	.mut,small	.nav	.nav.day	.nav.day>button	.nav.day>button,.row .swap,#wardrobe .chip	.nav.day>button::after	.pastedit	.pchip	.pchip svg	.pchip.vest	.pri	.pstrip	.resetbox .month-link	.resetbox .rsicon	.row	.row .mut	.row .mut.none	.row .swap	.row .swap::after	.row:last-child	.rowtap	.rowtap .cap	.rpanel	.rpanel-in	.rrall	.rrback	.rrback .rric	.rrbtn	.rrbtn.pressed	.rrbtn.pressed::before	.rrbtn::before	.rrbtn>*	.rrdot	.rrhint	.rric	.rrnm	.rrrow	.rrside	.rrside small	.rrwrap	.score	.score .srank	.score .srules	.score .ssec	.score .ssec b	.score .swhy	.score .swx	.sdb	.sdb i	.sdh	.sdh b	.sdl	.sdl small	.sfixbtn	.sfixbtn .dot	.sfixbtn .dot>*	.sfixbtn .sfixnm	.sfixbtn b	.sfixbtn b small	.side>.mbox:last-child	.side>.score,.side>.mbox,.side>.dayact,.side>p	.slide	.snone	.srl	.srl li	.srl li::before	.srules.ok	.ssec+.sdl	.sswaps	.sswaps .ssec	.stack	.stack .strep	.stack.rest	.stage	.stage .firstrun	.sweeks	.sweeks .wn	.sweeks li	.sweeks li.cur	.sweeks li:first-child	.sweeks li>span:last-child	.sweeks small	.swhy::before	.thumb	.thumb svg	.unib	.unib .uniic	.unib.on	.unib::after	.unick	.unitip	.vh	.warn	.wpfav	.wpfav::after	.wpgrp	.wpgrp .wpill	.wpgrp,.lwfav,.favpick,.favmark,.favtog,.favchip,.st-fav	.wpill	.wpill.yes	.wpill::after	.wxc.wxlk	.wxl	:root	:root[data-theme=dark]	:root[data-theme=dark] :is(.wpgrp,.lwfav,.favpick,.favmark,.favtog,.favchip,.st-fav)	:root[data-theme=light]	:where(#today) .mbox	:where(#today) .mbox.open .mpanel-in	:where(#today) .mltxt b	:where(#today) .mltxt small	:where(#today) .month-link	:where(#today) .mpanel-in	<loaded>	[hidden]	body	button	button,.btn,select,input	h1	h1,h2	h2	header	header button	header button,.linkbtn,#toast button,#settings-modal .dtog	header button::after	header button::after,.linkbtn::after,#toast button::after,#settings-modal .dtog::after	header h1	html	html,body	main	nav	nav button	nav button.on	nav::before
+reroll.test.js	sync-photos.js	<loaded>
+reroll.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
+reroll.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	syncLaterRun	syncNeedsPull	syncNow	syncOnce	syncPaused	syncStart	syncWaiting
+reroll.test.js	tag-request.js	<loaded>
+reroll.test.js	tagging.js	<loaded>
+reroll.test.js	tests/webkit.js	<any>
+reroll.test.js	theme.js	<loaded>	applyTheme
+reroll.test.js	toast.js	<loaded>	toast	toastDrop	undoHere	undoOff
+reroll.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayFree
+reroll.test.js	today-photofold.js	<loaded>
+reroll.test.js	today-picture.js	<loaded>	@$today.addEventListenerclick	@{constel$todayinPice}	@{constel$todayinPice}>@el.addEventListenertouchend	@{constel$todayinPice}>@el.addEventListenertouchstart	@{constel$todayinPice}>inPic	applyZoom	swApply	zoomTarget
+reroll.test.js	today-plan.js	<loaded>	hasOutfit	planDirty	planFor	planMonth	planSnapSoon	planSnapUse	planStartDay	planTrim	set cache
+reroll.test.js	today.js	<loaded>	addForSlot	belowBox	figureStage	get recordRun	goneNote	offBtn	offOn	offRow	piecesBox	pocketRow	renderToday	restWarn	rollRow	set listOpen	setOff	slots	todaySay	vestRow	wornBar	wornPill	wxFit	wxPreload
+reroll.test.js	ui.js	<loaded>	layerInert	layerUp
+reroll.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
+reroll.test.js	wardrobe.js	<loaded>	@afterScripts	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
+reroll.test.js	weather.js	<loaded>	loadWeather
+reroll.test.js	who.js	<loaded>	acctRole	applyRole
+reroll.test.js	worker/records.js	<loaded>	dayWrong	freeOk	recCheck
 restacts.test.js	about.js	<loaded>	aboutAdopt	aboutConn	aboutLatest	aboutLive	aboutReadVersion	aboutReg	aboutSay	aboutShow	aboutStart	askDelete	cancelDelete	checkForUpdate	delAllTap	delAskTap	delCancelTap	delDeviceTap	loadFeedback	renderAbout	swVersionOf
 restacts.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctCopyTap	acctCreateTap	acctLinkFocus	acctMyLinkTap	acctPurgeTap	acctReissueTap	acctRevokeTap	acctSettingsPart	acctStart	acctToast	acctUse	copyInvite	copyInviteLink	createInvite	inviteLink	loadAccount	purgeInvite	reissueInvite	renderAccountUI	revokeInvite
 restacts.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFileGone	actFire	actListen	actPath	actTaps	acts	addEventListener.once

@@ -311,7 +311,7 @@ function watchFit(w,shoe,belt){
 
 /* bump PLAN_RULES whenever the planning rules change: on the next start the app re-plans the days after today (the week's locks and
    the app's own recorded pieces go; the owner's swaps and picks (force, skip, the vest) and a kept trip stay: replanFuture(true) in history.js) */
-const PLAN_RULES=31;   // what each number changed: CLAUDE.md, "PLAN_RULES history" (add the next one there)
+const PLAN_RULES=32;   // what each number changed: CLAUDE.md, "PLAN_RULES history" (add the next one there)
 /* ---- favorites (2026-11-18, the owner's approved design, option B): settings.fav = {looks:[{j,sh,tie,at}], items:[id]}, marked by hand
    only (fav.js). A favorite look is the day's jacket, shirt and tie by id (j null on a day without a jacket, tie null without a tie). The
    planner brings a favorite look back on its own (favDue in planSim) and gives favorite pieces a rest target shorter by a fifth (FAV_REST_K)
@@ -474,6 +474,43 @@ function clothesHard(t,b,sh,x,sd,day,shoeOk){
 const accMetal=(c,tie,watch,belt)=>metalOf(c)===null?enamelPref(c,tie):(watch?(metalSame(metalOf(c),metalOf(watch))?6:-4):0)+(belt?(metalSame(metalOf(c),metalOf(belt))?3:-2):0);
 /* how right a jacket is for an occasion ('formal' or an OCC key): jscore in outfit() and fixedAhead in planSim */
 const occTop=(oc,j,season)=>oc==='formal'?formalTop(j):OCC[oc].top(j,season);
+/* ---- "Another outfit" (the score card's row, 2026-11-30, the owner's placement B; history.js rerollWear) ----
+   rec.reroll: the looks turned down for this day, oldest first, each {top, shirt, tie, bot} by id (top null when no jacket shows: then the
+   pants count). Read only for that day: later days may wear those looks. Such a day is planned by rerollPick:
+   - no turned-down look again (rerollOf .has: every piece the look names; the pants only where no jacket shows)
+   - the floor: the outfit's look (dialLook, through planLook: the score card's rank value) in the top half of the day's outfits that break
+     no rule (rrFloor: the same outfits rankLooks counts, from the same pools), so "Nth best of M" reads N <= M/2
+   - a whole new outfit where the floor allows: a jacket not turned down (nor held for a day ahead, nor the workday before's), then a shirt
+     and tie not in any turned-down look (rerollTiers)
+   - within that, the planner's own choice: the jacket's score (chooseJacket), the clothes window, the repeats and the look (clothesPick's choose)
+   - nothing clears the floor: the best of the rest (any clean outfit not turned down), and the outfit says so (rerollLow)
+   Not on a day locked as shown (its lock is the outfit the last tap gave: the tap drops the lock), a kept trip, a formal day, a wedding or a
+   funeral (Today shows no row there; a record synced from elsewhere is planned as usual) */
+const RR_MAX=20;   // the turned-down looks kept per day (rec.reroll; the oldest go first)
+function rerollOf(rec,lock,trip,day,casual){const L=rec&&Array.isArray(rec.reroll)?rec.reroll:[];
+  if(!L.length||lock||trip||day.formal||(day.occ&&!casual))return null;
+  const id=v=>typeof v==='string'&&v?v:null,looks=L.slice(-RR_MAX).filter(l=>l&&typeof l==='object').map(l=>({top:id(l.top),shirt:id(l.shirt),tie:id(l.tie),bot:id(l.bot)})).filter(l=>l.top||l.shirt||l.tie);
+  if(!looks.length)return null;const set=k=>new Set(looks.map(l=>l[k]).filter(Boolean));
+  const has=(t,b,sh,x)=>looks.some(l=>(!l.top||(!!t&&t.id===l.top))&&(!l.shirt||(!!sh&&sh.id===l.shirt))&&(!l.tie||(!!x&&x.id===l.tie))&&(!!l.top||!l.bot||(!!b&&b.id===l.bot)));
+  return {looks,tops:set('top'),shirts:set('shirt'),ties:set('tie'),has,floor:null}}
+/* the clothes "Another outfit" chooses from, for one jacket, best tier first: 0 clears the floor with a shirt and tie in no turned-down look,
+   1 clears the floor, 2 breaks no rule, 3 isn't turned down, 4 any (lookC: the planner's look of a candidate, clothesPick's) */
+function rerollTiers(R,top,sd,cands,hardC,lookC){const td=k=>R.has(top,sd?top:k.pt,k.sh,k.x),share=k=>(!!k.sh&&R.shirts.has(k.sh.id))||(!!k.x&&R.ties.has(k.x.id));
+  const notTD=cands.filter(k=>!td(k)),clean=notTD.filter(k=>!hardC(k)),strong=R.floor==null?[]:clean.filter(k=>lookC(k)>=R.floor-1e-9);
+  return [strong.filter(k=>!share(k)),strong,clean,notTD,cands]}
+/* the floor: the look value of the outfit at the middle of the day's outfits that break no rule (lookSet: rankLooks' own count, over every
+   jacket of the day's kind, pants, shirt and tie in rotation, with the shoes, belt and watch lookLeather gives them); null when none does */
+function rrFloor(c){const {day,suitDay,noJ,noT,by}=c,P={top:noJ?[]:by(suitDay?'suit':'blazer'),bot:by('pants'),shirt:by('shirt'),tie:noT?[]:by('tie'),shoes:by('shoes'),belt:by('belt'),watch:by('watch')};
+  const occ=day.occ||(day.formal?'formal':null),cur={suitDay,clim:day.clim,formal:!!day.formal,occasion:occ,top:P.top[0]||null,bot:P.bot[0]||null,shirt:P.shirt[0]||null,tie:P.tie[0]||null};
+  const look=planLook(day,suitDay,P.shoes,P.belt,P.watch),{scores}=lookSet(P,cur,look);
+  return scores.length?scores[Math.max(1,Math.floor(scores.length/2))-1]:null}
+/* the jacket and the clothes for "Another outfit": each jacket the day allows (chooseJacket's order, those new to the day first) with its
+   best tier of clothes; the first jacket whose clothes clear the floor in the best way wins. {j, pick, low} */
+function rerollPick(c){const R=c.rr,{day}=c;R.floor=rrFloor(c);
+  const prevJ=day.prev&&day.prev[0]&&day.prev[0].jid,ahead=day.ahead&&day.ahead.ids||[],old=j=>!!j&&(R.tops.has(j.id)||ahead.includes(j.id)||prevJ===j.id);
+  const js=chooseJacket(c,true),order=[...js.filter(j=>!old(j)),...js.filter(old)];let best=null;
+  for(const j of order){const {pick,tier}=clothesPick(c,j),k=(tier>1?100:0)+(old(j)?10:0)+tier;if(!best||k<best.k)best={j,pick,k};if(!k)break}
+  return {j:best.j,pick:best.pick,low:best.k>=100}}
 /* ---- one day's outfit ----
    outfit() dresses one day in order: the day's pools (dayPools), the jacket (chooseJacket), the waistcoat, the pants, shirt and tie
    (chooseClothes), the shoes, belt and watch (chooseLeather), the rest (chooseAccessories) and what the day should be told (outfitNotes).
@@ -481,11 +518,13 @@ const occTop=(oc,j,season)=>oc==='formal'?formalTop(j):OCC[oc].top(j,season);
    share the day through the context dayPools returns (c) */
 function outfit(suitDay,n,by,last,rec,day){
 const c=dayPools(suitDay,n,by,last,rec,day);suitDay=c.suitDay;day=c.day;
-const top=chooseJacket(c);
+// "Another outfit" (rec.reroll): the jacket and the clothes are chosen together (rerollPick), else as always
+const rr=c.rr?rerollPick(c):null;
+const top=rr?c.take(rr.j):chooseJacket(c);
 // vest: part of a three-piece suit; worn per the user's setting unless the day overrides it
 const vm=settings.vestMode||'auto',vov=rec&&typeof rec.vest==='boolean'?rec.vest:null;
 const vest=!!(suitDay&&hasVest(top)&&(vov!==null?vov:vm==='always'||(vm==='auto'&&(day.formal||day.occ==='wedding'||day.clim.season!=='warm'))));
-const {bot,shirt,tie}=chooseClothes(c,top);
+const {bot,shirt,tie}=rr?takeClothes(c,top,rr.pick):chooseClothes(c,top);
 const {shoes,belt,watch,B}=chooseLeather(c,top,bot);
 const {socks,clip,links,pocket,coat,french,needCoat}=chooseAccessories(c,{top,bot,shirt,tie,shoes,belt,watch,vest});
 const {notes,jn}=outfitNotes(c,{top,bot,shirt,tie,shoes,belt,watch,links,coat,french,needCoat,B});
@@ -502,6 +541,8 @@ if(rec&&rec.roll&&r.top&&r.top.type==='blouse')r.rolled=true;
 // those pants worn: the day's notes are made again for what is worn (no jacket, those pants, the same shirt, tie, shoes and belt), so
 // none speaks of the suit's trousers (the owner, 2026-11-17: "None of your shoes suit mid gray worsted pants." under multicam pants)
 if(sep&&r.offSuit&&r.bot!==top)r.notes=sepNotes(c,r,top,{links,coat,french,needCoat,B});
+// no outfit left that clears "Another outfit"'s floor: the best of the rest was taken, and the tap says so (history.js rerollWear)
+if(rr&&rr.low)Object.defineProperty(r,'rerollLow',{value:true});   // (not enumerable, as favDue)
 return r}
 /* the notes of a suit day worn with other pants (takeOff's sep): outfitNotes for the pieces worn, as a day without the suit; a packed
    suit's own note goes with it */
@@ -572,9 +613,11 @@ const argBest=(arr,sc)=>{let b=null,bs=-1e9;for(const i of arr){const s=sc(i)+rb
 // the day has a smooth pair (the code review R3 N1, 2026-11-24: the jacket and clothes choice steer to a jacket a dry pair suits)
 const S=pool('shoes','shoes'),wet=!!(day.clim&&day.clim.rain)&&S.some(s=>!['patent','suede'].includes(finish(s.leather)));
 const shoeOk=(t,b)=>!S.length||S.some(s=>finish(s.leather)!=='patent'&&!(wet&&finish(s.leather)==='suede')&&shoeSuits(t,b,s));
-return {day,suitDay,n,by,last,rec,casual,occ,full,noJ,noT,force,lock,trip,tripOff,hpTop,hpBotAny,hpShoes,since,rest,over,rb,pool,take,untake,argBest,best,S,shoeOk,fv}}
+const rr=rerollOf(rec,lock,trip,day,casual);   // "Another outfit": the looks turned down for this day (null: planned as always)
+return {day,suitDay,n,by,last,rec,casual,occ,full,noJ,noT,force,lock,trip,tripOff,hpTop,hpBotAny,hpShoes,since,rest,over,rb,pool,take,untake,argBest,best,S,shoeOk,fv,rr}}
 /* the jacket (null on a day without one) */
-function chooseJacket(c){const {day,suitDay,by,occ,noJ,noT,since,rest,over,pool,argBest,best,shoeOk}=c;
+/* (all: every jacket the day allows, best first by the same score, nothing taken: "Another outfit" tries them in turn, rerollPick) */
+function chooseJacket(c,all){const {day,suitDay,by,occ,noJ,noT,since,rest,over,pool,argBest,best,shoeOk}=c;
 // suits rotate (least recently worn first); season and formality can override a few days of rest
 // a suit whose only shoes were worn yesterday (a black suit the day after black shoes) waits a day when another suit can go first
 const shoeBound=i=>{if(i.type!=='suit'||day.formal||occ)return false;const ok=by('shoes').filter(s=>finish(s.leather)!=='patent'&&shoeSuits(i,i,s));return ok.length>0&&ok.every(s=>since(s)<=1)};
@@ -595,9 +638,13 @@ const jacketClean=j=>{const P=suitDay?[j]:pool('pants','bot'),Sh=(Shday.length?S
     for(const sh of Sh)for(const x of Tday.length?Tday:[null])if(!clothesHard(j,b,sh,x,suitDay,day,shoeOk))return true}return false};
 const jscore=i=>-(noShoes(i)?NO_SHOES:0)-againJ(i)+Math.min(rest(i),14)*3+Math.max(0,rest(i)-14)+over(i,60)*.2-offSeason(i)-(shoeBound(i)?10:0)+seasonFit(i,day.clim.season)*2+(day.formal?occTop('formal',i)*2:0)+(occ?occTop(day.occ,i,day.clim.season)*3:0)-colourRepeat(i,day.prev&&day.prev.map(p=>p&&{g:p.jg,c:p.jc}),day.ahead&&day.ahead.next,tgw)-(day.ahead&&day.ahead.soft&&!day.ahead.next?Math.round(colourRepeat(i,null,day.ahead.soft,tgw)/2):0)-(day.ahead&&day.ahead.ids.includes(i.id)?100:0);
 let tcands=tpl;if(tpl.length>1&&!jacketClean(argBest(tpl,jscore))){const ok=tpl.filter(jacketClean);if(ok.length)tcands=ok}
+if(all)return noJ||!tcands.length?[null]:tcands.map(i=>[i,jscore(i)+c.rb(i)+(c.fv&&c.fv.has(i.id)?FAV_TIE:0)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);   // (argBest's order: its first on a tie)
 return noJ?null:best(tcands,jscore)}
 /* the pants (the suit on a suit day), shirt and tie, scored together as one outfit for this jacket */
-function chooseClothes(c,top){const {day,suitDay,n,occ,noT,rest,over,rb,pool,take,shoeOk,fv}=c;
+function chooseClothes(c,top){return takeClothes(c,top,clothesPick(c,top).pick)}
+const takeClothes=(c,top,p)=>({bot:c.suitDay?top:c.take(p.pt),shirt:c.take(p.sh),tie:c.take(p.x)});
+/* the clothes chosen for this jacket, nothing taken: {pick: {pt, sh, x, ...}, tier} (tier: "Another outfit"'s, see rerollTiers; 0 otherwise) */
+function clothesPick(c,top){const {day,suitDay,n,occ,noT,rest,over,rb,pool,shoeOk,fv}=c;
 // trousers, shirt and tie are scored together as one outfit. Rotation only chooses among outfits within QWIN points
 // of the best one, so variety never costs a clearly better combination.
 // Large wardrobes: keep only the 6 best trousers and 16 best shirts for this jacket (rotation included), then try every tie.
@@ -663,14 +710,25 @@ const choose=cs=>{let qmax=-Infinity;for(const c of cs)if(c.q>qmax)qmax=c.q;
   if(fv)for(const k of win)for(const i of [k.pt,k.sh,k.x])if(i&&fv.has(i.id))k.r+=FAV_TIE;   // (a favorite piece wins a tie)
   return win.sort((a,b)=>(b.q+b.r)-(a.q+a.r))[0]};
 const hardC=c=>clothesHard(top,suitDay?top:c.pt,c.sh,c.x,suitDay,day,shoeOk);
+// "Another outfit" (c.rr): the first of its tiers that holds an outfit is chosen from as usual (rerollTiers)
+// (the floor's two tiers: an outfit is kept only when its look with the shoes, belt and watch the day would really give it clears the floor
+// too, as the score card ranks it; else the next best of the tier is tried)
+if(c.rr){const R=c.rr,T=rerollTiers(R,top,suitDay,cands,hardC,lookC),occN=day.occ||(day.formal?'formal':null);
+  const real=k=>{const b=suitDay?top:k.pt,L=leatherPick(c,top,b).pick;return dialLook({suitDay,clim:day.clim,formal:!!day.formal,occasion:occN,top,bot:b,shirt:k.sh,tie:k.x,shoes:L?L.s:null,belt:L?L.b:null,watch:L?L.w:null})};
+  for(let tier=0;tier<T.length;tier++){let set=T[tier];
+    while(set.length){const k=choose(set);if(tier>1||real(k)>=R.floor-1e-9)return {pick:k,tier};set=set.filter(x=>x!==k)}}
+  return {pick:choose(cands),tier:4}}
 let pick1=choose(cands);
 // the best outfit for this jacket is a real mistake: the best clean one, if there is any, however far down (H7)
 if(hardC(pick1)){const clean=cands.filter(c=>!hardC(c));if(clean.length)pick1=choose(clean)}
-const bot=suitDay?top:take(pick1.pt),shirt=take(pick1.sh),tie=take(pick1.x);
-return {bot,shirt,tie}}
+return {pick:pick1,tier:0}}
 /* shoes, belt and watch are chosen together so the belt always matches the shoes and the metals agree (B: the day's belts) */
 // (combat boots picked by hand, c.hpShoes: worn whatever the clothes; the clothes were chosen against the planner's own shoes, c.S)
-function chooseLeather(c,top,bot){const {day,suitDay,rest,rb,pool,take}=c,S=c.hpShoes?[c.hpShoes]:c.S;
+function chooseLeather(c,top,bot){const {pick,B}=leatherPick(c,top,bot),take=c.take;
+const shoes=take(pick&&pick.s),belt=take(pick&&pick.b),watch=take(pick&&pick.w);
+return {shoes,belt,watch,B}}
+/* the shoes, belt and watch chooseLeather would take, nothing taken: {pick: {s, b, w}, B} */
+function leatherPick(c,top,bot){const {day,suitDay,rest,rb,pool}=c,S=c.hpShoes?[c.hpShoes]:c.S;
 const B=pool('belt','belt'),W=pool('watch','watch');let pick=null;
 for(const s of S.length?S:[null])for(const b of [...B,null])for(const w of W.length?W:[null]){
   let t=0;
@@ -684,8 +742,7 @@ for(const s of S.length?S:[null])for(const b of [...B,null])for(const w of W.len
   if(w)t+=watchFit(w,s,b)*SHOE_WATCH+rb(w);
   if(!pick||t>pick.t)pick={t,s,b,w};
 }
-const shoes=take(pick&&pick.s),belt=take(pick&&pick.b),watch=take(pick&&pick.w);
-return {shoes,belt,watch,B}}
+return {pick,B}}
 /* socks, tie clip, cufflinks, pocket square and coat */
 function chooseAccessories(c,{top,bot,shirt,tie,shoes,belt,watch,vest}){const {day,force,lock,hpTop,rest,pool,best}=c;
 const sctx={top,bot,shirt,tie,formal:!!day.formal,occasion:day.occ||(day.formal?'formal':null),season:day.clim&&day.clim.season};   // (a patterned sock's outfit: sockPatScore)
@@ -1076,7 +1133,9 @@ function planLook(day,sd,S,B,W){const rain=!!(day.clim&&day.clim.rain),occ=day.o
   const R=colRun.lw||(colRun.lw=new Map()),memo=colRun.look||(colRun.look=new Map()),sig=(sd?'S':'B')+(rain?'r':'')+'|'+S.map(i=>i.id).join()+'|'+B.map(i=>i.id).join()+'|'+W.map(i=>i.id).join();
   let e=R.get(sig);if(!e){e={lw:lookLeather(S,B,W,sd,rain),n:R.size};R.set(sig,e)}const pre=e.n+'|'+(day.clim&&day.clim.season)+'|'+occ+'|';
   return (top,bot,shirt,tie)=>{const k=pre+(top?top.id:'-')+'|'+(bot?bot.id:'-')+'|'+(shirt?shirt.id:'-')+'|'+(tie?tie.id:'-');let v=memo.get(k);if(v===undefined){v=val(e.lw,top,bot,shirt,tie);memo.set(k,v)}return v}}
-function rankLooks(pools,cur){return withColRun(()=>{const t0=Date.now(),sd=!!cur.suitDay,day={formal:!!cur.formal,occ:cur.occasion&&cur.occasion!=='formal'?cur.occasion:null,clim:cur.clim||{season:'mild'}};
+/* the day's outfits that break no rule and their look values, best first (rankLooks' count; rrFloor's too, with the planner's own look
+   function val(top, bot, shirt, tie), which gives the same values from its memo) */
+function lookSet(pools,cur,val){const sd=!!cur.suitDay,day={formal:!!cur.formal,occ:cur.occasion&&cur.occasion!=='formal'?cur.occasion:null,clim:cur.clim||{season:'mild'}};
   const base={suitDay:sd,clim:cur.clim,formal:cur.formal,occasion:cur.occasion},S=pools.shoes||[],B=pools.belt||[],W=pools.watch||[],s=day.clim.season;
   const shoeOk=(t,b)=>!S.length||S.some(x=>finish(x.leather)!=='patent'&&shoeSuits(t,b,x));
   const leather=lookLeather(S,B,W,sd,day.clim.rain);
@@ -1086,8 +1145,10 @@ function rankLooks(pools,cur){return withColRun(()=>{const t0=Date.now(),sd=!!cu
   const bots=t=>sd?[t]:cur.bot?(pools.bot&&pools.bot.length?pools.bot:[cur.bot]):[null];
   const scores=[];
   for(const t of tops)for(const b of bots(t)){const L=leather(t,b);for(const sh of shirts)for(const x of ties){const o={...base,top:t,bot:b,shirt:sh,tie:x,shoes:L.shoes,belt:L.belt,watch:L.watch};
-    if(hard(o))continue;scores.push(dialLook(o))}}
-  scores.sort((a,b)=>b-a);const above=v=>{let lo=0,hi=scores.length;while(lo<hi){const m=(lo+hi)>>1;if(scores[m]>v+1e-9)lo=m+1;else hi=m}return lo};
+    if(hard(o))continue;scores.push(val?val(t,b,sh,x):dialLook(o))}}
+  scores.sort((a,b)=>b-a);return {sd,base,B,hard,scores}}
+function rankLooks(pools,cur){return withColRun(()=>{const t0=Date.now(),{sd,base,B,hard,scores}=lookSet(pools,cur);
+  const above=v=>{let lo=0,hi=scores.length;while(lo<hi){const m=(lo+hi)>>1;if(scores[m]>v+1e-9)lo=m+1;else hi=m}return lo};
   const strip=o=>({...base,top:o.top,bot:o.bot,shirt:o.shirt,tie:o.tie,shoes:o.shoes,belt:o.belt,watch:o.watch});
   const me=strip(cur),meV=dialLook(me),rank=above(meV)+1,broken=rateOutfit(cur).hard,swaps=[];
   const trySwap=(slot,it)=>{const a={...cur,[slot]:it};if(slot==='shoes'){let bb=null,bf=-1;for(const be of B){const f=beltFit(it,be);if(f!==null&&f>bf){bf=f;bb=be}}a.belt=bb}
@@ -1152,7 +1213,7 @@ const arriving=items.some(i=>i.paused&&arriveN(i)!=null),byOn=n=>arriving?(t=>by
    (favPick); the day is then planned with the three pinned, and kept only when that breaks no rule (favDay) */
 const FL=favLooks(),favW={};let wn=0,favN=-1e9;
 const favNote=(o,n)=>{if(!FL.length||!o)return;const l=favLookOf(o);if(l){favW[favLookKey(l)]=wn;favN=n}};
-const favFree=(rec,d)=>+d>=+T&&!(rec&&(rec.ids||rec.lock||rec.force||rec.skip||rec.kind||rec.trip||rec.off||rec.formal||rec.occasion||typeof rec.vest==='boolean'||rec.worn===false));
+const favFree=(rec,d)=>+d>=+T&&!(rec&&(rec.ids||rec.lock||rec.force||rec.skip||rec.reroll||rec.kind||rec.trip||rec.off||rec.formal||rec.occasion||typeof rec.vest==='boolean'||rec.worn===false));
 const favAhead=d=>{const x=new Date(d);for(let g=1;g<FAV_WEEK;g++){x.setDate(x.getDate()+1);const r=dayRecs[key(x)];if(!r||r.worn===false)continue;
     const pk=s=>(r.force&&r.force[s])||(r.lock&&r.lock[s])||null;if(FL.some(l=>favLookKey(l)===favKey(pk('top'),pk('shirt'),pk('tie'))))return true}return false};
 const favPick=(d,n,sd,day)=>{if(day.formal||day.occ||n-favN<FAV_WEEK)return null;
@@ -1187,7 +1248,7 @@ const planDay=(d,rec,fav)=>{const w=d.getDay();if(rec&&rec.lock&&!lockOf(rec,di(
   const sd=lt&&!rec.kind&&!(occ==='casual')?lt.type==='suit':rec&&rec.kind?rec.kind==='suit':!!(occ&&occ!=='casual')||!settings.blazerDays.includes(w);
   const day={formal,occ:occ&&occ!=='formal'?occ:null,clim:dayClimate(d),hasLinks,prev,prev3,ahead:fixedAhead(d),hist,pairs};
   const o=(fav&&FL.length&&favFree(rec,d)&&favDay(d,n,sd,rec,day))||outfit(sd,n,byOn(n),last,rec,day);
-  o.overrides=!!(rec&&(rec.force||rec.skip));o.worn=rec&&rec.worn;o.ctx={prev,prev3,n};return o};
+  o.overrides=!!(rec&&(rec.force||rec.skip||rec.reroll));o.worn=rec&&rec.worn;o.ctx={prev,prev3,n};return o};
 /* a favorite look due on day d (favPick), planned with its pieces pinned; null (rest counts put back) when none is due or the day it makes
    breaks a rule. The outfit carries favDue (the look), not enumerable */
 const favDay=(d,n,sd,rec,day)=>{const f=favPick(d,n,sd,day);if(!f)return null;const keep={...last};
@@ -1210,5 +1271,5 @@ return {plan,upTo:end=>withColRun(()=>upTo0(end)),peek}}
 const shoesWhyUnused=(i,ok,what,suedeKept)=>!ok?`${colName(primaryCol(i))} shoes don't suit any of your ${what}.`:finish(i.leather)==='patent'?'Patent shoes are for black tie only.'
   :beltWait(i)?`None of your belts match them, so the planner keeps them back: add a ${beltWait(i)} and they come into your outfits.`:suedeKept?'Suede is kept for blazer days, and you have none.':'Another pair always suits the outfit better.';
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
-globalThis.HOOK={__proto__:globalThis.HOOK||null,FRESH_FULL,HARM,INT_W,JKT_SAME,LOOK_K,PAIR_GAP,clothesHard,colourRepeat,darkUnderLight,dialLook,enamelPref,frozenOutfit,lightTop,lookLeather,lookRepeat,lumOf,metalSame,patsOf,planLook,psEcho,psSameTie,psWhite,shirtRepeat,sockBright,sockPatScore,tieLum,tieRepeat,tieScore,favKey,favLookOf,formalTop,metalOf,outfit,patInfo,pcol,shirtLook,shoeScore,sockEcho,sockScore,tieLook,fam,DIAL_KEYS,DIAL_OF_CHECK,DIAL_RULES,PAIR_DAYS,PLAN_RULES,beltFit,beltWait,clothesScore,darkShirt,dialFreshness,dialHarmony,dialInterest,dialOccasion,dialTexture,favLookKey,finish,jacketGroup,leatherGroup,pairScore,patternScore,rateOutfit,shirtGroup,shirtScore,tieGroup,buildPlan,planSim,planStart,rankLooks};
-export {LOOK_K,lookLeather,planLook,fam,withColRun,pcol,SH,HARM,colsOf,lumOf,darkShirt,lightTop,darkMode,darkUnderLight,tieLum,shirtScore,tieScore,pairScore,patInfo,patsOf,patternScore,formalTop,clothesScore,shoeScore,sockEcho,sockScore,sockBright,sockBold,sockPatScore,leatherGroup,finish,metalOf,metalSame,enamelPref,psWhite,psSameTie,psEcho,pocketScore,beltFit,beltWait,shoeFormality,watchFit,PLAN_RULES,favKey,favLookKey,favLooks,favItemSet,isFavItem,favLookOf,QWIN,jacketGroup,JKT_SAME,colourRepeat,lockStale,idsAhead,shirtGroup,tieGroup,PAIR_GAP,PAIR_DAYS,shirtLook,tieLook,shirtRepeat,tieRepeat,lookRepeat,shoeSuits,clothesHard,accMetal,outfit,HARD_CAP,rateOutfit,DIAL_KEYS,DIAL_NAMES,DIAL_OF_CHECK,DIAL_RULES,dCol,dialHarmony,dialTexture,dialOccasion,FRESH_FULL,dialFreshness,dialVariety,pairSeen,dialInterest,INT_W,dialLook,rankLooks,frozenOutfit,planSim,planStart,buildPlan,shoesWhyUnused};
+globalThis.HOOK={__proto__:globalThis.HOOK||null,RR_MAX,lookSet,FRESH_FULL,HARM,INT_W,JKT_SAME,LOOK_K,PAIR_GAP,clothesHard,colourRepeat,darkUnderLight,dialLook,enamelPref,frozenOutfit,lightTop,lookLeather,lookRepeat,lumOf,metalSame,patsOf,planLook,psEcho,psSameTie,psWhite,shirtRepeat,sockBright,sockPatScore,tieLum,tieRepeat,tieScore,favKey,favLookOf,formalTop,metalOf,outfit,patInfo,pcol,shirtLook,shoeScore,sockEcho,sockScore,tieLook,fam,DIAL_KEYS,DIAL_OF_CHECK,DIAL_RULES,PAIR_DAYS,PLAN_RULES,beltFit,beltWait,clothesScore,darkShirt,dialFreshness,dialHarmony,dialInterest,dialOccasion,dialTexture,favLookKey,finish,jacketGroup,leatherGroup,pairScore,patternScore,rateOutfit,shirtGroup,shirtScore,tieGroup,buildPlan,planSim,planStart,rankLooks};
+export {RR_MAX,LOOK_K,lookLeather,planLook,fam,withColRun,pcol,SH,HARM,colsOf,lumOf,darkShirt,lightTop,darkMode,darkUnderLight,tieLum,shirtScore,tieScore,pairScore,patInfo,patsOf,patternScore,formalTop,clothesScore,shoeScore,sockEcho,sockScore,sockBright,sockBold,sockPatScore,leatherGroup,finish,metalOf,metalSame,enamelPref,psWhite,psSameTie,psEcho,pocketScore,beltFit,beltWait,shoeFormality,watchFit,PLAN_RULES,favKey,favLookKey,favLooks,favItemSet,isFavItem,favLookOf,QWIN,jacketGroup,JKT_SAME,colourRepeat,lockStale,idsAhead,shirtGroup,tieGroup,PAIR_GAP,PAIR_DAYS,shirtLook,tieLook,shirtRepeat,tieRepeat,lookRepeat,shoeSuits,clothesHard,accMetal,outfit,HARD_CAP,rateOutfit,DIAL_KEYS,DIAL_NAMES,DIAL_OF_CHECK,DIAL_RULES,dCol,dialHarmony,dialTexture,dialOccasion,FRESH_FULL,dialFreshness,dialVariety,pairSeen,dialInterest,INT_W,dialLook,rankLooks,frozenOutfit,planSim,planStart,buildPlan,shoesWhyUnused};
