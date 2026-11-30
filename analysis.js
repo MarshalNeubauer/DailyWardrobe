@@ -207,9 +207,9 @@ function runAnalysis(list,T,weeks,progress,onCat){return withColRun(()=>runAnaly
 /* the steps in order: measure the plan and rank the candidates (shopStart); the clothing sections, then shoes and the rest, each handed
    to onCat as it is ready; fixes that overlap; the verdicts; the occasions; the top picks */
 function runAnalysis0(list,T,weeks,progress,onCat){
-  const A=shopStart(list,T,weeks||SHOP_WEEKS,progress),emit=cat=>{A.cats.push(cat);onCat&&onCat(cat)};
-  for(const cat of CLOTHES){const c=clothesSection(A,cat);if(c)emit(c)}
-  for(const s of smallSections(A))emit(trimSmall(s));
+  const A=shopStart(list,T,weeks||SHOP_WEEKS,progress),ready=cat=>{A.cats.push(cat);onCat&&onCat(cat)};
+  for(const cat of CLOTHES){const c=clothesSection(A,cat);if(c)ready(c)}
+  for(const s of smallSections(A))ready(trimSmall(s));
   dropOverlaps(A);
   for(const c of A.cats)setVerdict(c);
   A.tick('Occasions');const occasions=occasionCheck(A.L,A.season);
