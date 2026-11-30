@@ -1,5 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	af0c6f81399fedd10c9b
+# tested	4da377d9203f177985a0
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -88,6 +88,7 @@ a11y.test.js	tag-request.js	<loaded>
 a11y.test.js	tagging.js	<loaded>	tagNotes
 a11y.test.js	tests/fixedplan.js	<any>
 a11y.test.js	tests/side.js	<any>
+a11y.test.js	tests/webkit.js	<any>
 a11y.test.js	theme.js	<loaded>	applyTheme	cycleTheme
 a11y.test.js	toast.js	<loaded>	toast	toastDrop	toastOff	undoHere	undoOff
 a11y.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>cancelHold	todayCovered
@@ -609,6 +610,7 @@ actsindex.test.js	sync.js	<any>	<loaded>	afterPull	pulledYet	scheduleSync	setSyn
 actsindex.test.js	tag-request.js	<any>	<loaded>	tagStatsCard
 actsindex.test.js	tagging.js	<any>	<loaded>	tagNotes
 actsindex.test.js	tests/fixedplan.js	<any>
+actsindex.test.js	tests/webkit.js	<any>
 actsindex.test.js	theme.js	<any>	<loaded>	applyTheme	cycleTheme	themeTap
 actsindex.test.js	toast.js	<any>	<loaded>	toast	toastDrop	toastOff	undoOff
 actsindex.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup
@@ -6433,11 +6435,9 @@ csp.test.js	who.js	<any>	<loaded>	acctRole	applyRole	isTester	rememberRole
 csp.test.js	worker.js	<loaded>	corsFor	fetch	serve
 csp.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	handleSync	keepSnapshots	kseOver	listSnapshots	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 csp.test.js	worker/calendar.js	<loaded>	calHead	calLead	calTicket	calUrl	handleCalFeed
-csp.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendEach	spendUpTo	usedOf	utcDay
+csp.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendEach	spendUpTo	unspend	usedOf	utcDay
 csp.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
 csp.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
-csp.test.js	worker/links.js	<loaded>	publicHost	readCapped
-csp.test.js	worker/people.js	<loaded>	countWrites	handleFeedback	handleInvites	handleMe	hubLog	logAdd	logItems	ownerOnly	sameText	sha256Hex	smallBody	spend	spendEach	spendUpTo	unspend	usedOf	utcDay	whoIs
 csp.test.js	worker/links.js	<loaded>	publicHost	readCapped	readJson
 csp.test.js	worker/people.js	<loaded>	handleFeedback	hubLog	logAdd	logItems	ownerOnly	sameText	sha256Hex	smallBody	whoIs
 csp.test.js	worker/photostore.js	<loaded>	isPhoto	phCollect	putPhotos	splitPhotos	storePhotos
@@ -7310,6 +7310,7 @@ errreport.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	clo
 errreport.test.js	tag-request.js	<loaded>
 errreport.test.js	tagging.js	<loaded>
 errreport.test.js	tests/fixedplan.js	<any>
+errreport.test.js	tests/webkit.js	<any>
 errreport.test.js	theme.js	<loaded>	applyTheme
 errreport.test.js	toast.js	<loaded>
 errreport.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
@@ -7833,6 +7834,7 @@ folds.test.js	tag-request.js	<loaded>
 folds.test.js	tagging.js	<loaded>
 folds.test.js	tests/fixedplan.js	<any>
 folds.test.js	tests/side.js	<any>
+folds.test.js	tests/webkit.js	<any>
 folds.test.js	theme.js	<loaded>	applyTheme
 folds.test.js	toast.js	<loaded>
 folds.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayFree
@@ -8252,6 +8254,7 @@ garmentpaint.test.js	tests/fixtures/cm/tee/mask-watch.png	<any>
 garmentpaint.test.js	tests/fixtures/cm/tee/master.jpg	<any>
 garmentpaint.test.js	tests/fixtures/cm/tee/part-sleeveL.png	<any>
 garmentpaint.test.js	tests/fixtures/cm/tee/part-sleeveR.png	<any>
+garmentpaint.test.js	tests/webkit.js	<any>
 garmentpaint.test.js	theme.js	<loaded>	applyTheme
 garmentpaint.test.js	toast.js	<loaded>
 garmentpaint.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
@@ -18203,7 +18206,6 @@ shard.test.js	tests/wardrobetap.test.js	<any>
 shard.test.js	tests/wardswipe.test.js	<any>
 shard.test.js	tests/watchmatch.test.js	<any>
 shard.test.js	tests/weather.test.js	<any>
-shard.test.js	tests/webkit.js	<any>
 shard.test.js	tests/weeklock.test.js	<any>
 shard.test.js	tests/weeklockdays.test.js	<any>
 shard.test.js	tests/workerfix.test.js	<any>
@@ -22346,8 +22348,7 @@ uniformsync.test.js	worker.js	<loaded>	corsFor	fetch	serve
 uniformsync.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 uniformsync.test.js	worker/caps.js	<loaded>	countWrites	spend	spendUpTo	utcDay
 uniformsync.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
-uniformsync.test.js	worker/people.js	<loaded>	countWrites	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	spendUpTo	unspend	usedOf	utcDay	whoIs
-uniformsync.test.js	worker/people.js	<loaded>	sameText	sha256Hex	whoIs
+uniformsync.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 uniformsync.test.js	worker/photostore.js	<loaded>	isPhoto	phCollect	putPhotos	splitPhotos	storePhotos
 uniformsync.test.js	worker/records.js	<loaded>	colOk	dayWrong	freeOk	getRender	itemWrong	recCheck
 uniformsync.test.js	worker/render.js	<loaded>	hubOf
