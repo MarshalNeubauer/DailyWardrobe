@@ -6,7 +6,7 @@
 /* a change to the day shown draws Today again (today.js renderToday, imported: the all-or-nothing load, A5, 2026-11-28) */
 import {ask,need,serve,served} from './bus.js';
 import {afterScripts,metaGet,metaPut,sel} from './app.js';
-import {$,CASUAL_JACKETS,CASUAL_TOPS,DAY_NAMES,SLOTS,SLOT_TYPE,TYPES,dayRecs,di,handPickSlot,hasVest,inRotation,isCargo,isHandPick,isWorkday,itemTitle,items,key,keyDate,nm,occLabel,offName,phSm,sentence,settings,settingsOpen,shortDate,titleCls,todayDate,trueToday,esc} from './core.js';
+import {$,CASUAL_JACKETS,CASUAL_TOPS,DAY_NAMES,SLOTS,SLOT_TYPE,TYPES,dayRecs,di,handPickSlot,hasVest,inRotation,isCargo,isHandPick,isWorkday,isoKey,itemTitle,items,key,keyDate,nm,occLabel,offName,phSm,sentence,settings,settingsOpen,shortDate,titleCls,todayDate,trueToday,workOnDay,esc} from './core.js';
 import {firstReal,missedNote} from './missed.js';
 import {clearLocks,idsOf,notAhead,saveDay} from './days.js';
 import {PLAN_RULES,favLookKey,favLooks,idsAhead} from './planner.js';
@@ -210,7 +210,13 @@ function dayActions(o){
   // today is a public holiday or a day off of the user's own: Today shows the next workday, and says why (fix round 3, W2-16-09: it jumped
   // to Sunday without a word on National Day)
   const offT=d>T&&+d===+homeDay()&&settings.workdays.includes(T.getDay())?offName(T):'';
-  const offNote=offT?`<p class="mut offtoday" id="offtoday"><small>Today is ${esc(offT)}, a day off. This is ${esc(DAY_NAMES[d.getDay()])}’s outfit.</small></p>`:'';
+  // today isn't a workday (a weekend day, a holiday, a day off) and Today shows the next one: a way to work today after all (daysoff.js
+  // workOnSet, "Work this day", 2026-11-30)
+  const offW=d>T&&+d===+homeDay()&&!isWorkday(T),workT=offW?` <button type="button" class="linkbtn" data-act="workOnTap" data-day="${isoKey(T)}">Plan an outfit for today</button>`:'';
+  const offNote=offT?`<p class="mut offtoday" id="offtoday"><small>Today is ${esc(offT)}, a day off. This is ${esc(DAY_NAMES[d.getDay()])}’s outfit.${workT}</small></p>`
+    :offW?`<p class="mut offtoday" id="offtoday"><small>Today isn’t a workday. This is ${esc(DAY_NAMES[d.getDay()])}’s outfit.${workT}</small></p>`:'';
+  // an extra workday (core.js workOnDay): said so, with a way to give it back while it hasn't passed
+  if(workOnDay(sel))h+=`<span class="ftag xwtag">Extra workday</span>${past?'':`<button type="button" class="linkbtn" data-act="workOffTap" data-day="${isoKey(sel)}" aria-label="Remove this extra workday">Remove</button>`}`;
   if(past&&o.frozen)h+=`<button class="pastedit${pastEdit===key(sel)?' on':''}" data-act="pastEditTap" aria-pressed="${pastEdit===key(sel)}">${pastEdit===key(sel)?'Done':'Correct this day'}</button>`;
   return offNote+(h?`<div class="dayact">${h}</div>`:'')+(past&&o.frozen&&pastEdit===key(sel)?'<p class="mut"><small>Tap ⇄ beside a piece to set what you really wore. The planner then counts that, not what was planned.</small></p>':past&&o.frozen&&o.worn!==true?'<p class="mut"><small>Past day: kept as it was planned.</small></p>':'')+(swapMsg?`<p class="mut"><small>${swapMsg}</small></p>`:'');
 }

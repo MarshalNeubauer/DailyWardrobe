@@ -83,7 +83,8 @@ function settingsSummaries(){const set=(k,t)=>{const e=$('#sum-'+k);if(e)e.textC
     const run=s.length>2&&s.every((d,i)=>!i||(s[i-1]+1)%7===d);return run?`${n(s[0])}–${n(s[s.length-1])}`:s.map(n).join(', ')};
   set('schedule',`${days(settings.workdays)} · ${scheduleWear(days)}`);
   const T=isoKey(todayDate()),h=settings.holidays,offs=(settings.daysOff||[]).filter(x=>x.d>=T).length,occ=Object.values(dayRecs).filter(r=>r.date&&keyDate(r.date)>=todayDate()&&occOf(r)).length;
-  set('daysoff',[h&&h.country?((h.list||[]).length?`${h.country} holidays`:`${countryName(h.country)}: no holiday list`):'No holidays',`${offs} day${offs===1?'':'s'} off`,`${occ} occasion${occ===1?'':'s'}`].join(' · '));
+  const won=(settings.workOn||[]).filter(x=>x.d>=T).length;   // (extra workdays, daysoff.js workOnSet: named only when there are some)
+  set('daysoff',[h&&h.country?((h.list||[]).length?`${h.country} holidays`:`${countryName(h.country)}: no holiday list`):'No holidays',`${offs} day${offs===1?'':'s'} off`,...(won?[`${won} extra workday${won===1?'':'s'}`]:[]),`${occ} occasion${occ===1?'':'s'}`].join(' · '));
   set('calendar',calSummary());   // (calendar.js)
   set('weather',`${settings.location?settings.location.name:'No location set'} · °${unit()}`);   // (weather.js)
   set('photos',picsDrawn()?'Drawing only':!isConnected()?'Painted pictures · needs a connection':'Painted pictures');   // (the masters come from the server)
