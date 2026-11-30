@@ -5,7 +5,7 @@
    kept from before are still read and written with GET/PUT /render (records.js). */
 import { renderItem } from './items.js';
 import { readAiBody } from './tag.js';
-import { DAY_KEY, USE_RE } from './people.js';
+import { DAY_KEY, USE_RE } from './caps.js';
 
 /* POST /render {mode:'item', item, key, ref?} -> {image: data URL, model}: a product picture of one accessory (worker/items.js).
    Anything else is an outfit photo, which is no longer made: 410 */

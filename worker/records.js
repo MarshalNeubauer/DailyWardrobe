@@ -2,7 +2,8 @@
    (An ES module of worker.js, the entry; split out of it on 2026-11-14.) */
 import { OWN_COL_RE, OWN_PAT_RE } from './ownkeys.js';
 import { readJson } from './links.js';
-import { ownerOnly, spend, spendEach } from './people.js';
+import { ownerOnly } from './people.js';
+import { spend, spendEach } from './caps.js';
 
 /* photos are stored per outfit combination ("c" + 16 hex digits, kept until replaced). The copies per date (render:<YYYY-M-D>, from
    2026-11-07/08, kept 90 days) are only read now: GET /render?day= (apps before #523, 2026-11-17, still ask, and move one they find to its
