@@ -140,6 +140,7 @@ const BRIDGE={
   'backupfile.js':[],
   'account.js':[],
   'kit.js':[],
+  'uniform.js':[],
   'setup.js':[],
   'calendar.js':[],
   'remind.js':[],

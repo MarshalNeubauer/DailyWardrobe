@@ -80,7 +80,9 @@ scope,'pattern',{mark:'good',title:'Pattern',sum:esc(cap1(patName(normPat(i.type
   const pics=ckSec(scope,'pics',{mark:'opt',title:'Pictures',sum:esc(cap1([i.photo?'photo':'no photo',tex&&i.texture?'close-up':''].filter(Boolean).join(', ')))+' · replace, rotate, crop',body:`<div class="ivhero">${pair}</div>${photoTools(i)}`,cls:'ivpics'});
   const ends=`<div class="ivdup"><button type="button" id="iv-dup" data-act="itemDup" data-id="${esc(id)}">Duplicate this item</button></div><div class="ivdel"><button class="danger" data-act="itemDelete" data-id="${esc(id)}">Delete item</button></div>`;
   const sample=kitSampleNote(i)??'';
-  return `<div class="ivin ivck"><div class="ivcols"><div class="ivcl">${top}${sample}${look||pics}</div><div class="ivcr">${lkSec}${color}${pattern}${mat}${details}${care}${names}${look?pics:''}</div></div>${ends}</div>`;
+  // a piece the Uniform button added (uniform.js, 2026-11-30): said, and changed or deleted like any
+  const uni=i.uniAdded?`<section class="card ivsec ivuni"><p class="shelp"><b>Added for your uniform.</b> Change or delete it like any item.${i.type==='blouse'?' Fill in its name tape and rank in this sheet.':''}</p></section>`:'';
+  return `<div class="ivin ivck"><div class="ivcols"><div class="ivcl">${top}${sample}${uni}${look||pics}</div><div class="ivcr">${lkSec}${color}${pattern}${mat}${details}${care}${names}${look?pics:''}</div></div>${ends}</div>`;
 }
 /* the summary line at the top of the item sheet: the photo (or the drawing), "In rotation" / "Out of rotation" / "On the way", how many
    wears are left before cleaning (or "Due for cleaning"), the material and the season (a choice's label: fields.js optLab) */
