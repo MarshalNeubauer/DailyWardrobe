@@ -262,5 +262,6 @@ const pagescroll=async({ok,chromium,url,settle})=>{
 };
 
 // the parts run one after another; one that throws is reported and the rest still run (each was its own file)
-// (the parts side by side, each with its own contexts: R4, tests/side.js)
-module.exports=async t=>require('./side').parts(t,[['boxfold',boxfold],['picfold',picfold],['foldtap',foldtap],['reveal',reveal],['pagescroll',pagescroll]]);
+// (one after another: the parts judge how smoothly things move frame by frame, which a busier machine spoils; side by side, R4's cloud
+// run failed "the calendar card moves smoothly" once)
+module.exports=async t=>{for(const [name,part] of [['boxfold',boxfold],['picfold',picfold],['foldtap',foldtap],['reveal',reveal],['pagescroll',pagescroll]]){try{await part(t)}catch(e){t.ok(false,`threw (${name}): ${e.message}`)}}};
