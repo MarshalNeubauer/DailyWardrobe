@@ -11,9 +11,15 @@ const garmentdraw=async({ok,chromium,url,ROOT})=>{
   // its imports are handed in as the app loads them: each named file's exports, imported in the page (the page's own instances);
   // bus.js's serve, on and emit are stand-ins, so the old copy never takes over the page's sockets or tells its screens anything
   // (since S6p draw.js imports bus.js and the painter's files, which put nothing on globalThis)
-  let old='',imps=[];try{const raw=execSync('git show origin/main:draw.js',{cwd:ROOT,encoding:'utf8',maxBuffer:64e6});old=require('./appsrc').asScript(raw);
-    if(old!==raw)imps=require('acorn').parse(raw,{ecmaVersion:'latest',sourceType:'module'}).body.filter(st=>st.type==='ImportDeclaration')
-      .map(st=>({from:st.source.value,names:st.specifiers.map(s=>s.local.name)}))}catch(e){old=''}
+  // (since R2a, 2026-11-30, main's drawings are four files: draw-tex.js, draw-accessories.js and draw-clothes.js, which draw.js imports;
+  //  each of main's four that exists is read and they are joined, in their run order, into one script; their imports of each other are
+  //  dropped, since the joined text declares those names itself; a main from before the split has draw.js alone)
+  const DRAW=['draw-tex.js','draw-accessories.js','draw-clothes.js','draw.js'];
+  let old='',imps=[];try{const parts=[];for(const f of DRAW){let raw;try{raw=execSync('git show origin/main:'+f,{cwd:ROOT,encoding:'utf8',maxBuffer:64e6,stdio:['ignore','pipe','ignore']})}catch(e){if(f==='draw.js')throw e;continue}parts.push([f,raw])}
+    const own=new Set(parts.map(([f])=>'./'+f)),seen=new Set();
+    for(const [f,raw] of parts){const s=require('./appsrc').asScript(raw,f);old+=s+'\n;\n';
+      if(s!==raw)for(const st of require('acorn').parse(raw,{ecmaVersion:'latest',sourceType:'module'}).body)if(st.type==='ImportDeclaration'&&!own.has(st.source.value)){
+        const names=st.specifiers.map(s=>s.local.name).filter(n=>!seen.has(n));names.forEach(n=>seen.add(n));if(names.length)imps.push({from:st.source.value,names})}}}catch(e){old=''}
   const browser=await chromium.launch();const p=await browser.newPage({bypassCSP:true});const errs=[];   // (bypassCSP: main's draw.js is run below with new Function, which index.html's security policy refuses)p.on('pageerror',e=>errs.push(e.message));
   try{
     await p.goto(url);await p.waitForFunction(()=>window.appReady);

@@ -89,6 +89,7 @@ async function record(root) {
       if (/en\.de\.official/.test(id)) return R('none', 404);
       if (/en\.de#/.test(id)) return R(ICS('20261226'), 200, { 'content-type': 'text/calendar' });
       if (/en\.fr/.test(id)) throw new TypeError('fetch failed');
+      if (/en\.be/.test(id)) return R(ICS('20261225') + 'X'.repeat(3e6), 200, { 'content-type': 'text/calendar' });   // (over 2 MB: not a holiday list)
       return R('none', 404);
     }
     if (host === 'photos.example.org') {
@@ -157,7 +158,8 @@ async function record(root) {
     return res;
   } }) };
   let queueFail = null;
-  const QUEUE = { send: async (b, o) => { rec({ q: 'send', b: JSON.stringify(b), o: o ? JSON.stringify(o) : null }); if (queueFail) throw new Error(queueFail); } };
+  const sentQ = [];   // (what was sent, for the cron's messages: delivered after the run, cron() below)
+  const QUEUE = { send: async (b, o) => { rec({ q: 'send', b: JSON.stringify(b), o: o ? JSON.stringify(o) : null }); if (queueFail) throw new Error(queueFail); sentQ.push(b); } };
   const AI = { run: async (model, input) => {
     rec({ ai: model, input: dig(JSON.stringify(input)) });
     const n = plan.ai.length ? plan.ai.shift() : { response: '{"type":"pants","primaryColor":"navy","pattern":"solid","trouserKind":"chinos"}' };
@@ -202,8 +204,11 @@ async function record(root) {
   async function cron(envName, iso) {
     at(iso); rec({ cron: iso, env: envName });
     const ctx = { p: [], waitUntil(p) { this.p.push(p); } };
+    sentQ.length = 0;
     try { await worker.scheduled({ scheduledTime: NOW }, E[envName], ctx); const r = await Promise.allSettled(ctx.p); rec({ cronDone: r.map(x => x.status === 'fulfilled' ? dig(JSON.stringify(x.value === undefined ? null : x.value)) : 'rejected ' + String(x.reason && x.reason.message)) }); }
     catch (e) { rec({ threw: String(e && e.message) }); }
+    // the nightly clean-up's messages, one person each (R1-h), delivered as the consumer takes them: one message an invocation
+    for (const b of sentQ.splice(0)) if (b && b.gc != null) await queue(envName, [b]);
   }
   async function queue(envName, bodies) {
     NOW += 1000; rec({ queue: bodies.map(b => JSON.stringify(b)), env: envName });
@@ -673,7 +678,7 @@ async function record(root) {
   }
   step('holidays and photo links');
   for (const a of [OWN, 'tess']) {
-    for (const c of ['nl', 'de', 'kw', 'fr', 'xx', 'NLD', '']) await call('main', a, 'GET', 'holidays?country=' + c);
+    for (const c of ['nl', 'de', 'kw', 'fr', 'be', 'xx', 'NLD', '']) await call('main', a, 'GET', 'holidays?country=' + c);
     for (const l of ['https://photos.example.org/a.png', 'https://photos.example.org/page.html', 'https://photos.example.org/page2.html', 'https://photos.example.org/nometa.html', 'https://photos.example.org/redir',
       'https://photos.example.org/private', 'https://photos.example.org/missing.png', 'https://photos.example.org/x.svg', 'https://photos.example.org/big.png', 'https://photos.example.org/dead.png',
       'https://127.0.0.1/a.png', 'ftp://photos.example.org/a.png', 'not a link']) await call('main', a, 'GET', 'fetch?url=' + encodeURIComponent(l));
@@ -752,6 +757,8 @@ async function record(root) {
   await call('main', 'tess', 'GET', 'me');
   await call('main', 'uma', 'GET', 'me');
   await call('main', 'uma', 'POST', '', { image: PNG });
+  await call('main', OWN, 'GET', 'holidays?country=nl');
+  await call('main', 'tess', 'GET', 'holidays?country=fr');
   await call('main', OWN, 'GET', 'invites');
   await call('main', OWN, 'POST', 'render', { mode: 'item', item: 'a belt', key: 'c1111111111111119' });
 

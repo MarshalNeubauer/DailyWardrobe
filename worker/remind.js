@@ -1,7 +1,8 @@
 /* Daily Wardrobe worker: the morning reminder (Web Push).
    (An ES module of worker.js, the entry; split out of it on 2026-11-14.) */
 import { publicHost } from './links.js';
-import { sha256Hex, smallBody, spendEach, unspend } from './people.js';
+import { sha256Hex, smallBody } from './people.js';
+import { spendEach, unspend } from './caps.js';
 
 /* ================= the morning reminder (Web Push) =================
    A phone that switched the reminder on gives the server its push subscription, the time it wants it (HH:MM in its own time

@@ -11,7 +11,7 @@
   "merge.js", "bus.js", "core.js", "planner.js", "analysis.js", "detect.js", "srgb.js", "who.js", "photo-keys.js", "tag-request.js",
   "app.js", "back.js", "act.js", "days.js", "today-plan.js", "locks.js", "toast.js", "ui.js", "measure.js", "add-ids.js",
   "pattern-read.js", "look-base.js", "pickscore.js", "asm-keys.js", "assemble.js", "asm-watch.js", "asm-pocket.js", "asm-color.js", "asm-gl.js", "asm-kinds.js",
-  "mannequin.js", "mq/vest.js", "mq/suit.js", "mq/suit-open.js", "mq/shirt-tie.js", "mq/shirt-open.js", "draw.js", "asm-ocp.js", "asm-look.js", "asm-cm-job.js",
+  "mannequin.js", "mq/vest.js", "mq/suit.js", "mq/suit-open.js", "mq/shirt-tie.js", "mq/shirt-open.js", "draw-tex.js", "draw-accessories.js", "draw-clothes.js", "draw.js", "asm-ocp.js", "asm-look.js", "asm-cm-job.js",
   "asm-today.js", "asm-cm-page.js", "nav.js", "fields.js", "checklist.js", "photos.js", "month.js", "missed.js", "history.js", "scorecard.js",
   "today-photofold.js", "today-picture.js", "today.js", "today-gestures.js", "locale.js", "settings.js", "daysoff.js", "weather.js", "theme.js", "start.js",
   "safety.js", "dress.js", "stats.js", "fav.js", "pack.js", "migrate.js", "item-photo.js", "itemsheet.js", "add-keep.js", "own-lists.js",
@@ -24,7 +24,7 @@
   {"layer": "base", "files": ["merge.js", "bus.js"]},
   {"layer": "data", "files": ["core.js", "planner.js", "analysis.js", "detect.js", "srgb.js", "who.js", "photo-keys.js", "tag-request.js", "app.js", "days.js", "today-plan.js", "locks.js", "measure.js", "add-ids.js", "pattern-read.js", "look-base.js", "pickscore.js", "safety.js", "sync.js", "sync-photos.js", "snapshots.js", "backupfile.js", "migrate.js", "add-keep.js", "tagging.js", "fav.js"]},
   {"layer": "ui", "files": ["back.js", "act.js", "toast.js", "ui.js", "nav.js", "locale.js", "theme.js"]},
-  {"layer": "painter", "files": ["asm-keys.js", "assemble.js", "asm-watch.js", "asm-pocket.js", "asm-color.js", "asm-gl.js", "asm-kinds.js", "mannequin.js", "mq/vest.js", "mq/suit.js", "mq/suit-open.js", "mq/shirt-tie.js", "mq/shirt-open.js", "draw.js", "asm-ocp.js", "asm-look.js", "asm-cm-job.js", "asm-today.js", "asm-cm-page.js"]},
+  {"layer": "painter", "files": ["asm-keys.js", "assemble.js", "asm-watch.js", "asm-pocket.js", "asm-color.js", "asm-gl.js", "asm-kinds.js", "mannequin.js", "mq/vest.js", "mq/suit.js", "mq/suit-open.js", "mq/shirt-tie.js", "mq/shirt-open.js", "draw-tex.js", "draw-accessories.js", "draw-clothes.js", "draw.js", "asm-ocp.js", "asm-look.js", "asm-cm-job.js", "asm-today.js", "asm-cm-page.js"]},
   {"layer": "screens", "files": "every other page file"},
   {"layer": "start", "files": ["start.js"]}
  ],
