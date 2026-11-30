@@ -1,9 +1,19 @@
 /* Daily Wardrobe worker: item pictures: a product photo of one accessory, made from a short description.
    (An ES module of worker.js, the entry; split out of it on 2026-11-14.) */
-import { OPENAI_MS, dataUrlToBlob } from './render.js';
 import { renderId, renderTtl } from './records.js';
 import { spendEach, unspend } from './people.js';
 
+/* an item's own photo (a data URL) as a Blob for OpenAI's image edit, or null (R1-d, 2026-11-30: dataUrlToBlob and OPENAI_MS moved here from
+   render.js, which imports this file; only this file used them) */
+function dataUrlToBlob(u) {
+  const m = String(u || '').match(/^data:(image\/(?:png|jpeg|webp));base64,(.+)$/s);
+  if (!m) return null;
+  const bin = atob(m[2]), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: m[1] });
+}
+/* the time an item picture may take at OpenAI */
+const OPENAI_MS = 300000;
 /* POST /render {mode:'item', item, key, ref?} -> a product photo of one accessory (shoes, belt, socks...), made from a short
    description with OpenAI's image generation (or an edit of the item's own photo, ref), kept in KV as render:<key> */
 /* every item, socks included, on the same light warm-grey backdrop so the tiles match (a 'bg' from an older app is ignored) */

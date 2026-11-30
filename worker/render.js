@@ -15,15 +15,6 @@ async function handleRender(req, env, json, who) {
   if (!env.OPENAI_API_KEY) return json({ error: 'Add an OPENAI_API_KEY secret to the worker to generate item pictures.' }, 501);
   return renderItem(body, env, json, who);
 }
-function dataUrlToBlob(u) {
-  const m = String(u || '').match(/^data:(image\/(?:png|jpeg|webp));base64,(.+)$/s);
-  if (!m) return null;
-  const bin = atob(m[2]), bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new Blob([bytes], { type: m[1] });
-}
-/* the time an item picture may take at OpenAI */
-const OPENAI_MS = 300000;
 
 /* one RenderHub per person: the owner's is the one named 'renders'; a tester's is 'renders:u:<id>:'. It keeps the tester's day's use
    (people.js useCount), the "switched off" mark and the save lock (/lock). (The name is from when it also handed finished outfit photos
@@ -131,4 +122,4 @@ export class RenderHub {
   }
 }
 
-export { LOCK_MS, OPENAI_MS, dataUrlToBlob, handleRender, hubOf, logHub };
+export { LOCK_MS, handleRender, hubOf, logHub };
