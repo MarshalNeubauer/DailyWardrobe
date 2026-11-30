@@ -467,6 +467,12 @@
 ### `analysis.js`
 
 - "what to buy", no DOM: `runAnalysis` (list, T, weeks, progress, onCat) -> {v:2, base, cats:[{key, title, verdict, own, notes, recs}], top, occasions}
+- `runAnalysis0` is the steps in order: `shopStart`, `clothesSection` per clothing type, `smallSections` (each section through `trimSmall`), `dropOverlaps`, `setVerdict`, `occasionCheck`, `shopResult`; each section goes to onCat as it is ready
+- `shopStart`: the plan as it is (`evalPlan`), `mainSeason`, the ranked candidates, and the context every step shares (`sims`, `cats`, the progress `tick`, `nmOf`, `inRot`, `idleOf`)
+- `shopRec` builds one idea as the sheet shows it
+- `clothesSection`: one clothing section (`CLOTHES_UNUSED` lists the sections the days never call for); `clothesRec` simulates one candidate; its reasons come from `clothesGap`, `clothesFit`; the section's note from `clothesNote`
+- `smallSections`: shoes and belts, socks, accessories and coats; `smallRec` simulates one, and `smallKind` picks its rule: `shoeIdea`, `beltIdea`, `sockIdeaRec`, `accessoryIdea` (each returns {tier, rank} or null, adding its reasons)
+- `dropOverlaps`: two fixes for the same days (`NOT_ALONE` types are dropped, not kept as optional); `setVerdict` sorts a section's ideas and sets its verdict; `topPicks` takes turns between categories within a tier
 - runs in `analysis-worker.js`, a module worker importing merge.js, core.js, planner.js, analysis.js; it also ranks the score card's day ({rank: id, res} from `rankLooks`); scorecard.js keeps one alive, What to buy starts its own
 - `horizonKeys` (T, weeks): workdays from tomorrow (as stats.js `plannedDays`); `evalPlan` plans `SHOP_WEEKS` (26) with real `dayRecs` and measures score, notes, rest, repeats, shoe days, never-planned pieces, points lost per check
 - `shopList`: on-the-way and away (`item.away`) pieces count as owned; out-of-rotation pieces don't plan, but an idea matching one (`shopKey`) is never suggested (`shopShelved`; the owner: "If I have the purple tie, just not in rotation it shouldn't recommend me a purple tie"); `tests/shop.test.js`
