@@ -169,4 +169,4 @@ async function handleShared(req, env, json, who) {
   return json({ ok: true, n: keys.length });
 }
 
-export { COMBO_RE, PIC_RE, SHARED_KEY, getBlob, getRender, handleShared, picBytesOk, putRender, recCheck, renderId, renderTtl };
+export { PIC_RE, getBlob, getRender, handleShared, picBytesOk, putRender, recCheck, renderId, renderTtl };
