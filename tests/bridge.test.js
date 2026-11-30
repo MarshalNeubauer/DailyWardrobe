@@ -52,6 +52,8 @@ const modscope=require('./modscope');
 const BRIDGE={
   'bus.js':[],
   'core.js':[],
+  'planner-rules.js':[],
+  'planner-dials.js':[],
   'planner.js':[],
   'analysis.js':[],
   'detect.js':[],
