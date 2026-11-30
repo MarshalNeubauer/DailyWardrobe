@@ -25,4 +25,4 @@ function setAcct(v){acct=v}
 globalThis.HOOK={__proto__:globalThis.HOOK||null,rememberRole,get acct(){return acct},set acct(v){acct=v},acctRole,applyRole,isTester};
 export {acct,rememberRole,acctRole,isTester,applyRole,setAcct};
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('acct-role',acctRole);serve('acct-me',()=>acct.me);
+serve('acct-role',acctRole);

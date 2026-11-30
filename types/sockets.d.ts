@@ -11,8 +11,6 @@ export type Args<F> = F extends (...a: infer P) => any ? {[I in keyof P]: unknow
 export interface Sockets {
   /** the role this phone is connected as: owner, tester or null (acctRole) (who.js) */
   'acct-role': typeof import('../who.js').acctRole;
-  /** the account the server answered (acct.me), whose lookups count is kept up to date (who.js) */
-  'acct-me': () => typeof import('../who.js').acct['me'];
   /** a value written to the database's meta store (metaPut): the settings (app.js) */
   'meta-put': typeof import('../app.js').metaPut;
   /** a transaction on a store (txs): start-up reads the days (app.js) */
@@ -23,10 +21,6 @@ export interface Sockets {
   'invite-ended': typeof import('../app.js').inviteEnded;
   /** the cached plan is stale (planDirty) (today-plan.js) */
   'plan-dirty': typeof import('../today-plan.js').planDirty;
-  /** the coming days' locks that clash with a changed day let go (unlockClash) (locks.js) */
-  'unlock-clash': typeof import('../locks.js').unlockClash;
-  /** the coming week locked after Today records its days (lockUpcoming) (locks.js) */
-  'lock-upcoming': typeof import('../locks.js').lockUpcoming;
   /** a toast (toast.js toast), for app.js, which loads before it (the restructure S6f) (toast.js) */
   'toast': typeof import('../toast.js').toast;
   /** a file that failed once the app is running: the toast with Reload (toast.js loadFailed; all or nothing, A1), for assemble.js, a painting-worker file, which imports only the painter's (toast.js) */
@@ -35,74 +29,12 @@ export interface Sockets {
   'tell': typeof import('../ui.js').tell;
   /** whether the Look beta is on (lookOn), for what a tag request names (core.js tagTypesNow; the restructure S6f) (look-base.js) */
   'look-on': typeof import('../look-base.js').lookOn;
-  /** the words when the belt has to stay (BELT_STUCK) (pickscore.js) */
-  'belt-stuck': () => typeof import('../pickscore.js').BELT_STUCK;
-  /** which slots follow a swapped or picked one (FOLLOW) (pickscore.js) */
-  'pick-follow': () => typeof import('../pickscore.js').FOLLOW;
-  /** whether a belt would need shoes that don't suit the outfit (beltless) (pickscore.js) */
-  'beltless': typeof import('../pickscore.js').beltless;
-  /** combat boots taken off with pants they don't go with (bootsOff) (pickscore.js) */
-  'boots-off': typeof import('../pickscore.js').bootsOff;
-  /** how well a piece fits the outfit, for the picker (fitOf) (pickscore.js) */
-  'fit-of': typeof import('../pickscore.js').fitOf;
-  /** the picker's words for a fit (fitTag) (pickscore.js) */
-  'fit-tag': typeof import('../pickscore.js').fitTag;
-  /** the picker's "Casual · pick by hand" pieces (handPool) (pickscore.js) */
-  'hand-pool': typeof import('../pickscore.js').handPool;
-  /** why a hand-pick piece is offered (handWhy) (pickscore.js) */
-  'hand-why': typeof import('../pickscore.js').handWhy;
-  /** a hand-pick piece kept through a pick (keepHand) (pickscore.js) */
-  'keep-hand': typeof import('../pickscore.js').keepHand;
-  /** a piece taken off stays off through a swap or pick (keepOff) (pickscore.js) */
-  'keep-off': typeof import('../pickscore.js').keepOff;
-  /** a picker card's second line (pickSub) (pickscore.js) */
-  'pick-sub': typeof import('../pickscore.js').pickSub;
-  /** a pick puts a taken-off pocket square back (pocketOn) (pickscore.js) */
-  'pocket-on': typeof import('../pickscore.js').pocketOn;
-  /** the picker's scored pieces (slotPool) (pickscore.js) */
-  'slot-pool': typeof import('../pickscore.js').slotPool;
-  /** Suggest another keeps the day clean (suggestClean) (pickscore.js) */
-  'suggest-clean': typeof import('../pickscore.js').suggestClean;
-  /** a suit's own pants follow its jacket (suitPants) (pickscore.js) */
-  'suit-pants': typeof import('../pickscore.js').suitPants;
-  /** the close-up block's version (ASM_CU.v), in the mannequin's and the swatch's cloth keys (asm-color.js) */
-  'asm-cu-v': () => typeof import('../asm-color.js').ASM_CU['v'];
-  /** the herringbone shirt's lift and row (ASM_HB_COL_LIFT, ASM_HB_SHIRT_Y), in the swatch's key (asm-color.js) */
-  'asm-hb-lift': () => [number, number];
-  /** how the painter lays a piece's cloth (asmCmRoute) (asm-cm-job.js) */
-  'asm-cm-route': typeof import('../asm-cm-job.js').asmCmRoute;
-  /** whether the painter takes the close-up block (asmCuWants) (asm-cm-job.js) */
-  'asm-cu-wants': typeof import('../asm-cm-job.js').asmCuWants;
-  /** the close-up block (asmCuTile) (asm-cm-job.js) */
-  'asm-cu-tile': typeof import('../asm-cm-job.js').asmCuTile;
-  /** a shirt's painted cloth tile, for its swatch (asmCmTile) (asm-cm-job.js) */
-  'asm-cm-tile': typeof import('../asm-cm-job.js').asmCmTile;
-  /** whether a shirt is painted as herringbone (asmHbShirt) (asm-cm-job.js) */
-  'asm-hb-shirt': typeof import('../asm-cm-job.js').asmHbShirt;
   /** a day's planned outfit, for building ahead and Pictures ahead (planOn; month.js loads after the painter) (month.js) */
   'plan-on': typeof import('../month.js').planOn;
   /** the piece picker closes (closePicker) (the restructure S6f) (history.js) */
   'picker-close': typeof import('../history.js').closePicker;
-  /** a piece's photo opened in its row (picOpenReady) (today-photofold.js) */
-  'pic-open-ready': typeof import('../today-photofold.js').picOpenReady;
-  /** a piece's photo shut (picShut) (today-photofold.js) */
-  'pic-shut': typeof import('../today-photofold.js').picShut;
-  /** another row's photo shut at once (picSnap) (today-photofold.js) */
-  'pic-snap': typeof import('../today-photofold.js').picSnap;
-  /** a photo's motion stopped for another tile (picStop) (today-photofold.js) */
-  'pic-stop': typeof import('../today-photofold.js').picStop;
-  /** the picture's zoom, or null (today-picture.js) */
-  'zoomed': () => any;
-  /** the picture's zoom put back after a redraw (applyZoom) (today-picture.js) */
-  'zoom-apply': typeof import('../today-picture.js').applyZoom;
-  /** a cloth swatch on the picture (ovlPiece) (today-picture.js) */
-  'ovl-piece': typeof import('../today-picture.js').ovlPiece;
-  /** a swatch tapped: it opens up close (swTap) (today-picture.js) */
-  'sw-tap': typeof import('../today-picture.js').swTap;
   /** Today drawn (renderToday): the router, Settings closing, a redraw; without today.js the router still throws, so start-up says "Today couldn’t be shown" (today.js) */
   'today-draw': typeof import('../today.js').renderToday;
-  /** the pieces list opens (setListOpen) (the restructure S6f) (today.js) */
-  'list-open-set': typeof import('../today.js').setListOpen;
   /** whether a finger is on Today (todayBusy) (today-gestures.js) */
   'today-busy': typeof import('../today-gestures.js').todayBusy;
   /** Today redrawn when its picture is ready, or a read sett was recolored at start-up (refreshToday; settings.js loads after the painter) (settings.js) */
@@ -272,28 +204,8 @@ export interface Needs {
   'plan-dirty': Sockets['plan-dirty'];
   'toast': Sockets['toast'];
   'tell': Sockets['tell'];
-  'belt-stuck': Sockets['belt-stuck'];
-  'pick-follow': Sockets['pick-follow'];
-  'beltless': Sockets['beltless'];
-  'boots-off': Sockets['boots-off'];
-  'fit-of': Sockets['fit-of'];
-  'fit-tag': Sockets['fit-tag'];
-  'hand-pool': Sockets['hand-pool'];
-  'hand-why': Sockets['hand-why'];
-  'keep-hand': Sockets['keep-hand'];
-  'keep-off': Sockets['keep-off'];
-  'pick-sub': Sockets['pick-sub'];
-  'pocket-on': Sockets['pocket-on'];
-  'slot-pool': Sockets['slot-pool'];
-  'suggest-clean': Sockets['suggest-clean'];
-  'suit-pants': Sockets['suit-pants'];
   'picker-close': Sockets['picker-close'];
-  'pic-open-ready': Sockets['pic-open-ready'];
-  'pic-shut': Sockets['pic-shut'];
-  'pic-snap': Sockets['pic-snap'];
-  'pic-stop': Sockets['pic-stop'];
   'today-draw': Sockets['today-draw'];
-  'list-open-set': Sockets['list-open-set'];
   'refresh-today': Sockets['refresh-today'];
   'settings-open': Sockets['settings-open'];
   'settings-close': Sockets['settings-close'];
@@ -313,12 +225,8 @@ export interface Hooks {
   'synced': () => Partial<Slots['synced']>;
   /** a page is shown (nav.js show): Add's type and sheet, the setup, What to buy, the item sheet, the Wardrobe, Insights, the packing list */
   'page-shown': () => Partial<Slots['page-shown']>;
-  /** Today is drawn: the favorite's icon and pill, the cleaning frame and note, the weather, the setup's and the sample's banners, the calendar's, the open swatch */
+  /** Today is drawn: the favorite's icon and pill, the cleaning frame and note, the weather, the setup's and the sample's banners, the calendar's (the open swatch is a today.js import since A5) */
   'today-parts': () => Partial<Slots['today-parts']>;
-  /** Today folds everything (another day, a swipe): the zoom and the open swatch close */
-  'today-fold': () => Partial<Slots['today-fold']>;
-  /** the day shown or its record changed (a day opened from the month, a swap, a pick, a mark, an occasion, Reset): Today is drawn again */
-  'day-changed': () => void;
   /** a piece changed (or the Wardrobe's filter): the Wardrobe and the item sheet are drawn again */
   'wardrobe-changed': () => void;
   /** a sync is sending: the kit's share filter and stamps (not the sample wardrobe) */
@@ -362,8 +270,6 @@ export interface Slots {
     setupYield: typeof import('../setup.js').setupYield;
   };
   'today-parts': {
-    /** (today-picture.js) */
-    swApply: typeof import('../today-picture.js').swApply;
     /** (weather.js) */
     wxChip: typeof import('../weather.js').wxChip;
     /** (fav.js) */
@@ -380,12 +286,6 @@ export interface Slots {
     setupToday: typeof import('../setup.js').setupToday;
     /** (calendar.js) */
     calBanner: typeof import('../calendar.js').calBanner;
-  };
-  'today-fold': {
-    /** (today-picture.js) */
-    zoomOut: typeof import('../today-picture.js').zoomOut;
-    /** (today-picture.js) */
-    swClose: typeof import('../today-picture.js').swClose;
   };
   'sync-send': {
     /** (kit.js) */
