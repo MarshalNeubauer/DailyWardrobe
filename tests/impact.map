@@ -1,6 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	b226de4abce58f551201
-# tested	4d54a6d269924ca59626
+# tested	4b9baa04ee8a6b0294af
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -196,7 +195,7 @@ about.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	newDa
 about.test.js	ui.js	<loaded>	advClose	askAnswer	askConfirm	askEls	connSummary	layerInert	layerOpen	layerUp	needConn	netErr	plainErr	renderConnUI	uiEsc
 about.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 about.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-about.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	setAcct
+about.test.js	who.js	<loaded>	acctRole	applyRole	isTester	setAcct
 accents.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 accents.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctStart
 accents.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -392,7 +391,7 @@ accounts.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	ad
 accounts.test.js	ui.js	<loaded>	addGate	advClose	askAnswer	askConfirm	askEls	askYesTap	closeupBtn	connSummary	cuTouch	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	plainErr	renderConnUI	uiEsc
 accounts.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 accounts.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-accounts.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	get acct	isTester	rememberRole	setAcct
+accounts.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole	setAcct
 accounts.test.js	worker.js	<loaded>	corsFor	fetch	queue	serve
 accounts.test.js	worker/backup.js	<loaded>	arrOf	dropParts	isParted	isPhoto	keepSnapshots	kvMeta	listSnapshots	lockStale	nextRevs	nextSaved	phCollect	putStored	readText	saveLock	splitPhotos	storedResponse	storedVersion	syncVersion	writeBudget
 accounts.test.js	worker/items.js	<loaded>	ITEM_BG	ITEM_PROMPT	itemPhoto	kvIsFull	renderItem
@@ -712,7 +711,7 @@ addcards.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	ad
 addcards.test.js	ui.js	<loaded>	addGate	advClose	closeupBtn	connSummary	cuTouch	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	plainErr	renderConnUI	sheetSwipe	tell	uiEsc
 addcards.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 addcards.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-addcards.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	setAcct
+addcards.test.js	who.js	<loaded>	acctRole	applyRole	isTester	setAcct
 additemacts.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 additemacts.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctStart
 additemacts.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -1326,7 +1325,7 @@ asmaheadonce.test.js	today.js	<loaded>	belowBox	figLoad	figureStage	goneNote	off
 asmaheadonce.test.js	ui.js	<loaded>	advClose	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	renderConnUI
 asmaheadonce.test.js	wardrobe.js	<loaded>	@whenPulled	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 asmaheadonce.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-asmaheadonce.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+asmaheadonce.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 asmcloth.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 asmcloth.test.js	account.js	<loaded>	acctStart
 asmcloth.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -1648,7 +1647,7 @@ asmcolor.test.js	tools/upload-budget.js	<any>
 asmcolor.test.js	ui.js	<loaded>	advClose	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	renderConnUI
 asmcolor.test.js	wardrobe.js	<loaded>	@whenPulled	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 asmcolor.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-asmcolor.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+asmcolor.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 asmcr.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 asmcr.test.js	account.js	<loaded>	acctStart
 asmcr.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -2801,7 +2800,7 @@ assemble.test.js	today.js	<loaded>	renderToday	todaySay	wornPill	wxFit	wxPreload
 assemble.test.js	ui.js	<loaded>	advClose	advToggle	askAnswer	askConfirm	askEls	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	renderConnUI	uiEsc
 assemble.test.js	wardrobe.js	<loaded>	@whenPulled	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 assemble.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-assemble.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester
+assemble.test.js	who.js	<loaded>	acctRole	applyRole	isTester
 assemble.test.js	worker.js	<loaded>	corsFor	fetch	queue	serve
 assemble.test.js	worker/links.js	<loaded>	readCapped
 assemble.test.js	worker/people.js	<loaded>	sameText	sha256Hex	spend	spendEach	utcDay	whoIs
@@ -3015,7 +3014,7 @@ backgesture-item.test.js	today.js	<loaded>	belowBox	figureStage	goneNote	offBtn	
 backgesture-item.test.js	ui.js	<loaded>	@backOnask	@backOncu	@window.addEventListenerkeydown	askAnswer	askBack	askConfirm	askEls	askNoTap	closeupBack	closeupBtn	closeupClose	closeupPick	cuEls	cuTouch	get asking	get cuOpen	layerClose	layerInert	layerOpen	layerUp	netErr	noMotion	sheetSwipe	uiEsc
 backgesture-item.test.js	wardrobe.js	<loaded>	giNote	giTag	itemFieldDone	itemFieldNow	itemFieldSoon	itemFieldType	ivOn	matOnItem	setItemField	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendSet	wardPendingSoon	wardRefresh	wardSort	wardView
 backgesture-item.test.js	weather.js	<loaded>	loadWeather	today-parts
-backgesture-item.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+backgesture-item.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 backgesture-over.test.js	about.js	<loaded>	aboutAdopt	aboutConn	aboutLatest	aboutLive	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	loadFeedback	renderAbout	swVersionOf
 backgesture-over.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 backgesture-over.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -3118,7 +3117,7 @@ backgesture-over.test.js	today.js	<loaded>	belowBox	figureStage	goneNote	offBtn	
 backgesture-over.test.js	ui.js	<loaded>	@backOnask	addGate	advClose	askAnswer	askBack	askConfirm	askEls	askNoTap	askYesTap	closeupBtn	connSummary	cuTouch	get asking	get cuOpen	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	plainErr	renderConnUI	sheetSwipe	uiEsc
 backgesture-over.test.js	wardrobe.js	<loaded>	giNote	giTag	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingSoon	wardSort	wardView
 backgesture-over.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-backgesture-over.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+backgesture-over.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 backgesture.test.js	about.js	<loaded>	aboutAdopt	aboutConn	aboutLatest	aboutLive	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	loadFeedback	renderAbout	swVersionOf
 backgesture.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 backgesture.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -3219,7 +3218,7 @@ backgesture.test.js	today.js	<loaded>	@setInterval	belowBox	figureStage	goToday	
 backgesture.test.js	ui.js	<loaded>	@backOnask	@backOncu	@window.addEventListenerkeydown	addGate	advClose	askAnswer	askBack	askConfirm	askEls	askNoTap	closeupBack	closeupBtn	closeupClose	closeupPick	connSummary	cuEls	cuTouch	get asking	get cuOpen	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	plainErr	renderConnUI	sheetSwipe	uiEsc
 backgesture.test.js	wardrobe.js	<loaded>	giNote	giTag	itemFieldNow	itemFieldSoon	ivOn	matOnItem	setItemField	start-safety	wardBack	wardBar	wardCount	wardFieldsEnd	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendSet	wardPendingSoon	wardRefresh	wardSort	wardView
 backgesture.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-backgesture.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+backgesture.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 backup-storage.test.js	about.js	<loaded>	aboutAdopt	aboutDeleteAccount	aboutLatest	aboutReadVersion	aboutReg	aboutResetAt	aboutShow	aboutStart	checkForUpdate	swVersionOf
 backup-storage.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 backup-storage.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -3320,7 +3319,7 @@ backup-storage.test.js	today.js	<loaded>	@document.addEventListenervisibilitycha
 backup-storage.test.js	ui.js	<loaded>	advClose	askAnswer	askConfirm	askEls	askYesTap	connSummary	get asking	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	renderConnUI	uiEsc
 backup-storage.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 backup-storage.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-backup-storage.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole	setAcct
+backup-storage.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
 backup-storage.test.js	worker.js	<loaded>	corsFor	fetch	queue	scheduled	serve
 backup-storage.test.js	worker/backup.js	<any>	<loaded>	arrOf	asBytes	clampStamps	dropFuture	dropParts	fsOver	give	hold	isParted	isPhoto	isPhotoOld	keepSnapshots	kseOver	kvMeta	listSnapshots	liteSig	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	phCollect	phHash	phMapStr	putParted	putStored	readHead	readLite	readText	sampleOnly	saveLock	splitPhotos	storedResponse	storedVersion	syncLiteGet	syncLitePost	syncLiteSave	syncPhotos	syncVersion	writeBudget
 backup-storage.test.js	worker/calendar.js	<any>	<loaded>
@@ -3995,7 +3994,7 @@ calendar.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	ke
 calendar.test.js	ui.js	<loaded>	advClose	askAnswer	askConfirm	askEls	askYesTap	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	renderConnUI	uiEsc
 calendar.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	start-safety	wardFlush	wardPendingSoon
 calendar.test.js	weather.js	<loaded>	loadClimate	loadWeather	locCC	renderWxLoc	temp	today-parts	unit	unitCC	wxChip	wxIcon
-calendar.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+calendar.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 calendar.test.js	worker.js	<loaded>	corsFor	fetch	serve
 calendar.test.js	worker/calendar.js	<loaded>	calHead	calLead	calReset	calTicket	calUrl	handleCalFeed	handleCalendar
 calendar.test.js	worker/links.js	<loaded>	publicHost	readCapped
@@ -4103,7 +4102,7 @@ calfeed.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	new
 calfeed.test.js	ui.js	<loaded>	advClose	askAnswer	askConfirm	askEls	askYesTap	connSummary	layerInert	layerOpen	layerUp	needConn	netErr	renderConnUI	uiEsc
 calfeed.test.js	wardrobe.js	<loaded>	@document.addEventListenervisibilitychange	start-safety	wardPendingSoon
 calfeed.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-calfeed.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester
+calfeed.test.js	who.js	<loaded>	acctRole	applyRole	isTester
 calfeed.test.js	worker.js	<loaded>	corsFor	fetch	serve
 calfeed.test.js	worker/calendar.js	<any>	<loaded>	calHead	calLead	calReset	calTicket	calUrl	handleCalFeed	handleCalendar
 calfeed.test.js	worker/links.js	<loaded>	publicHost	readCapped
@@ -4716,7 +4715,7 @@ claudepattern.test.js	today.js	<loaded>	@document.addEventListenervisibilitychan
 claudepattern.test.js	ui.js	<loaded>	addGate	advClose	closeupBtn	connSummary	cuTouch	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	renderConnUI	sheetSwipe	uiEsc
 claudepattern.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	giNote	giTag	itemFieldNow	ivOn	matMigrate	matOnItem	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 claudepattern.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-claudepattern.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester
+claudepattern.test.js	who.js	<loaded>	acctRole	applyRole	isTester
 claudepattern.test.js	worker.js	<loaded>	corsFor	fetch	serve
 claudepattern.test.js	worker/links.js	<loaded>	readCapped
 claudepattern.test.js	worker/pattern.js	<loaded>	cleanPattern	handlePattern
@@ -4926,7 +4925,7 @@ closeupread.test.js	today.js	<loaded>	renderToday	todaySay	wornPill	wxFit	wxPrel
 closeupread.test.js	ui.js	<loaded>	@window.addEventListenerkeydown	addGate	closeupBtn	closeupClose	closeupPick	cuBtnTap	cuEls	cuGot	cuTouch	layerClose	layerInert	layerOpen	layerUp	netErr	noMotion	plainErr	sheetSwipe	tell	uiEsc
 closeupread.test.js	wardrobe.js	<loaded>	giNote	giTag	ivOn	matOnItem	start-safety	wardBack	wardBar	wardCount	wardFieldsEnd	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingSoon	wardSort	wardView
 closeupread.test.js	weather.js	<loaded>	loadWeather	today-parts
-closeupread.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	get acct	isTester	rememberRole
+closeupread.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole
 closeupsheet.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 closeupsheet.test.js	account.js	<loaded>	acctStart
 closeupsheet.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -5335,7 +5334,7 @@ colnew.test.js	today.js	<loaded>	@setInterval	newDayCheck	renderToday	todaySay	w
 colnew.test.js	ui.js	<loaded>	@window.addEventListenerkeydown	advClose	closeupBtn	connSummary	cuGot	cuTouch	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	plainErr	renderConnUI	sheetSwipe
 colnew.test.js	wardrobe.js	<loaded>	giNote	giTag	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingSoon	wardSort	wardView
 colnew.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-colnew.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	get acct	isTester	rememberRole
+colnew.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole
 colormath.test.js	core.js	<any>
 colormath.test.js	measure.js	<any>
 colormath.test.js	migrate.js	<any>
@@ -5662,7 +5661,7 @@ colpickacts.test.js	today.js	<loaded>	renderToday	todaySay	wornPill	wxFit	wxPrel
 colpickacts.test.js	ui.js	<loaded>	@window.addEventListenerkeydown	addGate	closeupBtn	cuTouch	layerClose	layerInert	layerOpen	layerUp	netErr	noMotion	sheetSwipe	uiEsc
 colpickacts.test.js	wardrobe.js	<loaded>	giNote	giTag	ivOn	matOnItem	setItemField	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingSoon	wardSort	wardView
 colpickacts.test.js	weather.js	<loaded>	loadWeather	today-parts
-colpickacts.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+colpickacts.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 colpickfocus.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 colpickfocus.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctStart
 colpickfocus.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -5957,7 +5956,7 @@ connkeep.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	re
 connkeep.test.js	ui.js	<loaded>	addGate	advClose	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	renderConnUI	uiEsc
 connkeep.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 connkeep.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-connkeep.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole	setAcct
+connkeep.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
 connrole.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 connrole.test.js	account.js	<loaded>	acctStart
 connrole.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -6332,7 +6331,7 @@ csp.test.js	watch/shirt-tie.png	<loaded>
 csp.test.js	watch/suit.png	<loaded>
 csp.test.js	watch/vest.png	<loaded>
 csp.test.js	weather.js	<any>	<loaded>	cityEnglish	cityKey	cityLang	cityList	cityPick	findCity	loadClimate	loadWeather	locCC	renderWxLoc	setLocation	temp	today-parts	unit	unitCC	wxChip	wxIcon
-csp.test.js	who.js	<any>	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+csp.test.js	who.js	<any>	<loaded>	acctRole	applyRole	isTester	rememberRole
 csp.test.js	worker.js	<loaded>	corsFor	fetch	serve
 csp.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	isParted	isPhoto	keepSnapshots	kseOver	kvMeta	listSnapshots	liteSig	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	phCollect	putStored	readText	sampleOnly	saveLock	splitPhotos	storedVersion	syncLiteGet	syncLitePost	syncLiteSave	syncVersion	writeBudget
 csp.test.js	worker/calendar.js	<loaded>	calHead	calLead	calTicket	calUrl	handleCalFeed
@@ -6440,7 +6439,7 @@ daysoff.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	add
 daysoff.test.js	ui.js	<loaded>	advClose	connSummary	foldEdge	layerClose	layerInert	layerOpen	layerUp	monthBelow	needConn	netErr	noMotion	pageScroll	renderConnUI	revealNeed	setFoldQuiet
 daysoff.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 daysoff.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-daysoff.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+daysoff.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 daysoff.test.js	worker.js	<loaded>	corsFor	fetch	serve
 daysoff.test.js	worker/holidays.js	<loaded>	handleHolidays	parseHolidayIcs
 daysoff.test.js	worker/people.js	<loaded>	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	usedOf	utcDay	whoIs
@@ -6690,7 +6689,7 @@ drawnonly.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	b
 drawnonly.test.js	ui.js	<loaded>	advClose	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	renderConnUI	setFoldQuiet	uiEsc
 drawnonly.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 drawnonly.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-drawnonly.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole	setAcct
+drawnonly.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
 drawnonly.test.js	worker.js	<loaded>	corsFor	fetch	serve
 drawnonly.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	give	hold	isParted	isPhoto	keepSnapshots	kseOver	kvMeta	liteSig	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	phCollect	putStored	readText	sampleOnly	saveLock	splitPhotos	storedVersion	syncLiteGet	syncLitePost	syncLiteSave	syncVersion	writeBudget
 drawnonly.test.js	worker/people.js	<loaded>	countWrites	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	spendEach	spendUpTo	unspend	usedOf	utcDay	whoIs
@@ -9228,7 +9227,7 @@ invite.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	@set
 invite.test.js	ui.js	<loaded>	addGate	advClose	advToggle	askAnswer	askConfirm	askEls	askNoTap	askYesTap	connGoTap	connOwn	connOwnTap	connPaste	connSummary	get asking	get connBusy	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	plainErr	renderConnUI	tell	uiEsc
 invite.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 invite.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-invite.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	get acct	isTester	rememberRole	setAcct
+invite.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole	setAcct
 invite.test.js	worker.js	<loaded>	corsFor	fetch	serve
 invite.test.js	worker/backup.js	<loaded>	arrOf	dropParts	isParted	isPhoto	keepSnapshots	kvMeta	lockStale	nextRevs	nextSaved	phCollect	putStored	saveLock	splitPhotos	storedResponse	storedVersion	syncVersion	writeBudget
 invite.test.js	worker/links.js	<loaded>	readCapped
@@ -9333,7 +9332,7 @@ itempics.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	ad
 itempics.test.js	ui.js	<loaded>	advClose	askAnswer	askConfirm	askEls	askYesTap	connSummary	foldEdge	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	pageScroll	renderConnUI	revealNeed	sheetSwipe	uiEsc
 itempics.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	giNote	giTag	itemFieldNow	ivOn	matMigrate	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 itempics.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-itempics.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+itempics.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 itempics.test.js	worker.js	<loaded>	corsFor	fetch	serve
 itempics.test.js	worker/items.js	<loaded>	ITEM_BG	ITEM_PROMPT	itemPhoto	kvIsFull	renderItem
 itempics.test.js	worker/links.js	<loaded>	readCapped
@@ -9734,7 +9733,7 @@ keptphotos.test.js	today.js	<any>	<loaded>	@document.addEventListenervisibilityc
 keptphotos.test.js	ui.js	<loaded>	advClose	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	renderConnUI
 keptphotos.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 keptphotos.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-keptphotos.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+keptphotos.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 keptphotos.test.js	worker.js	<loaded>	corsFor	fetch	serve
 keptphotos.test.js	worker/items.js	<loaded>	ITEM_BG	ITEM_REF_PROMPT	itemPhoto	kvIsFull	renderItem
 keptphotos.test.js	worker/links.js	<loaded>	readCapped
@@ -10050,7 +10049,7 @@ lookbeta.test.js	today.js	<loaded>	@setInterval	newDayCheck	renderToday	todaySay
 lookbeta.test.js	ui.js	<loaded>	@window.addEventListenerkeydown	addGate	advClose	closeupBtn	connSummary	cuTouch	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	renderConnUI	sheetSwipe	uiEsc
 lookbeta.test.js	wardrobe.js	<loaded>	giNote	giTag	ivOn	matOnItem	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingSoon	wardSort	wardView
 lookbeta.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-lookbeta.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	get acct	isTester	rememberRole
+lookbeta.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole
 lookplan.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 lookplan.test.js	account.js	<loaded>	acctStart
 lookplan.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -10468,7 +10467,7 @@ materials.test.js	today.js	<loaded>	renderToday	todaySay	wornPill	wxFit	wxPreloa
 materials.test.js	ui.js	<loaded>	addGate	closeupBtn	cuTouch	layerClose	layerInert	layerOpen	layerUp	netErr	noMotion	sheetSwipe	uiEsc
 materials.test.js	wardrobe.js	<loaded>	@whenPulled	giNote	giTag	ivOn	matMigrate	matOnItem	matRenameTo	matSyn	set wardQ	setItemField	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsEnd	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardHay	wardKeep	wardMatch	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 materials.test.js	weather.js	<loaded>	loadWeather	today-parts
-materials.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+materials.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 measure.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	appVersion	checkForUpdate	swVersionOf
 measure.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctStart
 measure.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -10676,7 +10675,6 @@ modload.test.js	safety.js	<any>	<loaded>	@addEventListenererror	@addEventListene
 modload.test.js	scorecard.js	<any>	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	itemWord	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	setScoreOpen	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
 modload.test.js	settings.js	<any>	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setOpenTap	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
 modload.test.js	setup.js	<any>	<loaded>	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
-modload.test.js	shop.js	<any>	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	closeShop	insights-cards	page-shown	shopButton	shopGate	shopRecs
 modload.test.js	shop.js	<any>	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	@serveshopopen	closeShop	page-shown	shopButton	shopGate	shopRecs
 modload.test.js	snapshots.js	<any>	<loaded>
 modload.test.js	srgb.js	<any>	<loaded>	linSrgb	srgbLin	srgbLin8
@@ -10699,7 +10697,7 @@ modload.test.js	today.js	<any>	<loaded>	@document.addEventListenervisibilitychan
 modload.test.js	ui.js	<any>	<loaded>	@window.addEventListenerkeydown	advClose	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	renderConnUI	uiEsc
 modload.test.js	wardrobe.js	<any>	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 modload.test.js	weather.js	<any>	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-modload.test.js	who.js	<any>	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole	setAcct
+modload.test.js	who.js	<any>	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
 modtools.test.js	about.js	<any>
 modtools.test.js	account.js	<any>
 modtools.test.js	act.js	<any>
@@ -11258,7 +11256,7 @@ month.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	addFo
 month.test.js	ui.js	<loaded>	advClose	askAnswer	askConfirm	askEls	boxFold	boxStop	boxUnfold	connSummary	foldEdge	keepInView	layerInert	layerOpen	layerUp	monthBelow	needConn	netErr	noMotion	pageScroll	renderConnUI	revealNeed	setFoldQuiet	uiEsc
 month.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 month.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-month.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+month.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 month.test.js	worker.js	<loaded>	corsFor	fetch	serve
 month.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	hold	isParted	isPhoto	keepSnapshots	kvMeta	liteSig	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	phCollect	putStored	readText	saveLock	splitPhotos	storedVersion	syncLiteGet	syncLitePost	syncLiteSave	syncVersion	writeBudget
 month.test.js	worker/people.js	<loaded>	countWrites	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	spendUpTo	usedOf	utcDay	whoIs
@@ -11979,7 +11977,7 @@ occasions.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	b
 occasions.test.js	ui.js	<loaded>	advClose	connSummary	foldEdge	layerClose	layerInert	layerOpen	layerUp	monthBelow	needConn	netErr	noMotion	pageScroll	renderConnUI	revealNeed
 occasions.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 occasions.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-occasions.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+occasions.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 occasions.test.js	worker.js	<loaded>	corsFor	fetch	serve
 occasions.test.js	worker/people.js	<loaded>	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	spendEach	usedOf	utcDay	whoIs
 occasions.test.js	worker/photostore.js	<loaded>	handleSync
@@ -12446,7 +12444,7 @@ owncolany.test.js	today.js	<loaded>	renderToday	todaySay	wornPill	wxFit	wxPreloa
 owncolany.test.js	ui.js	<loaded>	layerInert	layerUp	netErr	sheetSwipe
 owncolany.test.js	wardrobe.js	<loaded>	giNote	giTag	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingSoon	wardSort	wardView
 owncolany.test.js	weather.js	<loaded>	loadWeather	today-parts
-owncolany.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+owncolany.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 ownmaterials.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 ownmaterials.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 ownmaterials.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -12544,7 +12542,7 @@ ownmaterials.test.js	today.js	<loaded>	renderToday	todaySay	wornPill	wxFit	wxPre
 ownmaterials.test.js	ui.js	<loaded>	addGate	advClose	closeupBtn	connSummary	cuTouch	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	renderConnUI	sheetSwipe	uiEsc
 ownmaterials.test.js	wardrobe.js	<loaded>	@whenPulled	giNote	giTag	ivOn	matMigrate	matOnItem	setItemField	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 ownmaterials.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-ownmaterials.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+ownmaterials.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 ownnames.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 ownnames.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 ownnames.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -13136,7 +13134,7 @@ paste.test.js	today.js	<loaded>	renderToday	todaySay	wornPill	wxFit	wxPreload
 paste.test.js	ui.js	<loaded>	@window.addEventListenerkeydown	addGate	advClose	closeupBtn	connSummary	cuTouch	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	ownerHere	plainErr	renderConnUI
 paste.test.js	wardrobe.js	<loaded>	@whenPulled	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 paste.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-paste.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+paste.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 paste.test.js	worker.js	<loaded>	corsFor	fetch	serve
 paste.test.js	worker/links.js	<loaded>	fetchLinked	handleFetchImage	publicHost	readCapped
 paste.test.js	worker/people.js	<loaded>	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	usedOf	utcDay	whoIs
@@ -13335,7 +13333,7 @@ pickbugs.test.js	today.js	<loaded>	renderToday	todaySay	wornPill	wxFit	wxPreload
 pickbugs.test.js	ui.js	<loaded>	@window.addEventListenerkeydown	advClose	closeupBtn	connSummary	cuTouch	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	renderConnUI	sheetSwipe	uiEsc
 pickbugs.test.js	wardrobe.js	<loaded>	giNote	giTag	ivOn	matOnItem	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingSoon	wardSort	wardView
 pickbugs.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-pickbugs.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+pickbugs.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 picker.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 picker.test.js	account.js	<loaded>	acctStart
 picker.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -14323,7 +14321,7 @@ remind.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	addF
 remind.test.js	ui.js	<loaded>	advClose	boxStop	boxUnfold	connSummary	foldEdge	layerClose	layerInert	layerOpen	layerUp	monthBelow	needConn	noMotion	pageScroll	renderConnUI	revealNeed	uiEsc
 remind.test.js	wardrobe.js	<loaded>	@document.addEventListenervisibilitychange	@whenPulled	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 remind.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-remind.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole	setAcct
+remind.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
 remind.test.js	worker.js	<loaded>	corsFor	fetch	scheduled	serve
 remind.test.js	worker/links.js	<loaded>	publicHost	readCapped
 remind.test.js	worker/people.js	<loaded>	allCaps	capOf	cleanCaps	dropPrev	dropPush	dropTesterExtras	firstWeek	handleAccount	handleInvites	newCode	ownerOnly	plainFor	sameText	sha256Hex	smallBody	spend	spendEach	useCount	utcDay	whoIs	wipeSome
@@ -14430,7 +14428,7 @@ restacts.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	ad
 restacts.test.js	ui.js	<loaded>	@window.addEventListenerkeydown	addGate	advClose	askAnswer	askConfirm	askEls	askYesTap	closeupBtn	closeupClose	closeupPick	connSummary	cuBtnTap	cuEls	cuGot	cuTouch	get asking	get cuOpen	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	renderConnUI	sheetSwipe	uiEsc
 restacts.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	giNote	giTag	ivOn	matMigrate	matOnItem	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 restacts.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-restacts.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	get acct	isTester	rememberRole	set acct
+restacts.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole	set acct
 retry.test.js	about.js	<any>	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	appVersion	checkForUpdate	swVersionOf
 retry.test.js	account.js	<any>	<loaded>	acctConnect	acctStart	acctToast	connectFromLink	dropInviteHash	inviteParts
 retry.test.js	act.js	<any>	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -14534,7 +14532,6 @@ retry.test.js	toast.js	<any>	<loaded>	loadFailed	set loadTold	toast
 retry.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constroot$today}
 retry.test.js	today-photofold.js	<any>	<loaded>
 retry.test.js	today-picture.js	<any>	<loaded>	@{constel$todayinPice}	applyZoom	swApply	zoomTarget
-retry.test.js	today-picture.js	<any>	<loaded>	@{constel$todayinPice}	applyZoom	swApply	today-parts	zoomTarget
 retry.test.js	today-plan.js	<any>	<loaded>	hasOutfit	planFor	planMonth	planSnapUse	strHash
 retry.test.js	today.js	<any>	<loaded>	@document.addEventListenervisibilitychange	renderToday	todaySay	wornPill	wxFit	wxPreload
 retry.test.js	ui.js	<any>	<loaded>	layerInert	layerUp
@@ -14644,7 +14641,7 @@ rollback.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	ad
 rollback.test.js	ui.js	<loaded>	addGate	advClose	askAnswer	askConfirm	askEls	askYesTap	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	ownerHere	plainErr	renderConnUI	tell	uiEsc
 rollback.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	itemFieldNow	itemFieldSoon	matMigrate	matRenameTo	setItemField	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendSet	wardPendingRestore	wardPendingSoon	wardRefresh	wardSynced
 rollback.test.js	weather.js	<loaded>	loadClimate	loadWeather	locCC	renderWxLoc	temp	today-parts	unit	unitCC	wxChip	wxIcon
-rollback.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole	setAcct
+rollback.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
 rollback.test.js	worker.js	<loaded>	corsFor	fetch	serve
 rollback.test.js	worker/backup.js	<loaded>	arrOf	asBytes	clampStamps	copyStored	dropFuture	dropParts	fsOver	give	hold	isParted	isPhoto	keepSnapshots	kseOver	kvMeta	listSnapshots	liteSig	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	partKey	partedStream	phCollect	putParted	putStored	readText	sampleOnly	saveLock	splitPhotos	storedResponse	storedVersion	syncLiteGet	syncLitePost	syncLiteSave	syncVersion	writeBudget
 rollback.test.js	worker/people.js	<loaded>	countWrites	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	spendUpTo	unspend	usedOf	utcDay	whoIs
@@ -16796,7 +16793,7 @@ server-limits.test.js	today.js	<loaded>	@document.addEventListenervisibilitychan
 server-limits.test.js	ui.js	<loaded>	addGate	advClose	askAnswer	askConfirm	askEls	askYesTap	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	plainErr	renderConnUI	tell	uiEsc
 server-limits.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 server-limits.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-server-limits.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	get acct	isTester	rememberRole	setAcct
+server-limits.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole	setAcct
 server-limits.test.js	worker.js	<loaded>	corsFor	fetch	serve
 server-limits.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	hold	isParted	isPhoto	keepSnapshots	kseOver	kvMeta	listSnapshots	liteSig	lockStale	mergeLite	nextRevs	nextSaved	now	over	phCollect	putStored	readText	sampleOnly	saveLock	splitPhotos	storedVersion	syncLiteGet	syncLitePost	syncLiteSave	syncVersion	writeBudget
 server-limits.test.js	worker/holidays.js	<loaded>	builtinHolidays	handleHolidays
@@ -17431,7 +17428,7 @@ setup.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	addFo
 setup.test.js	ui.js	<loaded>	@window.addEventListenerkeydown	addGate	advClose	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	plainErr	renderConnUI	tell	uiEsc
 setup.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	itemFieldNow	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardSynced	wardView
 setup.test.js	weather.js	<loaded>	@servewxcityfound	cityEnglish	cityKey	cityLang	cityList	cityPick	findCity	geoName	loadClimate	loadWeather	locCC	renderWxLoc	setCityFound	setLocation	setUnits	today-parts	unit	unitCC	useMyLocation	wxChip
-setup.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole	setAcct
+setup.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
 shade.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 shade.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctStart
 shade.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -18060,7 +18057,7 @@ shellfix.test.js	today.js	<any>	<loaded>	@document.addEventListenervisibilitycha
 shellfix.test.js	ui.js	<loaded>	addGate	advClose	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	plainErr	renderConnUI	uiEsc
 shellfix.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	giNote	giTag	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 shellfix.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-shellfix.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole	setAcct
+shellfix.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
 shirtweave.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 shirtweave.test.js	account.js	<loaded>	acctStart	loadAccount	renderAccountUI
 shirtweave.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -19493,7 +19490,7 @@ sync.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	addFor
 sync.test.js	ui.js	<loaded>	advClose	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	renderConnUI	tell	uiEsc
 sync.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	giNote	giTag	itemFieldNow	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardSynced	wardView
 sync.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-sync.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole	setAcct
+sync.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
 sync.test.js	worker.js	<loaded>	corsFor	fetch	serve
 sync.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	hold	isParted	isPhoto	keepSnapshots	kvMeta	listSnapshots	liteSig	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	phCollect	putStored	readText	sampleOnly	saveLock	splitPhotos	storedResponse	storedVersion	syncLiteGet	syncLitePost	syncLiteSave	syncVersion	writeBudget
 sync.test.js	worker/people.js	<loaded>	countWrites	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	spendUpTo	unspend	usedOf	utcDay	whoIs
@@ -20004,7 +20001,7 @@ tagging.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	add
 tagging.test.js	ui.js	<loaded>	addGate	advClose	advToggle	askAnswer	askConfirm	askEls	closeupBtn	connSummary	cuTouch	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	renderConnUI	sheetSwipe	uiEsc
 tagging.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	itemFieldNow	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 tagging.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-tagging.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	rememberRole
+tagging.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 tagging.test.js	worker.js	<loaded>	corsFor	fetch	serve
 tagging.test.js	worker/links.js	<loaded>	readCapped
 tagging.test.js	worker/people.js	<loaded>	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	usedOf	utcDay	whoIs
@@ -21522,7 +21519,7 @@ ui.test.js	today.js	<loaded>	addForSlot	belowBox	figureStage	goneNote	offBtn	off
 ui.test.js	ui.js	<loaded>	@window.addEventListenerkeydown	addGate	advClose	advToggle	askAnswer	askConfirm	askEls	askKey	askNoTap	askYesTap	closeupBtn	connGoTap	connOffTap	connOwn	connOwnTap	connPaste	connSummary	cuTouch	foldEdge	goConnect	layerClose	layerInert	layerOpen	layerUp	monthBelow	needConn	netErr	noMotion	pageScroll	renderConnUI	revealNeed	sheetSwipe	tell	uiEsc
 ui.test.js	wardrobe.js	<loaded>	@whenPulled	giNote	giTag	ivOn	matMigrate	matOnItem	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsEnd	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 ui.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	today-parts	unit	unitCC
-ui.test.js	who.js	<loaded>	@serveacctme	acctRole	applyRole	isTester	setAcct
+ui.test.js	who.js	<loaded>	acctRole	applyRole	isTester	setAcct
 uipages.test.js	about.js	<loaded>	aboutAdopt	aboutConn	aboutLatest	aboutLive	aboutReadVersion	aboutReg	aboutSay	aboutShow	aboutStart	checkForUpdate	loadFeedback	renderAbout	swVersionOf
 uipages.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 uipages.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
