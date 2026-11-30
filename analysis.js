@@ -204,120 +204,178 @@ function fixWhy(f){const why=f.fixed.map(([k,n])=>`Fixes ${plural(n,'day')}: ${k
 /* ---- the analysis ---- */
 // one colour memo for the whole analysis (withColRun in planner.js): about a fifth of its time was colour lookups
 function runAnalysis(list,T,weeks,progress,onCat){return withColRun(()=>runAnalysis0(list,T,weeks,progress,onCat))}
+/* the steps in order: measure the plan and rank the candidates (shopStart); the clothing sections, then shoes and the rest, each handed
+   to onCat as it is ready; fixes that overlap; the verdicts; the occasions; the top picks */
 function runAnalysis0(list,T,weeks,progress,onCat){
-  weeks=weeks||SHOP_WEEKS;const L=shopList(list),skip=new Set([...(settings.shopSkip||[]),...shopShelved(list)]);
-  const base=evalPlan(L,T,weeks),D=base.days;
-  const seasons={};for(const k of horizonKeys(T,weeks)){const s=dayClimate(keyDate2(k)).season;seasons[s]=(seasons[s]||0)+1}
-  const season=(Object.entries(seasons).sort((a,b)=>b[1]-a[1])[0]||['mild'])[0];
-  const B=compatBase(L,season),C=clothesCandidates(B),nmOf=id=>{const i=L.find(x=>x.id===id);return i?nm(i):''};
-  const inRot=t=>L.filter(i=>i.type===t&&inRotation(i)),idleOf=t=>base.idle.filter(id=>L.find(i=>i.id===id).type===t);
-  const cats=[];let checked=C.length,sims=1,done=0;
+  const A=shopStart(list,T,weeks||SHOP_WEEKS,progress),ready=cat=>{A.cats.push(cat);onCat&&onCat(cat)};
+  for(const cat of CLOTHES){const c=clothesSection(A,cat);if(c)ready(c)}
+  for(const s of smallSections(A))ready(trimSmall(s));
+  dropOverlaps(A);
+  for(const c of A.cats)setVerdict(c);
+  A.tick('Occasions');const occasions=occasionCheck(A.L,A.season);
+  return shopResult(A,occasions);
+}
+/* the season most of the horizon's days are in */
+function mainSeason(T,weeks){const seasons={};for(const k of horizonKeys(T,weeks)){const s=dayClimate(keyDate2(k)).season;seasons[s]=(seasons[s]||0)+1}
+  return (Object.entries(seasons).sort((a,b)=>b[1]-a[1])[0]||['mild'])[0]}
+/* the plan as it is, the candidates ranked, and what every step shares: the counters, the progress tick and the sections so far */
+function shopStart(list,T,weeks,progress){
+  const L=shopList(list),skip=new Set([...(settings.shopSkip||[]),...shopShelved(list)]);
+  const base=evalPlan(L,T,weeks),season=mainSeason(T,weeks);
+  const B=compatBase(L,season),C=clothesCandidates(B);
   const ranked={};for(const cat of CLOTHES)ranked[cat]=rankClothes(L,B,C,cat,base,skip);
-  const small=smallCandidates(L,B,base,skip);checked+=small.length;
-  const total=CLOTHES.reduce((a,c)=>a+Math.min(ranked[c].top.length,SHOP_PER_CAT+1),0)+small.length+4,tick=label=>{progress&&progress(Math.min(done++,total-1),Math.max(total,done),label)};
-  const rec=(c,f,x)=>({key:shopKey(c.items[0]),type:c.items[0].type,name:prettyCols(shopName(c.items[0])+(c.items[1]?' + '+shopName(c.items[1]):'')),detail:prettyCols(shopDetail(c.items[0],L)),items:c.items,
-    worn:f.worn,ownAvg:f.ownAvg==null?null:Math.round(f.ownAvg),samples:f.samples,...x,why:x.why.map(prettyCols)});
+  const small=smallCandidates(L,B,base,skip);
+  const total=CLOTHES.reduce((a,c)=>a+Math.min(ranked[c].top.length,SHOP_PER_CAT+1),0)+small.length+4;let done=0;
+  return {L,T,weeks,skip,base,D:base.days,season,B,ranked,small,checked:C.length+small.length,sims:1,cats:[],
+    tick:label=>{progress&&progress(Math.min(done++,total-1),Math.max(total,done),label)},
+    nmOf:id=>{const i=L.find(x=>x.id===id);return i?nm(i):''},
+    inRot:t=>L.filter(i=>i.type===t&&inRotation(i)),
+    idleOf:t=>base.idle.filter(id=>L.find(i=>i.id===id).type===t)};
+}
+/* one idea as the sheet shows it */
+const shopRec=(L,c,f,x)=>({key:shopKey(c.items[0]),type:c.items[0].type,name:prettyCols(shopName(c.items[0])+(c.items[1]?' + '+shopName(c.items[1]):'')),detail:prettyCols(shopDetail(c.items[0],L)),items:c.items,
+  worn:f.worn,ownAvg:f.ownAvg==null?null:Math.round(f.ownAvg),samples:f.samples,...x,why:x.why.map(prettyCols)});
 
-  /* suits, blazers, trousers, shirts, ties */
-  const TITLES={suit:'Suits',blazer:'Blazers',pants:'Pants',shirt:'Shirts',tie:'Ties'};
-  for(const cat of CLOTHES){const R=ranked[cat],recs=[],idle=idleOf(cat),W=TYPE_WORD[cat],per=R.own.length?R.own.reduce((a,i)=>a+(base.use[i.id]||0),0)/R.own.length:0;
-    // enough of them already: two or more never come up, or each comes up less than once in five weeks
-    const covered=idle.length>=2||(R.own.length>1&&per<D/25);
-    if(dressOut(cat))continue;   // ties, or suits and blazers, the dress code leaves out
-    if(cat==='blazer'&&!B.blazerDays&&B.by('suit').length)continue;
-    if(cat==='pants'&&!B.noJ&&(!B.blazerDays||!B.by('blazer').length))continue;
-    let tried=0;for(const x of R.top){if(recs.length>=SHOP_PER_CAT||tried++>=SHOP_PER_CAT+3)break;tick(TITLES[cat]);const f=simFacts(L,T,weeks,base,x.c.items);sims++;
-      const fix=f.dProb>=1||f.dRest>=2;
-      // not worth buying if the planner would hardly wear it, or its outfits would be worse than the usual ones
-      const odd=cat==='blazer'||(cat==='pants'&&!B.noJ),usual=cat==='suit'?base.avgSuit:odd?base.avgOdd:base.avg,edge=f.ownAvg==null?0:f.ownAvg-(usual||base.avg);
-      if(!fix&&!x.staple&&(f.worn<2||edge<-1.5))continue;
-      const why=fix?fixWhy(f):[],k=x.k,gl=groupLabel(cat,x.g),cn=CLASS_NAMES[x.cl],n=R.gc[x.g]||0;
-      if(x.staple){const f=pcol(x.it),same=R.own.filter(o=>pcol(o)===f),fn=colName(f);
-        why.push(`A staple you don't have: ${same.length?`your ${same.length===1?'one':same.length} ${fn} ${W[same.length===1?0:1]} ${same.length===1&&cat!=='pants'?'is':'are'} ${listAnd(same.map(o=>CLASS_NAMES[shopClass(o)]))}`:`no ${fn} ${W[0]}`}.`)}
-      else if(x.newG)why.push(`A color you don't have: no ${gl} ${W[1]} now.`);
-      else if(x.newCell)why.push(`You have ${several(n,cat)} in ${gl}, none ${cn}.`);
-      else why.push(`You have ${several(R.cell[x.g+':'+x.cl],cat)} like it; another spreads the wear.`);
-      const nJ=B.jackets.length,nS=B.by('shirt').length,nT=B.by('tie').length,nP=B.by('pants').length,ties=wearsTie()?` and ${k.Ti.length} of your ${plural(nT,'tie')}`:'';
-      if(B.noJ&&cat==='tie')why.push(`Works with ${k.Pt.length} of your ${several(nP,'pants')} and ${k.Sh.length} of your ${plural(nS,'shirt')}.`);
-      else if(B.noJ&&cat==='shirt')why.push(`Works with ${k.Pt.length} of your ${several(nP,'pants')}${ties}.`);
-      else if(B.noJ&&cat==='pants')why.push(`Dresses well with ${k.Sh.length} of your ${plural(nS,'shirt')}${ties}.`);
-      else if(cat==='tie')why.push(`Works with ${k.J.length} of your ${plural(nJ,'jacket')} and ${k.Sh.length} of your ${plural(nS,'shirt')}.`);
-      else if(cat==='shirt')why.push(`Works with ${k.J.length} of your ${plural(nJ,'jacket')}${wearsTie()?` and ${k.Ti.length} of your ${plural(nT,'tie')}`:''}.`);
-      else if(cat==='pants')why.push(`Pairs with ${listAnd(k.J.map(nmOf))}.`);
-      else{const it=x.c.items[0],wantS=SH[pcol(it)]||['black','brown'],sampShoe=(f.samples||[]).map(s=>s.ids&&s.ids.shoes&&inRot('shoes').find(i=>i.id===s.ids.shoes)).find(Boolean),   // the pair its sample outfits wear (it named another, audit 2026-11-14)
-          shoe=cat==='suit'?sampShoe||wantS.map(w=>inRot('shoes').find(s=>pcol(s)===w&&shoeSuits(it,it,s))).find(Boolean):null;
-        why.push(`Dresses well with ${k.Sh.length} of your ${plural(nS,'shirt')}${wearsTie()?` and ${k.Ti.length} of your ${plural(nT,'tie')}`:''}`+(cat==='blazer'&&k.Pt.length?`; pants: ${listAnd(k.Pt.map(nmOf))}`:'')
-          +(cat==='suit'?(shoe?`; shoes: your ${nm(shoe)}`:`; it needs ${wantS[0]} shoes, which you don't have`):'')+'.')}
-      if(x.idle.length)why.push(`Pairs with ${x.idle.length===1?'a piece':plural(x.idle.length,'piece')} you own that ${x.idle.length===1?"isn't":"aren't"} planned at all in the next ${Math.round(weeks/4.33)} months: ${listAnd(x.idle.slice(0,3).map(nmOf))}${x.idle.length>3?' and more':''}.`);
-      why.push(`Planned on ${f.worn} of the next ${D} workdays${f.ownAvg!=null?`; those outfits score ${Math.round(f.ownAvg)} on average (your ${cat==='suit'?'suit days':odd?'blazer days':'outfits'} now: ${Math.round(usual||base.avg)})`:''}.`);
-      const tier=fix?'fix':x.staple?'gap':covered?'optional':x.newG||x.newCell?'variety':'optional';
-      recs.push(rec(x.c,f,{tier,why,rank:fix?8*Math.max(0,f.dProb)+6*Math.max(0,f.dRest):x.score+4*Math.max(-3,Math.min(3,edge))}))}
-    const note=!R.own.length?`You have no ${W[1]} in rotation.`:idle.length>=2?`${idle.length} of your ${several(R.own.length,cat)} ${idle.length===1?"isn't":"aren't"} planned at all in the next ${Math.round(weeks/4.33)} months, so nothing here is needed.`
-      :covered?`Each of your ${several(R.own.length,cat)} is planned only about ${Math.round(per)===1?'once':Math.round(per)+' times'} in the next ${Math.round(weeks/4.33)} months, so nothing here is needed.`
-      :`Each is planned about ${Math.round(per)===1?'once':Math.round(per)+' times'} in the next ${D} workdays.`;
-    const cat1={key:cat,title:TITLES[cat],own:ownMix(cat,R),notes:[note],recs};cats.push(cat1);onCat&&onCat(cat1)}
+/* ---- suits, blazers, trousers, shirts, ties ---- */
+const CLOTHES_TITLES={suit:'Suits',blazer:'Blazers',pants:'Pants',shirt:'Shirts',tie:'Ties'};
+/* sections the days never call for (besides the types the dress code leaves out) */
+const CLOTHES_UNUSED={blazer:B=>!B.blazerDays&&B.by('suit').length,pants:B=>!B.noJ&&(!B.blazerDays||!B.by('blazer').length)};
+/* one clothing section: its best candidates simulated until SHOP_PER_CAT are kept (at most SHOP_PER_CAT+4 tried) */
+function clothesSection(A,cat){const {base,D,B}=A,R=A.ranked[cat],idle=A.idleOf(cat),per=R.own.length?R.own.reduce((a,i)=>a+(base.use[i.id]||0),0)/R.own.length:0;
+  // enough of them already: two or more never come up, or each comes up less than once in five weeks
+  const covered=idle.length>=2||(R.own.length>1&&per<D/25);
+  if(dressOut(cat)||(CLOTHES_UNUSED[cat]&&CLOTHES_UNUSED[cat](B)))return null;   // ties, or suits and blazers, the dress code leaves out
+  const recs=[];let tried=0;for(const x of R.top){if(recs.length>=SHOP_PER_CAT||tried++>=SHOP_PER_CAT+3)break;const r=clothesRec(A,cat,R,x,covered);if(r)recs.push(r)}
+  const note=clothesNote(A,cat,R,idle,covered,per);
+  return {key:cat,title:CLOTHES_TITLES[cat],own:ownMix(cat,R),notes:[note],recs};
+}
+/* one clothing candidate simulated: the idea with its reasons, or null when it isn't worth buying */
+function clothesRec(A,cat,R,x,covered){const {L,T,weeks,base,D,B}=A;
+  A.tick(CLOTHES_TITLES[cat]);const f=simFacts(L,T,weeks,base,x.c.items);A.sims++;
+  const fix=f.dProb>=1||f.dRest>=2;
+  // not worth buying if the planner would hardly wear it, or its outfits would be worse than the usual ones
+  const odd=cat==='blazer'||(cat==='pants'&&!B.noJ),usual=cat==='suit'?base.avgSuit:odd?base.avgOdd:base.avg,edge=f.ownAvg==null?0:f.ownAvg-(usual||base.avg);
+  if(!fix&&!x.staple&&(f.worn<2||edge<-1.5))return null;
+  const why=fix?fixWhy(f):[];
+  why.push(clothesGap(cat,R,x),clothesFit(A,cat,x,f));
+  if(x.idle.length)why.push(`Pairs with ${x.idle.length===1?'a piece':plural(x.idle.length,'piece')} you own that ${x.idle.length===1?"isn't":"aren't"} planned at all in the next ${Math.round(weeks/4.33)} months: ${listAnd(x.idle.slice(0,3).map(A.nmOf))}${x.idle.length>3?' and more':''}.`);
+  why.push(`Planned on ${f.worn} of the next ${D} workdays${f.ownAvg!=null?`; those outfits score ${Math.round(f.ownAvg)} on average (your ${cat==='suit'?'suit days':odd?'blazer days':'outfits'} now: ${Math.round(usual||base.avg)})`:''}.`);
+  const tier=fix?'fix':x.staple?'gap':covered?'optional':x.newG||x.newCell?'variety':'optional';
+  return shopRec(L,x.c,f,{tier,why,rank:fix?8*Math.max(0,f.dProb)+6*Math.max(0,f.dRest):x.score+4*Math.max(-3,Math.min(3,edge))});
+}
+/* the gap a clothing candidate fills: a staple, a new color, a new pattern in a color, or more of the same */
+function clothesGap(cat,R,x){const W=TYPE_WORD[cat],gl=groupLabel(cat,x.g),cn=CLASS_NAMES[x.cl],n=R.gc[x.g]||0;
+  if(x.staple){const f=pcol(x.it),same=R.own.filter(o=>pcol(o)===f),fn=colName(f);
+    return `A staple you don't have: ${same.length?`your ${same.length===1?'one':same.length} ${fn} ${W[same.length===1?0:1]} ${same.length===1&&cat!=='pants'?'is':'are'} ${listAnd(same.map(o=>CLASS_NAMES[shopClass(o)]))}`:`no ${fn} ${W[0]}`}.`}
+  if(x.newG)return `A color you don't have: no ${gl} ${W[1]} now.`;
+  if(x.newCell)return `You have ${several(n,cat)} in ${gl}, none ${cn}.`;
+  return `You have ${several(R.cell[x.g+':'+x.cl],cat)} like it; another spreads the wear.`}
+/* what a clothing candidate goes with: jackets, shirts, ties, pants (and for a suit, the shoes its sample outfits wear) */
+function clothesFit(A,cat,x,f){const {B}=A,k=x.k,nJ=B.jackets.length,nS=B.by('shirt').length,nT=B.by('tie').length,nP=B.by('pants').length,ties=wearsTie()?` and ${k.Ti.length} of your ${plural(nT,'tie')}`:'';
+  if(B.noJ&&cat==='tie')return `Works with ${k.Pt.length} of your ${several(nP,'pants')} and ${k.Sh.length} of your ${plural(nS,'shirt')}.`;
+  if(B.noJ&&cat==='shirt')return `Works with ${k.Pt.length} of your ${several(nP,'pants')}${ties}.`;
+  if(B.noJ&&cat==='pants')return `Dresses well with ${k.Sh.length} of your ${plural(nS,'shirt')}${ties}.`;
+  if(cat==='tie')return `Works with ${k.J.length} of your ${plural(nJ,'jacket')} and ${k.Sh.length} of your ${plural(nS,'shirt')}.`;
+  if(cat==='shirt')return `Works with ${k.J.length} of your ${plural(nJ,'jacket')}${wearsTie()?` and ${k.Ti.length} of your ${plural(nT,'tie')}`:''}.`;
+  if(cat==='pants')return `Pairs with ${listAnd(k.J.map(A.nmOf))}.`;
+  const it=x.c.items[0],wantS=SH[pcol(it)]||['black','brown'],sampShoe=(f.samples||[]).map(s=>s.ids&&s.ids.shoes&&A.inRot('shoes').find(i=>i.id===s.ids.shoes)).find(Boolean),   // the pair its sample outfits wear (it named another, audit 2026-11-14)
+    shoe=cat==='suit'?sampShoe||wantS.map(w=>A.inRot('shoes').find(s=>pcol(s)===w&&shoeSuits(it,it,s))).find(Boolean):null;
+  return `Dresses well with ${k.Sh.length} of your ${plural(nS,'shirt')}${wearsTie()?` and ${k.Ti.length} of your ${plural(nT,'tie')}`:''}`+(cat==='blazer'&&k.Pt.length?`; pants: ${listAnd(k.Pt.map(A.nmOf))}`:'')
+    +(cat==='suit'?(shoe?`; shoes: your ${nm(shoe)}`:`; it needs ${wantS[0]} shoes, which you don't have`):'')+'.'}
+/* a clothing section's note: none owned, some never planned, each seldom planned, or how often each is planned */
+function clothesNote(A,cat,R,idle,covered,per){const {D,weeks}=A,W=TYPE_WORD[cat];
+  return !R.own.length?`You have no ${W[1]} in rotation.`:idle.length>=2?`${idle.length} of your ${several(R.own.length,cat)} ${idle.length===1?"isn't":"aren't"} planned at all in the next ${Math.round(weeks/4.33)} months, so nothing here is needed.`
+    :covered?`Each of your ${several(R.own.length,cat)} is planned only about ${Math.round(per)===1?'once':Math.round(per)+' times'} in the next ${Math.round(weeks/4.33)} months, so nothing here is needed.`
+    :`Each is planned about ${Math.round(per)===1?'once':Math.round(per)+' times'} in the next ${D} workdays.`}
 
-  /* shoes and belts, socks, accessories and coats: simulate each */
+/* ---- shoes and belts, socks, accessories and coats: simulate each ---- */
+function smallSections(A){const {L,B,base}=A;
   const SM={shoes:{key:'shoes',title:'Shoes and belts',notes:shoeNotes(L,B,base),recs:[]},extra:{key:'extra',title:'Socks, accessories and coats',notes:[],recs:[]}};
-  {const sh=inRot('shoes'),gc={},cc={};for(const s of sh){gc[shopGroup(s)]=(gc[shopGroup(s)]||0)+1;cc[shopClass(s)]=(cc[shopClass(s)]||0)+1}SM.shoes.own=ownMix('shoes',{own:sh,gc,cc})}
-  for(const c of small){const it=c.items[0],t=it.type;tick(t==='shoes'||t==='belt'?'Shoes':'Accessories');const f=simFacts(L,T,weeks,base,c.items);sims++;
-    const fix=f.dProb>=1,why=fix?fixWhy(f):[];let tier,rank;
-    if(t==='shoes'||(t==='belt'&&c.forShoes)){const need=8*Math.max(0,f.dProb)+Math.max(0,f.dFirst)+2*Math.max(0,f.dB2B),g=groupLabel('shoes',shopGroup(it));
-      if(t==='belt'){if(!fix&&need<2)continue;why.push(`Lets you wear your ${c.forShoes}: none of your belts matches them${base.use[c.forId]?'':', so they are never planned'}.`)}
-      else{
-      if(!fix&&(f.worn<Math.max(2,D*.05)||need<2)&&!c.newFinish)continue;if(!fix&&f.worn<2)continue;
-      if(c.newFinish)why.push(`Your first ${CLASS_NAMES[finish(it.leather)]} pair: a more relaxed shoe for blazer days.`);
-      else{const mine=inRot('shoes').filter(s=>shopGroup(s)===shopGroup(it)),u=mine.reduce((a,s)=>a+(base.use[s.id]||0),0);
-        // "lets each rest" only when the pairs of that color are worn a lot: it was said of an oxblood pair planned once in 125 days (W2-17-09)
-        if(!mine.length)why.push(`A color you don't have: no ${g} shoes now.`);
-        else if(u>=D/4)why.push(`A second ${g} pair lets each rest between wears.`);
-        else why.push(`Your ${g} ${mine.length===1?'pair is':'pairs are'} planned on ${u} of the next ${D} workdays; this one would be planned on ${f.worn}.`)}
-      if(f.dFirst>0)why.push(`The first-choice shoe color on ${plural(f.dFirst,'more day')} (now ${base.first} of ${D}).`);
-      if(f.dB2B>0)why.push(base.b2b-f.dB2B<=0?`No pair is worn two days running (${plural(base.b2b,'time')} now).`:`A pair is worn two days running ${plural(f.dB2B,'time')} less often.`);
-      if(c.items[1])why.push('It needs its own belt: none of yours matches it.')}
-      if(t==='belt'){if(f.dFirst>0)why.push(`The first-choice shoe color on ${plural(f.dFirst,'more day')} (now ${base.first} of ${D}).`);if(f.dB2B>0)why.push(`A pair of shoes is worn two days running ${plural(f.dB2B,'time')} less often.`)}
-      why.push(`Planned on ${f.worn} of the next ${D} workdays.`);
-      tier=fix?'fix':need>=Math.max(6,D*.06)?'better':'optional';rank=fix?8*f.dProb:need+(c.newFinish?1:0)}
-    else if(c.sockIdea){   // a patterned pair: an idea when the plan would wear it often enough, never a fix
-      if(f.worn<Math.max(2,D*.03)||f.pts<0)continue;
-      why.push(`For your ${c.forPants} days: its ${colName(it.secondaryColor).toLowerCase()} ${patOf(it)==='argyle'?'diamonds pick':'stripes pick'} up your ${c.forTie.toLowerCase()} ties.`,`Planned on ${f.worn} of the next ${D} workdays.`);
-      tier='variety';rank=f.worn}
-    else{const days=t==='socks'?(base.marked.Socks||0)-(f.marked.Socks||0):t==='tieclip'||t==='belt'?(base.marked.Metals||0)-(f.marked.Metals||0):0;
-      if(!fix&&f.pts<Math.max(4,D*.04))continue;
-      if(t==='socks')why.push(`Matches your ${c.forFam} pants: your socks are marked down there on ${plural(days,'day')} now.`);
-      else if(t==='tieclip')why.push(`Matches your watch and belt buckles: the metals are marked down on ${plural(days,'day')} now.`);
-      if(!fix||f.worn)why.push(`Planned on ${f.worn} of the next ${D} workdays.`);
-      tier=fix?'fix':'better';rank=fix?8*f.dProb:f.pts}
-    SM[t==='shoes'||t==='belt'?'shoes':'extra'].recs.push(rec(c,f,{tier,why,rank}))}
-  for(const s of [SM.shoes,SM.extra]){s.recs.sort((a,b)=>TIER_ORDER[a.tier]-TIER_ORDER[b.tier]||b.rank-a.rank);
-    // one idea per shoe colour and finish
-    const seen=new Set();s.recs=s.recs.filter(r=>!seen.has(r.key)&&seen.add(r.key)).slice(0,SHOP_PER_CAT);
-    if(s.key==='extra'&&!s.recs.length)s.notes.push(`Socks, ${wearsTie()?'tie clip, ':''}cufflinks and coats: nothing would improve an outfit in the plan.`);
-    cats.push(s);onCat&&onCat(s)}
+  {const sh=A.inRot('shoes'),gc={},cc={};for(const s of sh){gc[shopGroup(s)]=(gc[shopGroup(s)]||0)+1;cc[shopClass(s)]=(cc[shopClass(s)]||0)+1}SM.shoes.own=ownMix('shoes',{own:sh,gc,cc})}
+  for(const c of A.small){const t=c.items[0].type,r=smallRec(A,c);if(r)SM[t==='shoes'||t==='belt'?'shoes':'extra'].recs.push(r)}
+  return [SM.shoes,SM.extra];
+}
+/* the kind of small candidate: a pair of shoes, a belt for shoes that have none, a patterned pair of socks, or an accessory or coat */
+const smallKind=c=>{const t=c.items[0].type;return t==='shoes'?shoeIdea:t==='belt'&&c.forShoes?beltIdea:c.sockIdea?sockIdeaRec:accessoryIdea};
+/* one small candidate simulated: the idea with its reasons, or null when it isn't worth buying */
+function smallRec(A,c){const it=c.items[0],t=it.type;
+  A.tick(t==='shoes'||t==='belt'?'Shoes':'Accessories');const f=simFacts(A.L,A.T,A.weeks,A.base,c.items);A.sims++;
+  const fix=f.dProb>=1,why=fix?fixWhy(f):[],tr=smallKind(c)(A,c,f,fix,why);
+  return tr&&shopRec(A.L,c,f,{tier:tr.tier,why,rank:tr.rank});
+}
+const shoeNeed=f=>8*Math.max(0,f.dProb)+Math.max(0,f.dFirst)+2*Math.max(0,f.dB2B);
+const shoeTier=(A,c,f,fix,need)=>({tier:fix?'fix':need>=Math.max(6,A.D*.06)?'better':'optional',rank:fix?8*f.dProb:need+(c.newFinish?1:0)});
+/* a pair of shoes: kept when it fixes days, or is worn often enough and helps, or is a first finish (suede for blazer days) */
+function shoeIdea(A,c,f,fix,why){const {base,D}=A,it=c.items[0],need=shoeNeed(f),g=groupLabel('shoes',shopGroup(it));
+  if(!fix&&(f.worn<Math.max(2,D*.05)||need<2)&&!c.newFinish)return null;if(!fix&&f.worn<2)return null;
+  if(c.newFinish)why.push(`Your first ${CLASS_NAMES[finish(it.leather)]} pair: a more relaxed shoe for blazer days.`);
+  else{const mine=A.inRot('shoes').filter(s=>shopGroup(s)===shopGroup(it)),u=mine.reduce((a,s)=>a+(base.use[s.id]||0),0);
+    // "lets each rest" only when the pairs of that color are worn a lot: it was said of an oxblood pair planned once in 125 days (W2-17-09)
+    if(!mine.length)why.push(`A color you don't have: no ${g} shoes now.`);
+    else if(u>=D/4)why.push(`A second ${g} pair lets each rest between wears.`);
+    else why.push(`Your ${g} ${mine.length===1?'pair is':'pairs are'} planned on ${u} of the next ${D} workdays; this one would be planned on ${f.worn}.`)}
+  if(f.dFirst>0)why.push(`The first-choice shoe color on ${plural(f.dFirst,'more day')} (now ${base.first} of ${D}).`);
+  if(f.dB2B>0)why.push(base.b2b-f.dB2B<=0?`No pair is worn two days running (${plural(base.b2b,'time')} now).`:`A pair is worn two days running ${plural(f.dB2B,'time')} less often.`);
+  if(c.items[1])why.push('It needs its own belt: none of yours matches it.');
+  why.push(`Planned on ${f.worn} of the next ${D} workdays.`);
+  return shoeTier(A,c,f,fix,need);
+}
+/* a belt for shoes none of the owner's belts matches */
+function beltIdea(A,c,f,fix,why){const {base,D}=A,need=shoeNeed(f);
+  if(!fix&&need<2)return null;why.push(`Lets you wear your ${c.forShoes}: none of your belts matches them${base.use[c.forId]?'':', so they are never planned'}.`);
+  if(f.dFirst>0)why.push(`The first-choice shoe color on ${plural(f.dFirst,'more day')} (now ${base.first} of ${D}).`);if(f.dB2B>0)why.push(`A pair of shoes is worn two days running ${plural(f.dB2B,'time')} less often.`);
+  why.push(`Planned on ${f.worn} of the next ${D} workdays.`);
+  return shoeTier(A,c,f,fix,need);
+}
+/* a patterned pair of socks: an idea when the plan would wear it often enough, never a fix */
+function sockIdeaRec(A,c,f,fix,why){const {D}=A,it=c.items[0];
+  if(f.worn<Math.max(2,D*.03)||f.pts<0)return null;
+  why.push(`For your ${c.forPants} days: its ${colName(it.secondaryColor).toLowerCase()} ${patOf(it)==='argyle'?'diamonds pick':'stripes pick'} up your ${c.forTie.toLowerCase()} ties.`,`Planned on ${f.worn} of the next ${D} workdays.`);
+  return {tier:'variety',rank:f.worn};
+}
+/* socks for pants that have none, a tie clip, cufflinks, a coat: kept when it fixes days or wins back enough points */
+function accessoryIdea(A,c,f,fix,why){const {base,D}=A,t=c.items[0].type,days=t==='socks'?(base.marked.Socks||0)-(f.marked.Socks||0):t==='tieclip'||t==='belt'?(base.marked.Metals||0)-(f.marked.Metals||0):0;
+  if(!fix&&f.pts<Math.max(4,D*.04))return null;
+  if(t==='socks')why.push(`Matches your ${c.forFam} pants: your socks are marked down there on ${plural(days,'day')} now.`);
+  else if(t==='tieclip')why.push(`Matches your watch and belt buckles: the metals are marked down on ${plural(days,'day')} now.`);
+  if(!fix||f.worn)why.push(`Planned on ${f.worn} of the next ${D} workdays.`);
+  return {tier:fix?'fix':'better',rank:fix?8*f.dProb:f.pts};
+}
+/* a small section's ideas in order, one per key (one idea per shoe colour and finish), at most SHOP_PER_CAT */
+function trimSmall(s){s.recs.sort((a,b)=>TIER_ORDER[a.tier]-TIER_ORDER[b.tier]||b.rank-a.rank);
+  const seen=new Set();s.recs=s.recs.filter(r=>!seen.has(r.key)&&seen.add(r.key)).slice(0,SHOP_PER_CAT);
+  if(s.key==='extra'&&!s.recs.length)s.notes.push(`Socks, ${wearsTie()?'tie clip, ':''}cufflinks and coats: nothing would improve an outfit in the plan.`);
+  return s}
 
-  /* two purchases that fix the same days are not both needed: keep the best, then re-check the rest as if it had been bought */
-  {const catOf=r=>cats.find(c=>c.recs.includes(r));let fixes=cats.flatMap(c=>c.recs.filter(r=>r.tier==='fix')).sort((a,b)=>b.rank-a.rank),cur=L,b2=base;
-    for(let round=0;round<4&&fixes.length>1;round++){const [pick,...restF]=fixes;cur=[...cur,...pick.items];b2=evalPlan(cur,T,weeks);sims++;fixes=[];
-      for(const r of restF){tick('Checking overlaps');const f=simFacts(cur,T,weeks,b2,r.items);sims++;
-        if(f.dProb>=1||f.dRest>=2){r.rank=8*Math.max(0,f.dProb)+6*Math.max(0,f.dRest);r.why=[...fixWhy(f).map(prettyCols),...r.why.filter(w=>!/^(Fixes|Gives your jackets)/.test(w))];fixes.push(r)}
-        else if(catOf(r)===catOf(pick)&&!['overcoat','raincoat','cufflinks','belt'].includes(r.type))r.dup=true;   // one or the other: both stay in their section, one is a top pick
-        else{r.tier=['overcoat','raincoat','cufflinks','belt'].includes(r.type)?'drop':'optional';r.why=[`Not needed once you have the ${pick.name}: it fixes the same days.`,...r.why.filter(w=>!/^(Fixes|Gives your jackets)/.test(w))]}}
-      fixes.sort((a,b)=>b.rank-a.rank)}
-    for(const c of cats)c.recs=c.recs.filter(r=>r.tier!=='drop')}
-  for(const c of cats){c.recs.sort((a,b)=>TIER_ORDER[a.tier]-TIER_ORDER[b.tier]||b.rank-a.rank);
-    c.verdict=c.recs.some(r=>r.tier==='fix')?'needed':c.recs.some(r=>r.tier!=='optional')?'worth':'covered'}
-
-  tick('Occasions');const occasions=occasionCheck(L,season);done+=3;
-  const top=cats.flatMap(c=>c.recs.filter(r=>r.tier!=='optional'&&!r.dup).map(r=>({cat:c.key,key:r.key,tier:r.tier,rank:r.rank})))
+/* ---- the whole list ---- */
+const NOT_ALONE=['overcoat','raincoat','cufflinks','belt'];
+/* two purchases that fix the same days are not both needed: keep the best, then re-check the rest as if it had been bought */
+function dropOverlaps(A){const {cats,T,weeks}=A,catOf=r=>cats.find(c=>c.recs.includes(r)),notFix=w=>!/^(Fixes|Gives your jackets)/.test(w);
+  let fixes=cats.flatMap(c=>c.recs.filter(r=>r.tier==='fix')).sort((a,b)=>b.rank-a.rank),cur=A.L,b2=A.base;
+  for(let round=0;round<4&&fixes.length>1;round++){const [pick,...restF]=fixes;cur=[...cur,...pick.items];b2=evalPlan(cur,T,weeks);A.sims++;fixes=[];
+    for(const r of restF){A.tick('Checking overlaps');const f=simFacts(cur,T,weeks,b2,r.items);A.sims++;
+      if(f.dProb>=1||f.dRest>=2){r.rank=8*Math.max(0,f.dProb)+6*Math.max(0,f.dRest);r.why=[...fixWhy(f).map(prettyCols),...r.why.filter(notFix)];fixes.push(r)}
+      else if(catOf(r)===catOf(pick)&&!NOT_ALONE.includes(r.type))r.dup=true;   // one or the other: both stay in their section, one is a top pick
+      else{r.tier=NOT_ALONE.includes(r.type)?'drop':'optional';r.why=[`Not needed once you have the ${pick.name}: it fixes the same days.`,...r.why.filter(notFix)]}}
+    fixes.sort((a,b)=>b.rank-a.rank)}
+  for(const c of cats)c.recs=c.recs.filter(r=>r.tier!=='drop');
+}
+/* a section's ideas by tier then rank, and its verdict */
+function setVerdict(c){c.recs.sort((a,b)=>TIER_ORDER[a.tier]-TIER_ORDER[b.tier]||b.rank-a.rank);
+  c.verdict=c.recs.some(r=>r.tier==='fix')?'needed':c.recs.some(r=>r.tier!=='optional')?'worth':'covered'}
+/* the top picks take turns between categories within a tier, so five ties don't crowd out the suit */
+function topPicks(cats){const top=cats.flatMap(c=>c.recs.filter(r=>r.tier!=='optional'&&!r.dup).map(r=>({cat:c.key,key:r.key,tier:r.tier,rank:r.rank})))
     .sort((a,b)=>TIER_ORDER[a.tier]-TIER_ORDER[b.tier]||b.rank-a.rank);
-  // the top picks take turns between categories within a tier, so five ties don't crowd out the suit
   const picks=[],per={};for(const t of ['fix','better','gap','variety']){const pool=top.filter(x=>x.tier===t);while(pool.length){const seen=new Set();for(let i=0;i<pool.length;)if(seen.has(pool[i].cat))i++;else{const x=pool.splice(i,1)[0];seen.add(x.cat);
     if((per[x.cat]=(per[x.cat]||0)+1)<=(x.cat==='extra'?3:2))picks.push(x)}}}
-  return {v:2,weeks,months:Math.round(weeks/4.33),season,checked,sims,
+  return picks.slice(0,SHOP_TOP).map(({cat,key})=>({cat,key}))}
+/* the answer: the plan as it is, the sections, the top picks and the occasions */
+function shopResult(A,occasions){const {L,base,D,weeks}=A;
+  return {v:2,weeks,months:Math.round(weeks/4.33),season:A.season,checked:A.checked,sims:A.sims,
     base:{days:D,avg:base.avg,problems:base.problems,rest:base.rest,looks:base.looks,b2b:base.b2b,
       idle:base.idle.map(id=>{const i=L.find(x=>x.id===id);return {id,type:i.type,name:prettyCols(nm(i))}}),
       marked:Object.entries(base.marked).sort((a,b)=>b[1]-a[1]).map(([l,n])=>[l,n])},
-    cats,top:picks.slice(0,SHOP_TOP).map(({cat,key})=>({cat,key})),occasions,hidden:[...skip]};
+    cats:A.cats,top:topPicks(A.cats),occasions,hidden:[...A.skip]};
 }
 const TIER_ORDER={fix:0,better:1,gap:2,variety:3,optional:4,drop:5};
 
