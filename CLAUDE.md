@@ -358,11 +358,13 @@
 - six steps in order: `dayPools` (dress code, occasion, rest, picks, skips, lock, wash, each slot's `pool`, `take`), `chooseJacket`, the waistcoat, `chooseClothes` (pants, shirt, tie), `chooseLeather` (shoes, belt, watch), `chooseAccessories` (socks, clip, cufflinks, pocket square, coat), `outfitNotes`
 - steps share the day through `dayPools`' object (`c`), copied to locals for hot loops; don't reorder: each `take`s its pieces, so rest counts earlier steps' pieces as worn
 - `chooseClothes` = `clothesPick` + `takeClothes`; `chooseLeather` = `leatherPick` + the takes
+- `dayPools` runs `dayDress` (dress code, occasion, the jacket kind), `dayRest` (`since`, `rest`, `over`, `rb`, `fv`), `dayHandPicks`, `dayWash`, `dayLock`, `dayPool`, `dayTake` (`take`, `untake`, `argBest`, `best`), `dayShoes` (`S`, `shoeOk`), in that order
+- `clothesPick` runs `clothesShortlist` (`Ps`, `Ss`, `Ts`), `clothesCands` (every combination's `q`), `clothesRepeats` (`rOf`, `realRep`), `clothesLook` (`lookC`, `lookCost`), `clothesChooser` (the window), and `clothesReroll` on an "Another outfit" day
 - reads `settings.vestMode` once per call
 - a hand-pick piece is worn only from that day's pick for its slot, in rotation (`hpTop`, `hpShirt`, `hpBot`); a casual top sets `noT` (`casPick`); a casual jacket makes a blazer day; tests/fixedplan.js leaves them out too
 - `o.rolled` (outfit and frozenOutfit) comes from `rec.roll`; the painting takes the rolled master
 - no real mistake while a clean outfit exists: the jacket pick needs a clean outfit (`jacketClean`, stops at the first; checks the jacket-and-one-piece parts of `clothesHard` outside its loop), and a hard window best yields to the best clean combination however far down; `tests/planner-rules.test.js`
-- the previous workday's jacket costs `JKT_AGAIN` (30; `sumUp` `jid`); a funeral's black suit or a formal day's dark one still wins
+- the previous workday's jacket costs `JKT_AGAIN` (30; `simSumUp` `jid`); a funeral's black suit or a formal day's dark one still wins
 - speed: each piece's own terms once (`P1`/`S1`/`X1`), rotation only inside the window, summed in the same order (identical plans)
 - jacket notes kept apart (`jnote`, `o.jn`, not enumerable) so `takeOff` drops only those
 - `shoesWhyUnused`: the never-worn shoes sentence for stats.js `whyUnused` and dress.js `dressWhyUnused`
@@ -374,9 +376,13 @@
 - no days before the wardrobe began (`wardStart`)
 - frozen past days look pieces up in the full wardrobe (`frozenOutfit`); a since-deleted piece sets `o.gone` and the day is rated without it (no "Complete outfit" mistake)
 - dated on-the-way items join the day after they arrive (`byOn(n)`)
-- every day gets `o.ctx` = {prev: the last two workdays' `sumUp`, `prev3`, n}; `prev` stays two long (Variety reads it all); "Not worn" days skipped, jacketless worn days kept (no jacket group, which `colourRepeat`/`lookRepeat` skip); `remember()` keeps each jacket's `hist` to its own days
+- every day gets `o.ctx` = {prev: the last two workdays' `simSumUp`, `prev3`, n}; `prev` stays two long (Variety reads it all); "Not worn" days skipped, jacketless worn days kept (no jacket group, which `colourRepeat`/`lookRepeat` skip); `simRemember` keeps each jacket's `hist` to its own days
 - a day with no jacket of its kind takes the other kind; no suit or blazer: pants, shirt and tie
-- locks go through `lockOf` (`lockStale`) in `planSim` and `fixedAhead`
+- locks go through `simLockOf` (`lockStale`) in `simPlanDay` and `simFixedAhead`
+- `planSim` keeps its state in one object (`simStart`: `by`, `byOn`, `last`, `plan`, `prev`, `prev3`, `pairs`, `hist`, `d`, the favorites' `favW`, `wn`, `favN`)
+- the loop: `simUpTo` → `simWorkday` (frozen or `simPlanDay`) → `simWorn` (`simSumUp`, `simRemember`, `simFavNote`); `peek` is `simPeek`; `restoreLast` puts rest counts back
+- look-ahead: `simFixedAhead` with `aheadClothes`, `aheadOccSuit`, `aheadBlazerDue`
+- favorite looks: `simFavDay` → `simFavPick` (`simFavAhead`, `favLookFits`); `favFree`
 
 #### Rest and rotation
 - a never-worn piece has full rest but creeps only from its `added` day (`fresh`); `tests/freshrest.test.js`
@@ -388,7 +394,7 @@
 - every shirt in the wash: `washed` takes the one washed longest ago
 
 #### Look-ahead
-- `fixedAhead` returns ties and shirts fixed on the next 3 workdays (`fx`: `sumUp`s with `w` 0-2 and `n`; picked, moved, worn or locked; "Not worn" left out); a locked jacket counts; the next fixed day's color is avoided and the suit before a blazer day avoids the due blazer's color; `tests/planner-repeats.test.js` (`realPlanner`)
+- `simFixedAhead` returns ties and shirts fixed on the next 3 workdays (`fx`: `simSumUp`s with `w` 0-2 and `n`; picked, moved, worn or locked; "Not worn" left out); a locked jacket counts; the next fixed day's color is avoided and the suit before a blazer day avoids the due blazer's color; `tests/planner-repeats.test.js` (`realPlanner`)
 
 #### The look in the plan
 - in `chooseClothes`, among window outfits (`QWIN` 8 of the best `clothesScore`) repeating nothing (`realRep`), the look costs in two parts (`lookCost`), each beyond `LOOK_FREE` (3); then rest and soft repeats choose
@@ -406,12 +412,12 @@
 - `rerollTiers`: 0 clears the floor with a new shirt and tie, 1 clears the floor, 2 breaks no rule, 3 not turned down, 4 any; a turned-down look matches on every piece it names (pants only without a jacket, `has`)
 - the floor (`rrFloor`, `rrMemo`): the look at rank max(1, floor(M/2)) of the day's rule-clean outfits (`dayLooks`), so the card reads N <= M/2; tiers 0-1 must clear it with the real leather (`leatherPick`)
 - nothing above the floor: best of the rest with `rerollLow` (not enumerable) -> toast "No more strong outfits for today: this is the best one left."
-- `favFree` treats `rec.reroll` as a pin; `planDay`'s `o.overrides` counts it (Reset card); `tests/reroll.test.js`
+- `favFree` treats `rec.reroll` as a pin; `simPlanDay`'s `o.overrides` counts it (Reset card); `tests/reroll.test.js`
 
 #### Favorites in the plan
 - with no favorites (`favRead()` of `settings.fav`) nothing here runs
 - a favorite piece's rest counts x `FAV_REST_K` (1.25) in `dayPools` (`since` and written `rest` stay real); `FAV_TIE` (1) in `argBest` and `chooseClothes` wins ties within a point
-- a favorite look returns (`favW`, `favN`, `favPick`, `favDay`, `favAhead`) after `FAV_LOOK_REST` (15) workdays, at most one per `FAV_WEEK` (7) days, only on a from-today workday that pins nothing (`favFree`), all pieces in rotation, in season, out of the wash, no usual repeat; longest-rested first
+- a favorite look returns (`favW`, `favN`, `simFavPick`, `simFavDay`, `simFavAhead`) after `FAV_LOOK_REST` (15) workdays, at most one per `FAV_WEEK` (7) days, only on a from-today workday that pins nothing (`favFree`), all pieces in rotation, in season, out of the wash, no usual repeat; longest-rested first
 - pinned through `day.fav` (into `force`), kept only if planned as that look with no real mistake, else rest is restored; the outfit carries `favDue`; `pairRepeat` and `comboRepeat` don't stop it
 
 #### Pants and shoes
@@ -446,6 +452,7 @@
 
 #### Score (`rateOutfit`)
 - returns {score, label, checks:[{label, pts, max, why, hard}], raw, hard:[labels]}
+- `RATE_CHECKS` lists the checks in the card's order, one function each (`rateComplete`, `rateShirt`, `rateTieShirt`, `rateTieJacket`, `ratePatterns`, `ratePants`, `rateShoes`, `rateBelt`, `rateLeather`, `rateMetals`, `ratePocket`, `rateStrap`, `rateSocks`, `rateHarmony`, `rateFormality`, `rateShirtPants`, `rateFuneral`, `rateWedding`, `rateWeather`, `rateVariety`); `rateTotal` sums them
 - a `hard` check caps at `HARD_CAP` (69): unsuiting shoes, three bold patterns or two of one type and scale, pants the odd jacket's color, belt not matching shoes, dark shirt under dark jacket, shirt the jacket's color, black tie on black suit, light socks with dark pants, one color head to toe, patent, out of season; flags come from planner-rules.js's rule tests
 - points only for what can be put right: quiet shirt colors 10 (`QUIET_SHIRTS`), a dark shirt under a light jacket too, any listed shoe or pants color 10, socks in the shoes' color 5
 - a missing shirt, pants or shoes (jacket/tie per core.js `needsJacket(o)`/`needsTie(o)`, which ask for neither with a piece off) adds hard "Complete outfit" and label "Incomplete"
