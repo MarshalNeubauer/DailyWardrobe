@@ -219,7 +219,10 @@ const deltasync=async({ok,chromium,url,ROOT})=>{
   // machine the older app's scheduled sync (C: the whole backup, down and up) came due during B's count on the new worker:
   // "still takes the small sync (10425.2 KB up, 20886.1 KB down, 5 requests)", the nightly run of 2026-11-17
   const quiet=d=>d.p.evaluate(async()=>{let last='',same=0;const end=Date.now()+6000;
-    while(Date.now()<end){await HOOK.recordRun;const sig=stateSig(await HOOK.localState());same=!HOOK.syncing&&sig===last?same+1:0;last=sig;if(same>=3)break;await new Promise(r=>setTimeout(r,120))}
+    // (a sync scheduled while it waits is called off at each look, R4: the tick's background save scheduled one 2.5 s on, which on a busy
+    // runner came due inside the wait and took the worn day up before the count, "0.0 KB up, 0.0 KB down, 1 requests"; the counted sync
+    // sends whatever it held)
+    while(Date.now()<end){clearTimeout(HOOK.syncTimer);await HOOK.recordRun;const sig=stateSig(await HOOK.localState());same=!HOOK.syncing&&sig===last?same+1:0;last=sig;if(same>=3)break;await new Promise(r=>setTimeout(r,120))}
     clearTimeout(HOOK.syncTimer)});
   // one sync on d, with what it sent and received (d's own requests: each is noted with its device)
   const counted=(d,r)=>{const t=traffic.filter(x=>x.who===d.n);return {ok:r,up:t.reduce((a,x)=>a+x.up,0),down:t.reduce((a,x)=>a+x.down,0),n:t.length,t,big:t.some(x=>x.up>1e6||x.down>1e6)}};

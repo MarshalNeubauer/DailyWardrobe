@@ -532,4 +532,6 @@ const nufix8=async({ok,chromium,url,settle})=>{
 };
 
 // the parts run one after another; one that throws is reported and the rest still run (each was its own file)
-module.exports=async t=>{for(const [name,part] of [['setup',setup],['setupfix',setupfix],['nufix8',nufix8]]){try{await part(t)}catch(e){t.ok(false,`threw (${name}): ${e.message}`)}}};
+// the parts run side by side, each with its own contexts (R4, 2026-11-30: one after another this file took 65-80 s, nearly all of it
+// the setup's tap guards and steps; they touch nothing in Node); one that throws is reported and the others still run
+module.exports=async t=>require('./side').parts(t,[['setup',setup],['setupfix',setupfix],['nufix8',nufix8]]);

@@ -90,11 +90,14 @@ const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmani
   // coming from the earlier service worker (network-first, took over by itself): the page already runs the new files, so the
   // new worker of that same version takes over quietly, with no prompt and no reload
   {legacy=true;marker='';bump=0;const c2=await browser.newContext(),p2=await c2.newPage();
-    await p2.goto(url);await p2.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:10000}).catch(()=>{});
+    // (the earlier worker gets 20 s to take the page, and the failure says which part didn't hold: it failed once on a busy cloud
+    // shard with nothing to go on, R4)
+    await p2.goto(url);const had=await p2.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000}).then(()=>true,()=>false);
     legacy=false;await p2.reload();await p2.waitForFunction(()=>window.appReady&&HOOK.appVersion()!=null);
     await p2.evaluate(()=>{window.__same=1});
     const took=await p2.evaluate(async()=>{const t0=Date.now();while(Date.now()-t0<30000){const c=navigator.serviceWorker.controller;if(c&&await HOOK.aboutAsk(c)===HOOK.appVersion())return true;await new Promise(r=>setTimeout(r,200))}return false});
-    ok(took&&await p2.evaluate(()=>window.__same===1&&!/new version/.test(document.querySelector('#toast').textContent)),'after the earlier service worker, the new one of the same version takes over without a prompt or a reload');
+    const after=await p2.evaluate(()=>({same:window.__same===1,toast:document.querySelector('#toast').textContent})).catch(e=>({gone:e.message.split('\n')[0]}));
+    ok(took&&after.same&&!/new version/.test(after.toast),`after the earlier service worker, the new one of the same version takes over without a prompt or a reload (${JSON.stringify({had,took,...after})})`);
     await c2.close()}
   await browser.close();srv.close();
 };

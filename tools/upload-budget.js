@@ -20,7 +20,9 @@ const nap=ms=>Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,ms);
 function locked(fn){
   for(let i=0;i<400;i++){
     let fd;try{fd=fs.openSync(LOCK,'wx')}catch(e){
-      if(e.code!=='EEXIST')throw e;
+      // (on Windows a lock file being deleted by its holder can't be opened for a moment: EPERM, sometimes EACCES; wait as for one held.
+      // tests/uploadbudget.test.js's four processes saw two of them stop at once on a busy machine, R4)
+      if(e.code!=='EEXIST'&&e.code!=='EPERM'&&e.code!=='EACCES')throw e;
       try{if(Date.now()-fs.statSync(LOCK).mtimeMs>15000)fs.unlinkSync(LOCK)}catch{}   // a lock left by a process that died
       nap(25);continue}
     try{return fn()}finally{fs.closeSync(fd);try{fs.unlinkSync(LOCK)}catch{}}}

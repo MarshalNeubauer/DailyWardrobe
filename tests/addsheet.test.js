@@ -31,7 +31,11 @@ async function run(eng,browser,{ok,url,WARDROBES,settle,w,h,scheme}){
   const npsUp=()=>ev(()=>!!HOOK.npsId&&!!document.querySelector('#nps-sheet.on'));
   const kitUp=()=>ev(()=>!!HOOK.kit&&!!document.querySelector('#kitsheet.on.kbs'));
   // the sheet's top edge over the frames after a tap: it rises from below
-  const rise=async(sel,act)=>{await ev(s=>{window._tops=[];let k=0;const f=()=>{const e=document.querySelector(s),r=e&&e.getBoundingClientRect();if(r&&r.height>0&&getComputedStyle(e).visibility!=='hidden')window._tops.push(r.top);if(++k<40)requestAnimationFrame(f)};requestAnimationFrame(f)},sel);
+  // (where the sheet is is also read the moment the page changes, before any frame: a busy WebKit drew its first frame of the slide when
+  // it was nearly over, "top 60 → 36", R4)
+  const rise=async(sel,act)=>{await ev(s=>{window._tops=[];let k=0;const look=()=>{const e=document.querySelector(s),r=e&&e.getBoundingClientRect();if(r&&r.height>0&&getComputedStyle(e).visibility!=='hidden')window._tops.push(r.top)};
+      const mo=new MutationObserver(()=>{const n=window._tops.length;look();if(window._tops.length>n)mo.disconnect()});mo.observe(document.documentElement,{attributes:true,childList:true,subtree:true});
+      const f=()=>{look();if(++k<40)requestAnimationFrame(f);else mo.disconnect()};requestAnimationFrame(f)},sel);
     await act();await settle(p,400);const t=await ev(()=>window._tops),end=t[t.length-1];return {first:Math.round(Math.max(...t.slice(0,4))),end:Math.round(end)}};
   let e;
 
