@@ -4,7 +4,7 @@
    (outfit: without jackets every workday is a shirt and trousers, without ties none is picked; a formal day, a wedding
    or a funeral is still dressed in full from what is owned). This file holds the Settings switches and the one-time
    change of the waistcoat default. */
-import {askFor,serve,register} from './bus.js';
+import {askFor,serve} from './bus.js';
 import {$,items,settings,syncUrl,wearsJacket,wearsTie} from './core.js';
 import {saveUserSettings,settingsSummaries,todayDirty} from './settings.js';
 import {planDirty} from './today-plan.js';
@@ -84,6 +84,3 @@ export {renderDressUI,newSuitVest,dressSummary,dressWhyUnused,vestMigrating,migr
 acts({dressSwTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('dress-new-item',dressNewItem);
-serve('dress-why-unused',dressWhyUnused);   // the restructure S6b: what required and today-no-picture files ask of this file (bus.js need)
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('dress',{'add-card-sections':()=>({newSuitVest}),'card-saved':()=>({newSuitVest})});

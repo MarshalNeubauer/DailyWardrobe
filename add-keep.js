@@ -7,6 +7,7 @@ import {$,TAG_MAX,items} from './core.js';
 import {toast} from './toast.js';
 import {openAdd} from './nav.js';
 import {addBackOnline} from './add.js';
+import {guardUnsaved} from './safety.js';
 
 /* ---- waiting cards survive iOS closing Safari (audit 2026-11-15, H1: they lived only in memory, beforeunload never fires on an iPhone,
    and reading them again was paid again). Every card on Add is kept in the database's meta store, never synced: the form as `addq`, each
@@ -64,7 +65,7 @@ async function addRestore(){if(addRestoreState)return;addRestoreState='busy';let
 /* installed with the first card: keep the cards when the app goes to the background (iOS may close it there), ask before a desktop
    tab closes (safety.js guardUnsaved), and read again, once back online, the photos that failed for want of a connection */
 let addWatchOn=false;
-function addWatch(){if(addWatchOn)return;addWatchOn=true;askFor('guard-unsaved');
+function addWatch(){if(addWatchOn)return;addWatchOn=true;guardUnsaved();
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')addKeep()});
   addEventListener('pagehide',()=>addKeep());
   addEventListener('online',()=>addBackOnline())}
@@ -72,6 +73,6 @@ function addWatch(){if(addWatchOn)return;addWatchOn=true;askFor('guard-unsaved')
 globalThis.HOOK={__proto__:globalThis.HOOK||null,get addKeepT(){return addKeepT},get addRestoreState(){return addRestoreState},set addRestoreState(v){addRestoreState=v}};
 export {addKeepT,addRestoreState,addKeepSoon,addCardRec,addKeep,addRevive,addRestore,addWatch};
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('add-keep',addKeep);serve('add-keep-soon',addKeepSoon);
+serve('add-keep',addKeep);
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
 register('add-keep',{'start-safety':()=>({addRestore})});   // Add cards not saved before the app was closed

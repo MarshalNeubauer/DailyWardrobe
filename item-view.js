@@ -138,11 +138,9 @@ function stepItem(n,from){
 /* the markup's handlers (act.js): the item sheet's backdrop and Done, and its previous and next buttons (data-n: -1 or 1) */
 function itemCloseTap(){closeItem()}
 function itemStepTap(el){stepItem(+el.dataset.n)}
-/* the sockets (bus.js): nav.js (required), toast.js (required), checklist.js and item-photo.js ask which piece is open (its id, or null), and
+/* the sockets (bus.js): nav.js and toast.js (lower layers) ask which piece is open (its id, or null), and
    nav.js has the sheet drawn again or dropped when another page shows (the restructure S3d) */
 serve('item-open',()=>editing);serve('item-draw',renderItem);
 acts({itemCloseTap,itemStepTap});
-/* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('item-show',openItem);
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
 register('item-view',{'page-shown':()=>({dropItem}),'synced':()=>({itemSynced})});   // (the sheet dropped when another page shows; it follows a sync's new copy)
