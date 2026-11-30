@@ -13,7 +13,7 @@ import {hasOutfit,planDirty,planFor,planMonth} from './today-plan.js';
 import {idsOf,saveDay} from './days.js';
 import {toast} from './toast.js';
 import {noMotion} from './ui.js';
-import {zoom} from './today-picture.js';
+import {zoom} from './today-picture.js';   // (also the run order: today-picture.js's listeners on #today come before this file's; tests/runorder.test.js)
 import {shopOpen} from './shop.js';
 import {syncLaterRun} from './sync.js';
 const fly={n:0,t:null,wait:false,from:0};

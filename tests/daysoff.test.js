@@ -90,7 +90,7 @@ module.exports=async({ok,chromium,url,ROOT})=>{
     const again=await p.evaluate(async()=>{await HOOK.toggleHoliday('2027-02-25',false);HOOK.settings.holidays={...HOOK.settings.holidays,fetched:Date.now()-40*864e5,list:HOOK.settings.holidays.list.slice(0,2)};await HOOK.metaPut('settings',HOOK.settings);
       await __syncAs(true);let synced=0;try{await HOOK.refreshHolidays();synced=__synced}finally{__syncOff()}
       return {n:HOOK.settings.holidays.list.length,skip:HOOK.settings.holidays.skip.join(),fresh:Date.now()-HOOK.settings.holidays.fetched<60000,synced}});
-    ok(again.n===4&&again.skip==='2027-02-25'&&again.fresh&&again.synced===1,'the holiday list refreshes after a month, after a sync, and keeps the days you unticked');
+    ok(again.n===4&&again.skip==='2027-02-25'&&again.fresh&&again.synced===1,`the holiday list refreshes after a month, after a sync, and keeps the days you unticked (${JSON.stringify(again)})`);
     const stay=await p.evaluate(async()=>{const st=HOOK.settings.holidays,stale={...st,fetched:Date.now()-40*864e5,list:st.list.slice(0,1)};
       // the sync brought another device's settings, which refreshed the list already: nothing is fetched or saved over them
       HOOK.settings.holidays=stale;await HOOK.metaPut('settings',{...HOOK.settings,holidays:{...st,fetched:Date.now()}});
