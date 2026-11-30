@@ -1,52 +1,28 @@
-/* Daily Wardrobe: the notice board (the restructure, step 0's pilot, 2026-11-25). How a file low in the layers tells a screen
-   something without naming it.
+/* Daily Wardrobe: the notice board. How a file reaches one it may not import (tests/load-contract.json's rules: a lower layer calling
+   up, a later tag) without naming it. Every page file loads or the app doesn't start (all or nothing, A1/A2, 2026-11-28), so an import
+   and a direct call are used wherever the rules allow one; what is left here is listed, with its reason, in CLAUDE.md (bus.js).
 
-   A screen (or a part of one) pins a note: on('settings-draw', fn) means "when Settings is drawn, call me". The file where it
-   happens reads the notes: emit('settings-draw') calls every fn pinned for that topic, in the order they were pinned (the files'
-   load order), and passes along anything it was given. The file that emits never names the screens, so it never reads a file
-   that runs after it, and a screen that didn't load (or doesn't exist) simply pinned nothing.
-
+   Topics: a file announces what happened, and whoever pinned for it acts.
      on(topic, fn)          pin fn for topic (the same fn twice is pinned once)
-     emit(topic, ...args)   call each pinned fn with args; how many were called. One that throws doesn't stop the others; once
-                            all have run, the first error is thrown on to the caller (as a direct call would have thrown it)
-
-   A topic is named for what happened ('settings-saved'), not for who acts on it. Every topic, who emits it and who listens, is listed
-   in tests/bus.test.js (TOPICS), which fails on a topic emitted with no listener in the app or pinned with no emitter.
-
-   Sockets (the restructure, step 2, 2026-11-26): how a file calls one it may not import (a lower layer calling up: app.js "show a
-   toast", ui.js "close Settings") without naming it. Since A2 (2026-11-28) every page file loads or the app doesn't start (all or
-   nothing, tests/load-contract.json), so a socket no longer keeps a missing file's loss to its own feature; an import is used wherever
-   the import rules allow one.
-     serve(name, fn)        the feature offers fn under name; the last one served is the one asked
-     ask(name, ...args)     call what is served under name with args and give back its answer; when nothing is served (the feature's
-                            file didn't load), nothing is called and the answer is undefined, as the `typeof f==='function'` guards did.
-                            An error the served fn throws reaches the caller, as a direct call's would
-     served(name)           whether anything is served under name (where the code asked `typeof f==='function'` before a call it
-                            makes with other arguments, or to choose another way; the restructure S6p, 2026-11-27)
-     need(name, ...args)    as ask, but when nothing is served it throws (a ReferenceError), as the direct call did when the feature's
-                            file was missing: for a call with no `typeof` guard, so a missing file still stops the caller where it
-                            stopped before (start-up's startFailed, a Settings part, a swap); the restructure S6b, 2026-11-27
-     needFn(name)           for a name handed on as a value (`.then(f)`, `whenPulled(f)`): throws at once when nothing is served, as
-                            the bare name did, else gives a fn that asks the socket
-   Every socket, who serves it and who asks, is listed in tests/bus.test.js (SOCKETS).
-
-   Types (the notice board made clean, N1, 2026-11-27): every socket and its signature is in types/sockets.d.ts (Sockets, written by
-   tools/sockets-dts.js from the serve lines), so the type check (npm run typecheck) catches an undeclared name, a missing or extra
-   argument, an argument of the wrong type and a misspelled answer field at the caller. need and needFn take only the names in Needs.
-   The types are JSDoc and a .d.ts that never loads: nothing here changes at run time.
-
-   Hooks (N1, for the lifecycle moments; owner decision D1, 2026-11-27: a feature that didn't load is just absent, nothing throws):
-     register(feature, hooks)       a feature's hooks for the moments, {name: fn} (types/sockets.d.ts Hooks); its first register
-                                    sets its place (load order); registering again adds to or replaces its hooks there
-     runHooks(name, ...args)        call each registered feature's hook for name, in load order, with args, and give back their
-                                    answers (an array; a feature without that hook, or that never registered, is skipped). One that
-                                    throws doesn't stop the others; once all have run, the first error is thrown on, as emit does
-     slotsOf(name)                  a moment's named slots (N2, 2026-11-27): each registered feature's hook for name answers an object of
-                                    its parts ({calBanner}), and slotsOf joins them into one ({} when nobody registered); core calls each
-                                    slot where main called that part (P.calBanner?.(day)), so the order and the layout stay as they were,
-                                    and a feature that didn't load is just absent (its slot is undefined)
-   Every moment, who registers for it and who runs it, is listed in tests/bus.test.js (HOOKS).
-   This file reads no other file and is read by nothing at load: it can sit first in the list. */
+     emit(topic, ...args)   call each pinned fn with args, in pin order (the order the files ran in), and say how many; one that throws
+                            doesn't stop the others; once all have run, the first error is thrown on to the announcer
+   Sockets: a file serves a function under a name, another calls it.
+     serve(name, fn)        offer fn under name (the last one served is the one asked; a non-function serves nothing)
+     ask(name, ...args)     call what is served under name and give back its answer; undefined when nothing is served yet
+     askFor                 ask under a second name, for a file that also uses app.js's own ask() (the server request)
+     served(name)           whether anything is served under name
+     need(name, ...args)    as ask, but throws a ReferenceError when nothing is served (a call with no other way)
+     needFn(name)           for a name handed on as a value (nav.js's router): throws at once when nothing is served, else gives a
+                            fn that asks the socket
+   Hooks: a feature registers its parts for a moment that a lower file runs.
+     register(feature, hooks)  {moment: fn}, as its file's last statement; its first register sets its place (the order files ran in)
+     runHooks(name, ...args)   call each registered feature's hook for name in that order and give back their answers; one that
+                               throws doesn't stop the others, the first error is thrown on (as emit)
+     slotsOf(name)             each feature's hook answers an object of named parts ({setupYield}); slotsOf joins them, and the
+                               caller calls each part where it belongs (P.setupYield?.()), so the order and layout don't hang on the run order
+   SET_META: merge.js's table of the settings' stamps (the same text), for core.js.
+   tests/bus.test.js lists every topic (TOPICS), socket (SOCKETS) and moment (HOOKS) with the files on each side; types/sockets.d.ts
+   (written by tools/sockets-dts.js) types every call (npm run typecheck). This file reads no other file and keeps nothing on the page. */
 /** @typedef {import('./types/sockets.js').Sockets} Sockets */
 /** @typedef {import('./types/sockets.js').Needs} Needs */
 /** @typedef {import('./types/sockets.js').Hooks} Hooks */

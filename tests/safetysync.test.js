@@ -50,12 +50,14 @@ module.exports=async({ok,chromium,url,ROOT})=>{
 
   // new planning rules on a device: noting them is not a change to the settings (it must not beat a newer change made elsewhere)
   await sync(B.p);await B.p.evaluate(async()=>{HOOK.settings.daysOff=[];await HOOK.saveUserSettings();await HOOK.syncNow()});   // B's user removes the day off
-  const before=await A.p.evaluate(async()=>(await HOOK.metaGet('settings')).updated);
+  const before=await A.p.evaluate(async()=>(await HOOK.metaGet('settings')).updated),fromB=await B.p.evaluate(async()=>(await HOOK.metaGet('settings')).updated);
   await A.p.evaluate(async()=>{localStorage.setItem('plan_rules','1');await HOOK.metaPut('plan_rules',1)});   // (the phone's own number, fix round 3: not in the synced settings)
   await A.p.reload();await A.p.waitForFunction(()=>window.appReady);
   await A.p.waitForFunction(async()=>(await HOOK.metaGet('plan_rules'))===HOOK.PLAN_RULES,null,{timeout:8000}).catch(()=>{});
   const after=await A.p.evaluate(async()=>{const s=await HOOK.metaGet('settings');return {u:s.updated,r:(await HOOK.metaGet('plan_rules'))===HOOK.PLAN_RULES}});
-  ok(after.r&&after.u===before,'new planning rules are noted without stamping the settings as changed');
+  // (A's start-up sync may already have taken B's newer settings, with B's stamp: a busy cloud shard read it so, A10; what must not
+  // happen is a stamp of A's own)
+  ok(after.r&&(after.u===before||after.u===fromB),`new planning rules are noted without stamping the settings as changed (${JSON.stringify({...after,before,fromB})})`);
   await sync(A.p);
   ok((backup().daysOff||[]).length===0&&(await A.p.evaluate(()=>(HOOK.settings.daysOff||[]).length))===0,'so a change made on another device meanwhile is not undone');
   }finally{await browser.close()}

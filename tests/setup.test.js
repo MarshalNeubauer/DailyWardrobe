@@ -325,6 +325,8 @@ const setupfix=async({ok,chromium,url,settle})=>{
       return r.fulfill({contentType:'application/json',headers:h,body:JSON.stringify(m==='GET'?{rev:1,saved:1,data:{items:[{id:'x1',type:'suit',primaryColor:'navy',pattern:'solid',added:1,updated:1}],days:[],tombstones:{},settings:null}}:{ok:true,rev:2,saved:2})})});
     await next(c,'week');await next(c,'wear');await next(c,'weather');await next(c,'connect');
     await c.fill('#su-link',`#invite=${'x'.repeat(24)}&w=https%3A%2F%2Fserver.example.test%2F`);await c.click('#su-connect');await c.waitForSelector('#su-conn');
+    // (the line comes once the sync that brings the piece has finished: waited for, not read at once; a busy cloud runner read it early, A9)
+    await c.waitForFunction(()=>/came across: 1 item/.test((document.querySelector('#su-step')||{}).textContent||''),null,{timeout:10000}).catch(()=>{});
     ok(await c.evaluate(()=>!!document.querySelector('#setup.on')&&/came across: 1 item/.test(document.querySelector('#su-step').textContent)),'connected at the Connection step, the setup stays and says the wardrobe came across');
     await next(c,'done');ok(/^Done$/.test((await c.textContent('#su-next')).trim()),'and goes on to All set');
     await c.context().close();

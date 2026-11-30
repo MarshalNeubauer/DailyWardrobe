@@ -554,6 +554,8 @@ ${details}
 <div class="cpbar">${nc.err?`<p class="formerr cnbarerr" id="cn-error" role="alert">${esc(nc.err)}</p>`:''}${bar}</div>`;   /* the error sits in the sticky bar, over its button (W2-16-05: above the bar it was cut through by the bar's top edge) */
   if(keep)el.scrollTop=y}
 /* (the phone's Back with this sheet up closes only the sheet: its backOver, near closeColPick, asked before the pages' own Back) */
+// (run order, tests/runorder.test.js: this file imports ui.js, so ui.js's two capture listeners (the close-up, the layers' Tab and Escape) come
+// first and may stop the key; kit.js's listener is a bubbling one, so it hears a key after this capture listener whatever their order)
 window.addEventListener('keydown',e=>{if(!colPick)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(colPick.newc)colNewBack();else closeColPick()}
   else if(e.key==='ArrowLeft'||e.key==='ArrowRight')e.stopImmediatePropagation()},true);
 
