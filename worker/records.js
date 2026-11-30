@@ -16,7 +16,9 @@ const RENDER_AHEAD = 10 * 6e4, RENDER_MAX = 4e6;
    letters, digits, - and _, pictures as above (or the backup's own dwph: reference), numbers as numbers and a pattern reading of hex
    colours and plain words; a day a date of the app's shape and item ids of the id shape. recCheck -> null, or what is wrong (the
    server refuses the save with a plain message; the app checks the same before anything is sent, so its own records always pass) ---- */
-const PIC_RE = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]*$/, REF_RE = /^dwph:[0-9a-f]{20}$/;
+/* STORED_PIC_RE: a picture kept on the server (a backup's photos, a kept photo): jpeg, png or webp, as the app makes them; narrower on purpose than
+   tag.js's PIC_RE for a picture sent to be read (R1-c, 2026-11-30: both were named PIC_RE) */
+const STORED_PIC_RE = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]*$/, REF_RE = /^dwph:[0-9a-f]{20}$/;
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$/, KEY_RE = /^[\p{L}\p{M}\p{N}_-]{1,48}$/u, HEX_RE = /^#[0-9a-fA-F]{3,8}$/, DATE_RE = DAY_RE;
 const WORD_RE = /^[\p{L}\p{M}\p{N} _+.,:;()\/#%’-]{0,120}$/u, BAD_CH = /[<>"`]/;
 const COLS = ['primaryColor', 'secondaryColor', 'tertiaryColor', 'dial', 'toeColor'], PICS = ['photo', 'photoSm', 'texture', 'swatch'],
@@ -39,7 +41,7 @@ function itemWrong(it) {
     if (k === 'id' || k === 'type') continue;
     if (!WORD_RE.test(k) || k === '__proto__') return 'a field name';
     if (COLS.includes(k)) { if (!colOk(v)) return 'a color'; }
-    else if (PICS.includes(k)) { if (v != null && !(typeof v === 'string' && (PIC_RE.test(v) || REF_RE.test(v)))) return 'a photo'; }
+    else if (PICS.includes(k)) { if (v != null && !(typeof v === 'string' && (STORED_PIC_RE.test(v) || REF_RE.test(v)))) return 'a photo'; }
     else if (KEYS.includes(k)) { if (v != null && !(typeof v === 'string' && (k === 'pattern' && /^own/.test(v) ? OWN_PAT_RE.test(v) : KEY_RE.test(v)))) return 'a ' + k; }
     else if (NUMS.includes(k)) { if (v != null && !(typeof v === 'number' && isFinite(v))) return 'a number'; }
     else if (TEXT.includes(k)) { if (v != null && typeof v !== 'string' && typeof v !== 'number') return 'a text field'; }
@@ -72,7 +74,7 @@ function recCheck(data) {
 function picBytesOk(b) {
   const s = typeof b === 'string' ? b : new TextDecoder().decode(b);
   const t = s.length > 1 && s[0] === '"' && s[s.length - 1] === '"' ? s.slice(1, -1) : s;
-  return PIC_RE.test(t);
+  return STORED_PIC_RE.test(t);
 }
 const renderId = (o, dated = false) => { const k = String(o && o.key || ''), d = String(o && o.day || ''); return COMBO_RE.test(k) ? k : dated && DAY_RE.test(d) ? d : null; };
 /* test photos (keys starting c7e57, made to compare models or methods) go after 7 days */
@@ -87,7 +89,7 @@ async function putRender(req, env, json, who) {
   const rec = b && b.rec;
   const id = renderId(b);
   // the whole string a picture (fix round 3, W2-13-06: any text after the prefix was kept, and the app put it into src)
-  if (!id || !rec || typeof rec.img !== 'string' || !PIC_RE.test(rec.img)) return json({ error: 'bad photo', message: 'That is not a picture the app can keep.' }, 400);
+  if (!id || !rec || typeof rec.img !== 'string' || !STORED_PIC_RE.test(rec.img)) return json({ error: 'bad photo', message: 'That is not a picture the app can keep.' }, 400);
   // (a stamp from a clock ahead: one sent now is kept as the server's limit; one kept from before loses to any upload)
   const lim = Date.now() + RENDER_AHEAD, sent = Math.min(+rec.t || 0, lim), t = sent || Date.now();
   const cur = await env.WARDROBE.get(`${ns}render:${id}`, 'json'), curT = cur ? +cur.t || 0 : 0;
@@ -169,4 +171,4 @@ async function handleShared(req, env, json, who) {
   return json({ ok: true, n: keys.length });
 }
 
-export { PIC_RE, getBlob, getRender, handleShared, picBytesOk, putRender, recCheck, renderId, renderTtl };
+export { STORED_PIC_RE, getBlob, getRender, handleShared, picBytesOk, putRender, recCheck, renderId, renderTtl };

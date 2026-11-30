@@ -20,22 +20,22 @@
 // Pattern lists must stay in sync with PATS_BY in core.js.
 // The routes live in worker/*.js (ES modules; Wrangler bundles them on deploy). This file is the entry: the route table, serve,
 // CORS and the Worker's handlers (fetch, queue, scheduled). Split into modules on 2026-11-14.
-import { FREE_EXTRA, FREE_PAT_EXTRA, SINGLE_EXTRA, TAG_INTRO, knownTypes, materialExtra, tagRules, cleanCustom, cleanOwnMaterials, cleanTag, correctionsText, customText, handleTagMany, measuredText, ownMaterialsText, tagSchema, tagWithClaude, tagWithWorkersAi, wbOf } from './worker/tag.js';
+import { handleTagMany, handleTagOne } from './worker/tag.js';
 import { handlePattern } from './worker/pattern.js';
 import { handleDescribe } from './worker/describe.js';
-import { handleFetchImage, readCapped } from './worker/links.js';
+import { handleFetchImage } from './worker/links.js';
 import { handleRender } from './worker/render.js';
 import { kvLimit, noteKvFull } from './worker/items.js';
 import { getBlob, getRender, handleShared, putRender } from './worker/records.js';
 import { handleHolidays } from './worker/holidays.js';
 import { handleCalendar, handleCalFeed } from './worker/calendar.js';
 import { gcDue, handleSync, photoGc } from './worker/photostore.js';
-import { handleAccount, handleErrors, handleFeedback, handleInvites, handleMe, plainFor, resetDelay, runWipe, spend, unspend, whoIs } from './worker/people.js';
+import { handleAccount, handleErrors, handleFeedback, handleInvites, handleMe, plainFor, resetDelay, runWipe, whoIs } from './worker/people.js';
 import { handlePush, sendReminders } from './worker/remind.js';
 export { RenderHub } from './worker/render.js';   // the Durable Object class must be exported by the entry (it counts testers' days)
 
-/* every route but the root (POST / tags one photo, below): [handler(req, env, json, who, cors), what to say when APP_TOKEN is not set] */
-const TAG_LIMIT = 15e6, UNSET = 'Set an APP_TOKEN secret on the worker: nothing runs without it.';
+/* every route but the root (POST / tags one photo: serve, below): [handler(req, env, json, who, cors), what to say when APP_TOKEN is not set] */
+const UNSET = 'Set an APP_TOKEN secret on the worker: nothing runs without it.';
 const ROUTES = {
   '* /sync': [handleSync, 'Set an APP_TOKEN secret on the worker to enable backups.'],
   'GET /fetch': [handleFetchImage, 'Set an APP_TOKEN secret on the worker to fetch photo links.'],
@@ -86,49 +86,13 @@ async function serve(req, env, cors, allowed, origin) {
   if (path !== '') return json({ error: 'not found' }, Object.keys(ROUTES).some(k => k.endsWith(' ' + path)) ? 405 : 404);
   if (req.method !== 'POST') return json({ error: 'method not allowed' }, 405);
 
-  // POST / : tag one photo. The token comes as the x-app-token header and is checked before the body (up to 15 MB) is read; the
-  // body's appToken (sent by apps before 2026-11-12, beside the header) is no longer read
+  // POST / : tag one photo (worker/tag.js handleTagOne). The token comes as the x-app-token header and is checked before the body is
+  // read; the body's appToken (sent by apps before 2026-11-12, beside the header) is no longer read. A switched-off tester gets the
+  // refusal as it stands (not in plain words: the viewer is set only for someone who may tag)
   const a = await whoIs(env, req.headers.get('x-app-token') || '');
   if (!a.who) return deny(a, UNSET);
-  const who = a.who; viewer = who;
-  if (+(req.headers.get('content-length') || 0) > TAG_LIMIT) return json({ error: 'photo too large', detail: 'That photo is too large (over 15 MB).' }, 413);
-  const inBody = await readCapped(req.body, TAG_LIMIT);
-  if (inBody.over) return json({ error: 'photo too large', detail: 'That photo is too large (over 15 MB).' }, 413);
-  let body;
-  try { body = JSON.parse(new TextDecoder().decode(inBody.bytes)); } catch { return json({ error: 'bad json' }, 400); }
-  if (!body || typeof body !== 'object') return json({ error: 'bad json' }, 400);
-
-  // The model wants the image as a data URI inside the user message.
-  let image = String(body.image || '');
-  if (image && !image.startsWith('data:')) image = `data:${body.media_type || 'image/jpeg'};base64,${image}`;
-  // the whole string a picture before anything is spent (fix round 3, W2-13-07: "javascript:alert(1)" became a Claude call)
-  if (!/^data:image\/(?:jpeg|png|webp|gif|heic|heif);base64,[A-Za-z0-9+/=]+$/.test(image)) return json({ error: 'no image', message: 'That photo couldn’t be read. Try another photo.' }, 400);
-  if (body.closeup != null && body.closeup !== '' && !/^data:image\/(?:jpeg|png|webp|gif|heic|heif);base64,[A-Za-z0-9+/=]+$/.test(String(body.closeup))) return json({ error: 'no image', message: 'That close-up couldn’t be read. Try another photo.' }, 400);
-
-  if (!env.ANTHROPIC_API_KEY && !env.AI) return json({ error: 'ai', detail: 'Set an ANTHROPIC_API_KEY secret (or add a Workers AI binding named AI) on the worker.' }, 501);
-  const over = await spend(env, who, 'tag'); if (over) return json(over.body, over.status);
-  if (env.ANTHROPIC_API_KEY) {
-    const custom = cleanCustom(body.custom), cm = String(body.closeup || '').match(/^data:(image\/[\w.+-]+);base64,(.*)$/s);
-    // never both: together the answer's schema is more than the API compiles ("compiled grammar is too large", 2026-11-13)
-    const freePat = body.freePattern === true, free = body.freeColors === true && !freePat;
-    // fixed (cached): the rules and the single-item extras; the owner's own (cached next): colours, patterns, corrections; per call:
-    // the picker's extras and the measurement
-    // the plain single tag also suggests the material (its rules cached with the others: MATERIAL_EXTRA); the picker's calls don't
-    // the owner's own materials (ownMaterials {type: [name]}, 2026-11-16) join the lists for this call, in the owner's cached text
-    const ownMats = free || freePat ? {} : cleanOwnMaterials(body.ownMaterials);
-    // the new garments and the pocket square only for an app that names them (body.types, 2026-11-16: an older app reads an unknown type as a suit)
-    const known = knownTypes(body);
-    const c = await tagWithClaude(env, image, { schema: tagSchema(custom, true, free, freePat, known), prompt: TAG_INTRO + tagRules(known) + SINGLE_EXTRA + (free || freePat ? '' : materialExtra(known)),
-      owner: customText(custom) + ownMaterialsText(ownMats) + correctionsText(body.corrections), text: (free ? FREE_EXTRA : '') + (freePat ? FREE_PAT_EXTRA : '') + measuredText(body.measured),
-      closeup: cm, wb: wbOf(body), effort: 'medium', maxTokens: 12000, signal: req.signal });
-    // (the accents, 2026-11-16: the owner's own colour keys count as known)
-    if (c.status === 200) c.body = cleanTag(c.body, { closeup: !!cm, ownMaterials: ownMats, ownColors: custom.colors.map(k => k.key) }); else await unspend(env, who, 'tag');
-    return json(c.body, c.status);
-  }
-  // Workers AI: any answer that is not a tag gives the tester's count back
-  const r = await tagWithWorkersAi(env, image, knownTypes(body));
-  if (r.status !== 200) await unspend(env, who, 'tag'); else r.body = cleanTag(r.body);   // (cleaned as Claude's answer is: W2-13-05)
-  return json(r.body, r.status);
+  viewer = a.who;
+  return handleTagOne(req, env, json, a.who);
 }
 
 /* the CORS headers for a request's Origin. ALLOWED_ORIGIN may list several origins, separated by commas; the one that matches is
