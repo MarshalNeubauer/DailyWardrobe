@@ -1,6 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	a372b88ee5cb218e9978
-# tested	45c93bef0b017c0c9414
+# tested	8bcbfbbf2e8714dd6824
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -16055,9 +16054,6 @@ retry.test.js	pickscore.js	<any>	<loaded>
 retry.test.js	planner-dials.js	<any>	<loaded>	dLin	dStretch	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture
 retry.test.js	planner-rules.js	<any>	<loaded>	aheadShirt	aheadTie	beltFit	clipAllowed	clothesHard	clothesScore	comboRepeat	darkMode	fam	favItemSet	favLooks	favRead	finish	isCamo	jacketGroup	leatherGroup	lookRepeat	metalOf	outfitScore	pairRepeat	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shoeFormality	shoeScore	tieGroup	tieLook	tieRepeat	topGw	uniformSplit	wardStart	withColRun
 retry.test.js	planner.js	<any>	<loaded>	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesPick	dayPools	leatherPick	lookLeather	outfit	outfitNotes	planLook	planSim	planStart	rateOutfit	rerollOf	takeClothes	takeOff
-retry.test.js	remind.js	<any>	<loaded>	remindAny	remindCareOn	remindHidden	remindPrefs	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
-retry.test.js	safety.js	<any>	<loaded>	@addEventListenererror	dbWatch	errList	errMsg	errNoise	errNote	errSoon	errTell	errWhere	pruneTagImgs	safetyStart
-retry.test.js	planner.js	<any>	<loaded>	aheadShirt	aheadTie	beltFit	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clipAllowed	clothesHard	clothesPick	clothesScore	comboRepeat	dLin	dStretch	darkMode	dayPools	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	fam	favItemSet	favLooks	favRead	finish	isCamo	jacketGroup	leatherGroup	leatherPick	lookLeather	lookRepeat	metalOf	outfit	outfitNotes	outfitScore	pairRepeat	patInfo	patsHard	patsOf	patternScore	pcol	planLook	planSim	planStart	rateOutfit	rerollOf	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shoeFormality	shoeScore	takeClothes	takeOff	tieGroup	tieLook	tieRepeat	topGw	uniformSplit	wardStart	withColRun
 retry.test.js	remind.js	<any>	<loaded>	remindAny	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
 retry.test.js	safety.js	<any>	<loaded>	@addEventListenererror	dbWatch	errList	errMsg	errNoise	errNote	errReporting	errSend	errSoon	errTell	errWhere	pruneTagImgs	safetyStart
 retry.test.js	scorecard.js	<any>	<loaded>
@@ -21857,7 +21853,6 @@ tabload.test.js	index.html	<any>	<loaded>
 tabload.test.js	item-photo.js	<any>	<loaded>	smallPhotos
 tabload.test.js	item-view.js	<any>	<loaded>	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
 tabload.test.js	itemsheet.js	<any>	<loaded>	@{constel$wardrobe}	page-shown	renderWardrobe
-tabload.test.js	kit.js	<any>	<loaded>	@servekitquiet	homeAbout	homeLabel	kitFixOldImports	kitHasSample	kitSampleBanner	kitSampleMigrate	kitStartRow	kitUserEdit	start-safety
 tabload.test.js	kit-import.js	<any>	<loaded>	kitFixOldImports
 tabload.test.js	kit-sample.js	<any>	<loaded>	kitHasSample	kitSampleBanner	kitSampleMigrate	kitStartRow	kitUserEdit
 tabload.test.js	kit.js	<any>	<loaded>	@servekitquiet	homeAbout	homeLabel	start-safety
