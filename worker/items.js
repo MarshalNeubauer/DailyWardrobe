@@ -1,7 +1,7 @@
 /* Daily Wardrobe worker: item pictures: a product photo of one accessory, made from a short description.
    (An ES module of worker.js, the entry; split out of it on 2026-11-14.) */
 import { renderId, renderTtl } from './records.js';
-import { nextUtcDay, spendEach, unspend } from './people.js';
+import { nextUtcDay, spendEach, unspend } from './caps.js';
 
 /* an item's own photo (a data URL) as a Blob for OpenAI's image edit, or null (R1-d, 2026-11-30: dataUrlToBlob and OPENAI_MS moved here from
    render.js, which imports this file; only this file used them) */

@@ -30,8 +30,11 @@ import { getBlob, getRender, handleShared, putRender } from './worker/records.js
 import { handleHolidays } from './worker/holidays.js';
 import { handleCalendar, handleCalFeed } from './worker/calendar.js';
 import { handleSync } from './worker/backup.js';
-import { gcDue, photoGc } from './worker/photostore.js';
-import { handleAccount, handleErrors, handleFeedback, handleInvites, handleMe, plainFor, resetDelay, runWipe, whoIs } from './worker/people.js';
+import { gcDue, photoGcQueue, runGc } from './worker/photostore.js';
+import { handleErrors, handleFeedback, plainFor, whoIs } from './worker/people.js';
+import { handleMe } from './worker/caps.js';
+import { handleInvites } from './worker/invites.js';
+import { handleAccount, resetDelay, runWipe } from './worker/account.js';
 import { handlePush, sendReminders } from './worker/remind.js';
 export { RenderHub } from './worker/render.js';   // the Durable Object class must be exported by the entry (it counts testers' days)
 
@@ -136,6 +139,7 @@ export default {
   // a part per message. (It made outfit photos until 2026-11-14; a message left from then is dropped: nothing is made or paid for.)
   async queue(batch, env) {
     for (const msg of batch.messages) {
+      if (msg.body && msg.body.gc != null) { await runGc(msg, env); continue; }   // one person's nightly photo clean-up (R1-h)
       if (!(msg.body && msg.body.wipe)) { msg.ack(); continue; }
       try { await runWipe(msg, env); }
       catch (e) {
@@ -150,7 +154,7 @@ export default {
   async scheduled(event, env, ctx) {
     const now = event && event.scheduledTime ? new Date(event.scheduledTime) : new Date();
     ctx.waitUntil(sendReminders(env, now));
-    if (gcDue(now)) ctx.waitUntil(photoGc(env, now.getTime()));   // once a day: photos nothing refers to any more
+    if (gcDue(now)) ctx.waitUntil(photoGcQueue(env, now.getTime()));   // once a day: photos nothing refers to any more, a queue message per person
   },
 };
 

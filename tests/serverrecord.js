@@ -157,7 +157,8 @@ async function record(root) {
     return res;
   } }) };
   let queueFail = null;
-  const QUEUE = { send: async (b, o) => { rec({ q: 'send', b: JSON.stringify(b), o: o ? JSON.stringify(o) : null }); if (queueFail) throw new Error(queueFail); } };
+  const sentQ = [];   // (what was sent, for the cron's messages: delivered after the run, cron() below)
+  const QUEUE = { send: async (b, o) => { rec({ q: 'send', b: JSON.stringify(b), o: o ? JSON.stringify(o) : null }); if (queueFail) throw new Error(queueFail); sentQ.push(b); } };
   const AI = { run: async (model, input) => {
     rec({ ai: model, input: dig(JSON.stringify(input)) });
     const n = plan.ai.length ? plan.ai.shift() : { response: '{"type":"pants","primaryColor":"navy","pattern":"solid","trouserKind":"chinos"}' };
@@ -202,8 +203,11 @@ async function record(root) {
   async function cron(envName, iso) {
     at(iso); rec({ cron: iso, env: envName });
     const ctx = { p: [], waitUntil(p) { this.p.push(p); } };
+    sentQ.length = 0;
     try { await worker.scheduled({ scheduledTime: NOW }, E[envName], ctx); const r = await Promise.allSettled(ctx.p); rec({ cronDone: r.map(x => x.status === 'fulfilled' ? dig(JSON.stringify(x.value === undefined ? null : x.value)) : 'rejected ' + String(x.reason && x.reason.message)) }); }
     catch (e) { rec({ threw: String(e && e.message) }); }
+    // the nightly clean-up's messages, one person each (R1-h), delivered as the consumer takes them: one message an invocation
+    for (const b of sentQ.splice(0)) if (b && b.gc != null) await queue(envName, [b]);
   }
   async function queue(envName, bodies) {
     NOW += 1000; rec({ queue: bodies.map(b => JSON.stringify(b)), env: envName });

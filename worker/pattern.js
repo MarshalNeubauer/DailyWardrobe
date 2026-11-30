@@ -1,7 +1,7 @@
 /* Daily Wardrobe worker: POST /pattern: Claude reads a woven pattern from the photo and the close-up as clean data.
    (An ES module of worker.js, the entry; split out of it on 2026-11-14.) */
 import { HEX_RE, TYPE_LIST, badPics, readAiBody, tagWithClaude, txt, wbOf } from './tag.js';
-import { spend, unspend } from './people.js';
+import { spend, unspend } from './caps.js';
 import { MOTIF_PLACES, MOTIF_SHAPES, TEX_CONTRASTS, TEXTURE_KINDS, bitmapOf } from './patternbits.js';   // (one copy with describe.js: CR-2-15)
 
 /* POST /pattern {image, closeup, type} -> the woven pattern as clean data, for the app to draw. The pixels of a photo carry noise

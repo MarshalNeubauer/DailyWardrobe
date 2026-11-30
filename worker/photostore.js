@@ -209,13 +209,38 @@ async function gcSpace(env, ns, now) {
   }
   return { photos: ph.length, kept: ph.length - held.size + restored, deleted: held.size - restored, waiting: Object.keys(cand).length, converted };
 }
-/* the daily clean-up of stored photos: the owner and every tester */
+/* the people the clean-up covers: the owner ('') and every tester on the invitation list */
+async function gcSpaces(env) {
+  let idx = null; try { idx = await env.WARDROBE.get(INVITE_INDEX, 'json'); } catch { }
+  return ['', ...((idx && Array.isArray(idx.list) ? idx.list : []).filter(v => v && UID_RE.test(v.id)).map(v => `u:${v.id}:`))];
+}
+/* one person's clean-up, a failure logged (the next night tries again) */
+async function gcOne(env, ns, now) {
+  try { return await gcSpace(env, ns, now); } catch (e) { console.log('photo clean-up failed', ns, e && e.message); return { error: true }; }
+}
+/* the daily clean-up of stored photos, the owner and every tester in this invocation (used where there is no queue) */
 async function photoGc(env, now = Date.now()) {
   if (!env.WARDROBE) return {};
-  let idx = null; try { idx = await env.WARDROBE.get(INVITE_INDEX, 'json'); } catch { }
-  const spaces = ['', ...((idx && Array.isArray(idx.list) ? idx.list : []).filter(v => v && UID_RE.test(v.id)).map(v => `u:${v.id}:`))], out = {};
-  for (const ns of spaces) try { out[ns || 'owner'] = await gcSpace(env, ns, now); } catch (e) { console.log('photo clean-up failed', ns, e && e.message); out[ns || 'owner'] = { error: true }; }
+  const spaces = await gcSpaces(env), out = {};
+  for (const ns of spaces) out[ns || 'owner'] = await gcOne(env, ns, now);
   return out;
 }
+/* the 23:00 cron (R1-h, 2026-11-30, the owner's OK; SERVER-SURVEY S-02): one queue message per person, {gc: ns, at}, and each message's
+   invocation cleans up that one person (about 50 KV calls; the free plan allows 1,000 an invocation, and the owner and 20 testers took
+   1,051 in one). The same reads, writes and lists as before, a queue operation more per person; without the queue binding, all in one as before */
+async function photoGcQueue(env, now = Date.now()) {
+  if (!env.WARDROBE) return {};
+  if (!env.RENDER_QUEUE) return photoGc(env, now);
+  const spaces = await gcSpaces(env);
+  for (const ns of spaces) await env.RENDER_QUEUE.send({ gc: ns, at: now });
+  return { queued: spaces.length };
+}
+/* a queue message {gc: ns, at}: that person's clean-up, as of the cron's time */
+const GC_NS = /^(u:[a-z0-9]{8,24}:)?$/;
+async function runGc(msg, env) {
+  const ns = msg.body.gc, at = +msg.body.at || Date.now();
+  if (env.WARDROBE && typeof ns === 'string' && GC_NS.test(ns)) await gcOne(env, ns, at);
+  msg.ack();
+}
 
-export { gcDue, phHash, photoGc, pvResponse, scanPhotos, splitPhotos, storePhotos };
+export { gcDue, phHash, photoGc, photoGcQueue, runGc, pvResponse, scanPhotos, splitPhotos, storePhotos };

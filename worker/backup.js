@@ -2,7 +2,8 @@
    (An ES module of worker.js, the entry; split out of it on 2026-11-14.) */
 import { BACKUP_MAX, PART_MAX, PH_HEX, PH_OLD, PV, SNAP_DAY, SNAP_DAYS, SNAP_MONTHS, SYNC_KEY, SYNC_NONE, asBytes, asText, isParted, isPv, kvMeta, partKey, phKey, pvMeta, pvText, readPv, readText, refsOf, storedVersion, syncVersion } from './kvstore.js';
 import { phHash, pvResponse, scanPhotos, splitPhotos, storePhotos } from './photostore.js';
-import { WIPED_KEY, countWrites, limitBody, spend, spendUpTo, unspend, utcDay } from './people.js';
+import { countWrites, limitBody, spend, spendUpTo, unspend, utcDay } from './caps.js';
+import { WIPED_KEY } from './account.js';
 import { STORED_PIC_RE, picBytesOk, recCheck } from './records.js';
 import { hubCall, hubOf } from './render.js';
 /* the merge rules: merge.js, the app's own file (a classic script there), shared so app and server merge alike (CR-6-12, Round B) */

@@ -13,7 +13,8 @@ import { ACCENT_READ_RULES, ACCENT_SCHEMA, cleanAccents, DIAL_COLS, COLOR_HEX, C
 import { readJson } from './links.js';
 import { dE00, hexLab as labHex } from './colormath.js';   // (one copy with tools/describe-eval.js; core.js's checked equal: CR-2-15)
 import { MOTIF_PLACES, MOTIF_SHAPES, TEX_CONTRASTS, TEXTURE_KINDS, bitmapOf } from './patternbits.js';   // (one copy with pattern.js: CR-2-15)
-import { plainFor, spend, unspend, utcDay } from './people.js';
+import { plainFor } from './people.js';
+import { spend, unspend, utcDay } from './caps.js';
 
 const DESCRIBE_MODEL = 'claude-sonnet-5-5';
 const DESC_MAX = 120, DESC_BODY_MAX = 16e6;   // the description's characters; the body (an optional close-up up to 15 MB)
