@@ -9,8 +9,6 @@
      on(topic, fn)          pin fn for topic (the same fn twice is pinned once)
      emit(topic, ...args)   call each pinned fn with args; how many were called. One that throws doesn't stop the others; once
                             all have run, the first error is thrown on to the caller (as a direct call would have thrown it)
-     heard(topic)           whether anything is pinned for topic (for "is that feature here?", where the code asked
-                            `typeof f==='function'` before)
 
    A topic is named for what happened ('settings-saved'), not for who acts on it. Every topic, who emits it and who listens, is listed
    in tests/bus.test.js (TOPICS), which fails on a topic emitted with no listener in the app or pinned with no emitter.
@@ -54,7 +52,6 @@
 /** @typedef {import('./types/sockets.js').Hooks} Hooks */
 const BOARD=new Map();   // topic -> [fn], in pin order
 function on(topic,fn){let l=BOARD.get(topic);if(!l)BOARD.set(topic,l=[]);if(!l.includes(fn))l.push(fn)}
-function heard(topic){const l=BOARD.get(topic);return !!(l&&l.length)}
 function emit(topic,...args){const l=BOARD.get(topic);if(!l)return 0;let err,bad=false,n=0;
   for(const fn of [...l]){n++;try{fn(...args)}catch(e){if(!bad){bad=true;err=e}}}
   if(bad)throw err;return n}
@@ -82,4 +79,4 @@ function slotsOf(name){const P={};for(const a of runHooks(/** @type {any} */(nam
 /* the settings' stamps, never a setting (merge.js's SET_META, the same table): core.js cleanSettings and takeSettings skip them, also when
    merge.js didn't load (the restructure S6h, 2026-11-27: its 404 failed start-up and the stored settings weren't applied) */
 const SET_META=['updated','ks','kh','kse','khe'];
-export {on,heard,emit,serve,ask,askFor,served,need,needFn,register,runHooks,slotsOf,SET_META};
+export {on,emit,serve,ask,askFor,served,need,needFn,register,runHooks,slotsOf,SET_META};

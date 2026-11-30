@@ -468,10 +468,10 @@ function asmOcpDecal(it){if(typeof document==='undefined')return null;const T=bl
   if(j)j=await asmOcpJob(j,o,k);   // the uniform blouse (no watch or pocket square, the rank), OCP pants (asm-ocp.js)
   return j}   // (the day's watch painted after: asm-watch.js; a new kind's watch is its base master's)
 const setAsmCmMf=v=>{asmCmMf=v};   // (asm-cm-page.js asmCmMfApply: an imported binding is read-only)
-/* sockets (bus.js; the restructure S6p, 2026-11-27): what today-picture.js, the item sheet and the Add page's look.js ask of this file
-   (their lanes make them imports; the painter's own files import since A8, 2026-11-28) */
+/* sockets (bus.js; the restructure S6p, 2026-11-27): what today-picture.js asks of this file
+   (its lane makes them imports; the painter's own files import since A8, 2026-11-28) */
 serve('asm-cm-route',asmCmRoute);serve('asm-cu-wants',asmCuWants);serve('asm-cu-tile',asmCuTile);
-serve('asm-cm-tile',asmCmTile);serve('asm-hb-shirt',asmHbShirt);serve('asm-gap-note',asmGapNote);
+serve('asm-cm-tile',asmCmTile);serve('asm-hb-shirt',asmHbShirt);
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,asmJob,asmCamoTex,asmCmAssets,asmCmCode,get asmCmCodeH(){return asmCmCodeH},set asmCmCodeH(v){asmCmCodeH=v},asmCmCodeSig,asmCmGaps,asmCmGeoKeys,asmCmMat,get asmCmMf(){return asmCmMf},set asmCmMf(v){asmCmMf=v},asmCmMfKey,asmCmRev,asmCmSig,asmCmTrSc,asmCmWeaveTag,asmCrTag,asmCrTile1,asmCrWants,asmCuTag,asmCuTile1,asmPileTile,asmWtTag,asmCmBaseJob,asmCmMfNow,asmJfKey,asmNkCloth,asmNkKnitTile,asmOcpPhotoTex,asmCmBgKey,asmCmJob,asmCmKindOf,asmCmOutKey,asmCmRoute,asmCmTile,asmCuTile,asmCuWants,asmGapNote,asmHbShirt,asmKindOf,asmOcpSig,asmPocketJob,asmWatchJob,asmWatchPaints,asmWorstedTile,asmWtWants};
 export {asmJob,setAsmCmMf,asmWatchPaints,asmWatchSig,asmWatchJob,asmPocketSig,asmPocketJob,asmCmAssets,asmCmLightKeys,asmCmGeoKeys,asmKindOf,asmCmMat,asmCmWeaveTag,asmCmRoute,asmCmGaps,asmCmTrSc,asmCmSig,asmCmOutKey,asmCmStamp,asmCmBgKey,asmCmBgGet,asmCmMfKey,asmCmMfNow,asmCmRev,asmCrWants,asmCrTag,asmCrTile1,asmCmTile,asmHbShirt,asmCuWants,asmCuTag,asmCuTile,asmCuTile1,asmWtWants,asmWtTag,asmWorstedTile,asmPileTile,asmCamoTex,asmCmJob,asmCmCode,asmCmCodeSig,asmCmBaseJob,asmGapNote,asmCmMf,asmCmCodeH,asmJfKey,asmJfWants,asmCmKindOf,asmNkKnitTile,asmNkCloth,asmNkJob,asmNkSig,asmOcpPhotoTex,asmOcpJob,asmOcpSig};

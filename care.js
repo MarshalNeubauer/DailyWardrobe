@@ -18,6 +18,9 @@ import {cap1,put,sel} from './app.js';
 import {toast} from './toast.js';
 import {askConfirm} from './ui.js';
 import {actTaps,acts} from './act.js';
+import {careUnlock} from './locks.js';
+import {checkArrivals} from './add-more.js';
+import {statPic,wornDays} from './stats.js';
 const CARE_TYPES=['suit','blazer','pants','shirt','tie','overcoat','raincoat'];   // the types with a wear limit in Settings
 const CARE_PLURAL={suit:'Suits',blazer:'Blazers',pants:'Pants',shirt:'Shirts',tie:'Ties',overcoat:'Overcoats',raincoat:'Raincoats',socks:'Socks',
   tee:'T-shirts',polo:'Polos',henley:'Henleys',sweater:'Sweaters',sweatshirt:'Sweatshirts',hoodie:'Hoodies',qzip:'Quarter-zips',cardigan:'Cardigans',chore:'Chore jackets',blouse:'Uniform blouses'};
@@ -27,7 +30,7 @@ const careNoun=i=>i.type==='pants'?'pants':(TYPES[i.type]||'item').toLowerCase()
 const careName=i=>`${TYPES[i.type]||'Item'}: ${String(i.name||'').trim()?nameHtml(String(i.name).trim()):sentence(shortDesc(i)||careNoun(i))}`;
 /* wears since cleaning for every item: {id: count}. Kept on the plan cache, which is dropped whenever items, days or settings change */
 function careCounts(){if(cache.careW)return cache.careW;const w={},by=Object.fromEntries(items.map(i=>[i.id,i]));
-  for(const r of askFor('worn-days')){const k=isoKey(r.d);
+  for(const r of wornDays()){const k=isoKey(r.d);
     for(const id of new Set(Object.values(r.ids))){const i=id&&by[id];if(!i||(i.cleaned&&k<=i.cleaned))continue;w[id]=(w[id]||0)+1}}
   return cache.careW=w}
 /* where a piece stands: wears, its type's limit, and due (at the limit) / near (one wear short, for limits of 3 and more).
@@ -65,15 +68,15 @@ async function careRelease(id){const T=todayDate();let n=0;
 async function careSend(id,why,back){const it=items.find(x=>x.id===id);if(!it||it.away||it.paused||!CARE_ABLE.includes(it.type))return;
   const ok=/^\d{4}-\d{2}-\d{2}$/.test(back||'');
   it.away={why:why==='laundry'?'laundry':'cleaner',since:isoKey(todayDate()),back:ok?back:null};it.paused=true;if(ok)it.arrives=back;else delete it.arrives;
-  await careRelease(id);await askFor('care-unlock',id);await put(it);planDirty();careRedraw();   // (the week planned again around it: history.js)
+  await careRelease(id);await careUnlock(id);await put(it);planDirty();careRedraw();   // (the week planned again around it: history.js)
   toast(it.away.why==='laundry'?'In the laundry.':'At the cleaner\'s.',5000,{label:'Undo',fn:()=>careUnsend(id)})}
 async function careUnsend(id){const it=items.find(x=>x.id===id);if(!it||!it.away)return;delete it.away;delete it.paused;delete it.arrives;await put(it);planDirty();careRedraw()}
 /* the day it is back (empty = no date: it waits for "It's back") */
 async function careSetBack(id,v){const it=items.find(x=>x.id===id);if(!it||!it.away)return;const ok=/^\d{4}-\d{2}-\d{2}$/.test(v||'');
-  it.away={...it.away,back:ok?v:null};if(ok)it.arrives=v;else delete it.arrives;await put(it);planDirty();await askFor('check-arrivals');careRedraw()}
+  it.away={...it.away,back:ok?v:null};if(ok)it.arrives=v;else delete it.arrives;await put(it);planDirty();await checkArrivals();careRedraw()}
 /* it is back: in rotation again, cleaned today */
 async function careBack(id){const it=items.find(x=>x.id===id);if(!it||!it.away)return;
-  await askFor('care-unlock',null,+keyDate(it.away.since||isoKey(todayDate())));   // the locks made while it was away let go (history.js)
+  await careUnlock(null,+keyDate(it.away.since||isoKey(todayDate())));   // the locks made while it was away let go (history.js)
   it.cleaned=isoKey(todayDate());careLog(it,it.cleaned);delete it.away;delete it.paused;delete it.arrives;await put(it);planDirty();careRedraw();toast('Back in rotation, freshly cleaned.')}
 /* cleaned without being sent away: the count starts again */
 async function careCleaned(id){const it=items.find(x=>x.id===id);if(!it)return;const was=it.cleaned,log=it.cleans;
@@ -95,7 +98,7 @@ function careSum(){const s=$('#sum-laundry');if(!s)return;if(!items.length){s.te
   s.textContent=p.length?cap1(p.join(' · ')):'Nothing is due'}
 function renderCare(){const el=$('#care-in');if(!el)return;careSum();const head='';
   if(!items.length){el.innerHTML='<p class="mut empty">Your wardrobe is empty.</p>';return}
-  const L=careLists(),pic=i=>askFor('stat-pic',i)??'';
+  const L=careLists(),pic=i=>statPic(i);
   const row=(x,btns)=>`<div class="care-row" id="care-${x.id}">${pic(x)}<div class="care-main"><span class="cap care-nm">${careName(x)}</span><small class="mut">${x.away?careTag(x)+' · since '+fmtDay(x.away.since):careWornLine(x)}</small></div><div class="care-acts">${btns}</div></div>`;
   const sendBtns=x=>{const w=careWashed(x.type)?'laundry':'cleaner';return `<button type="button" class="caresend" data-act="careSendTap" data-id="${esc(x.id)}" data-why="${w}">${w==='laundry'?'In the laundry':'Send to the cleaner'}</button><button type="button" class="caredone" data-act="careDoneTap" data-id="${esc(x.id)}">${careWashed(x.type)?'Washed':'Cleaned'} today</button>`};
   const card=(id,title,sub,rows)=>`<section class="card care-card" id="${esc(id)}"><h3>${title}</h3>${sub?`<p class="shelp">${sub}</p>`:''}${rows}</section>`;
@@ -220,8 +223,6 @@ function careLimitPick(el){setCareLimit(el.dataset.t,el.value)}
 /* Today's: "See what is due" (a link: its jump to # is called off), and Enter or Space on the cleaning banner (its tap is careBandTap itself) */
 function careDueTap(el,ev){openCare();ev.preventDefault()}
 function careBandKey(el,ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();careBandTap()}}
-/* the laundry's words and record, asked for by wardrobe.js and add-more.js (loaded before this file, of other groups: tests/bus.test.js SOCKETS) */
-serve('care-log',careLog);serve('care-back-text',careBackText);
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,careBack,careCleaned,careCounts,careDayState,careLists,careName,careSend,openCare,renderCare,careBadge,careReminders,careState};
 export {careName,careCounts,careState,careTag,careBadge,careBackText,careLog,careCard,careSend,careBack,careCleaned,careLists,renderCare,openCare,careNote,careDayState,careFrame,careBandSoon,careReminders,renderCareUI};
@@ -229,4 +230,4 @@ acts({laundryPick,careSendTap,careDoneTap,careBackDate,careBackTap,careTypeDone,
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('care-band-soon',careBandSoon);
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('care',{'today-parts':()=>({careFrame,careNote}),'item-sheet-parts':()=>({careState,careCard}),'wardrobe-tile':()=>({careTag,careBadge})});
+register('care',{'today-parts':()=>({careFrame,careNote})});
