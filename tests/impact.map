@@ -1,6 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	253c1b2ff47e77b5b4fd
-# tested	28bce2fbfcfd4032e900
+# tested	e4b269c2bb6ca20a3f28
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -15253,6 +15252,8 @@ reroll.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	s
 reroll.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
 reroll.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
 reroll.test.js	checklist.js	<loaded>
+reroll.test.js	colpick-new.js	<loaded>
+reroll.test.js	colpick-read.js	<loaded>
 reroll.test.js	colpick.js	<loaded>
 reroll.test.js	core.js	$	<any>	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	LUM	accentOf	acctBase	applyCustom	camoPants	camoPat	careLimit	cleanDay	cleanState	colBase	colName	colOf	colourNameRe	dE00	dayClimate	dayFields	di	esc	get dayRecs	get items	get settings	handPickSlot	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isOcp	isWorkday	isoKey	itemName	itemSeason	itemTitle	key	keyDate	keySettings	keySplit	labOf	leatherWord	lum	lumCol	matSeason	metalWord	mix	nameHtml	needsJacket	needsTie	nextStamp	nm	nowMs	occLabel	occOf	ocpImage	offDays	offName	patBase	patLabel	patName	patOf	planCol	prettyCols	primaryCol	pw	recClean	recFree	rgbHex	rgbLab	seasonFit	sentence	set TODAY_OVERRIDE	set climate	set dayRecs	set items	set settings	set weather	setWardrobe	settingsOpen	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trouserKind	trueToday	typeWord	watchOpts	wearsJacket	wearsTie	workOnDay
 reroll.test.js	cost.js	<loaded>
