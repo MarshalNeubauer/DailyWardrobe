@@ -719,12 +719,49 @@ async function readAiBody(req, json, limit = AI_BODY_MAX) {
   return body && typeof body === 'object' ? { body } : { res: json({ error: 'bad json' }, 400) };
 }
 /* the photo (and the close-up, when sent) must each be a whole data:image string before a call is counted (POST /'s rule, fix round 3
-   W2-13-07): a malformed one reached Claude, a 400 there and a 502 here -> the 400 answer, or null */
+   W2-13-07): a malformed one reached Claude, a 400 there and a 502 here -> the 400 answer, or null. PIC_RE: a picture sent to be read (POST /,
+   /tag-many, /pattern), any of the six types Claude takes; a picture kept on the server is records.js's narrower STORED_PIC_RE */
 const PIC_RE = /^data:image\/(?:jpeg|png|webp|gif|heic|heif);base64,[A-Za-z0-9+/=]+$/;
 function badPics(body, json) {
   if (!PIC_RE.test(String(body.image || ''))) return json({ error: 'no image', message: 'That photo couldn’t be read. Try another photo.' }, 400);
   if (body.closeup != null && body.closeup !== '' && !PIC_RE.test(String(body.closeup))) return json({ error: 'no image', message: 'That close-up couldn’t be read. Try another photo.' }, 400);
   return null;
+}
+/* POST / {image, media_type?, closeup?, custom?, corrections?, measured?, ownMaterials?, freeColors?, freePattern?, types?, wb?} -> one tag:
+   one photo read (R1-c, 2026-11-30: moved here from worker.js's router, unchanged; worker.js serve() calls it after whoIs). At most 15 MB
+   of body is read (readAiBody); the image and the close-up are each a whole data:image string before anything is spent (badPics, fix
+   round 3, W2-13-07: "javascript:alert(1)" became a Claude call) */
+async function handleTagOne(req, env, json, who) {
+  const got = await readAiBody(req, json); if (got.res) return got.res; const body = got.body;
+  // The model wants the image as a data URI inside the user message.
+  let image = String(body.image || '');
+  if (image && !image.startsWith('data:')) image = `data:${body.media_type || 'image/jpeg'};base64,${image}`;
+  const bad = badPics({ image, closeup: body.closeup }, json); if (bad) return bad;
+
+  if (!env.ANTHROPIC_API_KEY && !env.AI) return json({ error: 'ai', detail: 'Set an ANTHROPIC_API_KEY secret (or add a Workers AI binding named AI) on the worker.' }, 501);
+  const over = await spend(env, who, 'tag'); if (over) return json(over.body, over.status);
+  if (env.ANTHROPIC_API_KEY) {
+    const custom = cleanCustom(body.custom), cm = String(body.closeup || '').match(/^data:(image\/[\w.+-]+);base64,(.*)$/s);
+    // never both: together the answer's schema is more than the API compiles ("compiled grammar is too large", 2026-11-13)
+    const freePat = body.freePattern === true, free = body.freeColors === true && !freePat;
+    // fixed (cached): the rules and the single-item extras; the owner's own (cached next): colours, patterns, corrections; per call:
+    // the picker's extras and the measurement
+    // the plain single tag also suggests the material (its rules cached with the others: MATERIAL_EXTRA); the picker's calls don't
+    // the owner's own materials (ownMaterials {type: [name]}, 2026-11-16) join the lists for this call, in the owner's cached text
+    const ownMats = free || freePat ? {} : cleanOwnMaterials(body.ownMaterials);
+    // the new garments and the pocket square only for an app that names them (body.types, 2026-11-16: an older app reads an unknown type as a suit)
+    const known = knownTypes(body);
+    const c = await tagWithClaude(env, image, { schema: tagSchema(custom, true, free, freePat, known), prompt: TAG_INTRO + tagRules(known) + SINGLE_EXTRA + (free || freePat ? '' : materialExtra(known)),
+      owner: customText(custom) + ownMaterialsText(ownMats) + correctionsText(body.corrections), text: (free ? FREE_EXTRA : '') + (freePat ? FREE_PAT_EXTRA : '') + measuredText(body.measured),
+      closeup: cm, wb: wbOf(body), effort: 'medium', maxTokens: 12000, signal: req.signal });
+    // (the accents, 2026-11-16: the owner's own colour keys count as known)
+    if (c.status === 200) c.body = cleanTag(c.body, { closeup: !!cm, ownMaterials: ownMats, ownColors: custom.colors.map(k => k.key) }); else await unspend(env, who, 'tag');
+    return json(c.body, c.status);
+  }
+  // Workers AI: any answer that is not a tag gives the tester's count back
+  const r = await tagWithWorkersAi(env, image, knownTypes(body));
+  if (r.status !== 200) await unspend(env, who, 'tag'); else r.body = cleanTag(r.body);   // (cleaned as Claude's answer is: W2-13-05)
+  return json(r.body, r.status);
 }
 /* POST /tag-many {image} -> {items: [tag + confidence + box], model}
    One photo with several items (a closet rail of shirts, suits on hangers, folded trousers): every item is listed,
@@ -820,4 +857,4 @@ async function tagWithWorkersAi(env, image, known = []) {
   catch { return { status: 502, body: { error: 'unparseable model output', detail: m[0].slice(0, 300) } }; }
 }
 
-export { readAiBody, badPics, DIAL_COLS, PATTERN_KEYS, knownTypes, tagRules, materialExtra, ACCENT_READ_RULES, ACCENT_SCHEMA, cleanAccents, COLOR_HEX, COLOR_LIST, FREE_EXTRA, FREE_PAT_EXTRA, HEX_RE, MATERIALS_BY, MATERIAL_EXTRA, MATERIAL_RULES, PATTERN_BY_TYPE, PATTERN_LIST, SINGLE_EXTRA, cleanMaterial, cleanOwnMaterials, materialSchema, ownMaterialsText, TAG_INTRO, TYPE_COLORS, TYPE_LIST, claudeCall, cleanCustom, cleanTag, correctionsText, customText, handleTagMany, lightText, measuredText, ownTxt, promptOf, tagSchema, tagWithClaude, tagWithWorkersAi, txt, wbOf };
+export { readAiBody, badPics, handleTagOne, DIAL_COLS, PATTERN_KEYS, knownTypes, tagRules, materialExtra, ACCENT_READ_RULES, ACCENT_SCHEMA, cleanAccents, COLOR_HEX, COLOR_LIST, FREE_EXTRA, FREE_PAT_EXTRA, HEX_RE, MATERIALS_BY, MATERIAL_EXTRA, MATERIAL_RULES, PATTERN_BY_TYPE, PATTERN_LIST, SINGLE_EXTRA, cleanMaterial, cleanOwnMaterials, materialSchema, ownMaterialsText, TAG_INTRO, TYPE_COLORS, TYPE_LIST, claudeCall, cleanCustom, cleanTag, correctionsText, customText, handleTagMany, lightText, measuredText, ownTxt, promptOf, tagSchema, tagWithClaude, tagWithWorkersAi, txt, wbOf };
