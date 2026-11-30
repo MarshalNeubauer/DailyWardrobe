@@ -1,46 +1,16 @@
 /* Daily Wardrobe worker: the backup: its version, large backups in parts, daily snapshots, the small sync (syncLite) and the write budget.
    (An ES module of worker.js, the entry; split out of it on 2026-11-14.) */
-import { PV, asText, isPv, loadAny, phKey, putWhole, pvMeta, pvResponse, pvText, refsOf, scanPhotos, storePhotos } from './photostore.js';
-import { WIPED_KEY, countWrites, limitBody, sha256Hex, spend, spendUpTo, unspend, utcDay } from './people.js';
-import { STORED_PIC_RE, recCheck } from './records.js';
+import { BACKUP_MAX, PART_MAX, PH_HEX, PH_OLD, PV, SNAP_DAY, SNAP_DAYS, SNAP_MONTHS, SYNC_KEY, SYNC_NONE, asBytes, asText, isParted, isPv, kvMeta, partKey, phKey, pvMeta, pvText, readPv, readText, refsOf, storedVersion, syncVersion } from './kvstore.js';
+import { phHash, pvResponse, scanPhotos, splitPhotos, storePhotos } from './photostore.js';
+import { WIPED_KEY, countWrites, limitBody, spend, spendUpTo, unspend, utcDay } from './people.js';
+import { STORED_PIC_RE, picBytesOk, recCheck } from './records.js';
 import { hubOf } from './render.js';
 /* the merge rules: merge.js, the app's own file (a classic script there), shared so app and server merge alike (CR-6-12, Round B) */
 import '../merge.js';
 
-const SYNC_KEY = 'wardrobe:v1', SYNC_NONE = '{"rev":0,"saved":0,"data":null}';
-/* the stored backup's version {rev, saved} without loading the backup (several MB of photos): KV keeps it as the key's
-   metadata, written in the same put as the backup itself. null for a backup saved before this, or where KV can't list. */
-/* a key's metadata by a read, without loading its value (the value comes as a stream that is never read): null when the key is not
-   there, {} when it has none; undefined when it can't be told this way (a KV without getWithMetadata) and the caller lists instead.
-   KV lists are capped at 1,000 a day for everyone together, reads at 100,000: with testers a list per sync would use them up. */
-async function kvMeta(env, key) {
-  if (typeof env.WARDROBE.getWithMetadata !== 'function') return undefined;
-  try {
-    const r = await env.WARDROBE.getWithMetadata(key, { type: 'stream' });
-    if (!r) return undefined;
-    if (r.value && typeof r.value.cancel === 'function') r.value.cancel().catch(() => { });
-    return r.value == null ? null : r.metadata || {};
-  } catch { return undefined; }
-}
-async function syncVersion(env, ns = '') { return storedVersion(env, ns + SYNC_KEY); }
-/* a stored backup's (or dated copy's) metadata {rev, saved, parts?}, or null */
-async function storedVersion(env, key) {
-  const got = await kvMeta(env, key);
-  if (got !== undefined) return got && Number.isInteger(got.rev) ? got : null;
-  if (typeof env.WARDROBE.list !== 'function') return null;
-  try {
-    const l = await env.WARDROBE.list({ prefix: key, limit: 10 }), k = (l.keys || []).find(x => x.name === key), m = k && k.metadata;
-    return m && Number.isInteger(m.rev) ? m : null;
-  } catch { return null; }
-}
-/* ---- large backups. KV keeps at most 25 MiB in one value, so a backup over PART_MAX is stored in parts: the first under the
-   key itself, whose metadata says {rev, saved, parts: n}, the others as <key>~<rev>~<i>. The parts are written before the key,
-   and carry the rev, so a reader never mixes two versions. Each part is one KV write, so a 48 MB backup costs 3 writes a save
-   instead of 1 (and 2 deletes of the version before). Up to PART_MAX nothing changes: one value, as before. The stored text is the same either way: {"rev":…,"saved":…,"data":…}. ---- */
-const BACKUP_MAX = 48 * 1024 * 1024, PART_MAX = 20 * 1024 * 1024;
-const partKey = (key, rev, i) => `${key}~${rev}~${i}`;
-const isParted = m => !!(m && Number.isInteger(m.parts) && m.parts > 1);
-const asBytes = v => typeof v === 'string' ? new TextEncoder().encode(v) : new Uint8Array(v);
+/* (R1-d, 2026-11-30: the key, the version read from KV metadata, large values in parts, the photos' references and the by-reference form
+   are in kvstore.js; splitting out a backup's photos in photostore.js; GET/PUT/POST /sync and an older app's whole save, putWhole, moved
+   here from photostore.js. backup.js imports photostore.js, never the other way) */
 /* the stored bytes of a parted value as a stream, part by part (never all in memory); lead goes first, and skip drops that many
    bytes from the start of the first part */
 function partedStream(env, key, m, lead = '', skip = 0) {
@@ -85,7 +55,6 @@ async function storedResponse(env, key, m, cors, lead, status = 200) {
    calendar day (the app's own date), the backup as it stood is kept as snap:<YYYY-MM-DD> for 30 days, and the first of each
    month as snap:<YYYY-MM> for a year. A restore from the app (body.reason 'restore') first keeps the backup it replaces as
    snap:before-restore, so a restore can itself be undone. Copied as stored text, not parsed (the backup is several MB). */
-const SNAP_DAYS = 30, SNAP_MONTHS = 400, SNAP_DAY = /^\d{4}-\d{2}-\d{2}$/;
 /* oldPv: the version being replaced in its by-reference form, when it was stored with its photos inline (a backup converted at this
    save): its copies are kept small too, their photos already stored */
 /* n: how many items the copied version holds (the app's backups list says it, W2-14-03); kept in the copy's metadata, no extra write */
@@ -215,34 +184,10 @@ const nextSaved = m => Math.max(Date.now(), (m && +m.saved || 0) + 1);
    the photos it lacks from GET /sync?ph=<hash>,…, and sends only what changed with POST /sync {baseRev, day, reason?, delta, photos}
    (an older worker answers POST 405, so it is never sent one). The worker builds the new backup from the index, the stored photos'
    text and the new photos, without parsing the photos: one KV write a save, as before. ---- */
-/* (2026-11-15, the owner's option A for KV writes) PH_MIN was 256: every data string, the 128 px swatch too, became its own ph: value, a
-   write per item. A string under PH_MIN (the app's JPEG swatch, a few KB) now stays inline in the backup's small value. PH_OLD: an older
-   app still sends its smaller photos (a PNG swatch) by reference in body.photos; they are taken and stored as before, and references
-   already in backups stay readable (they are resolved by hash, whatever the length). sync.js has the same two numbers */
-const PH_MIN = 16384, PH_OLD = 256, PH_REF = 'dwph:', PH_HEX = /^[0-9a-f]{20}$/, PH_TOKEN = /"dwph:([0-9a-f]{20})"/g;
-const isPhoto = s => typeof s === 'string' && s.length >= PH_MIN && s.startsWith('data:');
+/* (PH_MIN, PH_OLD and the photos' references: kvstore.js; a backup's photos split out: photostore.js splitPhotos) */
 const isPhotoOld = s => typeof s === 'string' && s.length >= PH_OLD && s.startsWith('data:');
-const phHash = async s => (await sha256Hex(s)).slice(0, 20);
 const arrOf = a => Array.isArray(a) ? a : [];
 const { stamp: stampOf, mergeStateBy, stateSig } = globalThis.DW_MERGE;
-function phCollect(x, test, out = new Set()) {
-  if (typeof x === 'string') { if (test(x)) out.add(x); }
-  else if (Array.isArray(x)) for (const v of x) phCollect(v, test, out);
-  else if (x && typeof x === 'object') for (const k in x) phCollect(x[k], test, out);
-  return out;
-}
-function phMapStr(x, f) {
-  if (typeof x === 'string') return f(x);
-  if (Array.isArray(x)) return x.map(v => phMapStr(v, f));
-  if (x && typeof x === 'object') { const o = {}; for (const k in x) o[k] = phMapStr(x[k], f); return o; }
-  return x;
-}
-/* data with its photos replaced by references; photos (hash -> the photo) gets them */
-async function splitPhotos(data, photos = new Map()) {
-  const strs = [...phCollect(data, isPhoto)], hs = await Promise.all(strs.map(phHash)), by = new Map();
-  strs.forEach((s, i) => { by.set(s, hs[i]); if (!photos.has(hs[i])) photos.set(hs[i], s); });
-  return { refs: by.size ? phMapStr(data, s => by.has(s) ? PH_REF + by.get(s) : s) : data, photos };
-}
 /* each record's revision in a new version: the one before for a record whose stamp is unchanged, rev for the rest */
 function nextRevs(prev, data, rev) {
   const pd = (prev && prev.data) || {}, pr = (prev && prev.revs) || {}, i = {}, d = {};
@@ -309,14 +254,6 @@ async function readLite(env, key, m) {
   if (!m || !m.ll) return null;
   try { const h = await readHead(env, key, m.ls + m.ll); return h ? JSON.parse(h.slice(m.ls)) : null; } catch { return null; }
 }
-/* a stored value's whole text, parts joined */
-async function readText(env, key, m) {
-  if (!isParted(m)) { const t = await env.WARDROBE.get(key); return t == null || typeof t === 'string' ? t : new TextDecoder().decode(asBytes(t)); }
-  const bufs = []; let total = 0;
-  for (let i = 0; i < m.parts; i++) { const v = await env.WARDROBE.get(i ? partKey(key, m.rev, i) : key, 'arrayBuffer'); if (v == null) return null; const b = asBytes(v); bufs.push(b); total += b.length; }
-  const all = new Uint8Array(total); let o = 0; for (const b of bufs) { all.set(b, o); o += b.length; }
-  return new TextDecoder().decode(all);
-}
 /* the backup as {lite, lit}: its index and, with text, each photo's JSON string by hash. A backup stored before the index (by an older
    worker) is read whole and indexed in memory (once: the next save stores the index); null for one too large to read whole (parted
    with no index), where the app falls back to the whole backup */
@@ -334,6 +271,14 @@ async function loadSync(env, key, m, text) {
   const { refs, photos } = await splitPhotos(o.data), rev = m ? m.rev : o.rev || 0;
   const all = { i: Object.fromEntries(arrOf(refs && refs.items).map(x => [x.id, rev])), d: Object.fromEntries(arrOf(refs && refs.days).map(x => [x.date, rev])), s: rev };
   return { lite: { data: refs, revs: all, ph: Object.fromEntries([...photos.keys()].map(h => [h, 1])) }, lit: h => photos.has(h) ? JSON.stringify(photos.get(h)) : null };
+}
+/* the backup as loadSync gives it, for either form: {pv, refs, lite: {data, revs, ph}} for one by reference */
+async function loadAny(env, key, m, text) {
+  if (!isPv(m)) return loadSync(env, key, m, text);
+  const o = await readPv(env, key, m);
+  if (!o) return null;
+  const refs = refsOf(o.data);
+  return { pv: true, refs, lite: { data: o.data, revs: o.revs || {}, ph: Object.fromEntries([...refs].map(h => [h, 1])) } };
 }
 /* a built backup stored: one value up to PART_MAX, in parts above it; the version before's parts are dropped */
 async function putStored(env, KEY, b, old) {
@@ -462,5 +407,84 @@ function writeBudget(env, who) {
   };
   return w;
 }
+async function handleSync(req, env, json, who, cors) {
+  const ns = who.ns, KEY = ns + SYNC_KEY;
+  if (!env.WARDROBE) return json({ error: 'Add a KV namespace binding named WARDROBE to the worker to enable backups.' }, 501);
+  if (req.method === 'POST') return syncLitePost(req, env, json, cors, who);
+  if (req.method === 'GET') {
+    const q = new URL(req.url).searchParams, v = q.get('v');
+    if (q.has('ph')) return syncPhotos(env, json, cors, ns, q);
+    if (q.has('lite')) return syncLiteGet(env, json, cors, ns, q);
+    if (q.has('snaps')) { const over = await spend(env, who, 'list'); if (over) return json(over.body, over.status); return json({ snaps: await listSnapshots(env, ns) }); }
+    if (q.has('snap')) {
+      const id = q.get('snap');
+      if (!/^(\d{4}-\d{2}(-\d{2})?|before-restore)$/.test(id)) return json({ error: 'bad snapshot id' }, 400);
+      const sk = `${ns}snap:${id}`, sm = await storedVersion(env, sk);
+      if (isParted(sm) || isPv(sm)) return storedResponse(env, sk, sm, cors);
+      const t = await env.WARDROBE.get(sk);
+      if (!t) return json({ error: 'no such backup' }, 404);
+      return new Response(t, { headers: { ...cors, 'content-type': 'application/json' } });
+    }
+    const m = await syncVersion(env, ns);
+    if (v && m && `${m.rev}:${m.saved}` === v) return json({ rev: m.rev, saved: m.saved, same: true });
+    // passed through as stored: no need to parse and rebuild several MB of JSON
+    return storedResponse(env, KEY, m, cors);
+  }
+  if (req.method === 'PUT') {
+    if (+(req.headers.get('content-length') || 0) > BACKUP_MAX) return json({ error: 'backup too large (over 48 MB)' }, 413);
+    const buf = await req.arrayBuffer();
+    if (buf.byteLength > BACKUP_MAX) return json({ error: 'backup too large (over 48 MB)' }, 413);
+    const big = buf.byteLength > PART_MAX;
+    let body = null;
+    if (!big) { try { body = JSON.parse(new TextDecoder().decode(buf)); } catch { return json({ error: 'bad json' }, 400); } }   // (before anything is counted: CR-6-05)
+    // a tester's backups a day are capped (each is a KV write, and the whole team shares 1,000 a day); every answer that saved nothing
+    // gives it back (a conflict, a bad record, the 413s, the day's writes: CR-6-05, a cut-off upload kept the count)
+    const over = await spend(env, who, 'backup'); if (over) return json(over.body, over.status);
+    const lk = await saveLock(env, ns);   // one save at a time for this person (backup.js saveLock)
+    if (lk.busy) { await unspend(env, who, 'backup'); return json(conflictBody(null, true), 409); }
+    let r;
+    try { r = big ? await putParted(env, json, cors, who, new Uint8Array(buf), lk) : await putWhole(env, json, cors, who, body, new Map(), lk); }
+    catch (e) { await unspend(env, who, 'backup'); throw e; }
+    finally { await lk.give(); }
+    if (!r.ok && !r.refunded) await unspend(env, who, 'backup');
+    return r;
+  }
+  return json({ error: 'method not allowed' }, 405);
+}
+/* an older app's whole backup (PUT /sync {baseRev, day, reason?, data}), its photos inline: stored by reference like any other save.
+   pre: photos already cut out of the body (putParted), hash -> a function giving the photo's JSON string as bytes */
+/** @param {SaveLock} [lk] */
+async function putWhole(env, json, cors, who, body, pre = new Map(), lk = NO_LOCK) {
+  // records and photos of the app's shape only (records.js; fix round 3, W2-13-02): refused, with the backup count given back
+  const wrong = recCheck(body && body.data) || ([...pre.values()].some(f => !picBytesOk(f())) ? { error: 'bad photo', message: 'The backup was not saved: a photo in it is not a picture.' } : null);
+  if (wrong) { await unspend(env, who, 'backup'); const r = json(wrong, 400); r.refunded = true; return r; }
+  const ns = who.ns, KEY = ns + SYNC_KEY, none = { rev: 0, saved: 0, data: null }, m = await syncVersion(env, ns);
+  if (lockStale(lk, m)) { await unspend(env, who, 'backup'); const r = json(conflictBody(m, true), 409); r.refunded = true; return r; }
+  const rev = m ? m.rev : ((await env.WARDROBE.get(KEY, 'json')) || none).rev;
+  if ((body.baseRev ?? -1) !== rev) {
+    await unspend(env, who, 'backup');
+    const r = isParted(m) || isPv(m) ? await storedResponse(env, KEY, m, cors, '{"error":"conflict",', 409) : json({ error: 'conflict', ...((await env.WARDROBE.get(KEY, 'json')) || none), index: undefined }, 409);
+    r.refunded = true; return r;
+  }
+  const src = m ? await loadAny(env, KEY, m, true) : null, { refs, photos } = await splitPhotos(body.data), want = new Map();
+  for (const h of refsOf(refs)) {
+    if (src && src.pv && src.refs.has(h)) continue;
+    if (pre.has(h)) want.set(h, pre.get(h));
+    else if (photos.has(h)) want.set(h, JSON.stringify(photos.get(h)));
+    // (else a "dwph:" string that came as text: kept as it came)
+  }
+  const w = writeBudget(env, who), oldPv = await storePhotos(env, ns, m, src, want, w.allow, lk.hold);
+  if (w.short) { await unspend(env, who, 'backup'); const x = await w.refuse(); const r = json(x.body, x.status); r.refunded = true; return r; }
+  // the save lock still this save's (R6 N1): else 409, no backup written, the count given back
+  const lost = async () => { await unspend(env, who, 'backup'); const r = await leaseLost(env, json, who, m); r.refunded = true; return r; };
+  if (!(await lk.hold())) return lost();
+  const had = src && src.lite && src.lite.data;   // (the version copied: its item count goes on the copies)
+  await countWrites(env, who, await keepSnapshots(env, m, body, ns, oldPv, had && Array.isArray(had.items) ? had.items.length : null));
+  const saved = nextSaved(m);
+  if (!(await lk.hold())) return lost();
+  await putStored(env, KEY, { text: pvText(rev + 1, saved, nextRevs(src && src.lite, refs, rev + 1), refs), meta: pvMeta(rev + 1, saved) }, m);
+  lk.ver = { rev: rev + 1, saved };
+  return json({ rev: rev + 1, saved });
+}
 
-export { BACKUP_MAX, CLOCK_AHEAD, NO_LOCK, leaseLost, clampStamps, conflictBody, dropFuture, lockStale, mergeLite, nextSaved, saveLock, PART_MAX, PH_HEX, PH_MIN, PH_REF, PH_TOKEN, SNAP_DAY, SNAP_DAYS, SNAP_MONTHS, SYNC_KEY, SYNC_NONE, asBytes, isParted, keepSnapshots, kvMeta, listSnapshots, loadSync, nextRevs, putParted, putStored, readText, splitPhotos, storedResponse, storedVersion, syncLiteGet, syncLitePost, syncPhotos, syncVersion, writeBudget };
+export { CLOCK_AHEAD, clampStamps, dropFuture, handleSync, mergeLite };
