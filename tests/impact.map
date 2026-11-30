@@ -1,6 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	748d64b558c3a96b8688
-# tested	d633c27121bce5736815
+# tested	94d813cb97f8fdd5a421
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -3312,7 +3311,7 @@ backup-storage.test.js	look-base.js	<loaded>	lookOn
 backup-storage.test.js	look.js	<loaded>	renderLookSetting
 backup-storage.test.js	mannequin.js	<loaded>	@{}	@{}>btnCol	@{}>esc	@{}>hex	@{}>mqData	@{}>outfitMannequinSvg	@{}>pattern	@{}>pocketSvg	@{}>shirtButton
 backup-storage.test.js	measure.js	<loaded>	makeSmall
-backup-storage.test.js	merge.js	<loaded>	dayFlat	dayStamp	dayWins	fieldStamp	fsOk	fsPack	itemBase	mergeDay	mergeItem	mergeList	mergeSettingsBy	mergeSplit	mergeStateBy	sameVal	setEntries	setHash	setJoin	setKeys	setStampOf	stamp	stateSig	subOk	subStampOf	tombWins
+backup-storage.test.js	merge.js	<loaded>	dayFlat	dayStamp	dayUnflat	dayWins	fieldStamp	fsOk	fsPack	itemBase	mergeDay	mergeItem	mergeList	mergeSettingsBy	mergeSplit	mergeStateBy	sameVal	setEntries	setHash	setJoin	setKeys	setStampOf	stamp	stateSig	subOk	subStampOf	tombWins
 backup-storage.test.js	migrate.js	<loaded>	fixBlackBackdrops	recolourSpecSetts	remakeAfterPull	remakeLeft	remakeOn	remakeRead	remakeSpend	upgradeCloseups	upgradePhotos
 backup-storage.test.js	missed.js	<loaded>	firstReal	missedCard	missedNote	missedOpen	missedPut	missedSeen	missedSpan	missedTell
 backup-storage.test.js	month.js	<loaded>	dayMarks	dayOnly	homeDay	monthFill	monthFillSoon	monthGridHtml	monthLink	monthPlan	mvSig	nextWorkday	piecesLine	piecesParts	planOn	recentWork	shirtWords	shortRest	shortTop	stackSVG	tieWord	wardShort
