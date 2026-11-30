@@ -622,7 +622,7 @@ function frozenOutfit(rec,n,last){
 const peek=(k,rec)=>withColRun(()=>simPeek(s,k,rec));
 return {plan:s.plan,upTo:end=>withColRun(()=>simUpTo(s,end)),peek}}
 /* a simulation's state: by (the pieces of a type, sorted by id), byOn(n) (those in rotation on day n), last (each piece's last day worn),
-   plan, T (today), prev (the previous workdays, latest first: sumUps), prev3 (the workday before those two; only its tie is used:
+   plan, T (today), prev (the previous workdays, latest first: simSumUp), prev3 (the workday before those two; only its tie is used:
    tieRepeat), pairs and hist (remember), d (the next day to plan), and the favorite looks' FL, favW, wn, favN (simFavNote) */
 function simStart(start){const lists={},by=t=>lists[t]||(lists[t]=items.filter(i=>i.type===t&&!isHandPick(i)&&(!i.paused||arriveN(i)!=null)).sort((a,b)=>a.id<b.id?-1:1));   // (never a hand-pick piece: core.js isHandPick; outfit() takes one only from the day's pick)
 const T=todayDate(),hasLinks=by('cufflinks').length>0,W0=wardStart();
@@ -644,7 +644,7 @@ function simWorkday(s,d){s.wn++;const k=key(d),rec=dayRecs[k],n=di(d);
   if(rec&&rec.noOutfit&&d<s.T)return;   // a past day dressed only from the sample wardrobe, since removed (kit.js kitSampleDay): no outfit recorded
   /* every worn workday is the previous workday for repeats, one without a jacket too (the jacket taken off, a casual day: the code review,
      CR-3-04: the next day could repeat its tie and shirt): its summary has no jacket group (colourRepeat, lookRepeat skip it), and
-     remember() keeps the jackets' own history (hist) to days with a jacket */
+     simRemember keeps the jackets' own history (hist) to days with a jacket */
   const o=simPlanDay(s,d,rec,true);s.plan[k]=o;simWorn(s,o,n)}
 /* a day worn: it becomes the previous workday (prev, prev3), remembered (simRemember) and noted for the favorite looks (simFavNote) */
 function simWorn(s,o,n){s.prev3=s.prev[1]||null;s.prev=[simSumUp(o,n),s.prev[0]];simRemember(s,o);simFavNote(s,o,n)}
@@ -683,7 +683,7 @@ function simFixedAhead(s,d){const x=new Date(d),ids=[],fx=[];let next=null,soft=
       const due=aheadBlazerDue(s,x);if(due)soft={g:jacketGroup(due),c:planCol(due)}}
     w++}return {next,ids,soft,fx}}
 /* the tie and shirt of one of the next 3 workdays when they are fixed (picked, a whole outfit moved there, worn or shown): avoided
-   as the last three workdays' are (fx: sumUps with w and n, see aheadTie/aheadShirt), so a day planned afresh doesn't take the tie
+   as the last three workdays' are (fx: simSumUps with w and n, see aheadTie/aheadShirt), so a day planned afresh doesn't take the tie
    or shirt already fixed a day or three later (2026-11-13: an outfit moved from Nov 23 to Nov 24, and Nov 23 took the same black
    tie and check shirt; the audit: a tie swapped today took a tie locked two or three workdays later). null when neither is fixed */
 function aheadClothes(r,rids,lk,x,w){const pk=s=>r.force&&r.force[s]||(rids&&rids[s])||(lk&&lk[s]),ti=pk('tie')&&items.find(i=>i.id===pk('tie')),si=pk('shirt')&&items.find(i=>i.id===pk('shirt'));
