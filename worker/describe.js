@@ -10,7 +10,7 @@
    (An ES module of worker.js, the entry.) */
 import { OWN_COL_RE, OWN_PAT_RE } from './ownkeys.js';
 import { ACCENT_READ_RULES, ACCENT_SCHEMA, cleanAccents, DIAL_COLS, COLOR_HEX, COLOR_LIST, HEX_RE, MATERIALS_BY, MATERIAL_RULES, PATTERN_BY_TYPE, PATTERN_KEYS, TYPE_COLORS, TYPE_LIST, claudeCall, cleanMaterial, cleanOwnMaterials, lightText, materialSchema, ownMaterialsText, ownTxt, txt, wbOf } from './tag.js';
-import { readCapped } from './links.js';
+import { readJson } from './links.js';
 import { dE00, hexLab as labHex } from './colormath.js';   // (one copy with tools/describe-eval.js; core.js's checked equal: CR-2-15)
 import { MOTIF_PLACES, MOTIF_SHAPES, TEX_CONTRASTS, TEXTURE_KINDS, bitmapOf } from './patternbits.js';   // (one copy with pattern.js: CR-2-15)
 import { plainFor, spend, unspend, utcDay } from './people.js';
@@ -424,9 +424,10 @@ function cleanDescribePattern(a, b, own) {
 async function handleDescribe(req, env, json, who) {
   if (!env.ANTHROPIC_API_KEY) return json({ error: 'ai', detail: 'Describing a color or pattern needs Claude: add an ANTHROPIC_API_KEY secret to the worker.' }, 501);
   if (+(req.headers.get('content-length') || 0) > DESC_BODY_MAX) return json({ error: 'too large', detail: 'That close-up is too large (over 15 MB).' }, 413);
-  const got = await readCapped(req.body, DESC_BODY_MAX);
+  const got = await readJson(req, DESC_BODY_MAX);
   if (got.over) return json({ error: 'too large', detail: 'That close-up is too large (over 15 MB).' }, 413);
-  let b; try { b = JSON.parse(new TextDecoder().decode(got.bytes)); } catch { return json({ error: 'bad json' }, 400); }
+  if (got.bad) return json({ error: 'bad json' }, 400);
+  const b = got.body;
   if (!b || typeof b !== 'object') return json({ error: 'bad json' }, 400);
   if (b.what !== 'colour' && b.what !== 'pattern' && b.what !== 'both') return json({ error: 'bad request', detail: 'Say whether a color or a pattern is described.' }, 400);
   if (!TYPE_LIST.includes(b.type)) return json({ error: 'bad request', detail: 'Unknown kind of item.' }, 400);

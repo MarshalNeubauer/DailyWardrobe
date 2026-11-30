@@ -28,6 +28,13 @@ async function readCapped(stream, limit) {
   const bytes = new Uint8Array(n); let o = 0; for (const p of parts) { bytes.set(p, o); o += p.byteLength; }
   return { bytes, over };
 }
+/* a JSON body read up to `limit` bytes (readCapped) -> {body} | {over: true} (there was more; the rest was not read) | {bad: true} (not JSON).
+   Each caller answers in its own words (R1-e, 2026-11-30: six routes wrote this out by hand). A stream error is thrown, as readCapped's */
+async function readJson(req, limit) {
+  const got = await readCapped(req.body, limit);
+  if (got.over) return { over: true };
+  try { return { body: JSON.parse(new TextDecoder().decode(got.bytes)) }; } catch { return { bad: true }; }
+}
 async function handleFetchImage(req, env, json, who, cors) {
   let u;
   try { u = new URL(new URL(req.url).searchParams.get('url') || ''); } catch { return json({ error: 'That is not a valid link.' }, 400); }
@@ -77,4 +84,4 @@ async function fetchLinked(u, get, json, cors) {
   return new Response(got.bytes, { headers: { ...cors, 'content-type': type, 'cache-control': 'no-store' } });
 }
 
-export { handleFetchImage, publicHost, readCapped };
+export { handleFetchImage, publicHost, readCapped, readJson };
