@@ -65,7 +65,7 @@ const piecesLine=o=>piecesParts(o).join(' · ');
 const piecesParts=o=>{const nmd=i=>itemName(i);return [o.top?nmd(o.top)||`${colName(primaryCol(o.top))} ${o.suitDay?'suit':'blazer'}`:o.bot&&(nmd(o.bot)||`${colName(primaryCol(o.bot))} pants`),o.shirt&&(nmd(o.shirt)||`${shirtWords(o.shirt)} shirt`),
   o.tie&&(nmd(o.tie)||`${colName(primaryCol(o.tie))}${o.tie.pattern&&!['solid','other'].includes(o.tie.pattern)?' '+patName(o.tie.pattern):''} tie`)].filter(Boolean)};/* the month plan unfolds in place from the box on Today (no separate page) */
 let monthOpen=false,monthPanel=null;
-const monthPlan=planMonth;
+/** @param {*} y @param {*} m */ function monthPlan(y,m){return planMonth(y,m)}   // (A9: a function, so this file reads today-plan.js's planMonth only when asked, not as it loads)
 function monthGridHtml(){
   const {y,m}=monthPanel,p=monthPlan(y,m),f=new Date(y,m,1),T=todayDate(),cells=[];let n=0;
   const w0=ask('week-first')??0;   // the week starts on the work week's first day (settings.js weekFirst; audit 2026-11-15)

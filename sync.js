@@ -8,7 +8,6 @@ import {$,CLOCK_AHEAD,CLOCK_MIN,applyCustom,cleanState,clockSkew,homeBrowser,hom
 import {ENDED,addTombstones,atomic,connRestored,editing,endedAnswer,inviteEnded,metaGet,metaPut,storeFailText,storeFailure,tx,txs} from './app.js';
 import {planDirty} from './today-plan.js';
 import {askConfirm,netErr,plainErr,tell} from './ui.js';
-import {onSyncedData} from './start.js';
 import {refreshToday,renderSettingsExtras,setViewStale,todayDirty} from './settings.js';
 import {picker} from './history.js';
 import {show} from './nav.js';
@@ -327,14 +326,21 @@ async function adoptBackupSettings(local,data){
 serve('backed-up-words',backedUpWords);
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,TESTER_SYNC_MS,backupFullMsg,get syncDue(){return syncDue},set syncDue(v){syncDue=v},syncJoinAt,syncJoinMark,get syncLater(){return syncLater},syncTap,get syncing(){return syncing},set syncing(v){syncing=v},applyMerged,backedUpWords,localState,pulledYet,scheduleSync,syncNow,syncPaused,syncRedraw,get syncRun(){return syncRun},get syncTimer(){return syncTimer}};
-export {setSyncStatus,syncNetText,syncWaiting,pauseTillTomorrow,syncPaused,backupFullMsg,backedUpWords,tabBrowser,safariTab,restoring,syncing,syncTimer,syncRun,syncDue,localState,applyMerged,syncLater,syncRedraw,syncLaterRun,syncNeedsPull,pulledYet,afterPull,syncTap,WIPED_SYNC,syncNow,syncJoinAt,syncJoinMark,TESTER_SYNC_MS,scheduleSync,setRestoring,adoptBackupSettings,SYNC_SEND_MAX};
-document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='hidden'&&syncDue)syncNow();   // a tester's waiting changes, as the app closes
-  else if(document.visibilityState==='visible'&&nowMs()-(+localStorage.getItem('last_sync')||0)>60000)syncNow()});
-addEventListener('pagehide',()=>{if(syncDue)syncNow()});
-// back online after a backup that couldn't reach the server: try again at once
-addEventListener('online',()=>{if(syncWaiting(localStorage.getItem('sync_status')))syncNow()});
-connRestored.then(()=>setTimeout(syncNow,300));   // (after the connection is put back where storage lost it: app.js)
+export {setSyncStatus,syncNetText,syncWaiting,pauseTillTomorrow,syncPaused,backupFullMsg,backedUpWords,tabBrowser,safariTab,restoring,syncing,syncTimer,syncRun,syncDue,localState,applyMerged,syncLater,syncRedraw,syncLaterRun,syncNeedsPull,pulledYet,afterPull,syncTap,WIPED_SYNC,syncNow,syncJoinAt,syncJoinMark,TESTER_SYNC_MS,scheduleSync,setRestoring,adoptBackupSettings,SYNC_SEND_MAX,syncStart};
+/* start-up's step (A9): what ran as this file loaded, read app.js's connRestored and start.js's onSyncedData. start.js startUp calls it
+   first, so its listeners still come after every other file's (wardrobe.js's and cost.js's flush when the app is hidden come before a sync
+   then, and account.js's 'online' before this one), and the first sync waits on connRestored after account.js and before start-up's own
+   reads, as on main, where this file ran right before start-up. onSynced: what start-up does with the data a sync brought (start.js
+   onSyncedData; this file no longer imports start.js, so it no longer runs in the middle of the page) */
+/** @type {(m:any)=>void} */ let onSyncedData;
+/** @param {(m:any)=>void} onSynced */ function syncStart(onSynced){onSyncedData=onSynced;
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='hidden'&&syncDue)syncNow();   // a tester's waiting changes, as the app closes
+    else if(document.visibilityState==='visible'&&nowMs()-(+localStorage.getItem('last_sync')||0)>60000)syncNow()});
+  addEventListener('pagehide',()=>{if(syncDue)syncNow()});
+  // back online after a backup that couldn't reach the server: try again at once
+  addEventListener('online',()=>{if(syncWaiting(localStorage.getItem('sync_status')))syncNow()});
+  connRestored.then(()=>setTimeout(syncNow,300))}   // (after the connection is put back where storage lost it: app.js)
 /* the markup's handler (act.js): Settings' "Sync now" */
 function syncNowTap(){syncTap()}
 acts({syncNowTap});

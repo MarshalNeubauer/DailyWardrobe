@@ -1,6 +1,6 @@
 /* Daily Wardrobe: the item sheet itself: open, close, swipe down, ‹ › and the sideways swipe, the phone's Back, the focus back, and a
    sync's change to the piece open. (An ES module since 2026-11-23; split out of itemsheet.js on 2026-11-17, no behavior change.) */
-import {askFor,served,serve,runHooks,register} from './bus.js';   // emit: the Wardrobe's redraw (itemsheet.js, later); serve: the piece open, its redraw and its drop
+import {serve,runHooks,register} from './bus.js';   // emit: the Wardrobe's redraw (itemsheet.js, later); serve: the piece open, its redraw and its drop
 import {$,TYPES,itemName,itemTitle,items,nm,titleCls,esc} from './core.js';
 import {backLand,backOn,histDrop,histPush} from './back.js';
 import {cropKeep,phEdit} from './item-photo.js';
@@ -12,6 +12,7 @@ import {lookOn} from './look-base.js';
 import {lookOpenFresh} from './look.js';
 import {wardView} from './wardrobe.js';
 import {itemBody} from './itemsheet.js';
+import {syncLaterRun} from './sync.js';
 /* ---- Wardrobe item sheet ----
    Tapping an item opens it in a sheet that slides up over the Wardrobe: the full width of a phone, to just under the top of the
    screen (a centred panel from 600px). The grid behind never moves, so closing puts you back exactly where you were. Ways out:
@@ -37,7 +38,7 @@ backOn('item',()=>{if(editing&&phEdit.crop){cropKeep();runHooks('wardrobe-change
 function itemShown(on){const v=$('#item-view'),bd=$('#item-backdrop');if(!v)return;const was=v.classList.contains('on');
   v.classList.toggle('on',on);if(bd)bd.classList.toggle('on',on);document.body.classList.toggle('iv-on',on);
   layerInert();   // (ui.js: counts Settings and the sheets too)
-  if(was&&!on&&served('sync-later-run'))setTimeout(()=>askFor('sync-later-run','wardrobe'),0)}   // a sync's redraw that waited for the sheet (sync.js)
+  if(was&&!on)setTimeout(()=>syncLaterRun('wardrobe'),0)}   // a sync's redraw that waited for the sheet (sync.js)
 /* ---- a sync changed the piece open in the sheet (fix round 3, 2026-11-16) ----
    The sync's redraw of the Wardrobe waits while the sheet is up (sync.js syncLater), so the sheet kept the old state and its buttons acted
    on the new one: "Take out of rotation" put a piece taken out on the other phone back in (W1-5-04). Now the sheet is drawn again from the

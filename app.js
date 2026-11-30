@@ -8,6 +8,8 @@ import {serve,askFor,need,runHooks} from './bus.js';   // the Wardrobe's redraw:
 import {$,ACCENT_MAX,BELT_MATS,COLORS,FABRIC,LEATHERS,MATERIALS_BY,METAL,PATS_BY,SHOE_NAP,SHOE_STYLES,SHOE_TEXTILES,TAG_Q,TEXTURE_TYPES,TYPES,accentsFor,cleanDay,cleanRecord,cleanSettings,colOf,hexRgb,itemFields,items,labHex,matsFor,nextStamp,normCol,normColFor,normPat,ownMatName,rgbLab,settingsOpen,watchOpts,esc,inviteOver} from './core.js';
 import {tagExtras} from './tag-request.js';
 import {isTester} from './who.js';
+import {planDirty} from './today-plan.js';
+import {dbWatch,tagFailText,tagNetLast,tagWhy} from './safety.js';
 let flt='all',queue=[];const now=new Date();let view={y:now.getFullYear(),m:now.getMonth()},sel=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 
 /* storage */
@@ -60,6 +62,7 @@ const connRestored=db.then(async()=>{let n=0,del=false;
   // (not during a "Delete everything" that was cut off: about.js aboutResumeDelete; its copy is replaced, so the connection stays gone)
   try{del=!!localStorage.getItem('del_pending');const v=del?null:await metaGet('conn');if(v)for(const k of CONN_KEEP)if(v[k]&&!localStorage.getItem(k)){localStorage.setItem(k,v[k]);n++}}catch(e){console.warn('connection copy not read',e)}
   connReady=true;await connKeep(!del);if(n)console.warn(`put back ${n} connection setting(s) this browser's storage had lost`);return n}).catch(()=>{connReady=true;return 0});
+dbWatch(db);   // (safety.js: whether the storage opened, known right after connRestored's own wait, as when safety.js watched it as it loaded; A9)
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')connKeep(true)});
 /* read-modify-write inside ONE transaction, so a sync finishing at the same moment can't overwrite it */
 /* a put that throws at once (a full disk in some browsers, a value it can't store) aborts the transaction with that error, not WebKit's
@@ -165,7 +168,7 @@ async function refreshSwatch(it){if(!FABRIC.includes(it.type))return;const src=i
 /* once: items that already have a close-up get their swatch cut from it, lightness set from the tagged colour (tex_swatch2) */
 async function texSwatches(){if(localStorage.getItem('tex_swatch2')==='1')return 0;let n=0;
   for(const it of items)if(it.texture&&TEXTURE_TYPES.includes(it.type)){await refreshSwatch(it);if(it.swSrc==='tex'&&stillCur(it)){await put(it);n++}}
-  localStorage.setItem('tex_swatch2','1');if(n)need('plan-dirty');return n}
+  localStorage.setItem('tex_swatch2','1');if(n)planDirty();return n}
 
 function updateSwatchParam(i, param, val){
   queue[i][param]=Number(val);
@@ -233,7 +236,7 @@ const aiLabel=q=>!q.ai?'Not tagged by AI: fill in the details.':/^claude/.test(q
    shared aiError / tagWhy / tagNetLast, still set for the Add page's note, could hold another card's reason by the time it was read) */
 async function ask(c,extra){
   const {signal,forType,out,...ex}=extra||{};   // signal: Stop on an Add card calls the reading off (add.js stopRead)
-  const fail=note=>{aiError=note;if(out)out.err={note,why:(w=>typeof w==='string'?w:'')(askFor('tag-why')),net:!!askFor('tag-net-last')};return null};
+  const fail=note=>{aiError=note;if(out)out.err={note,why:(w=>typeof w==='string'?w:'')(tagWhy),net:!!tagNetLast};return null};
   try {
     const workerUrl=localStorage.getItem('worker_url');
     if(!workerUrl) return null;
@@ -247,13 +250,13 @@ async function ask(c,extra){
     });
     if(!res.ok){let e='',j={};try{j=await res.json();e=j.detail||j.error||''}catch{}
       if(endedAnswer(res.status,j)){inviteEnded(localStorage.getItem('app_token')||'',j);aiError='';return null}   // found out here: said as ended (sync.js), the card has no Try again
-      return fail(need('tag-fail-text',res.status,j,e))}
+      return fail(tagFailText(res.status,j,e))}
     aiError='';
     const result=await res.json();aiModel=result.model||'';
     return normTag(result,result.model,forType);   // (the worker parses Claude's answer itself: the old Workers AI text shape is gone)
   } catch(e) {
     if(e&&e.name==='AbortError')return null;   // stopped on purpose: no failure to report
-    return fail(need('tag-fail-text',0,null,e));
+    return fail(tagFailText(0,null,e));
   }
 }
 /* an AI tag -> the fields the Add form uses (type-checked, colours and patterns normalised) */

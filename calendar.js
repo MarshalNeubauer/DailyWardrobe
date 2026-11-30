@@ -159,7 +159,7 @@ async function calSync(force){const url=calLink();if(!url||calBusy||!isConnected
   if(settingsOpen())renderCalUI();
   return n}
 const calAuto=()=>{if(calLink())calSync(false).catch(e=>console.warn('calendar not read',e))};
-whenPulled(()=>afterScripts(calAuto));
+afterScripts(()=>whenPulled(()=>afterScripts(calAuto)));   // (A9: history.js's whenPulled is read once the page has loaded, not as this file loads; whenPulled waits for the load event itself, so it runs then, as before)
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')calAuto()});
 
 /* ---- Settings → Calendar ---- */

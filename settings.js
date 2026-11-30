@@ -23,13 +23,21 @@ import {asmEnsure,asmSync,renderAsmUI} from './asm-today.js';
 import {asmLive,renderItemPicUI,schedulePrefetch} from './photos.js';
 import {renderReplanUI} from './history.js';
 import {keepHome,renderToday} from './today.js';
-/* (sync.js first: it imports start.js, so start.js and what it imports run before the Add group's other ways in below; start.js
-   enters the group through add.js) */
-import {scheduleSync,syncNow,syncPaused} from './sync.js';
-import {renderAdd} from './add.js';
+/* (the run order, A9: these come first, in start.js's order of them, as start.js ran them here while sync.js imported it; sync.js no longer
+   does, so the page still runs them where it did, the Add group still entered through add.js) */
 import {countryName,renderDaysOffUI,renderFormalUI} from './daysoff.js';
 import {renderWxLoc,unit} from './weather.js';
+import './safety.js';
 import {dressSummary,renderDressUI} from './dress.js';
+import './migrate.js';
+import './item-photo.js';
+import {renderAdd} from './add.js';
+import './add-more.js';
+import './wardrobe.js';
+import './kit.js';
+import './setup.js';
+import {remindSoon,renderRemindUI} from './remind.js';
+import {scheduleSync,syncNow,syncPaused} from './sync.js';
 import {renderCustomUI,renderOwnMatUI} from './own-lists.js';
 import {renderLookSetting} from './look.js';
 import {renderCare,renderCareUI} from './care.js';
@@ -38,7 +46,6 @@ import {showSyncStatus} from './sync-status.js';
 import {loadSnapshots} from './snapshots.js';
 import {acctSettingsPart,acctTyped} from './account.js';
 import {calSummary,renderCalUI} from './calendar.js';
-import {remindSoon,renderRemindUI} from './remind.js';
 import {renderAbout} from './about.js';
 /* the parts other files draw, called one after another as the board's runHooks called them: one that throws doesn't stop the others, and
    once all have run the first error is thrown on */

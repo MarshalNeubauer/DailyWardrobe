@@ -2,7 +2,7 @@
    the white-paper steps. (An ES module since 2026-11-23; split out of itemsheet.js on 2026-11-17, no behavior change.) */
 /* ---- Wardrobe editor: replace, rotate, zoom-crop the item's photo. Only the picture changes: the tags (colour, pattern...)
    and the item itself stay, so the plan and the outfit history are untouched. Each change's toast has Undo (picUndo; phEdit.undo holds the editor's steps). ---- */
-import {serve,askFor,runHooks} from './bus.js';   // askFor: the white paper tip (kit.js: importing it here would run add.js before add-keep.js)
+import {serve,runHooks} from './bus.js';   // askFor: the white paper tip (kit.js: importing it here would run add.js before add-keep.js)
 import {DEAD_MSG,deadPic,editing,fixupRedraw,imgOf,loadImg,put,refreshSwatch,shrink,stillCur} from './app.js';
 import {$,CLOSE_MAX,PH_MAX,TAG_MAX,TAG_Q,TEX_MAX,TEX_MIN_PX,items,paperCloth,phSigOf,texSig,esc} from './core.js';
 import {srcOk} from './photo-keys.js';
@@ -14,6 +14,7 @@ import {cropSource,makeSmall,paperNow,paperOf,paperSteps} from './measure.js';
 import {remakeLeft,remakeSpend} from './migrate.js';
 import {lookCu} from './look-base.js';
 import {keepCloseImg,keepTagImg,resignTagImg,tagImgOf} from './tag-request.js';
+import {PAPER_CARD,kitOpen} from './kit.js';
 /* the photo editor's state for the piece open: its Undo steps and the crop frame (moved here from itemsheet.js, the restructure S3d; only
    itemsheet.js starts it again, with setPhEdit) */
 let phEdit={id:null,undo:[],crop:null};
@@ -38,7 +39,7 @@ function photoTools(i){if(phEdit.crop)return '';const tex=lookCu(i.type),id=i.id
     (tex?closeupBtn({label:`${ptIcon('closeup')}<span>Close-up</span>`,cls:'btn ptbtn pt-closeup',mode:i.texture?'replace':'add',aria:i.texture?'Replace close-up':'Add fabric close-up',act:` data-act-change="photoCuFile" data-id="${esc(id)}"`,remove:rm?'photoCuRemove':'',cloth:paperCloth(i)}):'')+`</div>`+
     (rm&&!cuTouch()?`<div class="ptmore"><button type="button" class="ptrm" data-act="photoCuRemove" data-id="${esc(id)}">Remove close-up</button></div>`:'')}   // on a touch screen Remove is in the close-up chooser (ui.js)
 const paperHint=i=>paperSteps(paperCloth(i));
-function paperTip(){askFor('paper-tip')}
+function paperTip(){kitOpen([PAPER_CARD])}
 const paperRetake=id=>closeupBtn({label:'Retake close-up',cls:'linkbtn wbretake',mode:'retake',act:` data-act-change="photoCuFile" data-id="${esc(id)}"`,cloth:paperCloth(items.find(x=>x.id===id)||{})});
 function paperLine(i){if(!i.texture||!lookCu(i.type)||phEdit.paper!==texSig(i.texture))return '';const r=paperNow(i);if(!r)return '';
   return r.ref?`<div class="wbst ok" id="ivwb" role="status"><span class="ic" aria-hidden="true">✓</span><span class="tx">White paper found<small>Colors set from it.</small></span></div>`
