@@ -231,4 +231,4 @@ function wardPendingSoon(){whenPulled(wardPendingRestore)}
 /** @param {*} m */ function wardSynced(m){if(m&&(m.items||[]).some(matRenameTo))matMigrate();if(m&&(m.items||[]).some(sockLegacy))sockToeMigrate()}
 export {wardPendingSoon,wardSynced};
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('wardrobe',{'start-safety':()=>({wardPendingSoon}),'synced':()=>({wardSynced})});
+register('wardrobe',{'start-safety':()=>({wardPendingSoon})});

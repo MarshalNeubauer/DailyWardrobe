@@ -1,6 +1,6 @@
 /* Daily Wardrobe: photo tagging, the person's own lists (split from tagging.js, Round B CR-2-17): adding a colour or a pattern the lists
    lack, own materials from Claude's offers, and their Settings lists. */
-import {emit,register} from './bus.js';   // emit: a card changed (add.js redraws Add on 'card-changed'; this file loads before add.js since the restructure S3c)
+import {emit} from './bus.js';   // emit: a card changed (add.js redraws Add on 'card-changed'; this file loads before add.js since the restructure S3c)
 import {$,CASUAL_JACKETS,CASUAL_TOPS,COLORS,COLS_BY,CUSTOM_COL,CUSTOM_PAT,MATERIALS_BY,OWN_COL_RE,OWN_MAT_MAX,OWN_PAT_RE,PATS_BY,TYPES,applyCustom,colName,colNameTaken,colsFor,items,matTypeWord,matsFor,normCol,ownColFind,ownColKey,ownDescClean,ownFreeKey,ownMatName,ownMats,ownNameBad,ownNameClean,ownNameShort,ownPatKey,patLabel,patNameTaken,settings,esc} from './core.js';
 import {planDirty} from './today-plan.js';
 import {saveUserSettings} from './settings.js';
@@ -115,5 +115,3 @@ globalThis.HOOK={__proto__:globalThis.HOOK||null,guessPatBase,addCustomColor,add
 export {groupOf,typePl,ownColOffer,newColHex,addCustomColor,guessPatBase,addCustomPattern,renderCustomUI,removeCustom,addOwnMaterial,removeOwnMaterial,matOffer,matGuessUse,renderOwnMatUI};
 function ownMatRmTap(el){removeOwnMaterial(el.dataset.t,el.dataset.m)}
 acts({ownMatRmTap});
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('own-lists',{'settings-draw':()=>{renderCustomUI();renderOwnMatUI()}});

@@ -15,58 +15,16 @@ export interface Sockets {
   'acct-role': typeof import('../who.js').acctRole;
   /** the account the server answered (acct.me), whose lookups count is kept up to date (who.js) */
   'acct-me': () => typeof import('../who.js').acct['me'];
-  /** whether this phone is a tester's (isTester) (the restructure S6f) (who.js) */
-  'is-tester': typeof import('../who.js').isTester;
-  /** whether "Drawing only" is chosen (picsDrawn) (photo-keys.js) */
-  'pics-drawn': typeof import('../photo-keys.js').picsDrawn;
-  /** the kept pictures read at start-up (loadRenders) (photo-keys.js) */
-  'renders-load': typeof import('../photo-keys.js').loadRenders;
-  /** the kept pictures (renders) (photo-keys.js) */
-  'renders': () => typeof import('../photo-keys.js').renders;
-  /** the database's copy of the connection follows (connKeep) (app.js) */
-  'conn-keep': typeof import('../app.js').connKeep;
-  /** a value read from the database's meta store (metaGet): the stored settings, the plan snapshot (app.js) */
-  'meta-get': typeof import('../app.js').metaGet;
   /** a value written to the database's meta store (metaPut): the settings (app.js) */
   'meta-put': typeof import('../app.js').metaPut;
-  /** the day Today shows (sel) (app.js) */
-  'sel-day': () => typeof import('../app.js').sel;
-  /** fn once the page's scripts have run (afterDom) (app.js) */
-  'after-dom': typeof import('../app.js').afterDom;
-  /** fn once the page has loaded (afterScripts) (app.js) */
-  'after-scripts': typeof import('../app.js').afterScripts;
-  /** the stored items and days checked as start-up reads them (cleanStored) (app.js) */
-  'stored-clean': typeof import('../app.js').cleanStored;
-  /** the stored settings checked as start-up reads them (cleanStoredSettings) (app.js) */
-  'stored-settings-clean': typeof import('../app.js').cleanStoredSettings;
-  /** the connection put back from the database (connRestored, a promise): start-up's reads wait for it (app.js) */
-  'conn-restored': () => typeof import('../app.js').connRestored;
-  /** the day Today shows set (setSel) (app.js) */
-  'sel-set': typeof import('../app.js').setSel;
-  /** the month shown set (setView) (app.js) */
-  'view-set': typeof import('../app.js').setView;
-  /** the one-time close-up swatches remade (texSwatches) (app.js) */
-  'tex-swatches': typeof import('../app.js').texSwatches;
-  /** a transaction on the items store (tx): start-up reads the items (app.js) */
-  'tx': typeof import('../app.js').tx;
   /** a transaction on a store (txs): start-up reads the days (app.js) */
   'txs': typeof import('../app.js').txs;
   /** whether a server answer says the invitation ended (endedAnswer) (the restructure S6f) (app.js) */
   'ended-answer': typeof import('../app.js').endedAnswer;
   /** an ended invitation is taken in: the code forgotten, the person told once (inviteEnded) (the restructure S6f) (app.js) */
   'invite-ended': typeof import('../app.js').inviteEnded;
-  /** the coming days' locks let go after a rules change (clearLocks) (days.js) */
-  'locks-clear': typeof import('../days.js').clearLocks;
-  /** the plan of the month shown (planFor) (today-plan.js) */
-  'plan-for': typeof import('../today-plan.js').planFor;
-  /** whether a planned day has an outfit (hasOutfit) (today-plan.js) */
-  'has-outfit': typeof import('../today-plan.js').hasOutfit;
   /** the cached plan is stale (planDirty) (today-plan.js) */
   'plan-dirty': typeof import('../today-plan.js').planDirty;
-  /** the plan snapshot's key in the meta store (PLAN_SNAP) (today-plan.js) */
-  'plan-snap': () => typeof import('../today-plan.js').PLAN_SNAP;
-  /** the stored plan snapshot taken at start-up (planSnapUse) (today-plan.js) */
-  'plan-snap-use': typeof import('../today-plan.js').planSnapUse;
   /** the locks made while a piece was away released (careUnlock) (locks.js) */
   'care-unlock': typeof import('../locks.js').careUnlock;
   /** a toast (toast.js toast), for app.js, which loads before it (the restructure S6f) (toast.js) */
@@ -79,24 +37,12 @@ export interface Sockets {
   'look-on': typeof import('../look-base.js').lookOn;
   /** the item sheet's "Outfit pictures: …" line (asmGapNote) (asm-cm-job.js) */
   'asm-gap-note': typeof import('../asm-cm-job.js').asmGapNote;
-  /** whether the painter is on (asmLive) (photos.js) */
-  'asm-live': typeof import('../photos.js').asmLive;
-  /** the one-time gray backdrops of item pictures (fixItemBackdrops) (photos.js) */
-  'item-backdrops-fix': typeof import('../photos.js').fixItemBackdrops;
   /** a day's planned outfit, for building ahead and Pictures ahead (planOn; month.js loads after the painter) (month.js) */
   'plan-on': typeof import('../month.js').planOn;
-  /** the day Today opens on (homeDay) (month.js) */
-  'home-day': typeof import('../month.js').homeDay;
-  /** fn once the first pull is in (whenPulled) (history.js) */
-  'when-pulled': typeof import('../history.js').whenPulled;
   /** the piece picker closes (closePicker) (the restructure S6f) (history.js) */
   'picker-close': typeof import('../history.js').closePicker;
   /** Today drawn (renderToday): the router, Settings closing, a redraw; without today.js the router still throws, so start-up says "Today couldn’t be shown" (today.js) */
   'today-draw': typeof import('../today.js').renderToday;
-  /** Today on the home day follows a workday taken away (keepHome) (today.js) */
-  'today-home': typeof import('../today.js').keepHome;
-  /** the kept weather put in place at start-up (wxPreload) (today.js) */
-  'wx-preload': typeof import('../today.js').wxPreload;
   /** whether a finger is on Today (todayBusy) (today-gestures.js) */
   'today-busy': typeof import('../today-gestures.js').todayBusy;
   /** Today redrawn when its picture is ready, or a read sett was recolored at start-up (refreshToday; settings.js loads after the painter) (settings.js) */
@@ -145,10 +91,6 @@ export interface Sockets {
   'tag-net-last': () => typeof import('../safety.js').tagNetLast;
   /** the words for a failed tag request (tagFailText) (the restructure S6f) (safety.js) */
   'tag-fail-text': typeof import('../safety.js').tagFailText;
-  /** the page for a phone whose storage can't be read (storageDown) (the restructure S6f) (safety.js) */
-  'storage-down': typeof import('../safety.js').storageDown;
-  /** start-up's safety checks: Add's unsaved cards back, the error report (safetyStart) (the restructure S6f) (safety.js) */
-  'safety-start': typeof import('../safety.js').safetyStart;
   /** the dress code looked at again after a new item (dressNewItem) (dress.js) */
   'dress-new-item': typeof import('../dress.js').dressNewItem;
   /** why shoes are never worn, without jackets (dressWhyUnused) (dress.js) */
@@ -286,39 +228,13 @@ export interface Sockets {
 /** the sockets asked with need or needFn, which take only these names (a required call stays visible) */
 export interface Needs {
   'horizon-keys': Sockets['horizon-keys'];
-  'pics-drawn': Sockets['pics-drawn'];
-  'renders-load': Sockets['renders-load'];
-  'renders': Sockets['renders'];
-  'conn-keep': Sockets['conn-keep'];
-  'meta-get': Sockets['meta-get'];
   'meta-put': Sockets['meta-put'];
-  'sel-day': Sockets['sel-day'];
-  'after-dom': Sockets['after-dom'];
-  'after-scripts': Sockets['after-scripts'];
-  'stored-clean': Sockets['stored-clean'];
-  'stored-settings-clean': Sockets['stored-settings-clean'];
-  'conn-restored': Sockets['conn-restored'];
-  'sel-set': Sockets['sel-set'];
-  'view-set': Sockets['view-set'];
-  'tex-swatches': Sockets['tex-swatches'];
-  'tx': Sockets['tx'];
   'txs': Sockets['txs'];
-  'locks-clear': Sockets['locks-clear'];
-  'plan-for': Sockets['plan-for'];
-  'has-outfit': Sockets['has-outfit'];
   'plan-dirty': Sockets['plan-dirty'];
-  'plan-snap': Sockets['plan-snap'];
-  'plan-snap-use': Sockets['plan-snap-use'];
   'toast': Sockets['toast'];
   'tell': Sockets['tell'];
-  'asm-live': Sockets['asm-live'];
-  'item-backdrops-fix': Sockets['item-backdrops-fix'];
-  'home-day': Sockets['home-day'];
-  'when-pulled': Sockets['when-pulled'];
   'picker-close': Sockets['picker-close'];
   'today-draw': Sockets['today-draw'];
-  'today-home': Sockets['today-home'];
-  'wx-preload': Sockets['wx-preload'];
   'refresh-today': Sockets['refresh-today'];
   'settings-open': Sockets['settings-open'];
   'settings-close': Sockets['settings-close'];
@@ -329,36 +245,10 @@ export interface Needs {
 
 /** the lifecycle moments: bus.js register(feature, {name: fn}) and runHooks(name, ...args) */
 export interface Hooks {
-  /** start-up, before Today is drawn: the one-time checks and moves (the plan rules, the learning dropped, the vests, old imports, the sample) */
-  'start-checks': () => Partial<Slots['start-checks']>;
-  /** start-up, after Today is drawn: the setup, the holidays, the painter's kept pictures and its sync */
-  'start-jobs': () => Partial<Slots['start-jobs']>;
   /** safety.js safetyStart's parts: the Safari reminder, a Wardrobe name put back, the Add cards put back */
   'start-safety': () => Partial<Slots['start-safety']>;
-  /** the start-up fix-ups that wait for the first pull, awaited one by one in load order (runHooksSeq): recolor, close-ups, photos, backdrops, then small photos */
-  'after-pull-fixups': () => any;
-  /** a sync brought changes: the dress code's and the Wardrobe's part (start.js onSyncedData), the open item sheet (sync.js applyMerged) */
+  /** a sync brought changes: the open item sheet (sync.js applyMerged) */
   'synced': () => Partial<Slots['synced']>;
-  /** Settings is opening */
-  'settings-open': () => void;
-  /** Settings is drawn: each part draws its own rows */
-  'settings-draw': () => void;
-  /** Settings' rows drawn where main drew them: item pictures and Start the plan over first, the painter's rows after Today's outfit, the backup's pause */
-  'settings-rows': () => Partial<Slots['settings-rows']>;
-  /** the Settings parts drawn last */
-  'settings-parts': () => void;
-  /** the category summaries are written: each part fills in S what only it knows */
-  'settings-summary': (S: Record<string, any>) => void;
-  /** a Settings category opened (its key) */
-  'settings-category': (key: string) => void;
-  /** the settings were stored */
-  'settings-saved': () => void;
-  /** Done stored the connection */
-  'connection-saved': () => void;
-  /** another address or code typed in Connection */
-  'connection-typed': (url: string, token: string) => void;
-  /** Painted pictures chosen again (here or on another device): the painter's sync and the day on screen, the photos ahead */
-  'pictures-switched': () => Partial<Slots['pictures-switched']>;
   /** a page is shown (nav.js show): Add's type and sheet, the setup, What to buy, the item sheet, the Wardrobe, Insights, the packing list */
   'page-shown': () => Partial<Slots['page-shown']>;
   /** Today is drawn: the sample's and the calendar's banners (the other parts are today.js imports since A5) */
@@ -383,28 +273,6 @@ export interface Hooks {
 
 /** each moment's named parts (bus.js slotsOf): the features that fill them, in load order, with the part's own type */
 export interface Slots {
-  'start-checks': {
-    /** (history.js) */
-    checkPlanRules: typeof import('../history.js').checkPlanRules;
-    /** (history.js) */
-    dropLearn: typeof import('../history.js').dropLearn;
-    /** (dress.js) */
-    migrateVests: typeof import('../dress.js').migrateVests;
-    /** (kit.js) */
-    kitFixOldImports: typeof import('../kit.js').kitFixOldImports;
-    /** (kit.js) */
-    kitSampleMigrate: typeof import('../kit.js').kitSampleMigrate;
-  };
-  'start-jobs': {
-    /** (asm-today.js) */
-    asmLoad: typeof import('../asm-today.js').asmLoad;
-    /** (asm-today.js) */
-    asmSync: typeof import('../asm-today.js').asmSync;
-    /** (daysoff.js) */
-    refreshHolidays: typeof import('../daysoff.js').refreshHolidays;
-    /** (setup.js) */
-    setupStart: typeof import('../setup.js').setupStart;
-  };
   'start-safety': {
     /** (add-keep.js) */
     addRestore: typeof import('../add-keep.js').addRestore;
@@ -414,32 +282,8 @@ export interface Slots {
     safariRemind: typeof import('../kit.js').safariRemind;
   };
   'synced': {
-    /** (dress.js) */
-    dressSynced: typeof import('../dress.js').dressSynced;
     /** (item-view.js) */
     itemSynced: typeof import('../item-view.js').itemSynced;
-    /** (wardrobe.js) */
-    wardSynced: typeof import('../wardrobe.js').wardSynced;
-  };
-  'settings-rows': {
-    /** (asm-today.js) */
-    renderAsmUI: typeof import('../asm-today.js').renderAsmUI;
-    /** (asm-today.js) */
-    asmSync: typeof import('../asm-today.js').asmSync;
-    /** (photos.js) */
-    renderItemPicUI: typeof import('../photos.js').renderItemPicUI;
-    /** (history.js) */
-    renderReplanUI: typeof import('../history.js').renderReplanUI;
-    /** (sync.js) */
-    syncPaused: typeof import('../sync.js').syncPaused;
-  };
-  'pictures-switched': {
-    /** (asm-today.js) */
-    asmSync: typeof import('../asm-today.js').asmSync;
-    /** (asm-today.js) */
-    asmEnsure: typeof import('../asm-today.js').asmEnsure;
-    /** (photos.js) */
-    schedulePrefetch: typeof import('../photos.js').schedulePrefetch;
   };
   'page-shown': {
     /** (stats.js) */

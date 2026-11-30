@@ -2,13 +2,37 @@
    subOpen, openAdd, pagesOn) is nav.js's since the restructure S3f (2026-11-26); this file keeps the tabs' and Add's handlers, so a tap
    on a tab during loading counts from where it always did (this file's place in the list)
    (An ES module, at its place in index.html's order; split out of app.js on 2026-11-14.) */
-import {ask,need,slotsOf,runHooksSeq} from './bus.js';
 import {backOn} from './back.js';
 import {PAGES,openAdd,pageBack,setPageWant,setPagesOn,show,showWanted,subBack} from './nav.js';
 import {$,applyCustom,cleanDay,cleanRecord,key,setWardrobe,settings,settingsOpen,takeSettings,todayDate} from './core.js';
 import {toast} from './toast.js';
 import {openSettings,picsSwitched,refreshToday,renderPicturesUI,setSetSeen,setWanted} from './settings.js';
 import {acts} from './act.js';
+/* the composition root (A3, 2026-11-28): start-up's steps, and the parts it runs, are imported and called where it ran them through the
+   notice board (its sockets and its moments start-checks, start-jobs and after-pull-fixups), in the order it ran them */
+import {loadRenders,picsDrawn,renders} from './photo-keys.js';
+import {afterDom,afterScripts,cleanStored,cleanStoredSettings,connRestored,metaGet,sel,setSel,setView,texSwatches,tx,txs} from './app.js';
+import {PLAN_SNAP,planSnapUse} from './today-plan.js';
+import {asmLoad,asmSync,renderAsmUI} from './asm-today.js';
+import {asmLive,fixItemBackdrops} from './photos.js';
+import {homeDay} from './month.js';
+import {checkPlanRules,dropLearn,whenPulled} from './history.js';
+import {wxPreload} from './today.js';
+import {refreshHolidays} from './daysoff.js';
+import {loadWeather} from './weather.js';
+import {errNote,safetyStart,storageDown} from './safety.js';
+import {dressSynced,migrateVests} from './dress.js';
+import {remakeAfterPull} from './migrate.js';
+import {smallPhotos} from './item-photo.js';
+/* (the Add group is entered through add.js, before add-more.js below: add-keep.js then runs before add.js, so its import of add.js stays a
+   cycle's way back (load contract rule 1 refuses a data file's import of a later screen), and colpick.js, in the group, runs before kit.js,
+   so its window Escape listener still comes before kit.js's, as on main) */
+import './add.js';
+import {checkArrivals} from './add-more.js';
+import {wardSynced} from './wardrobe.js';
+import {kitFixOldImports,kitSampleMigrate} from './kit.js';
+import {setupStart} from './setup.js';
+import {remindSoon} from './remind.js';
 /* The page's one global from a module (the restructure S6f, tests/bridge.test.js GLOBALS): index.html's last script calls startUp(), and
    its start-up catcher looks for window.startUp to tell a start-up that never came */
 Object.assign(globalThis,{startUp});
@@ -16,8 +40,7 @@ Object.assign(globalThis,{startUp});
 globalThis.HOOK={__proto__:globalThis.HOOK||null,startPlain,tabTap,startUp};
 export {startPlain,startUp,onSyncedData,tabTap};
 /* the phone's Back on a page opened over another, or in Settings (nav.js pageBack), pinned at this file's place in the list as before.
-   Without back.js or nav.js this line throws, and this file stops before its declarations below: startUp can't run and the start-up
-   card shows (both are required files: tests/load-contract.json) */
+   back.js and nav.js are page files like the others: without either, nothing starts (all or nothing, tests/load-contract.json) */
 backOn('sub',pageBack);backOn('set',pageBack);
 
 /* a start-up that fails (CR-7-03, the code review 2026-11-16: any error in the chain below emptied the wardrobe in memory and drew
@@ -31,12 +54,12 @@ function startFailed(e){console.warn(e);
     setWardrobe({items:(startRead.r||[]).map(x=>one(cleanRecord,x)).filter(Boolean)});
     setWardrobe({days:Object.fromEntries((startRead.d||[]).map(x=>one(cleanDay,x)).filter(Boolean).map(x=>[x.date,x]))})}
   if(!startRead)setWardrobe({items:[]});
-  else{need('after-scripts',()=>ask('err-note',e,'Start-up'));
+  else{afterScripts(()=>errNote(e,'Start-up'));
     setTimeout(()=>toast('Something went wrong while the app was starting. Your wardrobe is safe on this phone: nothing was deleted. Close the app fully and open it again; if this keeps happening, tell us in Settings → About → Feedback.',15000),0)}
   setPagesOn(true);setPageWant(null);setWanted();   // (a failed start-up stays on Today, where its message is)
-  try{show('today')}catch(e2){console.warn(e2);if(startRead)need('after-scripts',()=>ask('err-note',e2,'Start-up: Today'));startPlain()}
-  window.appReady=true;retryDone();need('after-scripts',()=>ask('storage-down',e));
-  if(startRead)need('after-scripts',()=>{try{ask('safety-start')}catch(x){console.warn(x)}})}   // (Add's unsaved cards come back, the error report goes)
+  try{show('today')}catch(e2){console.warn(e2);if(startRead)afterScripts(()=>errNote(e2,'Start-up: Today'));startPlain()}
+  window.appReady=true;retryDone();afterScripts(()=>storageDown(e));
+  if(startRead)afterScripts(()=>{try{safetyStart()}catch(x){console.warn(x)}})}   // (Add's unsaved cards come back, the error report goes)
 /* the start-up catcher's retry (index.html, all or nothing, A1): once the app is ready its stamp goes, so a later failed start gets its own
    one reload, and so does the address's ?dwretry= mark (the hash, an invitation's, stays; so does the history entry's state) */
 function retryDone(){try{sessionStorage.removeItem('dw_retry')}catch{}
@@ -56,23 +79,24 @@ async function startUp(){window.startBusy=true;
     if(setWanted())openSettings()}   // the gear tapped during loading (settings.js setOpenTap): Settings opens now, with the stored settings read
   catch(e){try{startFailed(e)}catch(e2){window.startBusy=false;throw e2}}}
 /* the four reads: items, days, settings and the plan snapshot */
-const loadStored=()=>need('conn-restored').then(()=>Promise.all([need('tx','readonly',s=>s.getAll()),need('txs','days','readonly',s=>s.getAll()),need('meta-get','settings'),need('meta-get',need('plan-snap')).catch(()=>null)]));
+const loadStored=()=>connRestored.then(()=>Promise.all([tx('readonly',s=>s.getAll()),txs('days','readonly',s=>s.getAll()),metaGet('settings'),metaGet(PLAN_SNAP).catch(()=>null)]));
 /* what was read goes into memory (startRead/startTook tell startFailed how far it got), then the day Today opens on and the plan snapshot */
-function applyStored(r,d,st,sn){startRead={r,d};const kept=need('stored-clean',r,d);setWardrobe({items:kept.items});d=kept.days;startTook=true;setWardrobe({days:Object.fromEntries((d||[]).map(x=>[x.date,x]))});setWardrobe({settings:takeSettings(settings,need('stored-settings-clean',st))});setSetSeen(st&&st.updated||0);applyCustom(settings.custom);need('wx-preload');
-  if(key(need('sel-day'))===key(todayDate())){const h=need('home-day');need('sel-set',new Date(h));need('view-set',{y:h.getFullYear(),m:h.getMonth()})}
-  need('plan-snap-use',sn)}
-/* started before Today is first drawn: the plan rules check and the one-time fix-ups of old records */
-function startChecks(){const P=slotsOf('start-checks');Promise.resolve(P.checkPlanRules?.()).then(()=>need('when-pulled',()=>ask('check-arrivals'))).then(()=>{if(!$('#today').hidden)refreshToday()});
-  need('after-scripts',()=>P.migrateVests?.());need('when-pulled',()=>P.dropLearn?.());
-  need('when-pulled',()=>need('after-scripts',()=>{if(P.kitFixOldImports)P.kitFixOldImports().then(n=>{if(n&&!$('#today').hidden)refreshToday()})}));
-  need('when-pulled',()=>P.kitSampleMigrate?.())}
+function applyStored(r,d,st,sn){startRead={r,d};const kept=cleanStored(r,d);setWardrobe({items:kept.items});d=kept.days;startTook=true;setWardrobe({days:Object.fromEntries((d||[]).map(x=>[x.date,x]))});setWardrobe({settings:takeSettings(settings,cleanStoredSettings(st))});setSetSeen(st&&st.updated||0);applyCustom(settings.custom);wxPreload();
+  if(key(sel)===key(todayDate())){const h=homeDay();setSel(new Date(h));setView({y:h.getFullYear(),m:h.getMonth()})}
+  planSnapUse(sn)}
+/* started before Today is first drawn: the plan rules check (history.js) and the one-time fix-ups of old records (dress.js's vests,
+   history.js's learning, kit.js's old imports and the sample) */
+function startChecks(){Promise.resolve(checkPlanRules()).then(()=>whenPulled(()=>checkArrivals())).then(()=>{if(!$('#today').hidden)refreshToday()});
+  afterScripts(()=>migrateVests());whenPulled(()=>dropLearn());
+  whenPulled(()=>afterScripts(()=>{kitFixOldImports().then(n=>{if(n&&!$('#today').hidden)refreshToday()})}));
+  whenPulled(()=>kitSampleMigrate())}
 /* after Today is drawn: the setup, the weather and holidays, the kept photos (then appReady) and the photo fix-ups, the safety checks */
-function startJobs(){const P=slotsOf('start-jobs');need('after-scripts',()=>P.setupStart?.());ask('weather-load');need('after-scripts',()=>P.refreshHolidays?.());   // (without setup.js, weather.js or daysoff.js start-up goes on: the restructure S6h)
-  need('renders-load').then(()=>/** @type {any} */(need('asm-live')?P.asmLoad?.():0)).then(()=>{need('after-dom',()=>{window.appReady=true;retryDone()});if(need('asm-live'))need('after-scripts',()=>P.asmSync?.());if(Object.keys(need('renders')).length&&!$('#today').hidden)refreshToday();
-    need('item-backdrops-fix').then(n=>{if(n&&!$('#today').hidden)refreshToday()});
-    need('when-pulled',()=>need('tex-swatches').then(n=>{if(n&&!$('#today').hidden)refreshToday()}));
-    need('when-pulled',()=>runHooksSeq('after-pull-fixups'));   // (migrate.js's recolor, close-ups, photos and backdrops, then item-photo.js's small photos: load order, one after another)
-    need('after-scripts',()=>ask('safety-start'))})}
+function startJobs(){afterScripts(()=>setupStart());loadWeather();afterScripts(()=>refreshHolidays());
+  loadRenders().then(()=>/** @type {any} */(asmLive()?asmLoad():0)).then(()=>{afterDom(()=>{window.appReady=true;retryDone()});if(asmLive())afterScripts(()=>asmSync());if(Object.keys(renders).length&&!$('#today').hidden)refreshToday();
+    fixItemBackdrops().then(n=>{if(n&&!$('#today').hidden)refreshToday()});
+    whenPulled(()=>texSwatches().then(n=>{if(n&&!$('#today').hidden)refreshToday()}));
+    whenPulled(async()=>{await remakeAfterPull();await smallPhotos()});   // (migrate.js's recolor, close-ups, photos and backdrops, then item-photo.js's small photos: one after another)
+    afterScripts(()=>safetyStart())})}
 
 /* (Today opens on the home day once the settings are read: today, or the next workday when today is a weekend or a day off; it opened on the
    calendar day, an empty "Saturday isn't a workday" page, while the Today tab went to Sunday's outfit (audit 2026-11-14))
@@ -82,8 +106,8 @@ function startJobs(){const P=slotsOf('start-jobs');need('after-scripts',()=>P.se
 /* service worker: fresh files on every load, offline fallback (only over http/https) */
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(e=>console.warn('service worker not registered',e));
 /* sync brought new data: refresh the in-memory outfit history too */
-function onSyncedData(m){setWardrobe({days:Object.fromEntries((m.days||[]).map(d=>[d.date,d]))});const drawn=need('pics-drawn');if(m.settings){setWardrobe({settings:takeSettings(settings,m.settings)});setSetSeen(m.settings.updated||0);applyCustom(settings.custom)}const Y=slotsOf('synced');Y.dressSynced?.(m);Y.wardSynced?.(m);ask('weather-load');ask('remind-soon');   // (another device may have changed the coming outfits: the reminder lines follow, CR-4-09)
-  if(need('pics-drawn')!==drawn){picsSwitched();if(settingsOpen()){renderPicturesUI();slotsOf('settings-rows').renderAsmUI?.()}}}   // "Drawing only" chosen on another device
+function onSyncedData(m){setWardrobe({days:Object.fromEntries((m.days||[]).map(d=>[d.date,d]))});const drawn=picsDrawn();if(m.settings){setWardrobe({settings:takeSettings(settings,m.settings)});setSetSeen(m.settings.updated||0);applyCustom(settings.custom)}dressSynced(m);wardSynced(m);loadWeather();remindSoon();   // (another device may have changed the coming outfits: the reminder lines follow, CR-4-09)
+  if(picsDrawn()!==drawn){picsSwitched();if(settingsOpen()){renderPicturesUI();renderAsmUI()}}}   // "Drawing only" chosen on another device
 /* the markup's handlers (act.js): Add's ‹, the Wardrobe's round +, and the Wardrobe and Insights tabs (data-page: the page shown) */
 function addBackTap(){subBack()}
 function wardAddTap(){openAdd()}
