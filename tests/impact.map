@@ -1,5 +1,6 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
 # tested	68250dd701efbcadd1dc
+# tested	86a303bd1370279247f7
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -41,7 +42,7 @@ a11y.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolida
 a11y.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 a11y.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 a11y.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-a11y.test.js	draw-tex.js	<loaded>	fabricDef
+a11y.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	herringboneTile	plainTile	weaveTile
 a11y.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 a11y.test.js	dress.js	<loaded>	dressOn	migrateVests	renderDressUI
 a11y.test.js	fav.js	<loaded>	favChip	favItemRow	favLastIcon	favLookFrom	favMark	favOff	favPillSeg	favStrip	favWhy
@@ -258,7 +259,7 @@ accents.test.js	daysoff.js	<loaded>	refreshHolidays
 accents.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 accents.test.js	draw-accessories.js	<loaded>
 accents.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks	suitFabric	suitMarks	tieFabric	tieMarks
-accents.test.js	draw-tex.js	<loaded>	camoTileUrl	fabricDef
+accents.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	fabCtx	fabricDef	plainTile	tieMotifTile
 accents.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 accents.test.js	dress.js	<loaded>	dressNewItem	migrateVests	newSuitVest
 accents.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -366,7 +367,7 @@ accounts.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHo
 accounts.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 accounts.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 accounts.test.js	draw-clothes.js	<loaded>
-accounts.test.js	draw-tex.js	<loaded>	fabricDef
+accounts.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 accounts.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 accounts.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	newSuitVest	renderDressUI
 accounts.test.js	fav.js	<loaded>	favLookFrom	favPillSeg	favWhy
@@ -493,7 +494,7 @@ acts.test.js	daysoff.js	<any>	<loaded>	addFormalDay	countryName	daysOffListen	is
 acts.test.js	detect.js	<any>	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 acts.test.js	draw-accessories.js	<any>	<loaded>	drawBelt	drawShoePair	drawShoeSide	leatherLayers	sockPat
 acts.test.js	draw-clothes.js	<any>	<loaded>
-acts.test.js	draw-tex.js	<any>	<loaded>	fabricDef
+acts.test.js	draw-tex.js	<any>	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 acts.test.js	draw.js	<any>	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 acts.test.js	dress.js	<any>	<loaded>	dressOn	migrateVests	renderDressUI
 acts.test.js	fav.js	<any>	<loaded>	favLastIcon	favWhy
@@ -607,7 +608,7 @@ actsindex.test.js	daysoff.js	<any>	<loaded>	addDayOff	addFormalDay	builtinHolida
 actsindex.test.js	detect.js	<any>	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 actsindex.test.js	draw-accessories.js	<any>	<loaded>	drawBelt	drawShoePair	drawShoeSide	leatherLayers	sockPat
 actsindex.test.js	draw-clothes.js	<any>	<loaded>	blazerFabric	blazerMarks	coatFabric	coatMarks	figEyes	pantsFabric	pantsMarks	rainFabric	rainMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-actsindex.test.js	draw-tex.js	<any>	<loaded>	fabricDef
+actsindex.test.js	draw-tex.js	<any>	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	plainTile	stripeTile	tieMotifTile
 actsindex.test.js	draw.js	<any>	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 actsindex.test.js	dress.js	<any>	<loaded>	dressOn	migrateVests	newSuitVest	renderDressUI
 actsindex.test.js	fav.js	<any>	<loaded>	favAny	favChip	favItemRow	favLastIcon	favLookFrom	favMark	favPillSeg	favStatsCard	favStrip	favWhy
@@ -663,7 +664,6 @@ actsindex.test.js	sync.js	<any>	<loaded>	afterPull	pulledYet	scheduleSync	setSyn
 actsindex.test.js	tag-request.js	<any>	<loaded>	tagStatsCard
 actsindex.test.js	tagging.js	<any>	<loaded>	tagNotes
 actsindex.test.js	tests/fixedplan.js	<any>
-actsindex.test.js	tests/webkit.js	<any>
 actsindex.test.js	theme.js	<any>	<loaded>	applyTheme	cycleTheme	themeTap
 actsindex.test.js	toast.js	<any>	<loaded>	toast	toastDrop	toastOff	undoOff
 actsindex.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup
@@ -718,7 +718,7 @@ addcards.test.js	daysoff.js	<loaded>	addDayOff	countryName	dayOffAdd	daysOffList
 addcards.test.js	detect.js	<loaded>	@	analyzeSett	binMedians	boxBlurWH	camoLook	claudeOnly	detectQueued	detrend	foldBins	labGrid	lineModel	linePeaks	lookOf	motifPat	normAng	ownSett	periodCh	projAvg	projIdx	readable	settBands	settFromCanvas	settToTag	settable	stripProfiles	stripShifts	texPat	tieWeave	usableSett	variance
 addcards.test.js	draw-accessories.js	<loaded>	drawSock	drawWatchTraced	sockPat
 addcards.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-addcards.test.js	draw-tex.js	<loaded>	fabricDef
+addcards.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	weaveTile
 addcards.test.js	draw.js	<loaded>	figBg	figFabric	figKind	figureSvg	itemThumb	swatchSVG
 addcards.test.js	dress.js	<loaded>	dressNewItem	dressOn	dressSynced	migrateVests	newSuitVest	renderDressUI
 addcards.test.js	fav.js	<loaded>	favLookFrom	favPillSeg
@@ -830,7 +830,7 @@ additemacts.test.js	daysoff.js	<loaded>	refreshHolidays
 additemacts.test.js	detect.js	<loaded>	@	analyzeStripes	boxBlur	camoLook	claudeOnly	detectPattern	detectQueued	lookOf	lumGrid	motifPat	ownSett	readable	settToTag	settable	sobel	texPat	tieWeave	usableSett
 additemacts.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	drawWatchTraced	leatherLayers	sockPat
 additemacts.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-additemacts.test.js	draw-tex.js	<loaded>	fabricDef
+additemacts.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile
 additemacts.test.js	draw.js	<loaded>	figBg	figCloth	figCuGet	figCuKey	figCuMake	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figScale	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 additemacts.test.js	dress.js	<loaded>	dressNewItem	legacyVest	migrateVests	newSuitVest
 additemacts.test.js	fav.js	<loaded>	favChip	favItemRow	favLookFrom	favMark	favOff	favPillSeg	favWhy
@@ -938,7 +938,7 @@ addsheet.test.js	daysoff.js	<loaded>	refreshHolidays
 addsheet.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 addsheet.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 addsheet.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-addsheet.test.js	draw-tex.js	<loaded>	fabricDef
+addsheet.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 addsheet.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 addsheet.test.js	dress.js	<loaded>	dressNewItem	legacyVest	migrateVests	newSuitVest
 addsheet.test.js	fav.js	<loaded>	favChip	favLookFrom	favMark	favPillSeg	favWhy
@@ -1047,7 +1047,7 @@ advicefresh.test.js	daysoff.js	<loaded>	refreshHolidays
 advicefresh.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 advicefresh.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 advicefresh.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-advicefresh.test.js	draw-tex.js	<loaded>	fabricDef
+advicefresh.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	plainTile	stripeTile	tieMotifTile
 advicefresh.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 advicefresh.test.js	dress.js	<loaded>	migrateVests
 advicefresh.test.js	fav.js	<loaded>	favChip	favItemRow	favLastIcon	favLookFrom	favMark	favPillSeg	favWhy
@@ -1154,7 +1154,7 @@ aiverdict.test.js	daysoff.js	<loaded>	refreshHolidays
 aiverdict.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 aiverdict.test.js	draw-accessories.js	<loaded>
 aiverdict.test.js	draw-clothes.js	<loaded>	suitFabric	suitMarks
-aiverdict.test.js	draw-tex.js	<loaded>	fabricDef
+aiverdict.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	weaveTile
 aiverdict.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 aiverdict.test.js	dress.js	<loaded>	dressNewItem	migrateVests	newSuitVest
 aiverdict.test.js	fav.js	<loaded>
@@ -1263,7 +1263,7 @@ asmahead.test.js	daysoff.js	<loaded>	refreshHolidays
 asmahead.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 asmahead.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 asmahead.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-asmahead.test.js	draw-tex.js	<loaded>	fabricDef
+asmahead.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	plainTile	stripeTile
 asmahead.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figStripeLift	figWay	figureSvg	itemThumb	swatchSVG
 asmahead.test.js	dress.js	<loaded>	migrateVests
 asmahead.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -1384,7 +1384,7 @@ asmaheadonce.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refre
 asmaheadonce.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 asmaheadonce.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 asmaheadonce.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-asmaheadonce.test.js	draw-tex.js	<loaded>	fabricDef
+asmaheadonce.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	plainTile	stripeTile
 asmaheadonce.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 asmaheadonce.test.js	dress.js	<loaded>	dressOn	migrateVests	renderDressUI
 asmaheadonce.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -1504,7 +1504,7 @@ asmcloth.test.js	daysoff.js	<loaded>	refreshHolidays
 asmcloth.test.js	detect.js	<loaded>	@	camoLook	lookOf	ownSett	settSig	settToTag	texPat	tieWeave	usableSett
 asmcloth.test.js	draw-accessories.js	<loaded>
 asmcloth.test.js	draw-clothes.js	<loaded>
-asmcloth.test.js	draw-tex.js	<loaded>	fabricDef
+asmcloth.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabAngle	fabCtx	fabRot	fabricDef	settReadTile
 asmcloth.test.js	draw.js	<loaded>
 asmcloth.test.js	dress.js	<loaded>	migrateVests
 asmcloth.test.js	fav.js	<loaded>
@@ -1721,7 +1721,7 @@ asmcolor.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHo
 asmcolor.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 asmcolor.test.js	draw-accessories.js	<loaded>
 asmcolor.test.js	draw-clothes.js	<loaded>
-asmcolor.test.js	draw-tex.js	<loaded>	fabricDef
+asmcolor.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabAngle	fabCtx	fabRot	fabricDef	plainTile	settReadTile
 asmcolor.test.js	draw.js	<loaded>	figBg	figFabric	figKind	figureSvg
 asmcolor.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	renderDressUI
 asmcolor.test.js	fav.js	<loaded>	favWhy
@@ -2073,7 +2073,7 @@ asmgl.test.js	daysoff.js	<loaded>	refreshHolidays
 asmgl.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	lookSett	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 asmgl.test.js	draw-accessories.js	<loaded>
 asmgl.test.js	draw-clothes.js	<loaded>
-asmgl.test.js	draw-tex.js	<loaded>	fabricDef	texPlainBand	texTileUrl	texTones
+asmgl.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabAngle	fabCtx	fabRot	fabricDef	herringboneTile	motifFigure	motifReadTile	settReadTile	shirtWeaveTile	stripeTile	texPlainBand	texTileUrl	texTones	weaveReadTile	wovenReadTile
 asmgl.test.js	draw.js	<loaded>
 asmgl.test.js	dress.js	<loaded>	migrateVests
 asmgl.test.js	fav.js	<loaded>
@@ -2207,7 +2207,7 @@ asmrelease.test.js	daysoff.js	<loaded>	refreshHolidays
 asmrelease.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 asmrelease.test.js	draw-accessories.js	<loaded>
 asmrelease.test.js	draw-clothes.js	<loaded>
-asmrelease.test.js	draw-tex.js	<loaded>	fabricDef
+asmrelease.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	herringboneTile	weaveTile
 asmrelease.test.js	draw.js	<loaded>
 asmrelease.test.js	dress.js	<loaded>	migrateVests
 asmrelease.test.js	fav.js	<loaded>
@@ -2459,7 +2459,7 @@ asmserverpic.test.js	daysoff.js	<loaded>	refreshHolidays
 asmserverpic.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 asmserverpic.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 asmserverpic.test.js	draw-clothes.js	<loaded>
-asmserverpic.test.js	draw-tex.js	<loaded>	fabricDef
+asmserverpic.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 asmserverpic.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 asmserverpic.test.js	dress.js	<loaded>	migrateVests
 asmserverpic.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -3137,7 +3137,7 @@ back.test.js	daysoff.js	<loaded>	builtinHolidays	countryName	daysOffListen	fetch
 back.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 back.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 back.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-back.test.js	draw-tex.js	<loaded>	fabricDef
+back.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 back.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 back.test.js	dress.js	<loaded>	dressOn	migrateVests	renderDressUI
 back.test.js	fav.js	<loaded>	favAny	favChip	favItemRow	favLastIcon	favLookFrom	favMark	favPillSeg	favStatsCard	favStrip	favWhy
@@ -3193,7 +3193,6 @@ back.test.js	tag-request.js	<loaded>	tagStatsCard
 back.test.js	tagging.js	<loaded>
 back.test.js	tests/fixedplan.js	<any>
 back.test.js	tests/pace.js	<any>
-back.test.js	tests/webkit.js	<any>
 back.test.js	theme.js	<loaded>	applyTheme
 back.test.js	toast.js	<loaded>	toast	toastDrop	undoHere	undoOff
 back.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -3247,7 +3246,7 @@ backgesture-item.test.js	daysoff.js	<loaded>	refreshHolidays
 backgesture-item.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	lookSett	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 backgesture-item.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 backgesture-item.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-backgesture-item.test.js	draw-tex.js	<loaded>	camoTileUrl	fabricDef
+backgesture-item.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile	wovenReadTile
 backgesture-item.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figStripeLift	figWay	figureSvg	itemThumb	swatchSVG
 backgesture-item.test.js	dress.js	<loaded>	migrateVests
 backgesture-item.test.js	fav.js	<loaded>	favChip	favItemRow	favMark	favWhy
@@ -3359,7 +3358,7 @@ backgesture-over.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	r
 backgesture-over.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	lookSett	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 backgesture-over.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 backgesture-over.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-backgesture-over.test.js	draw-tex.js	<loaded>	fabricDef
+backgesture-over.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile	wovenReadTile
 backgesture-over.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figStripeLift	figWay	figureSvg	itemThumb	swatchSVG
 backgesture-over.test.js	dress.js	<loaded>	dressOn	migrateVests	newSuitVest	renderDressUI
 backgesture-over.test.js	fav.js	<loaded>	favChip	favMark	favWhy
@@ -3472,7 +3471,7 @@ backgesture.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refres
 backgesture.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	lookSett	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 backgesture.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 backgesture.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-backgesture.test.js	draw-tex.js	<loaded>	fabricDef
+backgesture.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 backgesture.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 backgesture.test.js	dress.js	<loaded>	dressOn	migrateVests	newSuitVest	renderDressUI
 backgesture.test.js	fav.js	<loaded>	favAny	favChip	favItemRow	favLookFrom	favMark	favPillSeg	favStatsCard	favStrip	favWhy
@@ -3530,7 +3529,6 @@ backgesture.test.js	tests/backgesture-parts.js	<any>
 backgesture.test.js	tests/fixedplan.js	<any>
 backgesture.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 backgesture.test.js	tests/fixtures/suit-mink.jpg	<loaded>
-backgesture.test.js	tests/webkit.js	<any>
 backgesture.test.js	theme.js	<loaded>	applyTheme
 backgesture.test.js	toast.js	<loaded>	toast	toastDrop	undoHere	undoOff
 backgesture.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -3584,7 +3582,7 @@ backup-storage.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	ref
 backup-storage.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 backup-storage.test.js	draw-accessories.js	<loaded>
 backup-storage.test.js	draw-clothes.js	<loaded>
-backup-storage.test.js	draw-tex.js	<loaded>	fabricDef
+backup-storage.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 backup-storage.test.js	draw.js	<loaded>	figBg	figCloth	figCuGet	figCuKey	figCuMake	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figScale	figStripeLift	figWay	figY	figureSvg	swatchSVG
 backup-storage.test.js	dress.js	<loaded>	dressOn	dressSynced	legacyVest	migrateVests	renderDressUI
 backup-storage.test.js	fav.js	<loaded>	favLookFrom	favPillSeg
@@ -3849,6 +3847,7 @@ bridge.test.js	tests/editorrework.test.js	<any>
 bridge.test.js	tests/editphotosb.test.js	<any>
 bridge.test.js	tests/errnet.test.js	<any>
 bridge.test.js	tests/errreport.test.js	<any>
+bridge.test.js	tests/fabricdef.test.js	<any>
 bridge.test.js	tests/favorites.test.js	<any>
 bridge.test.js	tests/favplan.test.js	<any>
 bridge.test.js	tests/fieldmerge.test.js	<any>
@@ -4541,7 +4540,7 @@ camouflage.test.js	daysoff.js	<loaded>	refreshHolidays
 camouflage.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ocpSett	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 camouflage.test.js	draw-accessories.js	<loaded>
 camouflage.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks
-camouflage.test.js	draw-tex.js	<loaded>	camoTileUrl	fabricDef
+camouflage.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	fabCtx	fabricDef
 camouflage.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 camouflage.test.js	dress.js	<loaded>	migrateVests
 camouflage.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -4655,7 +4654,7 @@ canvasrefuse.test.js	daysoff.js	<loaded>	refreshHolidays
 canvasrefuse.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 canvasrefuse.test.js	draw-accessories.js	<loaded>
 canvasrefuse.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	tieFabric	tieMarks
-canvasrefuse.test.js	draw-tex.js	<loaded>	fabricDef	texTileSmooth	texTileUrl	texTones
+canvasrefuse.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	shirtWeaveTile	texTileSmooth	texTileUrl	texTones	weaveReadTile
 canvasrefuse.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 canvasrefuse.test.js	dress.js	<loaded>	dressNewItem	migrateVests
 canvasrefuse.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -4765,7 +4764,7 @@ cardid.test.js	daysoff.js	<loaded>	refreshHolidays
 cardid.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 cardid.test.js	draw-accessories.js	<loaded>
 cardid.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-cardid.test.js	draw-tex.js	<loaded>	fabricDef
+cardid.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 cardid.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 cardid.test.js	dress.js	<loaded>	dressNewItem	migrateVests	newSuitVest
 cardid.test.js	fav.js	<loaded>	favChip	favItemRow	favLookFrom	favMark	favPillSeg
@@ -4873,7 +4872,7 @@ care.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolida
 care.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 care.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 care.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-care.test.js	draw-tex.js	<loaded>	fabricDef
+care.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 care.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 care.test.js	dress.js	<loaded>	dressOn	dressSummary	dressSynced	legacyVest	migrateVests	renderDressUI
 care.test.js	fav.js	<loaded>	favChip	favItemRow	favLastIcon	favLookFrom	favMark	favPillSeg	favWhy
@@ -4928,7 +4927,6 @@ care.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	clockFix
 care.test.js	tag-request.js	<loaded>
 care.test.js	tagging.js	<loaded>
 care.test.js	tests/fixedplan.js	<any>
-care.test.js	tests/webkit.js	<any>
 care.test.js	theme.js	<loaded>	applyTheme
 care.test.js	toast.js	<loaded>	toast	undoHere
 care.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold	todayBusy
@@ -4990,7 +4988,7 @@ casual.test.js	daysoff.js	<loaded>	refreshHolidays
 casual.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 casual.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	drawSneakerPair	leatherLayers
 casual.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks	suitFabric	suitMarks	trouserMarks
-casual.test.js	draw-tex.js	<loaded>	fabricDef
+casual.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 casual.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 casual.test.js	dress.js	<loaded>	migrateVests	newSuitVest
 casual.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -5103,7 +5101,7 @@ claudepattern.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refr
 claudepattern.test.js	detect.js	<loaded>	@	analyzeSett	binMedians	boxBlurWH	camoLook	claudeOnly	detrend	foldBins	labGrid	lineModel	linePeaks	lookOf	motifPat	normAng	ownSett	periodCh	projAvg	projIdx	readable	settBands	settFromCanvas	settToTag	settable	stripProfiles	stripShifts	texPat	tieWeave	usableSett	variance
 claudepattern.test.js	draw-accessories.js	<loaded>
 claudepattern.test.js	draw-clothes.js	<loaded>
-claudepattern.test.js	draw-tex.js	<loaded>	fabricDef
+claudepattern.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabAngle	fabCtx	fabRot	fabricDef	motifFigure	motifReadTile	settReadTile
 claudepattern.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 claudepattern.test.js	dress.js	<loaded>	dressNewItem	dressOn	migrateVests	renderDressUI
 claudepattern.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -5221,7 +5219,7 @@ clock.test.js	daysoff.js	<loaded>	refreshHolidays
 clock.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 clock.test.js	draw-accessories.js	<loaded>
 clock.test.js	draw-clothes.js	<loaded>
-clock.test.js	draw-tex.js	<loaded>	fabricDef
+clock.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 clock.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	swatchSVG
 clock.test.js	dress.js	<loaded>	dressSynced	legacyVest	migrateVests
 clock.test.js	fav.js	<loaded>	favLookFrom	favPillSeg
@@ -5338,7 +5336,7 @@ closeupread.test.js	daysoff.js	<loaded>	refreshHolidays
 closeupread.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	lookSett	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 closeupread.test.js	draw-accessories.js	<loaded>
 closeupread.test.js	draw-clothes.js	<loaded>	suitFabric	suitMarks
-closeupread.test.js	draw-tex.js	<loaded>	fabricDef
+closeupread.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	weaveTile	wovenReadTile
 closeupread.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 closeupread.test.js	dress.js	<loaded>	migrateVests	newSuitVest
 closeupread.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -5448,7 +5446,7 @@ closeupsheet.test.js	daysoff.js	<loaded>	refreshHolidays
 closeupsheet.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 closeupsheet.test.js	draw-accessories.js	<loaded>
 closeupsheet.test.js	draw-clothes.js	<loaded>	suitFabric	suitMarks
-closeupsheet.test.js	draw-tex.js	<loaded>	fabricDef
+closeupsheet.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 closeupsheet.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 closeupsheet.test.js	dress.js	<loaded>	migrateVests	newSuitVest
 closeupsheet.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -5678,7 +5676,7 @@ cmpmeasure.test.js	daysoff.js	<loaded>	refreshHolidays
 cmpmeasure.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 cmpmeasure.test.js	draw-accessories.js	<loaded>
 cmpmeasure.test.js	draw-clothes.js	<loaded>	suitFabric	suitMarks
-cmpmeasure.test.js	draw-tex.js	<loaded>	fabricDef
+cmpmeasure.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 cmpmeasure.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 cmpmeasure.test.js	dress.js	<loaded>	migrateVests
 cmpmeasure.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -5786,7 +5784,7 @@ colnew.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHoli
 colnew.test.js	detect.js	<loaded>	@	camoLook	camoTag	lookOf	lookSett	ownSett	settToTag	usableSett
 colnew.test.js	draw-accessories.js	<loaded>
 colnew.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	suitFabric	suitMarks	tieFabric	tieMarks
-colnew.test.js	draw-tex.js	<loaded>	camoTileUrl	fabricDef	texTileUrl	texTones
+colnew.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	checkTile	fabAngle	fabCtx	fabRot	fabricDef	herringboneTile	plainTile	settReadTile	stripeTile	texTileUrl	texTones	weaveReadTile	weaveTile
 colnew.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 colnew.test.js	dress.js	<loaded>	dressOn	migrateVests	renderDressUI
 colnew.test.js	fav.js	<loaded>	favChip	favMark
@@ -5910,7 +5908,7 @@ colors.test.js	daysoff.js	<loaded>	refreshHolidays
 colors.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 colors.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 colors.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-colors.test.js	draw-tex.js	<loaded>	camoTileUrl	fabricDef
+colors.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	shirtWeaveTile	stripeTile	weaveTile
 colors.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 colors.test.js	dress.js	<loaded>	migrateVests	newSuitVest
 colors.test.js	fav.js	<loaded>	favChip	favItemRow	favLastIcon	favMark	favWhy
@@ -6041,7 +6039,7 @@ colpick.test.js	daysoff.js	<loaded>	refreshHolidays
 colpick.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 colpick.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	leatherLayers
 colpick.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	suitFabric	suitMarks	tieFabric	tieMarks
-colpick.test.js	draw-tex.js	<loaded>	camoTileUrl	fabricDef
+colpick.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	shirtWeaveTile	stripeTile	tieMotifTile	weaveTile
 colpick.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 colpick.test.js	dress.js	<loaded>	migrateVests
 colpick.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -6149,7 +6147,7 @@ colpickacts.test.js	daysoff.js	<loaded>	refreshHolidays
 colpickacts.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	lookSett	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 colpickacts.test.js	draw-accessories.js	<loaded>
 colpickacts.test.js	draw-clothes.js	<loaded>	suitFabric	suitMarks	tieFabric	tieMarks
-colpickacts.test.js	draw-tex.js	<loaded>	camoTileUrl	fabricDef
+colpickacts.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	weaveTile	wovenReadTile
 colpickacts.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 colpickacts.test.js	dress.js	<loaded>	migrateVests	newSuitVest
 colpickacts.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -6259,7 +6257,7 @@ colpickfocus.test.js	daysoff.js	<loaded>	refreshHolidays
 colpickfocus.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 colpickfocus.test.js	draw-accessories.js	<loaded>
 colpickfocus.test.js	draw-clothes.js	<loaded>	suitFabric	suitMarks
-colpickfocus.test.js	draw-tex.js	<loaded>	camoTileUrl	fabricDef
+colpickfocus.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	weaveTile
 colpickfocus.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 colpickfocus.test.js	dress.js	<loaded>	migrateVests
 colpickfocus.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -6368,7 +6366,7 @@ combatboot.test.js	daysoff.js	<loaded>	refreshHolidays
 combatboot.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 combatboot.test.js	draw-accessories.js	<loaded>	cbNap	drawBelt	drawCombatPair	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 combatboot.test.js	draw-clothes.js	<loaded>	cargoPockets	pantsFabric	pantsMarks	trouserMarks
-combatboot.test.js	draw-tex.js	<loaded>	camoTileUrl	fabricDef
+combatboot.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	fabCtx	fabricDef	plainTile
 combatboot.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 combatboot.test.js	dress.js	<loaded>	migrateVests
 combatboot.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favMark	favPillSeg	favStrip	favWhy
@@ -6693,7 +6691,7 @@ costwear.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHo
 costwear.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 costwear.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 costwear.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-costwear.test.js	draw-tex.js	<loaded>	fabricDef
+costwear.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 costwear.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 costwear.test.js	dress.js	<loaded>	dressNewItem	dressOn	dressSynced	legacyVest	migrateVests	newSuitVest	renderDressUI
 costwear.test.js	fav.js	<loaded>	favAny	favChip	favItemRow	favLastIcon	favLookFrom	favMark	favPillSeg	favStatsCard	favWhy
@@ -6704,7 +6702,7 @@ costwear.test.js	item-photo.js	<loaded>	paperHint	photoTools	ptIcon	setPhEdit	sm
 costwear.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	@{constb$ivbody}>@document.addEventListenerkeydown	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	synced	wardList
 costwear.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	@{constel$wardrobe}>@document.addEventListenerkeydown	E	itemBody	ivCareSum	ivDetailSum	ivSummary	page-shown	renderWardrobe
 costwear.test.js	kit-import.js	<loaded>	kitFixOldImports
-costwear.test.js	kit-sample.js	<loaded>	kitHasSample	kitSampleBanner	kitSampleMigrate	kitSampleNote	kitSends	kitSentStamp	kitShareDone	kitShareFilter	kitStartRow	kitUserEdit
+costwear.test.js	kit-sample.js	<loaded>	kitHasSample	kitOldMine	kitSampleBanner	kitSampleMigrate	kitSampleNote	kitSends	kitSentStamp	kitShareDone	kitShareFilter	kitStartRow	kitUserEdit
 costwear.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekitquiet	homeAbout	homeLabel	kitSaved	start-safety	sync-send
 costwear.test.js	locale.js	<loaded>	appLocale
 costwear.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
@@ -6815,7 +6813,7 @@ csp.test.js	daysoff.js	<any>	<loaded>	countryName	countryPick	daysOffListen	fetc
 csp.test.js	detect.js	<any>	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 csp.test.js	draw-accessories.js	<any>	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 csp.test.js	draw-clothes.js	<any>	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-csp.test.js	draw-tex.js	<any>	<loaded>	fabricDef
+csp.test.js	draw-tex.js	<any>	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	plainTile	stripeTile	tieMotifTile
 csp.test.js	draw.js	<any>	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	pocketDef	pocketEdge	pocketMarks	swatchSVG
 csp.test.js	dress.js	<any>	<loaded>	dressOn	dressSynced	legacyVest	migrateVests	renderDressUI
 csp.test.js	fav.js	<any>	<loaded>	favAny	favChip	favItemRow	favLookFrom	favMark	favPillSeg	favStatsCard	favStrip	favWhy
@@ -7005,7 +7003,7 @@ daysoff.test.js	daysoff.js	<loaded>	addDayOff	countryName	countryPick	dayOffAdd	
 daysoff.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 daysoff.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 daysoff.test.js	draw-clothes.js	<loaded>
-daysoff.test.js	draw-tex.js	<loaded>	fabricDef
+daysoff.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 daysoff.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 daysoff.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	renderDressUI
 daysoff.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -7016,7 +7014,7 @@ daysoff.test.js	item-photo.js	<loaded>	smallPhotos
 daysoff.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
 daysoff.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	page-shown
 daysoff.test.js	kit-import.js	<loaded>	kitFixOldImports
-daysoff.test.js	kit-sample.js	<loaded>	kitHasSample	kitSampleBanner	kitSampleMigrate	kitStartRow
+daysoff.test.js	kit-sample.js	<loaded>	kitHasSample	kitOldMine	kitSampleBanner	kitSampleMigrate	kitStartRow
 daysoff.test.js	kit.js	<loaded>	@servekitquiet	homeAbout	homeLabel	start-safety
 daysoff.test.js	locale.js	<loaded>	appLocale
 daysoff.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
@@ -7272,7 +7270,7 @@ drawnonly.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshH
 drawnonly.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 drawnonly.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 drawnonly.test.js	draw-clothes.js	<loaded>
-drawnonly.test.js	draw-tex.js	<loaded>	fabricDef
+drawnonly.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 drawnonly.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 drawnonly.test.js	dress.js	<loaded>	dressOn	dressSummary	dressSynced	migrateVests	renderDressUI
 drawnonly.test.js	fav.js	<loaded>	favLookFrom	favPillSeg	favWhy
@@ -7402,7 +7400,7 @@ dress.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolid
 dress.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 dress.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 dress.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-dress.test.js	draw-tex.js	<loaded>	fabricDef
+dress.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 dress.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 dress.test.js	dress.js	<loaded>	dressNewItem	dressOn	dressSummary	dressSwTap	dressSynced	dressWhyUnused	get vestMigrating	legacyVest	migrateVests	newSuitVest	renderDressUI	setDress
 dress.test.js	fav.js	<loaded>	favChip	favItemRow	favLookFrom	favMark	favPillSeg	favWhy
@@ -7517,7 +7515,7 @@ editorrework.test.js	daysoff.js	<loaded>	refreshHolidays
 editorrework.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 editorrework.test.js	draw-accessories.js	<loaded>
 editorrework.test.js	draw-clothes.js	<loaded>	suitFabric	suitMarks
-editorrework.test.js	draw-tex.js	<loaded>	camoTileUrl	fabricDef
+editorrework.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	weaveTile
 editorrework.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 editorrework.test.js	dress.js	<loaded>	migrateVests
 editorrework.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -7629,7 +7627,7 @@ editphotosb.test.js	daysoff.js	<loaded>	refreshHolidays
 editphotosb.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 editphotosb.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	leatherLayers
 editphotosb.test.js	draw-clothes.js	<loaded>
-editphotosb.test.js	draw-tex.js	<loaded>	fabricDef
+editphotosb.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 editphotosb.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 editphotosb.test.js	dress.js	<loaded>	migrateVests
 editphotosb.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -7921,6 +7919,14 @@ errreport.test.js	worker/invites.js	<loaded>	handleInvites	invitesDelete	invites
 errreport.test.js	worker/links.js	<loaded>	readCapped	readJson
 errreport.test.js	worker/people.js	<loaded>	handleErrors	hubLog	logAdd	logItems	ownerOnly	plainFor	sameText	sha256Hex	smallBody	whoIs
 errreport.test.js	worker/render.js	<loaded>	RenderHub	fetch	hubCall	hubOf	logHub	logOp	sdel	serial	sget	sput
+fabricdef.test.js	core.js	<loaded>	acctBase	labHex	rgbHex	rgbLab	shadeHex
+fabricdef.test.js	detect.js	<loaded>	camoTag	settToTag
+fabricdef.test.js	draw-tex.js	<any>	<loaded>	bandRects	casualTile	settReadTile	texTileUrl	texTones	tieMotifTile	weaveReadTile	weaveTile
+fabricdef.test.js	index.html	<loaded>
+fabricdef.test.js	safety.js	<loaded>	errReporting	errSend
+fabricdef.test.js	styles.css	#add	#col-backdrop	#col-sheet	#item-backdrop	#item-view	#modal-backdrop	#modal-backdrop,#settings-modal	#nps-backdrop,#shop-backdrop	#nps-sheet,#shop-sheet	#pick-backdrop	#pick-backdrop,#ask-backdrop,#col-backdrop,#cu-backdrop,#rd-backdrop,#kit-backdrop,#item-backdrop,#modal-backdrop,#nps-backdrop,#shop-backdrop	#pick-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet	#settings-modal	#settings-modal,#setup,#kitsheet	#shop-sheet	#toast	#toast,body.iv-on #toast	#toast:not(.on)	#today	#undo-fab	#ward-add	#wardrobe	#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal	*	.day h2	.day h2 .dshort	.day h2 .wx	.day h2 .wx .wxc	.day h2 .wx a	.daygrid	.daygrid .side	.daygrid .stage	.firstrun	.firstrun h3	.fr-add	.fr-it	.fr-it:first-child	.fr-list	.fr-st	.fr-sub	.fr-t	.fr-t small	.fr-tick	.hbtns	.hgear	.kit-start	.linkbtn	.linkbtn,.day h2 .wx a,.sicw	.linkbtn::after	.mut,small	.nav	.nav.day	.nav.day>button	.nav.day>button,.row .swap,#wardrobe .chip	.nav.day>button::after	.pri	.slide	.stage	.stage .firstrun	.vh	.wxc.wxlk	.wxl	:root	<loaded>	[hidden]	body	button	button,.btn,select,input	h1	h1,h2	h2	header	header button	header button,.linkbtn,#toast button,#settings-modal .dtog	header button::after	header button::after,.linkbtn::after,#toast button::after,#settings-modal .dtog::after	header h1	html	html,body	main	nav	nav button	nav button.on	nav::before
+fabricdef.test.js	tests/fixedplan.js	<any>
+fabricdef.test.js	who.js	<loaded>	acctRole
 favorites.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 favorites.test.js	account.js	<loaded>	acctStart
 favorites.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -7962,7 +7968,7 @@ favorites.test.js	daysoff.js	<loaded>	refreshHolidays
 favorites.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 favorites.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 favorites.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-favorites.test.js	draw-tex.js	<loaded>	fabricDef
+favorites.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 favorites.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 favorites.test.js	dress.js	<loaded>	migrateVests
 favorites.test.js	fav.js	<loaded>	favAny	favChip	favChipTap	favData	favItemRow	favItemTap	favLastIcon	favLastWorn	favLookFrom	favLookName	favLookTap	favMark	favPieces	favPillSeg	favSave	favStatsCard	favStrip	favToggleItem	favToggleLook	favWearTap	favWhy
@@ -8070,7 +8076,7 @@ favplan.test.js	daysoff.js	<loaded>	refreshHolidays
 favplan.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 favplan.test.js	draw-accessories.js	<loaded>
 favplan.test.js	draw-clothes.js	<loaded>
-favplan.test.js	draw-tex.js	<loaded>	fabricDef
+favplan.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 favplan.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	swatchSVG
 favplan.test.js	dress.js	<loaded>	dressSynced	legacyVest	migrateVests
 favplan.test.js	fav.js	<loaded>	favData	favSave
@@ -8185,7 +8191,7 @@ fieldmerge.test.js	daysoff.js	<loaded>	refreshHolidays
 fieldmerge.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 fieldmerge.test.js	draw-accessories.js	<loaded>	drawBelt	leatherLayers	sockPat
 fieldmerge.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	tieFabric	tieMarks
-fieldmerge.test.js	draw-tex.js	<loaded>	fabricDef
+fieldmerge.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 fieldmerge.test.js	draw.js	<loaded>	figBg	figFabric	figKind	figureSvg	itemThumb	swatchSVG
 fieldmerge.test.js	dress.js	<loaded>	dressSynced	legacyVest	migrateVests
 fieldmerge.test.js	fav.js	<loaded>	favChip	favItemRow	favLookFrom	favMark	favPillSeg
@@ -8304,7 +8310,7 @@ figure.test.js	daysoff.js	<loaded>	refreshHolidays
 figure.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 figure.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 figure.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-figure.test.js	draw-tex.js	<loaded>	fabricDef
+figure.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile	tieMotifTile
 figure.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 figure.test.js	dress.js	<loaded>	migrateVests
 figure.test.js	fav.js	<loaded>	favLastIcon	favWhy
@@ -8414,7 +8420,7 @@ folds.test.js	daysoff.js	<loaded>	refreshHolidays
 folds.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 folds.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 folds.test.js	draw-clothes.js	<loaded>
-folds.test.js	draw-tex.js	<loaded>	fabricDef
+folds.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile
 folds.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 folds.test.js	dress.js	<loaded>	migrateVests
 folds.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favMark	favPillSeg	favStrip	favWhy
@@ -8629,7 +8635,7 @@ garmentdraw.test.js	daysoff.js	<loaded>	refreshHolidays
 garmentdraw.test.js	detect.js	<loaded>	@	camoLook	lookOf	ownSett	settToTag	usableSett
 garmentdraw.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	drawSneakerPair	drawWatchTraced	leatherLayers	sockPat
 garmentdraw.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	cargoPockets	casMir	casualMarks	coatFabric	coatMarks	figEyes	pantsFabric	pantsMarks	rainFabric	rainMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks	trouserMarks
-garmentdraw.test.js	draw-tex.js	<loaded>	casualTile	fabricDef
+garmentdraw.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	casualTile	fabCtx	fabricDef	plainTile	stripeTile
 garmentdraw.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 garmentdraw.test.js	dress.js	<loaded>	migrateVests
 garmentdraw.test.js	fav.js	<loaded>
@@ -8739,7 +8745,7 @@ garmentpaint.test.js	daysoff.js	<loaded>	refreshHolidays
 garmentpaint.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 garmentpaint.test.js	draw-accessories.js	<loaded>
 garmentpaint.test.js	draw-clothes.js	<loaded>
-garmentpaint.test.js	draw-tex.js	<loaded>	casualTile	fabricDef
+garmentpaint.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	casualTile	fabCtx	fabricDef
 garmentpaint.test.js	draw.js	<loaded>	figKind
 garmentpaint.test.js	dress.js	<loaded>	migrateVests
 garmentpaint.test.js	fav.js	<loaded>
@@ -9187,7 +9193,7 @@ handpick.test.js	daysoff.js	<loaded>	refreshHolidays
 handpick.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 handpick.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 handpick.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	cargoPockets	casMir	casualMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks	trouserMarks
-handpick.test.js	draw-tex.js	<loaded>	casualTile	fabricDef
+handpick.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	casualTile	fabCtx	fabricDef	plainTile
 handpick.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 handpick.test.js	dress.js	<loaded>	migrateVests
 handpick.test.js	fav.js	<loaded>	favChip	favLastIcon	favLookFrom	favMark	favPillSeg	favStrip	favWhy
@@ -9294,7 +9300,7 @@ hbshirt.test.js	daysoff.js	<loaded>	refreshHolidays
 hbshirt.test.js	detect.js	<loaded>	@	camoLook	lookOf	ownSett	settToTag	texPat	tieWeave	usableSett
 hbshirt.test.js	draw-accessories.js	<loaded>
 hbshirt.test.js	draw-clothes.js	<loaded>
-hbshirt.test.js	draw-tex.js	<loaded>	fabricDef	texPlainBand	texTileUrl	texTones
+hbshirt.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	herringboneTile	texPlainBand	texTileUrl	texTones	weaveReadTile	weaveTile	wovenReadTile
 hbshirt.test.js	draw.js	<loaded>
 hbshirt.test.js	dress.js	<loaded>	migrateVests
 hbshirt.test.js	fav.js	<loaded>
@@ -9402,7 +9408,7 @@ hbswatch.test.js	daysoff.js	<loaded>	refreshHolidays
 hbswatch.test.js	detect.js	<loaded>	@	camoLook	lookOf	ownSett	settToTag	texPat	tieWeave	usableSett
 hbswatch.test.js	draw-accessories.js	<loaded>
 hbswatch.test.js	draw-clothes.js	<loaded>
-hbswatch.test.js	draw-tex.js	<loaded>	fabricDef	texPlainBand
+hbswatch.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	herringboneTile	shirtWeaveTile	texPlainBand	weaveTile	wovenReadTile
 hbswatch.test.js	draw.js	<loaded>	swatchSVG
 hbswatch.test.js	dress.js	<loaded>	migrateVests
 hbswatch.test.js	fav.js	<loaded>
@@ -9510,7 +9516,7 @@ herringbone.test.js	daysoff.js	<loaded>	refreshHolidays
 herringbone.test.js	detect.js	<loaded>	@	ownSett	settToTag	texPat	tieWeave	usableSett
 herringbone.test.js	draw-accessories.js	<loaded>
 herringbone.test.js	draw-clothes.js	<loaded>
-herringbone.test.js	draw-tex.js	<loaded>	fabricDef	texPlainBand	texTileUrl	texTones
+herringbone.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	herringboneTile	texPlainBand	texTileUrl	texTones	weaveReadTile	wovenReadTile
 herringbone.test.js	draw.js	<loaded>
 herringbone.test.js	dress.js	<loaded>	migrateVests
 herringbone.test.js	fav.js	<loaded>
@@ -9641,7 +9647,7 @@ history.test.js	daysoff.js	<loaded>	refreshHolidays
 history.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 history.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 history.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-history.test.js	draw-tex.js	<loaded>	fabricDef
+history.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 history.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 history.test.js	dress.js	<loaded>	migrateVests
 history.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favMark	favPillSeg	favStrip	favWhy
@@ -10201,7 +10207,7 @@ itempics.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHo
 itempics.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 itempics.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 itempics.test.js	draw-clothes.js	<loaded>	tieFabric	tieMarks
-itempics.test.js	draw-tex.js	<loaded>	fabricDef
+itempics.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 itempics.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 itempics.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	renderDressUI
 itempics.test.js	fav.js	<loaded>	favChip	favItemRow	favLookFrom	favMark	favPillSeg	favWhy
@@ -10318,7 +10324,7 @@ itemredesign.test.js	daysoff.js	<loaded>	refreshHolidays
 itemredesign.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 itemredesign.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	leatherLayers
 itemredesign.test.js	draw-clothes.js	<loaded>	suitFabric	suitMarks
-itemredesign.test.js	draw-tex.js	<loaded>	fabricDef
+itemredesign.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile
 itemredesign.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 itemredesign.test.js	dress.js	<loaded>	dressNewItem	legacyVest	migrateVests	newSuitVest
 itemredesign.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -10428,7 +10434,7 @@ itemsheet.test.js	daysoff.js	<loaded>	refreshHolidays
 itemsheet.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 itemsheet.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 itemsheet.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-itemsheet.test.js	draw-tex.js	<loaded>	fabricDef
+itemsheet.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	plainTile	stripeTile
 itemsheet.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 itemsheet.test.js	dress.js	<loaded>	legacyVest	migrateVests
 itemsheet.test.js	fav.js	<loaded>	favChip	favItemRow	favLastIcon	favLookFrom	favMark	favPillSeg	favWhy
@@ -10644,7 +10650,7 @@ keptphotos.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refresh
 keptphotos.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 keptphotos.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 keptphotos.test.js	draw-clothes.js	<loaded>
-keptphotos.test.js	draw-tex.js	<loaded>	fabricDef
+keptphotos.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile	tieMotifTile
 keptphotos.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 keptphotos.test.js	dress.js	<loaded>	dressOn	legacyVest	migrateVests	renderDressUI
 keptphotos.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -10712,7 +10718,7 @@ keptphotos.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	
 keptphotos.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 keptphotos.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 keptphotos.test.js	worker.js	<loaded>	corsFor	fetch	serve
-keptphotos.test.js	worker/backup.js	handleSync
+keptphotos.test.js	worker/backup.js	<loaded>	handleSync
 keptphotos.test.js	worker/caps.js	<loaded>	handleMe	spend	spendEach	usedOf	utcDay
 keptphotos.test.js	worker/invites.js	<loaded>	handleInvites
 keptphotos.test.js	worker/items.js	<loaded>	ITEM_BG	ITEM_REF_PROMPT	dataUrlToBlob	itemPhoto	kvIsFull	renderItem
@@ -10762,7 +10768,7 @@ kit.test.js	daysoff.js	<loaded>	builtinHolidays	countryName	daysOffListen	fetchH
 kit.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 kit.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 kit.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks	trouserMarks
-kit.test.js	draw-tex.js	<loaded>	fabricDef
+kit.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 kit.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 kit.test.js	dress.js	<loaded>	dressNewItem	legacyVest	migrateVests	newSuitVest
 kit.test.js	fav.js	<loaded>	favChip	favItemRow	favLookFrom	favMark	favPillSeg	favWhy
@@ -10870,7 +10876,7 @@ kitsetup-taps.test.js	daysoff.js	<loaded>	builtinHolidays	countryName	daysOffLis
 kitsetup-taps.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 kitsetup-taps.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 kitsetup-taps.test.js	draw-clothes.js	<loaded>	suitFabric	suitMarks	tieFabric	tieMarks
-kitsetup-taps.test.js	draw-tex.js	<loaded>	fabricDef
+kitsetup-taps.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 kitsetup-taps.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 kitsetup-taps.test.js	dress.js	<loaded>	dressNewItem	dressOn	legacyVest	migrateVests	renderDressUI
 kitsetup-taps.test.js	fav.js	<loaded>	favChip	favItemRow	favLookFrom	favMark	favPillSeg	favWhy
@@ -10991,7 +10997,7 @@ lookbeta.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHo
 lookbeta.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 lookbeta.test.js	draw-accessories.js	<loaded>	cbNap	drawBelt	drawCombatPair	drawShoePair	drawShoeSide	drawSneakerPair	drawSock	drawWatchTraced	leatherLayers	sockCols	sockPat	sockPatDef
 lookbeta.test.js	draw-clothes.js	<loaded>	casMir	casualMarks	coatFabric	coatMarks	figEyes	rainFabric	rainMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-lookbeta.test.js	draw-tex.js	<loaded>	camoTileUrl	casualTile	fabricDef
+lookbeta.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	casualTile	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	shirtWeaveTile	stripeTile	tieMotifTile	weaveTile
 lookbeta.test.js	draw.js	<loaded>	itemThumb	pocketDef	pocketEdge	pocketMarks	swatchSVG
 lookbeta.test.js	dress.js	<loaded>	dressNewItem	dressOn	legacyVest	migrateVests	newSuitVest	renderDressUI
 lookbeta.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -11046,7 +11052,6 @@ lookbeta.test.js	sync.js	<loaded>	afterPull	backedUpWords	clockLearn	localState	
 lookbeta.test.js	tag-request.js	<loaded>	describeEstimate	readEstimate	tagImgOf	visTok
 lookbeta.test.js	tagging.js	<loaded>	confTxt	tagNotes
 lookbeta.test.js	tests/fixedplan.js	<any>
-lookbeta.test.js	tests/webkit.js	<any>
 lookbeta.test.js	theme.js	<loaded>	applyTheme
 lookbeta.test.js	toast.js	<loaded>	toast	toastOff	undoHere
 lookbeta.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -11216,7 +11221,7 @@ mannequin.test.js	daysoff.js	<loaded>	refreshHolidays
 mannequin.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 mannequin.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 mannequin.test.js	draw-clothes.js	<loaded>
-mannequin.test.js	draw-tex.js	<loaded>	fabricDef
+mannequin.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabAngle	fabCtx	fabRot	fabricDef	plainTile	settReadTile	tieMotifTile
 mannequin.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	set figBgMemo	swatchSVG
 mannequin.test.js	dress.js	<loaded>	migrateVests
 mannequin.test.js	fav.js	<loaded>	favLastIcon	favWhy
@@ -11452,7 +11457,7 @@ materials.test.js	daysoff.js	<loaded>	refreshHolidays
 materials.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 materials.test.js	draw-accessories.js	<loaded>	drawSock	sockPat
 materials.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	rainFabric	rainMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-materials.test.js	draw-tex.js	<loaded>	fabricDef
+materials.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	weaveTile
 materials.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 materials.test.js	dress.js	<loaded>	migrateVests	newSuitVest
 materials.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -11560,7 +11565,7 @@ measure.test.js	daysoff.js	<loaded>	refreshHolidays
 measure.test.js	detect.js	<loaded>	@	analyzeSett	binMedians	boxBlurWH	camoLook	claudeOnly	corrAt	detrend	foldBins	labGrid	lineModel	linePeaks	lookOf	motifPat	normAng	ownSett	periodCh	projAvg	projIdx	readable	settBands	settFromCanvas	settToTag	settable	stripProfiles	stripShifts	texPat	tieWeave	usableSett	variance
 measure.test.js	draw-accessories.js	<loaded>
 measure.test.js	draw-clothes.js	<loaded>	suitFabric	suitMarks
-measure.test.js	draw-tex.js	<loaded>	fabricDef
+measure.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile
 measure.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 measure.test.js	dress.js	<loaded>	migrateVests	newSuitVest
 measure.test.js	fav.js	<loaded>
@@ -11707,7 +11712,7 @@ modload.test.js	daysoff.js	<any>	<loaded>	countryName	daysOffListen	isoDate	refr
 modload.test.js	detect.js	<any>	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 modload.test.js	draw-accessories.js	<any>	<loaded>
 modload.test.js	draw-clothes.js	<any>	<loaded>
-modload.test.js	draw-tex.js	<any>	<loaded>	fabricDef
+modload.test.js	draw-tex.js	<any>	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 modload.test.js	draw.js	<any>	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	pocketDef	pocketEdge	swatchSVG
 modload.test.js	dress.js	<any>	<loaded>	dressOn	dressSynced	legacyVest	migrateVests	renderDressUI
 modload.test.js	fav.js	<any>	<loaded>	favAny	favLastIcon	favLookFrom	favPillSeg	favStatsCard	favWhy
@@ -11762,7 +11767,6 @@ modload.test.js	sync.js	<any>	<loaded>	adoptBackupSettings	afterPull	applyMerged
 modload.test.js	tag-request.js	<any>	<loaded>	tagStatsCard
 modload.test.js	tagging.js	<any>	<loaded>
 modload.test.js	tests/load-contract.json	<any>
-modload.test.js	tests/webkit.js	<any>
 modload.test.js	theme.js	<any>	<loaded>	applyTheme	cycleTheme	themeTap
 modload.test.js	toast.js	<any>	<loaded>	toast	toastOff
 modload.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	todayBusy	todayCovered
@@ -11947,6 +11951,7 @@ modtools.test.js	tests/editorrework.test.js	<any>
 modtools.test.js	tests/editphotosb.test.js	<any>
 modtools.test.js	tests/errnet.test.js	<any>
 modtools.test.js	tests/errreport.test.js	<any>
+modtools.test.js	tests/fabricdef.test.js	<any>
 modtools.test.js	tests/favorites.test.js	<any>
 modtools.test.js	tests/favplan.test.js	<any>
 modtools.test.js	tests/fieldmerge.test.js	<any>
@@ -12297,7 +12302,7 @@ month.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolid
 month.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 month.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 month.test.js	draw-clothes.js	<loaded>
-month.test.js	draw-tex.js	<loaded>	fabricDef
+month.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile	tieMotifTile
 month.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 month.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	renderDressUI
 month.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -12414,7 +12419,7 @@ motif.test.js	daysoff.js	<loaded>	refreshHolidays
 motif.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 motif.test.js	draw-accessories.js	<loaded>
 motif.test.js	draw-clothes.js	<loaded>
-motif.test.js	draw-tex.js	<loaded>	fabricDef
+motif.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	motifFigure	motifReadTile	shirtWeaveTile	tieMotifTile
 motif.test.js	draw.js	<loaded>	figFabric	itemThumb	swatchSVG
 motif.test.js	dress.js	<loaded>	dressNewItem	migrateVests
 motif.test.js	fav.js	<loaded>	favChip	favMark
@@ -12548,7 +12553,7 @@ moveoutfit.test.js	daysoff.js	<loaded>	refreshHolidays
 moveoutfit.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 moveoutfit.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 moveoutfit.test.js	draw-clothes.js	<loaded>
-moveoutfit.test.js	draw-tex.js	<loaded>	fabricDef
+moveoutfit.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 moveoutfit.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 moveoutfit.test.js	dress.js	<loaded>	migrateVests
 moveoutfit.test.js	fav.js	<loaded>	favLookFrom	favPillSeg	favWhy
@@ -12656,7 +12661,7 @@ mqcloth.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHol
 mqcloth.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 mqcloth.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 mqcloth.test.js	draw-clothes.js	<loaded>
-mqcloth.test.js	draw-tex.js	<loaded>	fabricDef
+mqcloth.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabAngle	fabCtx	fabRot	fabricDef	herringboneTile	plainTile	settReadTile	weaveTile
 mqcloth.test.js	draw.js	<loaded>	figBg	figCloth	figCuGet	figCuKey	figCuMake	figCuSpec	figFabric	figGam	figHbTile	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figNorm	figScale	figStripeLift	figTileUrl	figWay	figWrapBlur	figY	figureSvg	itemThumb	swatchSVG
 mqcloth.test.js	dress.js	<loaded>	dressOn	migrateVests	renderDressUI
 mqcloth.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -12766,7 +12771,7 @@ multi.test.js	daysoff.js	<loaded>	refreshHolidays
 multi.test.js	detect.js	<loaded>	@	analyzeStripes	boxBlur	camoLook	claudeOnly	detectPattern	detectQueued	lookOf	lumGrid	motifPat	ownSett	readable	settToTag	settable	sobel	texPat	tieWeave	usableSett
 multi.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	leatherLayers
 multi.test.js	draw-clothes.js	<loaded>
-multi.test.js	draw-tex.js	<loaded>	fabricDef
+multi.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	shirtWeaveTile	stripeTile
 multi.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 multi.test.js	dress.js	<loaded>	dressNewItem	migrateVests	newSuitVest
 multi.test.js	fav.js	<loaded>
@@ -12880,7 +12885,7 @@ navfit.test.js	daysoff.js	<loaded>	refreshHolidays
 navfit.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 navfit.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 navfit.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-navfit.test.js	draw-tex.js	<loaded>	fabricDef
+navfit.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 navfit.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 navfit.test.js	dress.js	<loaded>	migrateVests
 navfit.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -12990,7 +12995,7 @@ newuser.test.js	daysoff.js	<loaded>	builtinHolidays	countryName	daysOffListen	fe
 newuser.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 newuser.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 newuser.test.js	draw-clothes.js	<loaded>
-newuser.test.js	draw-tex.js	<loaded>	fabricDef
+newuser.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 newuser.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 newuser.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	renderDressUI
 newuser.test.js	fav.js	<loaded>	favWhy
@@ -13098,7 +13103,7 @@ occasions.test.js	daysoff.js	<loaded>	addFormalDay	countryName	daysOffListen	iso
 occasions.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 occasions.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 occasions.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-occasions.test.js	draw-tex.js	<loaded>	fabricDef
+occasions.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	tieMotifTile
 occasions.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 occasions.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	renderDressUI
 occasions.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -13214,7 +13219,7 @@ ocpblouse.test.js	daysoff.js	<loaded>	refreshHolidays
 ocpblouse.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ocpSett	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 ocpblouse.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 ocpblouse.test.js	draw-clothes.js	<loaded>	blouseMarks	cargoPockets	casMir	casualMarks	pantsFabric	pantsMarks	trouserMarks
-ocpblouse.test.js	draw-tex.js	<loaded>	casualTile	fabricDef	ocpTileUrl
+ocpblouse.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	casualTile	fabCtx	fabricDef	ocpTile	ocpTileUrl	plainTile
 ocpblouse.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 ocpblouse.test.js	dress.js	<loaded>	migrateVests
 ocpblouse.test.js	fav.js	<loaded>	favLookFrom	favMark	favPillSeg	favStrip	favWhy
@@ -13499,7 +13504,7 @@ onorder.test.js	daysoff.js	<loaded>	refreshHolidays
 onorder.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 onorder.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 onorder.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-onorder.test.js	draw-tex.js	<loaded>	fabricDef
+onorder.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 onorder.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 onorder.test.js	dress.js	<loaded>	dressNewItem	legacyVest	migrateVests	newSuitVest
 onorder.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -13607,7 +13612,7 @@ owncolany.test.js	daysoff.js	<loaded>	refreshHolidays
 owncolany.test.js	detect.js	<loaded>	@	camoLook	lookOf	ownSett	settToTag	usableSett
 owncolany.test.js	draw-accessories.js	<loaded>
 owncolany.test.js	draw-clothes.js	<loaded>	casMir	casualMarks	pantsFabric	pantsMarks
-owncolany.test.js	draw-tex.js	<loaded>	casualTile	fabricDef
+owncolany.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	casualTile	fabCtx	fabricDef	plainTile
 owncolany.test.js	draw.js	<loaded>	itemThumb
 owncolany.test.js	dress.js	<loaded>	migrateVests
 owncolany.test.js	fav.js	<loaded>	favChip	favMark
@@ -13715,7 +13720,7 @@ ownmaterials.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refre
 ownmaterials.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 ownmaterials.test.js	draw-accessories.js	<loaded>
 ownmaterials.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-ownmaterials.test.js	draw-tex.js	<loaded>	fabricDef
+ownmaterials.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 ownmaterials.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 ownmaterials.test.js	dress.js	<loaded>	dressNewItem	dressOn	migrateVests	newSuitVest	renderDressUI
 ownmaterials.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -13823,7 +13828,7 @@ ownnames.test.js	daysoff.js	<loaded>	addDayOff	countryName	dayOffAdd	daysOffList
 ownnames.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 ownnames.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawWatchTraced	leatherLayers	sockPat
 ownnames.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-ownnames.test.js	draw-tex.js	<loaded>	fabricDef
+ownnames.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	plainTile	shirtWeaveTile	stripeTile	tieMotifTile	weaveTile
 ownnames.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 ownnames.test.js	dress.js	<loaded>	dressOn	migrateVests	newSuitVest	renderDressUI
 ownnames.test.js	fav.js	<loaded>	favChip	favItemRow	favLastIcon	favLookFrom	favMark	favPillSeg	favWhy
@@ -13934,7 +13939,7 @@ pack.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolida
 pack.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 pack.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 pack.test.js	draw-clothes.js	<loaded>
-pack.test.js	draw-tex.js	<loaded>	fabricDef
+pack.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 pack.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 pack.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	renderDressUI
 pack.test.js	fav.js	<loaded>	favLookFrom	favPillSeg	favWhy
@@ -14042,7 +14047,7 @@ packcare-taps.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refr
 packcare-taps.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 packcare-taps.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 packcare-taps.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-packcare-taps.test.js	draw-tex.js	<loaded>	fabricDef
+packcare-taps.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 packcare-taps.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 packcare-taps.test.js	dress.js	<loaded>	dressNewItem	dressOn	legacyVest	migrateVests	newSuitVest	renderDressUI
 packcare-taps.test.js	fav.js	<loaded>	favAny	favChip	favItemRow	favLookFrom	favMark	favOff	favPillSeg	favStatsCard	favWhy
@@ -14096,7 +14101,6 @@ packcare-taps.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
 packcare-taps.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	syncLaterRun	syncNeedsPull	syncNow	syncOnce	syncPaused	syncStart	syncWaiting
 packcare-taps.test.js	tag-request.js	<loaded>	tagStatsCard
 packcare-taps.test.js	tagging.js	<loaded>	tagNotes
-packcare-taps.test.js	tests/webkit.js	<any>
 packcare-taps.test.js	theme.js	<loaded>	applyTheme
 packcare-taps.test.js	toast.js	<loaded>	toast	toastDrop	toastOff	undoHere	undoOff
 packcare-taps.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayCovered	todayFree
@@ -14257,7 +14261,7 @@ paperstatus.test.js	daysoff.js	<loaded>	refreshHolidays
 paperstatus.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 paperstatus.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	leatherLayers
 paperstatus.test.js	draw-clothes.js	<loaded>
-paperstatus.test.js	draw-tex.js	<loaded>	fabricDef
+paperstatus.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 paperstatus.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 paperstatus.test.js	dress.js	<loaded>	migrateVests
 paperstatus.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -14367,7 +14371,7 @@ paste.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolid
 paste.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 paste.test.js	draw-accessories.js	<loaded>
 paste.test.js	draw-clothes.js	<loaded>
-paste.test.js	draw-tex.js	<loaded>	fabricDef
+paste.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 paste.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 paste.test.js	dress.js	<loaded>	dressNewItem	dressOn	dressSummary	migrateVests	newSuitVest	renderDressUI
 paste.test.js	fav.js	<loaded>
@@ -14482,7 +14486,7 @@ photoedit.test.js	daysoff.js	<loaded>	refreshHolidays
 photoedit.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 photoedit.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 photoedit.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-photoedit.test.js	draw-tex.js	<loaded>	fabricDef
+photoedit.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 photoedit.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 photoedit.test.js	dress.js	<loaded>	migrateVests
 photoedit.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -14590,7 +14594,7 @@ pickbugs.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHo
 pickbugs.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 pickbugs.test.js	draw-accessories.js	<loaded>	drawSock	sockClock	sockCols	sockPat	sockPatDef
 pickbugs.test.js	draw-clothes.js	<loaded>	cargoPockets	casMir	casualMarks	pantsFabric	pantsMarks	suitFabric	suitMarks	tieFabric	tieMarks	trouserMarks
-pickbugs.test.js	draw-tex.js	<loaded>	camoTileUrl	casualTile	fabricDef
+pickbugs.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	casualTile	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	shirtWeaveTile	stripeTile	tieMotifTile	weaveTile
 pickbugs.test.js	draw.js	<loaded>	itemThumb	pocketDef	pocketEdge	pocketMarks	swatchSVG
 pickbugs.test.js	dress.js	<loaded>	dressOn	migrateVests	renderDressUI
 pickbugs.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -14699,7 +14703,7 @@ picker.test.js	daysoff.js	<loaded>	refreshHolidays
 picker.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 picker.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 picker.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-picker.test.js	draw-tex.js	<loaded>	fabricDef
+picker.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 picker.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 picker.test.js	dress.js	<loaded>	migrateVests
 picker.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favMark	favPillSeg	favStrip	favWhy
@@ -14807,7 +14811,7 @@ pickerfocus.test.js	daysoff.js	<loaded>	refreshHolidays
 pickerfocus.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 pickerfocus.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	leatherLayers
 pickerfocus.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	casMir	casualMarks	figEyes	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-pickerfocus.test.js	draw-tex.js	<loaded>	casualTile	fabricDef
+pickerfocus.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	casualTile	fabCtx	fabricDef	plainTile
 pickerfocus.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 pickerfocus.test.js	dress.js	<loaded>	migrateVests	newSuitVest
 pickerfocus.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -14915,7 +14919,7 @@ pieces.test.js	daysoff.js	<loaded>	refreshHolidays
 pieces.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 pieces.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 pieces.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-pieces.test.js	draw-tex.js	<loaded>	fabricDef
+pieces.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile
 pieces.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 pieces.test.js	dress.js	<loaded>	migrateVests
 pieces.test.js	fav.js	<loaded>	favChip	favLastIcon	favLookFrom	favMark	favPillSeg	favStrip	favWhy
@@ -15132,7 +15136,7 @@ planner-repeats.test.js	daysoff.js	<loaded>	refreshHolidays
 planner-repeats.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 planner-repeats.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 planner-repeats.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-planner-repeats.test.js	draw-tex.js	<loaded>	fabricDef
+planner-repeats.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 planner-repeats.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 planner-repeats.test.js	dress.js	<loaded>	dressNewItem	legacyVest	migrateVests
 planner-repeats.test.js	fav.js	<loaded>	favChip	favLastIcon	favLookFrom	favMark	favPillSeg	favWhy
@@ -15241,7 +15245,7 @@ planner-rules.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refr
 planner-rules.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 planner-rules.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 planner-rules.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-planner-rules.test.js	draw-tex.js	<loaded>	fabricDef
+planner-rules.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	plainTile	stripeTile	tieMotifTile
 planner-rules.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 planner-rules.test.js	dress.js	<loaded>	dressOn	dressSwTap	migrateVests	newSuitVest	renderDressUI	setDress
 planner-rules.test.js	fav.js	<loaded>	favAny	favChip	favLastIcon	favLookFrom	favMark	favPillSeg	favStatsCard	favStrip	favWhy
@@ -15349,7 +15353,7 @@ planreview.test.js	daysoff.js	<loaded>	refreshHolidays
 planreview.test.js	detect.js	<loaded>	@	camoLook	lookOf	ownSett	readable	settToTag	settable	usableSett
 planreview.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 planreview.test.js	draw-clothes.js	<loaded>
-planreview.test.js	draw-tex.js	<loaded>	fabricDef
+planreview.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 planreview.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figStripeLift	figWay	figureSvg	itemThumb	swatchSVG
 planreview.test.js	dress.js	<loaded>	migrateVests
 planreview.test.js	fav.js	<loaded>	favLookFrom	favMark	favPillSeg	favStrip	favWhy
@@ -15457,7 +15461,7 @@ pocketsquare.test.js	daysoff.js	<loaded>	refreshHolidays
 pocketsquare.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 pocketsquare.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 pocketsquare.test.js	draw-clothes.js	<loaded>	suitFabric	suitMarks
-pocketsquare.test.js	draw-tex.js	<loaded>	fabricDef
+pocketsquare.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	plainTile	stripeTile	tieMotifTile
 pocketsquare.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	pocketDef	pocketEdge	pocketMarks	swatchSVG
 pocketsquare.test.js	dress.js	<loaded>	migrateVests
 pocketsquare.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favMark	favPillSeg	favStrip	favWhy
@@ -15564,7 +15568,7 @@ records.test.js	daysoff.js	<loaded>	refreshHolidays
 records.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 records.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	leatherLayers	sockPat
 records.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-records.test.js	draw-tex.js	<loaded>	fabricDef
+records.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabAngle	fabCtx	fabRot	fabricDef	plainTile	settReadTile
 records.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 records.test.js	dress.js	<loaded>	dressSynced	legacyVest	migrateVests
 records.test.js	fav.js	<loaded>	favChip	favItemRow	favLastIcon	favLookFrom	favMark	favPillSeg	favWhy
@@ -15682,7 +15686,7 @@ remind.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHoli
 remind.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 remind.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	leatherLayers	sockPat
 remind.test.js	draw-clothes.js	<loaded>
-remind.test.js	draw-tex.js	<loaded>	fabricDef
+remind.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 remind.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 remind.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	renderDressUI
 remind.test.js	fav.js	<loaded>	favLastIcon	favMark	favStrip	favWhy
@@ -15800,7 +15804,7 @@ reroll.test.js	daysoff.js	<loaded>	refreshHolidays
 reroll.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ocpSett	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 reroll.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 reroll.test.js	draw-clothes.js	<loaded>	cargoPockets	pantsFabric	pantsMarks	trouserMarks
-reroll.test.js	draw-tex.js	<loaded>	fabricDef	ocpTileUrl
+reroll.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	ocpTile	ocpTileUrl	plainTile	stripeTile	tieMotifTile	weaveTile
 reroll.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 reroll.test.js	dress.js	<loaded>	migrateVests
 reroll.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -15854,7 +15858,6 @@ reroll.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
 reroll.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	syncLaterRun	syncNeedsPull	syncNow	syncOnce	syncPaused	syncStart	syncWaiting
 reroll.test.js	tag-request.js	<loaded>
 reroll.test.js	tagging.js	<loaded>
-reroll.test.js	tests/webkit.js	<any>
 reroll.test.js	theme.js	<loaded>	applyTheme
 reroll.test.js	toast.js	<loaded>	toast	toastDrop	undoHere	undoOff
 reroll.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayFree
@@ -15911,7 +15914,7 @@ restacts.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHo
 restacts.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 restacts.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	leatherLayers	sockPat
 restacts.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-restacts.test.js	draw-tex.js	<loaded>	fabricDef
+restacts.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile
 restacts.test.js	draw.js	<loaded>	figBg	figCloth	figCuGet	figCuKey	figCuMake	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figScale	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 restacts.test.js	dress.js	<loaded>	dressOn	migrateVests	newSuitVest	renderDressUI
 restacts.test.js	fav.js	<loaded>	favChip	favItemRow	favMark	favWhy
@@ -16025,7 +16028,7 @@ retry.test.js	daysoff.js	<any>	<loaded>	refreshHolidays
 retry.test.js	detect.js	<any>	<loaded>	@
 retry.test.js	draw-accessories.js	<any>	<loaded>
 retry.test.js	draw-clothes.js	<any>	<loaded>
-retry.test.js	draw-tex.js	<any>	<loaded>
+retry.test.js	draw-tex.js	<any>	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap
 retry.test.js	draw.js	<any>	<loaded>
 retry.test.js	dress.js	<any>	<loaded>	migrateVests
 retry.test.js	fav.js	<any>	<loaded>
@@ -16085,7 +16088,6 @@ retry.test.js	tag-request.js	<any>	<loaded>
 retry.test.js	tagging.js	<any>	<loaded>
 retry.test.js	tests/fixedplan.js	<any>
 retry.test.js	tests/safeport.js	<any>
-retry.test.js	tests/webkit.js	<any>
 retry.test.js	theme.js	<any>	<loaded>	applyTheme
 retry.test.js	toast.js	<any>	<loaded>	loadFailed	set loadTold	toast
 retry.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constroot$today}
@@ -16144,7 +16146,7 @@ rollback.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	offNameCu
 rollback.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 rollback.test.js	draw-accessories.js	<loaded>
 rollback.test.js	draw-clothes.js	<loaded>
-rollback.test.js	draw-tex.js	<loaded>	fabricDef
+rollback.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 rollback.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	swatchSVG
 rollback.test.js	dress.js	<loaded>	dressOn	dressSummary	dressSynced	legacyVest	migrateVests	renderDressUI
 rollback.test.js	fav.js	<loaded>	favLookFrom	favPillSeg
@@ -16262,7 +16264,7 @@ rotation-pause.test.js	daysoff.js	<loaded>	refreshHolidays
 rotation-pause.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 rotation-pause.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 rotation-pause.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-rotation-pause.test.js	draw-tex.js	<loaded>	fabricDef
+rotation-pause.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 rotation-pause.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 rotation-pause.test.js	dress.js	<loaded>	migrateVests
 rotation-pause.test.js	fav.js	<loaded>	favChip	favItemRow	favLastIcon	favLookFrom	favMark	favPillSeg	favWhy
@@ -16375,7 +16377,7 @@ run.js: add an item without a photo; it persists	daysoff.js	<loaded>	refreshHoli
 run.js: add an item without a photo; it persists	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 run.js: add an item without a photo; it persists	draw-accessories.js	<loaded>	drawBelt	leatherLayers
 run.js: add an item without a photo; it persists	draw-clothes.js	<loaded>	suitFabric	suitMarks
-run.js: add an item without a photo; it persists	draw-tex.js	<loaded>	fabricDef
+run.js: add an item without a photo; it persists	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 run.js: add an item without a photo; it persists	draw.js	<loaded>	figBg	figFabric	figKind	figureSvg	itemThumb	swatchSVG
 run.js: add an item without a photo; it persists	dress.js	<loaded>	dressNewItem	migrateVests	newSuitVest
 run.js: add an item without a photo; it persists	fav.js	<loaded>	favChip	favMark
@@ -16483,7 +16485,7 @@ run.js: figure draws the tie, and the shirt when there is no jacket	daysoff.js	<
 run.js: figure draws the tie, and the shirt when there is no jacket	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 run.js: figure draws the tie, and the shirt when there is no jacket	draw-accessories.js	<loaded>
 run.js: figure draws the tie, and the shirt when there is no jacket	draw-clothes.js	<loaded>
-run.js: figure draws the tie, and the shirt when there is no jacket	draw-tex.js	<loaded>	fabricDef
+run.js: figure draws the tie, and the shirt when there is no jacket	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 run.js: figure draws the tie, and the shirt when there is no jacket	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg
 run.js: figure draws the tie, and the shirt when there is no jacket	dress.js	<loaded>	migrateVests
 run.js: figure draws the tie, and the shirt when there is no jacket	fav.js	<loaded>
@@ -17022,7 +17024,7 @@ run.js: renders the outfit without errors	daysoff.js	<loaded>	refreshHolidays
 run.js: renders the outfit without errors	detect.js	<loaded>	@	camoLook	lookOf	ownSett	readable	settToTag	settable	usableSett
 run.js: renders the outfit without errors	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 run.js: renders the outfit without errors	draw-clothes.js	<loaded>
-run.js: renders the outfit without errors	draw-tex.js	<loaded>	fabricDef
+run.js: renders the outfit without errors	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 run.js: renders the outfit without errors	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figStripeLift	figWay	figureSvg	itemThumb	swatchSVG
 run.js: renders the outfit without errors	dress.js	<loaded>	migrateVests
 run.js: renders the outfit without errors	fav.js	<loaded>	favLookFrom	favPillSeg	favWhy
@@ -17129,7 +17131,7 @@ run.js: swipe edge cases and month crossing	daysoff.js	<loaded>	refreshHolidays
 run.js: swipe edge cases and month crossing	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 run.js: swipe edge cases and month crossing	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 run.js: swipe edge cases and month crossing	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-run.js: swipe edge cases and month crossing	draw-tex.js	<loaded>	fabricDef
+run.js: swipe edge cases and month crossing	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 run.js: swipe edge cases and month crossing	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 run.js: swipe edge cases and month crossing	dress.js	<loaded>	migrateVests
 run.js: swipe edge cases and month crossing	fav.js	<loaded>	favLookFrom	favPillSeg	favWhy
@@ -17237,7 +17239,7 @@ run.js: swipe moves only the outfit, across viewports	daysoff.js	<loaded>	refres
 run.js: swipe moves only the outfit, across viewports	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 run.js: swipe moves only the outfit, across viewports	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 run.js: swipe moves only the outfit, across viewports	draw-clothes.js	<loaded>
-run.js: swipe moves only the outfit, across viewports	draw-tex.js	<loaded>	fabricDef
+run.js: swipe moves only the outfit, across viewports	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 run.js: swipe moves only the outfit, across viewports	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 run.js: swipe moves only the outfit, across viewports	dress.js	<loaded>	migrateVests
 run.js: swipe moves only the outfit, across viewports	fav.js	<loaded>	favLookFrom	favPillSeg	favWhy
@@ -17345,7 +17347,7 @@ runorder.test.js	daysoff.js	<any>	<loaded>	refreshHolidays
 runorder.test.js	detect.js	<any>	<loaded>	@
 runorder.test.js	draw-accessories.js	<any>	<loaded>
 runorder.test.js	draw-clothes.js	<any>	<loaded>
-runorder.test.js	draw-tex.js	<any>	<loaded>
+runorder.test.js	draw-tex.js	<any>	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap
 runorder.test.js	draw.js	<any>	<loaded>
 runorder.test.js	dress.js	<any>	<loaded>	migrateVests
 runorder.test.js	fav.js	<any>	<loaded>
@@ -17923,7 +17925,7 @@ safety.test.js	daysoff.js	<loaded>	refreshHolidays
 safety.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 safety.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 safety.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks
-safety.test.js	draw-tex.js	<loaded>	fabricDef
+safety.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 safety.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 safety.test.js	dress.js	<loaded>	dressNewItem	legacyVest	migrateVests	newSuitVest
 safety.test.js	fav.js	<loaded>	favLookFrom	favPillSeg	favWhy
@@ -18147,7 +18149,7 @@ sample.test.js	daysoff.js	<loaded>	builtinHolidays	countryName	daysOffListen	fet
 sample.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 sample.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 sample.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks	trouserMarks
-sample.test.js	draw-tex.js	<loaded>	fabricDef
+sample.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 sample.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 sample.test.js	dress.js	<loaded>	dressNewItem	dressSynced	legacyVest	migrateVests
 sample.test.js	fav.js	<loaded>	favChip	favItemRow	favLookFrom	favMark	favPillSeg	favWhy
@@ -18285,7 +18287,7 @@ scoreanim.test.js	daysoff.js	<loaded>	refreshHolidays
 scoreanim.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 scoreanim.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 scoreanim.test.js	draw-clothes.js	<loaded>
-scoreanim.test.js	draw-tex.js	<loaded>	fabricDef
+scoreanim.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 scoreanim.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 scoreanim.test.js	dress.js	<loaded>	migrateVests
 scoreanim.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -18393,7 +18395,7 @@ scoredials.test.js	daysoff.js	<loaded>	refreshHolidays
 scoredials.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 scoredials.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 scoredials.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-scoredials.test.js	draw-tex.js	<loaded>	fabricDef
+scoredials.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 scoredials.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 scoredials.test.js	dress.js	<loaded>	migrateVests
 scoredials.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -18502,7 +18504,7 @@ scorefix.test.js	daysoff.js	<loaded>	refreshHolidays
 scorefix.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 scorefix.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 scorefix.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-scorefix.test.js	draw-tex.js	<loaded>	fabricDef
+scorefix.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 scorefix.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 scorefix.test.js	dress.js	<loaded>	migrateVests
 scorefix.test.js	fav.js	<loaded>	favAny	favStatsCard	favWhy
@@ -18800,7 +18802,7 @@ sett.test.js	daysoff.js	<loaded>	refreshHolidays
 sett.test.js	detect.js	<loaded>	@	analyzeSett	binMedians	boxBlurWH	camoLook	claudeOnly	corrAt	detrend	foldBins	labGrid	lineModel	linePeaks	lookOf	motifPat	normAng	ownSett	periodCh	projAvg	projIdx	readable	settBands	settFromCanvas	settSig	settToTag	settable	stripProfiles	stripShifts	texPat	tieWeave	usableSett	variance
 sett.test.js	draw-accessories.js	<loaded>
 sett.test.js	draw-clothes.js	<loaded>
-sett.test.js	draw-tex.js	<loaded>	fabricDef
+sett.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabAngle	fabCtx	fabRot	fabricDef	settReadTile	stripeTile
 sett.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 sett.test.js	dress.js	<loaded>	dressNewItem	migrateVests
 sett.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -18916,7 +18918,7 @@ settag.test.js	daysoff.js	<loaded>	refreshHolidays
 settag.test.js	detect.js	<loaded>	@	claudeOnly	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 settag.test.js	draw-accessories.js	<loaded>
 settag.test.js	draw-clothes.js	<loaded>
-settag.test.js	draw-tex.js	<loaded>	fabricDef
+settag.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabAngle	fabCtx	fabRot	fabricDef	settReadTile
 settag.test.js	draw.js	<loaded>	figFabric	figWay
 settag.test.js	dress.js	<loaded>	migrateVests
 settag.test.js	fav.js	<loaded>
@@ -19024,7 +19026,7 @@ settingsin.test.js	daysoff.js	<loaded>	countryName	countryPick	daysOffListen	fet
 settingsin.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 settingsin.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 settingsin.test.js	draw-clothes.js	<loaded>
-settingsin.test.js	draw-tex.js	<loaded>	fabricDef
+settingsin.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile
 settingsin.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 settingsin.test.js	dress.js	<loaded>	dressOn	dressSynced	legacyVest	migrateVests	renderDressUI
 settingsin.test.js	fav.js	<loaded>	favAny	favLookFrom	favPillSeg	favStatsCard	favWhy
@@ -19249,7 +19251,7 @@ settingsui.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refresh
 settingsui.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 settingsui.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 settingsui.test.js	draw-clothes.js	<loaded>
-settingsui.test.js	draw-tex.js	<loaded>	fabricDef
+settingsui.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 settingsui.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 settingsui.test.js	dress.js	<loaded>	dressOn	migrateVests	renderDressUI
 settingsui.test.js	fav.js	<loaded>	favLookFrom	favPillSeg	favWhy
@@ -19357,7 +19359,7 @@ setup.test.js	daysoff.js	<loaded>	addDayOff	builtinHolidays	countryName	countryP
 setup.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 setup.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 setup.test.js	draw-clothes.js	<loaded>
-setup.test.js	draw-tex.js	<loaded>	fabricDef
+setup.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 setup.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 setup.test.js	dress.js	<loaded>	dressNewItem	dressOn	dressSummary	dressSynced	legacyVest	migrateVests	renderDressUI
 setup.test.js	fav.js	<loaded>	favChip	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -19467,7 +19469,7 @@ shade.test.js	daysoff.js	<loaded>	refreshHolidays
 shade.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 shade.test.js	draw-accessories.js	<loaded>
 shade.test.js	draw-clothes.js	<loaded>	suitFabric	suitMarks
-shade.test.js	draw-tex.js	<loaded>	fabricDef
+shade.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 shade.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 shade.test.js	dress.js	<loaded>	dressNewItem	migrateVests	newSuitVest
 shade.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -19930,7 +19932,7 @@ sharpclose.test.js	daysoff.js	<loaded>	refreshHolidays
 sharpclose.test.js	detect.js	<loaded>	@	analyzeSett	binMedians	boxBlurWH	camoLook	claudeOnly	corrAt	detrend	foldBins	labGrid	lookOf	motifPat	normAng	ownSett	periodCh	projAvg	projIdx	settBands	settFromCanvas	settToTag	settable	stripProfiles	stripShifts	texPat	tieWeave	usableSett	variance
 sharpclose.test.js	draw-accessories.js	<loaded>
 sharpclose.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes
-sharpclose.test.js	draw-tex.js	<loaded>	fabricDef
+sharpclose.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 sharpclose.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 sharpclose.test.js	dress.js	<loaded>	dressSynced	legacyVest	migrateVests
 sharpclose.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -20038,7 +20040,7 @@ shellfix.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHo
 shellfix.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 shellfix.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	leatherLayers	sockPat
 shellfix.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-shellfix.test.js	draw-tex.js	<loaded>	fabricDef
+shellfix.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 shellfix.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 shellfix.test.js	dress.js	<loaded>	dressOn	legacyVest	migrateVests	renderDressUI
 shellfix.test.js	fav.js	<loaded>	favChip	favLookFrom	favMark	favPillSeg	favWhy
@@ -20146,7 +20148,7 @@ shirtweave.test.js	daysoff.js	<loaded>	refreshHolidays
 shirtweave.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 shirtweave.test.js	draw-accessories.js	<loaded>
 shirtweave.test.js	draw-clothes.js	<loaded>
-shirtweave.test.js	draw-tex.js	<loaded>	fabricDef	texTileUrl	texTones
+shirtweave.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	shirtWeaveTile	texTileUrl	texTones	weaveReadTile
 shirtweave.test.js	draw.js	<loaded>	figBg	figFabric	figKind	figureSvg	itemThumb	swatchSVG
 shirtweave.test.js	dress.js	<loaded>	dressNewItem	migrateVests
 shirtweave.test.js	fav.js	<loaded>	favChip	favLookFrom	favMark	favPillSeg
@@ -20263,7 +20265,7 @@ shop.test.js	daysoff.js	<loaded>	refreshHolidays
 shop.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 shop.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 shop.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	coatFabric	coatMarks	figEyes	pantsFabric	pantsMarks	rainFabric	rainMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-shop.test.js	draw-tex.js	<loaded>	fabricDef
+shop.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	plainTile	shirtWeaveTile	stripeTile	tieMotifTile
 shop.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 shop.test.js	dress.js	<loaded>	dressNewItem	legacyVest	migrateVests
 shop.test.js	fav.js	<loaded>	favAny	favChip	favMark	favStatsCard	favWhy
@@ -20372,7 +20374,7 @@ shopstay.test.js	daysoff.js	<loaded>	refreshHolidays
 shopstay.test.js	detect.js	<loaded>	@	camoLook	lookOf	ownSett	settToTag	usableSett
 shopstay.test.js	draw-accessories.js	<loaded>
 shopstay.test.js	draw-clothes.js	<loaded>
-shopstay.test.js	draw-tex.js	<loaded>	fabricDef
+shopstay.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 shopstay.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 shopstay.test.js	dress.js	<loaded>	migrateVests
 shopstay.test.js	fav.js	<loaded>	favAny	favStatsCard
@@ -20480,7 +20482,7 @@ shopswipe.test.js	daysoff.js	<loaded>	refreshHolidays
 shopswipe.test.js	detect.js	<loaded>	@	camoLook	lookOf	ownSett	settToTag	usableSett
 shopswipe.test.js	draw-accessories.js	<loaded>
 shopswipe.test.js	draw-clothes.js	<loaded>
-shopswipe.test.js	draw-tex.js	<loaded>	fabricDef
+shopswipe.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 shopswipe.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 shopswipe.test.js	dress.js	<loaded>	migrateVests
 shopswipe.test.js	fav.js	<loaded>	favAny	favStatsCard
@@ -20695,7 +20697,7 @@ socktoe.test.js	daysoff.js	<loaded>	refreshHolidays
 socktoe.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 socktoe.test.js	draw-accessories.js	<loaded>	drawSock	sockPat
 socktoe.test.js	draw-clothes.js	<loaded>	tieFabric	tieMarks
-socktoe.test.js	draw-tex.js	<loaded>	fabricDef
+socktoe.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 socktoe.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 socktoe.test.js	dress.js	<loaded>	migrateVests
 socktoe.test.js	fav.js	<loaded>	favItemRow
@@ -20941,7 +20943,7 @@ speed.test.js	daysoff.js	<loaded>	refreshHolidays
 speed.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 speed.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 speed.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-speed.test.js	draw-tex.js	<loaded>	fabricDef
+speed.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 speed.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 speed.test.js	dress.js	<loaded>	legacyVest	migrateVests
 speed.test.js	fav.js	<loaded>	favChip	favLastIcon	favLookFrom	favMark	favPillSeg	favWhy
@@ -21049,7 +21051,7 @@ staledevice.test.js	daysoff.js	<loaded>	refreshHolidays
 staledevice.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 staledevice.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 staledevice.test.js	draw-clothes.js	<loaded>
-staledevice.test.js	draw-tex.js	<loaded>	fabricDef
+staledevice.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile	weaveTile
 staledevice.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 staledevice.test.js	dress.js	<loaded>	dressSynced	legacyVest	migrateVests
 staledevice.test.js	fav.js	<loaded>	favLookFrom	favPillSeg	favWhy
@@ -21167,7 +21169,7 @@ stats.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolid
 stats.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 stats.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 stats.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-stats.test.js	draw-tex.js	<loaded>	fabricDef
+stats.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile
 stats.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 stats.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	renderDressUI
 stats.test.js	fav.js	<loaded>	favAny	favLastIcon	favLookFrom	favPillSeg	favStatsCard	favWhy
@@ -21278,7 +21280,7 @@ stylea11y.test.js	daysoff.js	<any>	<loaded>	countryName	daysOffListen	isoDate	re
 stylea11y.test.js	detect.js	<any>	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 stylea11y.test.js	draw-accessories.js	<any>	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 stylea11y.test.js	draw-clothes.js	<any>	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-stylea11y.test.js	draw-tex.js	<any>	<loaded>	fabricDef
+stylea11y.test.js	draw-tex.js	<any>	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 stylea11y.test.js	draw.js	<any>	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 stylea11y.test.js	dress.js	<any>	<loaded>	dressOn	migrateVests	newSuitVest	renderDressUI
 stylea11y.test.js	fav.js	<any>	<loaded>	favAny	favChip	favItemRow	favLastIcon	favLookFrom	favMark	favPillSeg	favStatsCard	favWhy
@@ -21394,7 +21396,7 @@ sw.test.js	daysoff.js	<any>	<loaded>	refreshHolidays
 sw.test.js	detect.js	<any>	<loaded>	@
 sw.test.js	draw-accessories.js	<any>	<loaded>
 sw.test.js	draw-clothes.js	<any>	<loaded>
-sw.test.js	draw-tex.js	<any>	<loaded>
+sw.test.js	draw-tex.js	<any>	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap
 sw.test.js	draw.js	<any>	<loaded>
 sw.test.js	dress.js	<any>	<loaded>	migrateVests
 sw.test.js	fav.js	<any>	<loaded>
@@ -21457,7 +21459,6 @@ sw.test.js	tag-request.js	<any>	<loaded>
 sw.test.js	tagging.js	<any>	<loaded>
 sw.test.js	tests/fixedplan.js	<any>
 sw.test.js	tests/safeport.js	<any>
-sw.test.js	tests/webkit.js	<any>
 sw.test.js	theme.js	<any>	<loaded>	applyTheme
 sw.test.js	toast.js	<any>	<loaded>	toast	toastOff
 sw.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constroot$today}
@@ -21516,7 +21517,7 @@ swatchzoom.test.js	daysoff.js	<loaded>	refreshHolidays
 swatchzoom.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 swatchzoom.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 swatchzoom.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-swatchzoom.test.js	draw-tex.js	<loaded>	fabricDef
+swatchzoom.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 swatchzoom.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 swatchzoom.test.js	dress.js	<loaded>	migrateVests
 swatchzoom.test.js	fav.js	<loaded>	favLookFrom	favPillSeg	favWhy
@@ -21624,7 +21625,7 @@ sync.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolida
 sync.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 sync.test.js	draw-accessories.js	<loaded>	drawBelt	drawSock	leatherLayers	sockPat
 sync.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks
-sync.test.js	draw-tex.js	<loaded>	fabricDef
+sync.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 sync.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 sync.test.js	dress.js	<loaded>	dressOn	dressSummary	dressSynced	legacyVest	migrateVests	renderDressUI
 sync.test.js	fav.js	<loaded>	favChip	favLookFrom	favMark	favPillSeg
@@ -21741,7 +21742,7 @@ syncwrite.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshH
 syncwrite.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 syncwrite.test.js	draw-accessories.js	<loaded>
 syncwrite.test.js	draw-clothes.js	<loaded>
-syncwrite.test.js	draw-tex.js	<loaded>	fabricDef
+syncwrite.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 syncwrite.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	swatchSVG
 syncwrite.test.js	dress.js	<loaded>	dressOn	dressSynced	legacyVest	migrateVests	renderDressUI
 syncwrite.test.js	fav.js	<loaded>	favLookFrom	favPillSeg
@@ -21858,7 +21859,7 @@ tabload.test.js	daysoff.js	<any>	<loaded>	refreshHolidays
 tabload.test.js	detect.js	<loaded>	@	camoLook	lookOf	ownSett	settToTag	usableSett
 tabload.test.js	draw-accessories.js	<loaded>
 tabload.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	tieFabric	tieMarks
-tabload.test.js	draw-tex.js	<loaded>	fabricDef
+tabload.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 tabload.test.js	draw.js	<loaded>	figBg	figFabric	figKind	figureSvg	itemThumb	swatchSVG
 tabload.test.js	dress.js	<any>	<loaded>	legacyVest	migrateVests
 tabload.test.js	fav.js	<any>	<loaded>	favAny	favChip	favLookFrom	favMark	favPillSeg	favStatsCard
@@ -22074,7 +22075,7 @@ tagger.test.js	daysoff.js	<loaded>	refreshHolidays
 tagger.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 tagger.test.js	draw-accessories.js	<loaded>
 tagger.test.js	draw-clothes.js	<loaded>
-tagger.test.js	draw-tex.js	<loaded>	fabricDef
+tagger.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 tagger.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 tagger.test.js	dress.js	<loaded>	migrateVests
 tagger.test.js	fav.js	<loaded>
@@ -22191,7 +22192,7 @@ tagging.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHol
 tagging.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 tagging.test.js	draw-accessories.js	<loaded>
 tagging.test.js	draw-clothes.js	<loaded>
-tagging.test.js	draw-tex.js	<loaded>	camoTileUrl	fabricDef
+tagging.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	weaveTile
 tagging.test.js	draw.js	<loaded>	figBg	figCloth	figCuGet	figCuKey	figCuMake	figFabric	figKind	figLiftK	figLin	figLum	figScale	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 tagging.test.js	dress.js	<loaded>	dressNewItem	dressOn	dressSummary	migrateVests	newSuitVest	renderDressUI
 tagging.test.js	fav.js	<loaded>	favAny	favLookFrom	favPillSeg	favStatsCard
@@ -22307,7 +22308,7 @@ tagreads.test.js	daysoff.js	<loaded>	refreshHolidays
 tagreads.test.js	detect.js	<loaded>	@	analyzeSett	boxBlurWH	camoLook	camoTag	claudeOnly	labGrid	lookOf	motifPat	normAng	ownSett	projAvg	projIdx	readable	settFromCanvas	settToTag	settable	texPat	tieWeave	usableSett	variance
 tagreads.test.js	draw-accessories.js	<loaded>
 tagreads.test.js	draw-clothes.js	<loaded>
-tagreads.test.js	draw-tex.js	<loaded>	camoTileUrl	fabricDef
+tagreads.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	checkTile	fabCtx	fabricDef	plainTile	shirtWeaveTile	weaveTile
 tagreads.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 tagreads.test.js	dress.js	<loaded>	migrateVests
 tagreads.test.js	fav.js	<loaded>
@@ -22430,7 +22431,7 @@ tagswatch.test.js	daysoff.js	<loaded>	refreshHolidays
 tagswatch.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 tagswatch.test.js	draw-accessories.js	<loaded>
 tagswatch.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-tagswatch.test.js	draw-tex.js	<loaded>	camoTileUrl	fabricDef
+tagswatch.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	weaveTile
 tagswatch.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 tagswatch.test.js	dress.js	<loaded>	migrateVests
 tagswatch.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -22539,7 +22540,7 @@ takeoff.test.js	daysoff.js	<loaded>	refreshHolidays
 takeoff.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 takeoff.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 takeoff.test.js	draw-clothes.js	<loaded>	cargoPockets	pantsFabric	pantsMarks	suitFabric	suitMarks	trouserMarks
-takeoff.test.js	draw-tex.js	<loaded>	camoTileUrl	casualTile	fabricDef
+takeoff.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	camoTile	camoTileUrl	casualTile	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 takeoff.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 takeoff.test.js	dress.js	<loaded>	legacyVest	migrateVests
 takeoff.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favMark	favPillSeg	favStrip	favWhy
@@ -22593,7 +22594,6 @@ takeoff.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
 takeoff.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	syncLaterRun	syncNeedsPull	syncNow	syncOnce	syncPaused	syncStart	syncWaiting
 takeoff.test.js	tag-request.js	<loaded>
 takeoff.test.js	tagging.js	<loaded>
-takeoff.test.js	tests/webkit.js	<any>
 takeoff.test.js	theme.js	<loaded>	applyTheme
 takeoff.test.js	toast.js	<loaded>
 takeoff.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>cancelHold	moveRecs
@@ -22647,7 +22647,7 @@ texswatch.test.js	daysoff.js	<loaded>	refreshHolidays
 texswatch.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 texswatch.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 texswatch.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	tieFabric	tieMarks
-texswatch.test.js	draw-tex.js	<loaded>	fabricDef	texTileUrl	texTones
+texswatch.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabAngle	fabCtx	fabRot	fabricDef	plainTile	settReadTile	texTileUrl	texTones	weaveReadTile
 texswatch.test.js	draw.js	<loaded>	figBg	figCloth	figCuGet	figCuKey	figCuMake	figCuSpec	figFabric	figGam	figKind	figLiftK	figLin	figLum	figScale	figStripeLift	figTileUrl	figWay	figY	figureSvg	itemThumb	swatchSVG
 texswatch.test.js	dress.js	<loaded>	dressNewItem	migrateVests	newSuitVest
 texswatch.test.js	fav.js	<loaded>	favChip	favLookFrom	favMark	favPillSeg	favWhy
@@ -22758,7 +22758,7 @@ texture.test.js	daysoff.js	<loaded>	refreshHolidays
 texture.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 texture.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	leatherLayers
 texture.test.js	draw-clothes.js	<loaded>
-texture.test.js	draw-tex.js	<loaded>	fabricDef
+texture.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 texture.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 texture.test.js	dress.js	<loaded>	dressNewItem	migrateVests	newSuitVest
 texture.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -22978,7 +22978,7 @@ tieweave.test.js	daysoff.js	<loaded>	refreshHolidays
 tieweave.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 tieweave.test.js	draw-accessories.js	<loaded>
 tieweave.test.js	draw-clothes.js	<loaded>
-tieweave.test.js	draw-tex.js	<loaded>	fabricDef	texTileUrl	texTones
+tieweave.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	motifFigure	motifReadTile	plainTile	shirtWeaveTile	texTileUrl	texTones	weaveReadTile	wovenReadTile
 tieweave.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 tieweave.test.js	dress.js	<loaded>	migrateVests
 tieweave.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -23217,7 +23217,7 @@ today.test.js	daysoff.js	<loaded>	refreshHolidays
 today.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 today.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 today.test.js	draw-clothes.js	<loaded>
-today.test.js	draw-tex.js	<loaded>	fabricDef
+today.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile
 today.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 today.test.js	dress.js	<loaded>	migrateVests
 today.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -23434,7 +23434,7 @@ todayedges.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refresh
 todayedges.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 todayedges.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 todayedges.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-todayedges.test.js	draw-tex.js	<loaded>	fabricDef
+todayedges.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 todayedges.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 todayedges.test.js	dress.js	<loaded>	dressOn	migrateVests	renderDressUI
 todayedges.test.js	fav.js	<loaded>	favChip	favLookFrom	favMark	favPillSeg	favStrip	favWhy
@@ -23542,7 +23542,7 @@ todayswatch.test.js	daysoff.js	<loaded>	refreshHolidays
 todayswatch.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 todayswatch.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 todayswatch.test.js	draw-clothes.js	<loaded>
-todayswatch.test.js	draw-tex.js	<loaded>	fabricDef	texTileSmooth	texTileUrl	texTones
+todayswatch.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	plainTile	shirtWeaveTile	stripeTile	texTileSmooth	texTileUrl	texTones	tieMotifTile	weaveReadTile
 todayswatch.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 todayswatch.test.js	dress.js	<loaded>	migrateVests
 todayswatch.test.js	fav.js	<loaded>
@@ -23650,7 +23650,7 @@ todayzoom.test.js	daysoff.js	<loaded>	refreshHolidays
 todayzoom.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 todayzoom.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 todayzoom.test.js	draw-clothes.js	<loaded>
-todayzoom.test.js	draw-tex.js	<loaded>	fabricDef
+todayzoom.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile
 todayzoom.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 todayzoom.test.js	dress.js	<loaded>	migrateVests
 todayzoom.test.js	fav.js	<loaded>	favLookFrom	favPillSeg	favWhy
@@ -23870,7 +23870,7 @@ ui.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolidays
 ui.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 ui.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 ui.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-ui.test.js	draw-tex.js	<loaded>	fabricDef
+ui.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 ui.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 ui.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	renderDressUI
 ui.test.js	fav.js	<loaded>	favChip	favItemRow	favLookFrom	favMark	favPillSeg	favWhy
@@ -23978,7 +23978,7 @@ uipages.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHol
 uipages.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 uipages.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 uipages.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-uipages.test.js	draw-tex.js	<loaded>	fabricDef
+uipages.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 uipages.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 uipages.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	newSuitVest	renderDressUI
 uipages.test.js	fav.js	<loaded>	favAny	favChip	favItemRow	favLookFrom	favMark	favPillSeg	favStatsCard	favWhy
@@ -24086,7 +24086,7 @@ uniform.test.js	daysoff.js	<loaded>	refreshHolidays
 uniform.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ocpSett	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 uniform.test.js	draw-accessories.js	<loaded>	cbNap	drawBelt	drawCombatPair	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 uniform.test.js	draw-clothes.js	<loaded>	blouseMarks	cargoPockets	casMir	casualMarks	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks	trouserMarks
-uniform.test.js	draw-tex.js	<loaded>	casualTile	fabricDef	ocpTileUrl
+uniform.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	casualTile	fabCtx	fabricDef	ocpTile	ocpTileUrl	plainTile
 uniform.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 uniform.test.js	dress.js	<loaded>	dressNewItem	legacyVest	migrateVests
 uniform.test.js	fav.js	<loaded>	favChip	favItemRow	favLastIcon	favLookFrom	favMark	favPillSeg	favWhy
@@ -24194,7 +24194,7 @@ uniformsync.test.js	daysoff.js	<loaded>	refreshHolidays
 uniformsync.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ocpSett	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 uniformsync.test.js	draw-accessories.js	<loaded>	cbNap	drawBelt	drawCombatPair	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 uniformsync.test.js	draw-clothes.js	<loaded>	cargoPockets	pantsFabric	pantsMarks	trouserMarks
-uniformsync.test.js	draw-tex.js	<loaded>	casualTile	fabricDef	ocpTileUrl
+uniformsync.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	casualTile	fabCtx	fabricDef	ocpTile	ocpTileUrl	plainTile
 uniformsync.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 uniformsync.test.js	dress.js	<loaded>	dressSynced	legacyVest	migrateVests
 uniformsync.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -24312,7 +24312,7 @@ vest.test.js	daysoff.js	<loaded>	refreshHolidays
 vest.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 vest.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 vest.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-vest.test.js	draw-tex.js	<loaded>	fabricDef
+vest.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile
 vest.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 vest.test.js	dress.js	<loaded>	migrateVests
 vest.test.js	fav.js	<loaded>	favChip	favItemRow	favLastIcon	favMark	favWhy
@@ -24420,7 +24420,7 @@ wardfab.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHol
 wardfab.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 wardfab.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 wardfab.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	pantsFabric	pantsMarks	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-wardfab.test.js	draw-tex.js	<loaded>	fabricDef
+wardfab.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 wardfab.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figKind	figLiftK	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 wardfab.test.js	dress.js	<loaded>	dressOn	migrateVests	renderDressUI
 wardfab.test.js	fav.js	<loaded>	favAny	favChip	favItemRow	favLookFrom	favMark	favPillSeg	favStatsCard	favStrip	favWhy
@@ -24475,7 +24475,6 @@ wardfab.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	
 wardfab.test.js	tag-request.js	<loaded>	tagStatsCard
 wardfab.test.js	tagging.js	<loaded>
 wardfab.test.js	tests/fixedplan.js	<any>
-wardfab.test.js	tests/webkit.js	<any>
 wardfab.test.js	theme.js	<loaded>	applyTheme
 wardfab.test.js	toast.js	<loaded>	toast	toastDrop	undoFab	undoHere	undoOff
 wardfab.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -24529,7 +24528,7 @@ wardrobe.test.js	daysoff.js	<loaded>	refreshHolidays
 wardrobe.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 wardrobe.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	drawWatchTraced	leatherLayers	sockPat
 wardrobe.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	coatFabric	coatMarks	figEyes	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-wardrobe.test.js	draw-tex.js	<loaded>	fabricDef
+wardrobe.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabAngle	fabCtx	fabRot	fabricDef	plainTile	settReadTile	stripeTile	weaveTile
 wardrobe.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 wardrobe.test.js	dress.js	<loaded>	dressNewItem	dressSynced	legacyVest	migrateVests	newSuitVest
 wardrobe.test.js	fav.js	<loaded>	favChip	favItemRow	favLookFrom	favMark	favOff	favPillSeg	favStrip	favWhy
@@ -24584,7 +24583,6 @@ wardrobe.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	cloc
 wardrobe.test.js	tag-request.js	<loaded>	describeEstimate	readEstimate	visTok
 wardrobe.test.js	tagging.js	<loaded>	tagNotes
 wardrobe.test.js	tests/fixedplan.js	<any>
-wardrobe.test.js	tests/webkit.js	<any>
 wardrobe.test.js	theme.js	<loaded>	applyTheme
 wardrobe.test.js	toast.js	<loaded>	toast	toastDrop	toastOff	undoFab	undoHere	undoOff
 wardrobe.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold	todayBusy
@@ -24646,7 +24644,7 @@ wardrobetap.test.js	daysoff.js	<loaded>	refreshHolidays
 wardrobetap.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 wardrobetap.test.js	draw-accessories.js	<loaded>
 wardrobetap.test.js	draw-clothes.js	<loaded>	suitFabric	suitMarks	tieFabric	tieMarks
-wardrobetap.test.js	draw-tex.js	<loaded>	fabricDef
+wardrobetap.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 wardrobetap.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 wardrobetap.test.js	dress.js	<loaded>	migrateVests	newSuitVest
 wardrobetap.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -24755,7 +24753,7 @@ wardswipe.test.js	daysoff.js	<loaded>	refreshHolidays
 wardswipe.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	settToTag	settable	texPat	tieWeave	usableSett
 wardswipe.test.js	draw-accessories.js	<loaded>	drawShoePair	drawShoeSide	leatherLayers
 wardswipe.test.js	draw-clothes.js	<loaded>	blazerFabric	blazerMarks	figEyes	suitFabric	suitMarks	tieFabric	tieMarks
-wardswipe.test.js	draw-tex.js	<loaded>	fabricDef
+wardswipe.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile
 wardswipe.test.js	draw.js	<loaded>	itemThumb	swatchSVG
 wardswipe.test.js	dress.js	<loaded>	migrateVests
 wardswipe.test.js	fav.js	<loaded>	favChip	favItemRow	favMark
@@ -24980,7 +24978,7 @@ weather.test.js	daysoff.js	<loaded>	addFormalDay	countryName	daysOffListen	isoDa
 weather.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 weather.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 weather.test.js	draw-clothes.js	<loaded>	coatFabric	coatMarks	figEyes	rainFabric	rainMarks
-weather.test.js	draw-tex.js	<loaded>	fabricDef
+weather.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabCtx	fabricDef	plainTile	stripeTile	tieMotifTile	weaveTile
 weather.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 weather.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	renderDressUI
 weather.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
@@ -25088,7 +25086,7 @@ weeklock.test.js	daysoff.js	<loaded>	builtinHolidays	countryName	daysOffListen	f
 weeklock.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 weeklock.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 weeklock.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
-weeklock.test.js	draw-tex.js	<loaded>	fabricDef
+weeklock.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 weeklock.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 weeklock.test.js	dress.js	<loaded>	dressOn	dressSummary	migrateVests	renderDressUI
 weeklock.test.js	fav.js	<loaded>	favChip	favLastIcon	favLookFrom	favMark	favPillSeg	favWhy
@@ -25321,7 +25319,7 @@ workersweep.test.js	daysoff.js	<loaded>	refreshHolidays
 workersweep.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
 workersweep.test.js	draw-accessories.js	<loaded>
 workersweep.test.js	draw-clothes.js	<loaded>
-workersweep.test.js	draw-tex.js	<loaded>	fabricDef
+workersweep.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	fabAngle	fabCtx	fabRot	fabricDef	herringboneTile	motifFigure	motifReadTile	settReadTile	shirtWeaveTile	weaveTile
 workersweep.test.js	draw.js	<loaded>
 workersweep.test.js	dress.js	<loaded>	migrateVests
 workersweep.test.js	fav.js	<loaded>
@@ -25494,7 +25492,7 @@ workon.test.js	daysoff.js	<loaded>	addDayOff	countryName	dayOffAdd	dayOffAddTap	
 workon.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 workon.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
 workon.test.js	draw-clothes.js	<loaded>	pantsFabric	pantsMarks
-workon.test.js	draw-tex.js	<loaded>	fabricDef
+workon.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap	checkTile	fabCtx	fabricDef	herringboneTile	plainTile	stripeTile	tieMotifTile	weaveTile
 workon.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 workon.test.js	dress.js	<loaded>	dressOn	dressSynced	migrateVests	renderDressUI
 workon.test.js	fav.js	<loaded>	favLookFrom	favPillSeg	favWhy
