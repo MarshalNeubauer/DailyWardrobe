@@ -69,7 +69,8 @@ async function run(eng,browser,{ok,url,settle}){
   ok(!!g&&!g.on&&g.pressed==='false'&&g.label==='Wear uniform'&&!g.ck&&g.legHidden==='true',`${T}idle: "Wear uniform", not pressed, no ✓; the legend's words stay hidden from screen readers (${JSON.stringify(g)})`);
   await shot('1-idle-390-light');
   // a press shows its label above it until the finger lifts
-  const press=async()=>{await p.locator('#unib').scrollIntoViewIfNeeded();await p.evaluate(()=>{const b=document.querySelector('#unib');b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:7,pointerType:'touch',isPrimary:true}))});
+  // (up to 20 s for the button to be visible and still, as actsindex: the page's 10 s ran out once on a busy WebKit runner, R4)
+  const press=async()=>{await p.locator('#unib').scrollIntoViewIfNeeded({timeout:20000});await p.evaluate(()=>{const b=document.querySelector('#unib');b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:7,pointerType:'touch',isPrimary:true}))});
     await settle(p,80);return p.evaluate(()=>{const t=document.querySelector('#unib .unitip'),r=t.getBoundingClientRect(),b=document.querySelector('#unib').getBoundingClientRect();return {shown:getComputedStyle(t).display!=='none',text:t.textContent,above:r.bottom<=b.top,inside:r.left>=0&&r.right<=innerWidth}})};
   const lift=()=>p.evaluate(()=>{dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerId:7,pointerType:'touch'}));return !document.querySelector('#unib.pressed')});
   let pr=await press();await shot('2-pressed-390-light');
@@ -96,8 +97,11 @@ async function run(eng,browser,{ok,url,settle}){
   // force but the old tie in ids, and the settled day after Undo differed from it, A10; waited for, then still)
   await p.waitForFunction(k=>{const r=HOOK.dayRecs[k];return !!(r&&r.force&&r.ids&&Object.entries(r.force).every(([s,v])=>r.ids[s]===v))},K,{timeout:10000}).catch(()=>{});await still();
   const before=await recNow(),plan0=await plans();
-  await p.locator('#unib').tap();await p.waitForFunction(k=>{const r=HOOK.dayRecs[k];return r&&r.uniPrev&&document.querySelector('#unib.on')&&/uniform/.test(HOOK.$('#toast').textContent)},K);await settle(p,300);
-  const w=await p.evaluate(k=>{const r=HOOK.dayRecs[k],o=HOOK.planFor()[k];return {force:r.force,lock:!!r.lock,off:!!r.off,skip:!!r.skip,o:HOOK.idsOf(o),toast:HOOK.$('#toast').textContent,prev:r.uniPrev}},K);
+  // (the toast's words are kept the moment it shows, and its Undo is focused, which keeps it up as it would under a finger: a busy WebKit
+  // runner read the toast empty a moment later, its 8 s over, and found no Undo to tap, R4)
+  await p.locator('#unib').tap();await p.waitForFunction(k=>{const r=HOOK.dayRecs[k],ok=r&&r.uniPrev&&document.querySelector('#unib.on')&&/uniform/.test(HOOK.$('#toast').textContent);
+    if(ok){window.__toastSeen=HOOK.$('#toast').textContent;const b=document.querySelector('#toast.on button');if(b)b.focus({preventScroll:true})}return ok},K);await settle(p,300);
+  const w=await p.evaluate(k=>{const r=HOOK.dayRecs[k],o=HOOK.planFor()[k];return {force:r.force,lock:!!r.lock,off:!!r.off,skip:!!r.skip,o:HOOK.idsOf(o),toast:window.__toastSeen,prev:r.uniPrev}},K);
   ok(w.force.top==='ub'&&w.force.bot==='up'&&w.force.shirt==='ut2'&&w.force.shoes==='uc'&&w.force.belt==='ul2'&&w.force.socks==='uk2'&&w.force.watch==='w2'&&!w.skip&&!w.off,`${T}a tap makes the uniform the day's own picks, skips and pieces taken off dropped (${JSON.stringify(w.force)})`);
   ok(w.o.top==='ub'&&w.o.bot==='up'&&w.o.shirt==='ut2'&&w.o.shoes==='uc'&&w.o.belt==='ul2'&&w.o.socks==='uk2'&&w.o.watch==='w2'&&!w.o.tie,`${T}Today shows the uniform, no tie (${JSON.stringify(w.o)})`);
   ok(/^Wearing your uniform today\./.test(w.toast)&&/Undo/.test(w.toast),`${T}the toast says "Wearing your uniform today." with Undo (${w.toast})`);

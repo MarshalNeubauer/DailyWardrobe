@@ -1,5 +1,6 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
 # tested	e4b269c2bb6ca20a3f28
+# tested	42ca16ac6c095f59900b
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -92,6 +93,8 @@ a11y.test.js	sync.js	<loaded>	afterPull	get syncLater	pulledYet	safariTab	schedu
 a11y.test.js	tag-request.js	<loaded>
 a11y.test.js	tagging.js	<loaded>	tagNotes
 a11y.test.js	tests/fixedplan.js	<any>
+a11y.test.js	tests/side.js	<any>
+a11y.test.js	tests/webkit.js	<any>
 a11y.test.js	theme.js	<loaded>	applyTheme	cycleTheme
 a11y.test.js	toast.js	<loaded>	toast	toastDrop	toastOff	undoHere	undoOff
 a11y.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>cancelHold	todayCovered
@@ -638,6 +641,7 @@ actsindex.test.js	sync.js	<any>	<loaded>	afterPull	pulledYet	scheduleSync	setSyn
 actsindex.test.js	tag-request.js	<any>	<loaded>	tagStatsCard
 actsindex.test.js	tagging.js	<any>	<loaded>	tagNotes
 actsindex.test.js	tests/fixedplan.js	<any>
+actsindex.test.js	tests/webkit.js	<any>
 actsindex.test.js	theme.js	<any>	<loaded>	applyTheme	cycleTheme	themeTap
 actsindex.test.js	toast.js	<any>	<loaded>	toast	toastDrop	toastOff	undoOff
 actsindex.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup
@@ -694,7 +698,7 @@ addcards.test.js	draw-accessories.js	<loaded>	drawSock	drawWatchTraced	sockPat
 addcards.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	suitFabric	suitMarks	tieFabric	tieMarks
 addcards.test.js	draw-tex.js	<loaded>	fabricDef
 addcards.test.js	draw.js	<loaded>	figBg	figFabric	figKind	figureSvg	itemThumb	swatchSVG
-addcards.test.js	dress.js	<loaded>	dressNewItem	dressOn	migrateVests	newSuitVest	renderDressUI
+addcards.test.js	dress.js	<loaded>	dressNewItem	dressOn	dressSynced	migrateVests	newSuitVest	renderDressUI
 addcards.test.js	fav.js	<loaded>	favLookFrom	favPillSeg
 addcards.test.js	fields.js	<loaded>	fldRow	matRow	matTidy	notesRow	wardSaveFields
 addcards.test.js	history.js	<loaded>	canPick	checkPlanRules	dayActions	dropLearn	recordDays	renderReplanUI	replanCount	resetCard	setTodayPullWait	slotLabel	whenPulled
@@ -734,18 +738,19 @@ addcards.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupKeep	set
 addcards.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 addcards.test.js	snapshots.js	<loaded>	errWords	loadSnapshots	snapsRead
 addcards.test.js	srgb.js	<loaded>	linSrgb	linSrgb8	srgbLin	srgbLin8
-addcards.test.js	start.js	<loaded>	applyStored	loadStored	retryDone	startChecks	startJobs	startUp
+addcards.test.js	start.js	<loaded>	applyStored	loadStored	onSyncedData	retryDone	startChecks	startJobs	startUp
 addcards.test.js	stats.js	<loaded>	@afterScripts	page-shown	statsPlan	statsPlanned	wornDays
 addcards.test.js	styles.css	#add #nps-q .card	#add #nps-q .ckprog	#add #queue .card	#add #queue .card>.btns:last-of-type	#add #queue .card>label select,#item-view .card>label select,#nps-q .card>label select	#add #queue .card>label select,#item-view .card>label select,#nps-q .card>label select,.colbtn,:is(#item-view,#add) .wfld,.morein>label select	#add #queue .card>label,#item-view .card>label,#nps-q .card>label	#add #queue .ckfoot .btns .pri	#add #queue .qcard	#add #queue .qcard.ckcard	#add #queue .qcard>.qx	#add .addfor	#add .addlong	#add .addlong .aic	#add .addmore	#add .addpick	#add .addpick .btn	#add .addpick .btn small	#add .addpick .btn span	#add .drop-hint	#add .multi-h	#add .nps-bar	#add .nps-bar .ckleft	#add .nps-bar button	#add .nps-x	#add .paste-box	#add .paste-box .btn	#add .paste-box input	#add .qty	#add .qty output	#add .qtyb	#add .qtyb:disabled	#add .qtyl	#add .qtyl small	#add .qtyrow	#adv-photos:has(#asm-group[hidden]),body:not(.owner) #adv-photos	#busy	#busy.on	#col-backdrop	#col-sheet	#item-backdrop	#item-view	#item-view .cropwrap .btns .pri,#add #queue .card .btns .pri,#add .nps-bar .pri	#itempic-btn[disabled]	#kit-backdrop	#kit-backdrop.on	#kitsheet	#kitsheet .btns	#kitsheet .kit-x	#kitsheet .vfile	#kitsheet button.pri	#kitsheet button:not(.linkbtn),#kitsheet label.btn	#kitsheet button[disabled]	#kitsheet.kbs	#kitsheet.kbs .kit-head	#kitsheet.kbs.going	#kitsheet.kbs.on	#kitsheet.on	#mannequin-container	#mbox .mhead	#mbox .mswipe	#modal-backdrop	#modal-backdrop,#settings-modal	#mpanel-in .mc[data-mv]	#multi-status	#multi-status:empty	#nps-backdrop,#shop-backdrop	#nps-backdrop.on,#shop-backdrop.on	#nps-sheet	#nps-sheet .nps-head .aic	#nps-sheet .nps-ht h2	#nps-sheet .nps-ht small	#nps-sheet,#shop-sheet	#nps-sheet.on	#paste-status:empty	#photos-conn	#photos-conn:empty	#pick-backdrop	#pick-backdrop,#ask-backdrop,#col-backdrop,#cu-backdrop,#rd-backdrop,#kit-backdrop,#item-backdrop,#modal-backdrop,#nps-backdrop,#shop-backdrop	#pick-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet	#save-all .btn	#sbox:not(.open) #spanel .mpanel-in	#settings-modal	#settings-modal .cpwset .cpwin input[type="text"]	#settings-modal .days	#settings-modal .dtog	#settings-modal .dtog.on	#settings-modal .dtog::after	#settings-modal .fchips:empty	#settings-modal .hlist	#settings-modal .mbox:is(.instant,.bfast) .mpanel-in	#settings-modal .mpanel-in	#settings-modal .mpanel-in::after	#settings-modal .mpanel-in::before	#settings-modal .occadd	#settings-modal .occadd button	#settings-modal .occadd input[type=date],#settings-modal .occadd select	#settings-modal .offadd	#settings-modal .offadd button	#settings-modal .offadd input	#settings-modal .offadd input[type=date]	#settings-modal .offadd input[type=text]	#settings-modal .scat	#settings-modal .scat-head	#settings-modal .scat-head .mltxt b,.slink .mltxt b	#settings-modal .scat-head .mltxt small,.slink .mltxt small	#settings-modal .sgroup:has(>.days)	#settings-modal .srow	#settings-modal .srow select	#settings-modal button.adv-head	#settings-modal button.dress-sw	#settings-modal label.btn	#settings-modal,#setup,#kitsheet	#shop-sheet	#spanel .mpanel-in	#toast	#toast button	#toast button::after	#toast,body.iv-on #toast	#toast.act	#toast.on	#toast:not(.on)	#today	#today .plegend	#today .plegend span	#today .plegrow	#today .plegrow .plegend	#today .row	#today .row .dot	#today .row>.mut:first-child	#undo-fab	#ward-add	#wardrobe	#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal	*	.about-confirm	.about-fold summary	.about-fold summary::after	.about-note	.about-text	.accchips	.acclab	.accrow	.acct-bad	.addlong .chev	.addlong-t	.addlong-t b	.addlong-t small	.addpick	.addpick .btn	.addpick .btn small	.addrow	.addrow .chev	.addrow small	.addrow span:first-child	.adv	.adv-head .chev	.adv-in	.adv-t	.adv-t small	.aic	.bbox	.bbox .rpanel-in	.below	.below .tile	.below .tile .ph.thumb	.below .tile small	.below .tile svg	.btn	.btns	.cal-form input[type=url]	.cal-guides button	.cal-howh	.cal-priv	.cap	.card label	.chipbtn	.ck-ai	.ck-ai svg	.ck-good	.ck-opt,.ck-todo	.ck-warn	.ckadds	.ckai	.ckb	.ckb .wbst,.ckb .wbstcard	.ckb .wbsteps	.ckb>label	.ckb>label select,.ckb>label>input[type=text]	.ckcheap	.ckchev	.ckchip	.ckcn	.ckcu	.ckfoot	.ckfoot .btns	.ckhd	.ckhd b	.ckhd small	.ckhelp	.ckintro .pair	.ckleft	.ckm	.ckm b	.ckm svg	.ckprog	.ckpt b	.ckpt small	.ckpts	.ckptsw	.ckptsw svg	.ckread	.ckreadadd .rdcost	.cks	.cks.open>.ckb	.cks.open>.ckh .ckchev	.ckt	.ckt b	.ckt small	.cktrack	.cktrack i	.cmp-cu	.cmp-dw	.cmpbar	.cmpbar i	.cmpl	.cmpl.br	.cmpl.tl	.cmpl.tr	.cmplab	.cmplv canvas	.cmpmb	.cmpmt	.cmpop	.cmpsp	.cmptools	.cmpv	.cmpv.cmpnow .cmplv	.cmpw	.cmpwait	.cmpzm	.colbtn	.colchev	.colchip	.colchip.none,.cpsw.none,.cpbig.none	.colnm	.conf	.conf.high	.conf.medium	.conn-msg	.conn-off-note .linkbtn	.conn-off-note:empty	.conn-tick	.cpw-h	.cpwbought input	.cpwf	.cpwf label	.cpwin	.cpwin input[type="text"]	.cpwset	.cpwset input[type="number"]	.cpwsym	.custadd	.custadd button	.day h2	.day h2 .dshort	.day h2 .wx	.day h2 .wx .wxc	.day h2 .wx a	.day h2 .wx.haspill	.day h2 .wx.haspill .wxc	.day h2 .wx.haspill.wxwrap	.day h2 .wx.haspill.wxwrap .wxc,.day h2 .wx.haspill.wxwrap .wpill	.day h2 .wx.haspill:has(.wpgrp)	.days	.dot	.dot svg	.dot,.shop-rechead .rec-img .thumb,.shop-toprow .rec-img .thumb,.st-pic,.pick-pic	.dress-row	.dress-row:first-child	.dress-sw i	.dress-sw i::after	.dress-sw.on i	.dress-sw.on i::after	.dress-txt	.dress-txt b	.dress-txt small	.drop-hint	.dtog	.dtog.on	.favic	.fb-list	.fchips	.fig	.fig>svg	.firstrun	.firstrun h3	.foldbar	.foldbar .fchev	.fr-add	.fr-it	.fr-it.done .fr-t	.fr-it.done .fr-tick	.fr-it:first-child	.fr-list	.fr-st	.fr-sub	.fr-t	.fr-t small	.fr-tick	.gi,.card	.hbtns	.hgear	.hlist	.hlist:empty	.ibox	.ibox .list	.ibox .row>.mut:first-child	.ibox .rpanel-in	.ivbar,.nps-bar,.su-bar,.kit-bar	.ivrdbtn[aria-disabled=true],.rdgo[aria-disabled=true]	.kit-bar	.kit-bar .pri	.kit-body	.kit-body p	.kit-grab	.kit-head	.kit-head h2	.kit-head,.kit-bar,.su-head,.su-bar,.shead,.nps-bar	.kit-hic	.kit-ht	.kit-paste	.kit-paste textarea	.kit-start	.linkbtn	.linkbtn,.day h2 .wx a,.sicw	.linkbtn::after	.list	.list .ritem	.list .ritem:last-child	.list .ritem>.row	.mbox	.mbox .chev	.mbox.instant .mpanel,.mbox.instant .mpanel-in,.mbox.instant .chev	.mbox.open .chev	.mbox.open .mpanel	.mbox.open .mpanel-in	.mc	.mc .dn	.mc.rest	.mc.sel:not(.today)	.mc.today	.mc.worn	.mdow	.mgrid	.mhead	.mhead h3	.mli	.mli .stack	.mli small	.mlstrip	.mlstrip,.pstrip	.mltxt	.month-link	.month-link .chev	.morein	.morein>label	.mpanel	.mpanel-in	.msw	.multi-h	.mut,small	.nav	.nav.day	.nav.day>button	.nav.day>button,.row .swap,#wardrobe .chip	.nav.day>button::after	.nps-bar	.nps-body	.nps-grab	.nps-grab,.shop-grab,.kit-grab	.nps-head	.nps-ht	.offadd input[type=date]	.offer	.ordate input	.ordate,.card .ordate	.ordhint	.ordrow	.ordrow .rotbtn	.pack-link	.pair	.pair .tagsw .ph.thumb	.pair .tagsw .ph.thumb svg	.pair figcaption	.pair figcaption b	.pair figure	.pair img.ph,.rv .pair img.ph	.paste-box	.paste-box .btn	.paste-box input	.patchip svg,.cppat svg	.patchip,.cppat	.pchip	.pchip svg	.phead	.phead .pback	.phead h2	.pri	.pstrip	.psub	.rdcost	.rotbtn.on	.row	.row .mut	.row .mut.none	.row .swap	.row .swap::after	.row:last-child	.rowtap	.rowtap .cap	.rpanel	.rpanel-in	.rv .thumb	.rv img.ph	.sactions	.sactions:empty	.sbody	.scat-h	.score	.setup-again	.sfoot	.sform	.sform input[type=date]	.sform input[type=text],.sform select	.sform>span	.sgh	.sgh.sgh-first	.sgroup	.sgroup+.srow,.srow:first-child	.sgroup:first-child	.shaderow	.shaderow .chipbtn	.shctl	.shctl .shbtn	.shctl .shval	.shead	.shead .sdone	.shead h2	.shelp	.shelp:empty	.shlab	.sic	.sicw	.side>.mbox:last-child	.side>.score,.side>.mbox,.side>.dayact,.side>p	.slabel	.slide	.slink	.slink .chev	.slinks	.slinks .slink	.spin	.srow	.srow select	.stack	.stack .strep	.stack.none	.stack.rest	.stage	.stage .empty	.stage .firstrun	.sw	.sw-box	.swsplit	.swsplit .swtex	.swsplit:has(.swtex)::after	.tagfail	.tagfail b	.tagfail p	.tagfail-btn	.tagfail-do	.tagnote	.thumb	.thumb svg	.unib	.unib .uniic	.unib::after	.unitip	.vfile	.vh	.wbnote	.wbpic i	.wbpic::after	.wbpic::before	.wbretake	.wbretake::after	.wbst	.wbst .ic	.wbst .tx	.wbst .tx small	.wbst .wbretake	.wbst.no .ic	.wbstcard .arr	.wbstcard .cam	.wbstcard .eb	.wbstcard .hd	.wbstcard .li	.wbstcard .more	.wbstcard .n	.wbstcard .n b	.wbstcard .ol	.wbstcard .tap	.wbstcard .wbpic.nobox::before,.wbstcard .wbpic.noring i	.wbsteps	.wpfav	.wpfav::after	.wpgrp	.wpgrp .wpill	.wpgrp,.lwfav,.favpick,.favmark,.favtog,.favchip,.st-fav	.wpill	.wpill.yes	.wpill::after	.wx.haspill.wxwrap .wpgrp	.wxc.wxlk	.wxl	::placeholder	:focus-visible	:is(#item-view,#add) .ckadds .btn	:is(#item-view,#add) .ckcu .btn	:is(#item-view,#add) .ckh	:is(#item-view,#add) .cklr	:is(#item-view,#add) .cklr[aria-pressed=true]	:is(#item-view,#add) .ckpt	:is(#item-view,#add) .ckpt[aria-checked=true]	:is(#item-view,#add) .ckread .rdgo	:is(#item-view,#add) .ckrm	:is(#item-view,#add) .cmpgo	:is(#item-view,#add) .cmplv	:is(#item-view,#add) .cmpzm button	:is(#item-view,#add) .cmpzm button+button	:is(#item-view,#add) .wbst.cmpwb	:is(#item-view,#add) .wbstcard	:is(#item-view,#add) .wbstcard .wbpic	:is(#item-view,#add) .wfld	:is(#item-view,#add) .wnotes textarea	:is(#item-view,#add) label.wnotes	:is(#item-view,#add,body) .accrow .accadd	:is(#item-view,.wbsteps,#cu-sheet) .wbpic	:is(#setup,#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal,#shop-sheet,#today) :is(input:not([type=checkbox],[type=radio],[type=file],[type=range]),select,textarea),#add .paste-box	:is(#wardrobe,#item-view,#add,#stats) .card,#wardrobe .gi	:is(input:not([type=range],[type=color],[type=checkbox],[type=radio],[type=file],[type=hidden],[type=button],[type=submit]),select,textarea)	:root	:where(#today) .mbox	:where(#today) .mltxt b	:where(#today) .mltxt small	:where(#today) .month-link	:where(#today) .mpanel-in	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) .btns	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(button,.btn).danger	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(button,.btn).pri	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(button,.btn):where(:not(.giopen,.chip,.month-link,.slink,.linkbtn,.chipbtn,.dtog,.mc,.pick-it,.fchip button))	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(button,.btn)[disabled]	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(select,input[type=text]):is(select)	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(select,input[type=text],input[type=url],input[type=date],input[type=number])	<loaded>	[hidden]	body	body.busy-on #toast	body.nocon .conn-only,.connhide	body.nps-on #toast,body.nps-on #busy	body.tester:not(.srv-open) #adv-connection,body.nocon:not(.srv-open) #adv-connection	button	button,.btn,select,input	button:focus-visible,select:focus-visible,input:focus-visible	h1	h1,h2	h2	header	header button	header button,.linkbtn,#toast button,#settings-modal .dtog	header button::after	header button::after,.linkbtn::after,#toast button::after,#settings-modal .dtog::after	header h1	html	html,body	html.set-lock,html.set-lock body	input[type="range"]	label:has(>.vfile)	main	main[inert] #wardrobe~#undo-fab,body.iv-on #wardrobe~#undo-fab	main[inert] #wardrobe~#ward-add,body.iv-on #wardrobe~#ward-add	nav	nav button	nav button.on	nav.tab-none::before	nav::before	select,input[type="text"],input[type="range"]
 addcards.test.js	sw.js	<any>
 addcards.test.js	sync-photos.js	<loaded>
 addcards.test.js	sync-status.js	<loaded>	@onbackupchanged	safariWord	showSyncStatus
-addcards.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	backedUpWords	clockLearn	localState	pullDone	pulledYet	restoreDone	restoreWanted	safariTab	scheduleSync	set syncing	setSyncMark	setSyncStatus	syncJoinAt	syncJoinMark	syncNeedsPull	syncNetText	syncNow	syncOnce	syncPaused	syncSaved	syncStart	syncWaiting	synced
+addcards.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	backedUpWords	clockLearn	localState	pullDone	pulledYet	restoreDone	restoreWanted	safariTab	scheduleSync	set syncing	setSyncMark	setSyncStatus	syncJoinAt	syncJoinMark	syncNeedsPull	syncNetText	syncNow	syncOnce	syncPaused	syncRedraw	syncSaved	syncSettingsRedraw	syncStart	syncWaiting	synced
 addcards.test.js	tag-request.js	<loaded>	aiFields	customForTag	describeEstimate	keepCloseImg	keepTagImg	ownMatsForTag	readEstimate	tagExtras	tagFixes	valName	visTok
 addcards.test.js	tagging.js	<loaded>	confTxt	refineAgain	refineApply	refineContradicts	refineFromCloseup	tagLive	tagNotes	tagRefineAgain	tagRefineUndo	takeExtras	takeMaterial	undoRefine
 addcards.test.js	tests/fixedplan.js	<any>
 addcards.test.js	tests/fixtures/blazer-windowpane-closeup.jpg	<loaded>
 addcards.test.js	tests/fixtures/suit-pinstripe.jpg	<loaded>
+addcards.test.js	tests/side.js	<any>
 addcards.test.js	theme.js	<loaded>	applyTheme
 addcards.test.js	toast.js	<loaded>	toast	undoHere
 addcards.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -755,7 +760,7 @@ addcards.test.js	today-plan.js	<loaded>	hasOutfit	planDirty	planFor	planMonth	pl
 addcards.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	addForSlot	belowBox	figureStage	goneNote	keepHome	offBtn	offOn	piecesBox	pocketRow	renderToday	restWarn	rollRow	slots	todaySay	vestRow	wornBar	wornPill	wxFit	wxPreload
 addcards.test.js	ui.js	<loaded>	addGate	advClose	closeupBtn	connSummary	cuTouch	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	plainErr	renderConnUI	sheetSwipe	tell	uiEsc
 addcards.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
-addcards.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
+addcards.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 addcards.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 addcards.test.js	who.js	<loaded>	acctRole	applyRole	isTester	setAcct
 additemacts.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
@@ -954,6 +959,7 @@ addsheet.test.js	sync.js	<loaded>	afterPull	clockLearn	localState	pulledYet	sche
 addsheet.test.js	tag-request.js	<loaded>	describeEstimate	readEstimate	visTok
 addsheet.test.js	tagging.js	<loaded>	tagNotes
 addsheet.test.js	tests/fixedplan.js	<any>
+addsheet.test.js	tests/webkit.js	<any>
 addsheet.test.js	theme.js	<loaded>	applyTheme
 addsheet.test.js	toast.js	<loaded>	toast	toastDrop	undoHere	undoOff
 addsheet.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -1705,7 +1711,7 @@ asmcolor.test.js	stats.js	<loaded>	@afterScripts	page-shown	statsPlan	statsPlann
 asmcolor.test.js	styles.css	#adv-photos:has(#asm-group[hidden]),body:not(.owner) #adv-photos	#col-backdrop	#col-sheet	#item-backdrop	#item-view	#mannequin-container	#mbox .mhead	#mbox .mswipe	#modal-backdrop	#modal-backdrop,#settings-modal	#nps-backdrop,#shop-backdrop	#nps-sheet,#shop-sheet	#photos-conn	#photos-conn:empty	#pick-backdrop	#pick-backdrop,#ask-backdrop,#col-backdrop,#cu-backdrop,#rd-backdrop,#kit-backdrop,#item-backdrop,#modal-backdrop,#nps-backdrop,#shop-backdrop	#pick-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet	#sbox .month-link	#sbox:not(.open) #spanel .mpanel-in	#settings-modal	#settings-modal .cpwset .cpwin input[type="text"]	#settings-modal .days	#settings-modal .dtog	#settings-modal .dtog.on	#settings-modal .dtog::after	#settings-modal .fchips:empty	#settings-modal .hlist	#settings-modal .mbox:is(.instant,.bfast) .mpanel-in	#settings-modal .mpanel-in	#settings-modal .mpanel-in::after	#settings-modal .mpanel-in::before	#settings-modal .occadd	#settings-modal .occadd button	#settings-modal .occadd input[type=date],#settings-modal .occadd select	#settings-modal .offadd	#settings-modal .offadd button	#settings-modal .offadd input	#settings-modal .offadd input[type=date]	#settings-modal .offadd input[type=text]	#settings-modal .scat	#settings-modal .scat-head	#settings-modal .scat-head .mltxt b,.slink .mltxt b	#settings-modal .scat-head .mltxt small,.slink .mltxt small	#settings-modal .sgroup:has(>.days)	#settings-modal .srow	#settings-modal .srow select	#settings-modal button.adv-head	#settings-modal button.dress-sw	#settings-modal label.btn	#settings-modal,#setup,#kitsheet	#shop-sheet	#spanel .mpanel-in	#toast	#toast,body.iv-on #toast	#toast:not(.on)	#today	#today .plegend	#today .plegend span	#today .plegrow	#today .plegrow .plegend	#today .row	#today .row>.mut:first-child	#undo-fab	#ward-add	#wardrobe	#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal	*	.about-confirm	.about-fold summary	.about-fold summary::after	.about-note	.about-text	.acct-box .acct-h	.adv	.adv-head .chev	.adv-in	.adv-in>.sgroup:first-child	.adv-t	.adv-t small	.b-good	.b-low,.b-bad	.b-ok	.btn	.c-good	.c-low,.c-bad	.c-ok	.cal-form input[type=url]	.cal-guides button	.cal-howh	.cal-priv	.cap	.conn-off-note:empty	.conn-tick	.cpw-h	.cpwin	.cpwin input[type="text"]	.cpwset	.cpwset input[type="number"]	.cpwsym	.custadd	.custadd button	.day h2	.day h2 .dshort	.day h2 .wx	.day h2 .wx .wxc	.day h2 .wx a	.days	.dial	.dial .darc	.dial .dtrack	.dial small	.dial svg	.dial text	.dial.d-good	.dial.d-low,.dial.d-bad	.dial.d-ok	.dialrow	.dress-row	.dress-row:first-child	.dress-sw i	.dress-sw i::after	.dress-sw.on i	.dress-sw.on i::after	.dress-txt	.dress-txt b	.dress-txt small	.dtog	.dtog.on	.fb-list	.fchips	.fig	.fig>svg	.firstrun	.firstrun h3	.foldbar	.foldbar .fchev	.fr-add	.fr-it	.fr-it:first-child	.fr-list	.fr-st	.fr-sub	.fr-t	.fr-t small	.fr-tick	.hbtns	.hgear	.hlist	.hlist:empty	.ibox	.ibox .list	.ibox .row>.mut:first-child	.kit-head,.kit-bar,.su-head,.su-bar,.shead,.nps-bar	.kit-start	.linkbtn	.linkbtn,.day h2 .wx a,.sicw	.linkbtn::after	.list	.list .ritem	.list .ritem:last-child	.list .ritem>.row	.mbox	.mbox .chev	.mbox.instant .mpanel,.mbox.instant .mpanel-in,.mbox.instant .chev	.mbox.open .chev	.mbox.open .mpanel	.mbox.open .mpanel-in	.mc	.mc .dn	.mc.rest	.mc.today	.mdow	.mgrid	.mhead	.mhead h3	.mli	.mli .stack	.mli small	.mlstrip	.mlstrip,.pstrip	.mltxt	.month-link	.month-link .chev	.mpanel	.mpanel-in	.mut,small	.nav	.nav.day	.nav.day>button	.nav.day>button,.row .swap,#wardrobe .chip	.nav.day>button::after	.offadd input[type=date]	.pack-link	.pri	.pstrip	.row	.row .mut	.row .mut.none	.row:last-child	.sactions	.sactions:empty	.sbody	.scat-h	.score	.score .srank	.score .srules	.score .ssec	.score .ssec b	.score .swhy	.score .swx	.sdb	.sdb i	.sdh	.sdh b	.sdl	.sdl small	.setup-again	.sfoot	.sform	.sform input[type=date]	.sform input[type=text],.sform select	.sform>span	.sgh	.sgh.sgh-first	.sgroup	.sgroup+.srow,.srow:first-child	.sgroup:first-child	.shead	.shead .sdone	.shead h2	.shelp	.shelp:empty	.sic	.sicw	.side>.mbox:last-child	.side>.score,.side>.mbox,.side>.dayact,.side>p	.slabel	.slide	.slink	.slink .chev	.slinks	.slinks .slink	.slinks .slink+.slink	.srl	.srl li	.srl li::before	.srow	.srow select	.srules.ok	.ssec+.sdl	.sswaps	.stack	.stack .strep	.stack.none	.stack.rest	.stage	.stage .empty	.stage .firstrun	.swhy::before	.unib	.unib .uniic	.unib::after	.unitip	.vfile	.vh	.wxc.wxlk	.wxl	::placeholder	:focus-visible	:is(#setup,#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal,#shop-sheet,#today) :is(input:not([type=checkbox],[type=radio],[type=file],[type=range]),select,textarea),#add .paste-box	:is(input:not([type=range],[type=color],[type=checkbox],[type=radio],[type=file],[type=hidden],[type=button],[type=submit]),select,textarea)	:root	:where(#today) .mbox	:where(#today) .mltxt b	:where(#today) .mltxt small	:where(#today) .month-link	:where(#today) .mpanel-in	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(button,.btn).danger	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(button,.btn).pri	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(button,.btn):where(:not(.giopen,.chip,.month-link,.slink,.linkbtn,.chipbtn,.dtog,.mc,.pick-it,.fchip button))	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(select,input[type=text]):is(select)	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(select,input[type=text],input[type=url],input[type=date],input[type=number])	<loaded>	[hidden]	body	button	button,.btn,select,input	h1	h1,h2	h2	header	header button	header button,.linkbtn,#toast button,#settings-modal .dtog	header button::after	header button::after,.linkbtn::after,#toast button::after,#settings-modal .dtog::after	header h1	html	html,body	html.set-lock,html.set-lock body	label:has(>.vfile)	main	main[inert] #wardrobe~#undo-fab,body.iv-on #wardrobe~#undo-fab	main[inert] #wardrobe~#ward-add,body.iv-on #wardrobe~#ward-add	nav	nav button	nav button.on	nav::before	select,input[type="text"],input[type="range"]
 asmcolor.test.js	sync-photos.js	<loaded>
 asmcolor.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
-asmcolor.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	backedUpWords	clockLearn	localState	pullDone	pulledYet	restoreDone	restoreWanted	setSyncMark	setSyncStatus	syncJoinAt	syncJoinMark	syncNeedsPull	syncNow	syncOnce	syncPaused	syncSaved	syncStart	syncWaiting	synced
+asmcolor.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	backedUpWords	clockLearn	localState	pullDone	pulledYet	restoreDone	restoreWanted	scheduleSync	setSyncMark	setSyncStatus	syncJoinAt	syncJoinMark	syncNeedsPull	syncNow	syncOnce	syncPaused	syncSaved	syncStart	syncWaiting	synced
 asmcolor.test.js	tag-request.js	<loaded>
 asmcolor.test.js	tagging.js	<loaded>
 asmcolor.test.js	tests/fixedplan.js	<any>
@@ -2073,7 +2079,6 @@ asmgl.test.js	tests/fixtures/cm/suit/part-lapelL.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-lapelR.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-sleeveL.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-sleeveR.png	<any>
-asmgl.test.js	tests/webkit.js	<any>
 asmgl.test.js	theme.js	<loaded>	applyTheme
 asmgl.test.js	toast.js	<loaded>
 asmgl.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
@@ -3185,7 +3190,6 @@ backgesture-item.test.js	tests/backgesture-parts.js	<any>
 backgesture-item.test.js	tests/fixedplan.js	<any>
 backgesture-item.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 backgesture-item.test.js	tests/fixtures/suit-mink.jpg	<loaded>
-backgesture-item.test.js	tests/webkit.js	<any>
 backgesture-item.test.js	theme.js	<loaded>	applyTheme
 backgesture-item.test.js	toast.js	<loaded>	toast	undoHere
 backgesture-item.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -3939,6 +3943,7 @@ bridge.test.js	tests/shirtweave.test.js	<any>
 bridge.test.js	tests/shop.test.js	<any>
 bridge.test.js	tests/shopstay.test.js	<any>
 bridge.test.js	tests/shopswipe.test.js	<any>
+bridge.test.js	tests/side.js	<any>
 bridge.test.js	tests/sockpatterns.test.js	<any>
 bridge.test.js	tests/socktoe.test.js	<any>
 bridge.test.js	tests/sockworker.test.js	<any>
@@ -6408,7 +6413,7 @@ connrole.test.js	stats.js	<loaded>	@afterScripts	page-shown
 connrole.test.js	styles.css	#col-backdrop	#col-sheet	#item-backdrop	#item-view	#modal-backdrop	#modal-backdrop,#settings-modal	#nps-backdrop,#shop-backdrop	#nps-sheet,#shop-sheet	#pick-backdrop	#pick-backdrop,#ask-backdrop,#col-backdrop,#cu-backdrop,#rd-backdrop,#kit-backdrop,#item-backdrop,#modal-backdrop,#nps-backdrop,#shop-backdrop	#pick-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet	#settings-modal	#settings-modal,#setup,#kitsheet	#shop-sheet	#toast	#toast,body.iv-on #toast	#toast:not(.on)	#today	#undo-fab	#ward-add	#wardrobe	#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal	*	.day h2	.day h2 .dshort	.day h2 .wx	.day h2 .wx .wxc	.day h2 .wx a	.firstrun	.firstrun h3	.fr-add	.fr-it	.fr-it:first-child	.fr-list	.fr-st	.fr-sub	.fr-t	.fr-t small	.fr-tick	.hbtns	.hgear	.kit-start	.linkbtn	.linkbtn,.day h2 .wx a,.sicw	.linkbtn::after	.mut,small	.nav	.nav.day	.nav.day>button	.nav.day>button,.row .swap,#wardrobe .chip	.nav.day>button::after	.pri	.slide	.stage	.stage .firstrun	.vh	.wxc.wxlk	.wxl	:root	<loaded>	[hidden]	body	button	button,.btn,select,input	h1	h1,h2	h2	header	header button	header button,.linkbtn,#toast button,#settings-modal .dtog	header button::after	header button::after,.linkbtn::after,#toast button::after,#settings-modal .dtog::after	header h1	html	html,body	main	nav	nav button	nav button.on	nav::before
 connrole.test.js	sync-photos.js	<loaded>
 connrole.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
-connrole.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	clockLearn	get syncing	localState	pullDone	pulledYet	restoreDone	restoreWanted	setSyncMark	setSyncStatus	syncJoinAt	syncJoinMark	syncNeedsPull	syncNow	syncOnce	syncPaused	syncSaved	syncStart	syncWaiting	synced
+connrole.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	clockLearn	get syncRun	get syncTimer	get syncing	localState	pullDone	pulledYet	restoreDone	restoreWanted	setSyncMark	setSyncStatus	syncJoinAt	syncJoinMark	syncNeedsPull	syncNow	syncOnce	syncPaused	syncSaved	syncStart	syncWaiting	synced
 connrole.test.js	tag-request.js	<loaded>
 connrole.test.js	tagging.js	<loaded>
 connrole.test.js	tests/fixedplan.js	<any>
@@ -6603,7 +6608,7 @@ csp.test.js	look.js	<any>	<loaded>	renderLookSetting
 csp.test.js	manifest.webmanifest	<loaded>
 csp.test.js	mannequin.js	<any>	<loaded>	@{}	@{}>esc	@{}>hex	@{}>mqData	@{}>outfitMannequinSvg	@{}>pattern	@{}>pocketSvg
 csp.test.js	measure.js	<any>	<loaded>	aiSignals	applyMeasured	applyWb	measureCard	paperSteps	wbGains	wbRead
-csp.test.js	merge.js	<any>	<loaded>	dayFlat	dayStamp	dayWins	fieldStamp	fsOk	fsPack	mergeDay	mergeItem	mergeList	mergeSettingsBy	mergeStateBy	sameVal	setEntries	setHash	setKeys	setStampOf	stamp	stateSig	subOk	tombWins
+csp.test.js	merge.js	<any>	<loaded>	dayFlat	dayStamp	dayUnflat	dayWins	fieldStamp	fsOk	fsPack	mergeDay	mergeItem	mergeList	mergeSettingsBy	mergeStateBy	sameVal	setEntries	setHash	setKeys	setStampOf	stamp	stateSig	subOk	tombWins
 csp.test.js	migrate.js	<any>	<loaded>	fixBlackBackdrops	recolourSpecSetts	remakeAfterPull	upgradeCloseups	upgradePhotos
 csp.test.js	missed.js	<any>	<loaded>	firstReal	missedCard	missedNote	missedOpen	missedTell
 csp.test.js	month.js	<any>	<loaded>	dayMarks	dayOnly	dayWord	homeDay	monthFill	monthFillSoon	monthGridHtml	monthLink	monthPlan	mvSig	nextWorkday	piecesLine	piecesParts	planOn	recentWork	setMonthOpen	shirtWords	shortRest	shortTop	stackSVG	tieWord	wardShort
@@ -6696,6 +6701,8 @@ csp.test.js	tests/fixtures/cm/vest/part-lapelL.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-lapelR.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-sleeveL.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-sleeveR.png	<any>
+csp.test.js	tests/side.js	<any>
+csp.test.js	tests/webkit.js	<any>
 csp.test.js	theme.js	<any>	<loaded>	applyTheme
 csp.test.js	toast.js	<any>	<loaded>	toast	toastDrop	toastOff	undoOff
 csp.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayFree
@@ -6716,7 +6723,7 @@ csp.test.js	who.js	<any>	<loaded>	acctRole	applyRole	isTester	rememberRole
 csp.test.js	worker.js	<loaded>	corsFor	fetch	serve
 csp.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	handleSync	keepSnapshots	kseOver	listSnapshots	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 csp.test.js	worker/calendar.js	<loaded>	calHead	calLead	calTicket	calUrl	handleCalFeed
-csp.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendEach	spendUpTo	usedOf	utcDay
+csp.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendEach	spendUpTo	unspend	usedOf	utcDay
 csp.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
 csp.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
 csp.test.js	worker/links.js	<loaded>	publicHost	readCapped	readJson
@@ -7317,6 +7324,7 @@ editorrework.test.js	tagging.js	<loaded>
 editorrework.test.js	tests/fixedplan.js	<any>
 editorrework.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 editorrework.test.js	tests/fixtures/suit-mink.jpg	<loaded>
+editorrework.test.js	tests/side.js	<any>
 editorrework.test.js	tests/webkit.js	<any>
 editorrework.test.js	theme.js	<loaded>	applyTheme
 editorrework.test.js	toast.js	<loaded>	toast	undoFab	undoHere	undoOff
@@ -8179,6 +8187,7 @@ folds.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	sy
 folds.test.js	tag-request.js	<loaded>
 folds.test.js	tagging.js	<loaded>
 folds.test.js	tests/fixedplan.js	<any>
+folds.test.js	tests/webkit.js	<any>
 folds.test.js	theme.js	<loaded>	applyTheme
 folds.test.js	toast.js	<loaded>
 folds.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayFree
@@ -8613,6 +8622,7 @@ garmentpaint.test.js	tests/fixtures/cm/tee/mask-watch.png	<any>
 garmentpaint.test.js	tests/fixtures/cm/tee/master.jpg	<any>
 garmentpaint.test.js	tests/fixtures/cm/tee/part-sleeveL.png	<any>
 garmentpaint.test.js	tests/fixtures/cm/tee/part-sleeveR.png	<any>
+garmentpaint.test.js	tests/webkit.js	<any>
 garmentpaint.test.js	theme.js	<loaded>	applyTheme
 garmentpaint.test.js	toast.js	<loaded>
 garmentpaint.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
@@ -11771,6 +11781,7 @@ modtools.test.js	tests/shirtweave.test.js	<any>
 modtools.test.js	tests/shop.test.js	<any>
 modtools.test.js	tests/shopstay.test.js	<any>
 modtools.test.js	tests/shopswipe.test.js	<any>
+modtools.test.js	tests/side.js	<any>
 modtools.test.js	tests/sockpatterns.test.js	<any>
 modtools.test.js	tests/socktoe.test.js	<any>
 modtools.test.js	tests/sockworker.test.js	<any>
@@ -15525,7 +15536,7 @@ retry.test.js	snapshots.js	<any>	<loaded>
 retry.test.js	srgb.js	<any>	<loaded>	srgbLin	srgbLin8
 retry.test.js	start.js	<any>	<loaded>	applyStored	loadStored	retryDone	startChecks	startJobs	startUp
 retry.test.js	stats.js	<any>	<loaded>	@afterScripts	page-shown
-retry.test.js	styles.css	#add #queue .qcard>.qx	#col-backdrop	#col-sheet	#item-backdrop	#item-view	#modal-backdrop	#modal-backdrop,#settings-modal	#nps-backdrop,#shop-backdrop	#nps-sheet .nps-head .aic	#nps-sheet,#shop-sheet	#pick-backdrop	#pick-backdrop,#ask-backdrop,#col-backdrop,#cu-backdrop,#rd-backdrop,#kit-backdrop,#item-backdrop,#modal-backdrop,#nps-backdrop,#shop-backdrop	#pick-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet	#settings-modal	#settings-modal button.adv-head	#settings-modal,#setup,#kitsheet	#shop-sheet	#toast	#toast button	#toast button::after	#toast,body.iv-on #toast	#toast.act	#toast.on	#toast:not(.on)	#today	#undo-fab	#ward-add	#wardrobe	#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal	*	.adv-t small	.below	.btn	.ckpts	.cktrack i	.cnthumb	.day h2	.day h2 .dshort	.day h2 .wx	.day h2 .wx .wxc	.day h2 .wx a	.daygrid .stage	.dot,.shop-rechead .rec-img .thumb,.shop-toprow .rec-img .thumb,.st-pic,.pick-pic	.fedge>i	.fig .swlens svg,.fig .swlens img	.fig .swring	.firstrun	.firstrun h3	.fr-add	.fr-it	.fr-it:first-child	.fr-list	.fr-st	.fr-sub	.fr-t	.fr-t small	.fr-tick	.hbtns	.hgear	.hrow.wk .hd,.hrow.wk .hn	.ivbody	.kit-start	.linkbtn	.linkbtn,.day h2 .wx a,.sicw	.linkbtn::after	.mbox	.mut,small	.nav	.nav.day	.nav.day>button	.nav.day>button,.row .swap,#wardrobe .chip	.nav.day>button::after	.nps-grab,.shop-grab,.kit-grab	.nps-head	.pk-nm	.pri	.row .mut	.sactions	.score	.sfixbtn b	.shelp	.slide	.st-row	.st-tile b	.st-trend	.st-wk.none b	.stage	.stage .firstrun	.vh	.wbstcard .eb	.wxc.wxlk	.wxl	:is(#item-view,#add) .ckpt	:is(#setup,#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal,#shop-sheet,#today) :is(input:not([type=checkbox],[type=radio],[type=file],[type=range]),select,textarea),#add .paste-box	:root	:root[data-theme=dark]	:where(#today) .mbox	<any>	<loaded>	[hidden]	body	body.nocon .conn-only,.connhide	button	button,.btn,select,input	h1	h1,h2	h2	header	header button	header button,.linkbtn,#toast button,#settings-modal .dtog	header button::after	header button::after,.linkbtn::after,#toast button::after,#settings-modal .dtog::after	header h1	html	html,body	main	nav	nav button	nav button.on	nav::before
+retry.test.js	styles.css	#add #queue .qcard>.qx	#add .multi-h	#add .nps-x	#col-backdrop	#col-sheet	#item-backdrop	#item-view	#modal-backdrop	#modal-backdrop,#settings-modal	#nps-backdrop,#shop-backdrop	#nps-sheet .nps-head .aic	#nps-sheet .nps-ht small	#nps-sheet,#shop-sheet	#pack .pk-wear	#pick-backdrop	#pick-backdrop,#ask-backdrop,#col-backdrop,#cu-backdrop,#rd-backdrop,#kit-backdrop,#item-backdrop,#modal-backdrop,#nps-backdrop,#shop-backdrop	#pick-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet	#settings-modal	#settings-modal button.adv-head	#settings-modal,#setup,#kitsheet	#shop-sheet	#toast	#toast button	#toast button::after	#toast,body.iv-on #toast	#toast.act	#toast.on	#toast:not(.on)	#today	#undo-fab	#ward-add	#wardrobe	#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal	*	.addrow span:first-child	.adv-t small	.adv.open .adv-in	.below	.btn	.ckpt b	.ckpt small	.ckpts	.ckptsw	.cktrack i	.cnhue i	.cnthumb	.conn-tick	.day h2	.day h2 .dshort	.day h2 .wx	.day h2 .wx .wxc	.day h2 .wx a	.daygrid .stage	.dot,.shop-rechead .rec-img .thumb,.shop-toprow .rec-img .thumb,.st-pic,.pick-pic	.fedge	.fedge-on	.fedge>i	.fig .swlens svg,.fig .swlens img	.fig .swring	.fig .swstack	.fig .swstack.up	.fig>svg	.firstrun	.firstrun h3	.fr-add	.fr-it	.fr-it:first-child	.fr-list	.fr-st	.fr-sub	.fr-t	.fr-t small	.fr-tick	.hbtns	.hgear	.hrow.wk .hd,.hrow.wk .hn	.ivbody	.ivdraw .thumb	.kit-start	.linkbtn	.linkbtn,.day h2 .wx a,.sicw	.linkbtn::after	.mbox	.mut,small	.nav	.nav.day	.nav.day>button	.nav.day>button,.row .swap,#wardrobe .chip	.nav.day>button::after	.nps-grab,.shop-grab,.kit-grab	.nps-head	.pk-nm	.pri	.row .mut	.sactions	.score	.sfixbtn .dot>*	.sfixbtn b	.shelp	.shop-rechead .rec-img .thumb,.shop-toprow .rec-img .thumb	.slide	.st-row	.st-tile	.st-tile b	.st-tile small	.st-trend	.st-wk	.st-wk.none b	.stage	.stage .firstrun	.vh	.wbstcard .arr	.wbstcard .eb	.wbstcard .li	.wxc.wxlk	.wxl	:is(#item-view,#add) .ckpt	:is(#item-view,#add) .ckpt[aria-checked=true]	:is(#setup,#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal,#shop-sheet,#today) :is(input:not([type=checkbox],[type=radio],[type=file],[type=range]),select,textarea),#add .paste-box	:root	:root[data-theme=dark]	:where(#today) .mbox	<any>	<loaded>	[hidden]	body	body.nocon .conn-only,.connhide	button	button,.btn,select,input	h1	h1,h2	h2	header	header button	header button,.linkbtn,#toast button,#settings-modal .dtog	header button::after	header button::after,.linkbtn::after,#toast button::after,#settings-modal .dtog::after	header h1	html	html,body	main	nav	nav button	nav button.on	nav::before
 retry.test.js	sw.js	<any>
 retry.test.js	sync-photos.js	<any>	<loaded>
 retry.test.js	sync-status.js	<any>	<loaded>	@onbackupchanged	showSyncStatus
@@ -16847,7 +16858,7 @@ safeport.test.js	checklist.js	<loaded>
 safeport.test.js	colpick-new.js	<loaded>
 safeport.test.js	colpick-read.js	<loaded>
 safeport.test.js	colpick.js	<loaded>
-safeport.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	acctBase	applyCustom	casualTop	dayClimate	di	esc	get dayRecs	get items	get settings	hasInviteHash	homeAndroid	homeIOS	homeNeeded	isConnected	isWorkday	isoKey	key	keySettings	keySplit	metalWord	occOf	offDays	offName	setWardrobe	settingsOpen	subHashes	syncUrl	takeSettings	todayDate
+safeport.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	acctBase	applyCustom	casualTop	dayClimate	di	esc	get dayRecs	get items	get settings	hasInviteHash	homeAndroid	homeIOS	homeNeeded	isConnected	isWorkday	isoKey	key	keySettings	keySplit	metalWord	occOf	offDays	offName	setWardrobe	settingsOpen	subHashes	syncUrl	takeSettings	todayDate	workOnDay
 safeport.test.js	cost.js	<loaded>
 safeport.test.js	days.js	<loaded>
 safeport.test.js	daysoff.js	<loaded>	refreshHolidays
@@ -17204,6 +17215,7 @@ safeport.test.js	tests/shirtweave.test.js	<any>
 safeport.test.js	tests/shop.test.js	<any>
 safeport.test.js	tests/shopstay.test.js	<any>
 safeport.test.js	tests/shopswipe.test.js	<any>
+safeport.test.js	tests/side.js	<any>
 safeport.test.js	tests/sockpatterns.test.js	<any>
 safeport.test.js	tests/socktoe.test.js	<any>
 safeport.test.js	tests/sockworker.test.js	<any>
@@ -17615,7 +17627,6 @@ savelease.test.js	worker/photostore.js	<loaded>	gcKey	isPhoto	nsOf	phCollect	phH
 savelease.test.js	worker/records.js	<loaded>	colOk	itemWrong	recCheck
 savelease.test.js	worker/render.js	<loaded>	RenderHub	fetch	hubCall	hubOf
 savelock.test.js	merge.js	<loaded>	mergeList	mergeStateBy	stamp	stateSig	tombWins
-savelock.test.js	tests/webkit.js	<any>
 savelock.test.js	worker.js	<loaded>	corsFor	fetch	serve
 savelock.test.js	worker/account.js	<loaded>	dropPush	handleAccount	wipeSome
 savelock.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	conflictBody	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	liteSig	loadAny	lockStale	mergeLite	nap	nextRevs	nextSaved	now	over	putStored	putWhole	sampleOnly	saveLock	storedResponse	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
@@ -18761,6 +18772,8 @@ setup.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	backedU
 setup.test.js	tag-request.js	<loaded>
 setup.test.js	tagging.js	<loaded>
 setup.test.js	tests/fixedplan.js	<any>
+setup.test.js	tests/side.js	<any>
+setup.test.js	tests/webkit.js	<any>
 setup.test.js	theme.js	<loaded>	applyTheme
 setup.test.js	toast.js	<loaded>	toast	toastDrop	toastOff	undoOff
 setup.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>cancelHold	todayBusy	todayCovered
@@ -19020,11 +19033,13 @@ shard.test.js	tests/planreview.test.js	<any>
 shard.test.js	tests/pocketsquare.test.js	<any>
 shard.test.js	tests/records.test.js	<any>
 shard.test.js	tests/remind.test.js	<any>
+shard.test.js	tests/reroll.test.js	<any>
 shard.test.js	tests/restacts.test.js	<any>
 shard.test.js	tests/retry.test.js	<any>
 shard.test.js	tests/rollback.test.js	<any>
 shard.test.js	tests/rotation-pause.test.js	<any>
 shard.test.js	tests/run.js	<any>
+shard.test.js	tests/runorder.test.js	<any>
 shard.test.js	tests/safeport.test.js	<any>
 shard.test.js	tests/safety.test.js	<any>
 shard.test.js	tests/safetysync.test.js	<any>
@@ -19036,6 +19051,9 @@ shard.test.js	tests/scoredials.test.js	<any>
 shard.test.js	tests/scorefix.test.js	<any>
 shard.test.js	tests/server-limits.test.js	<any>
 shard.test.js	tests/serverchecks.test.js	<any>
+shard.test.js	tests/servercost.test.js	<any>
+shard.test.js	tests/servercron.test.js	<any>
+shard.test.js	tests/serverrecord.test.js	<any>
 shard.test.js	tests/setmeta.test.js	<any>
 shard.test.js	tests/sett.test.js	<any>
 shard.test.js	tests/settag.test.js	<any>
@@ -19087,6 +19105,8 @@ shard.test.js	tests/twillswatch.test.js	<any>
 shard.test.js	tests/typecheck.test.js	<any>
 shard.test.js	tests/ui.test.js	<any>
 shard.test.js	tests/uipages.test.js	<any>
+shard.test.js	tests/uniform.test.js	<any>
+shard.test.js	tests/uniformsync.test.js	<any>
 shard.test.js	tests/uploadbudget.test.js	<any>
 shard.test.js	tests/vest.test.js	<any>
 shard.test.js	tests/wardfab.test.js	<any>
@@ -19095,11 +19115,11 @@ shard.test.js	tests/wardrobetap.test.js	<any>
 shard.test.js	tests/wardswipe.test.js	<any>
 shard.test.js	tests/watchmatch.test.js	<any>
 shard.test.js	tests/weather.test.js	<any>
-shard.test.js	tests/webkit.js	<any>
 shard.test.js	tests/weeklock.test.js	<any>
 shard.test.js	tests/weeklockdays.test.js	<any>
 shard.test.js	tests/workerfix.test.js	<any>
 shard.test.js	tests/workersweep.test.js	<any>
+shard.test.js	tests/workon.test.js	<any>
 shard.test.js	tools/cloud-tests.js	<any>
 sharedmasters.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 sharedmasters.test.js	account.js	<loaded>	acctStart	acctUse	loadAccount	renderAccountUI
@@ -21078,17 +21098,17 @@ syncwrite.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 syncwrite.test.js	worker/photostore.js	<loaded>	isPhoto	phCollect	putPhotos	splitPhotos	storePhotos
 syncwrite.test.js	worker/records.js	<loaded>	colOk	dayWrong	freeOk	getRender	itemWrong	recCheck
 syncwrite.test.js	worker/render.js	<loaded>	hubOf
-tabload.test.js	about.js	<any>	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
-tabload.test.js	account.js	<any>	<loaded>	acctStart
-tabload.test.js	act.js	<any>	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
-tabload.test.js	add-card.js	<any>	<loaded>
+tabload.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
+tabload.test.js	account.js	<loaded>	acctStart
+tabload.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
+tabload.test.js	add-card.js	<loaded>
 tabload.test.js	add-ids.js	<loaded>
-tabload.test.js	add-keep.js	<any>	<loaded>	addKeep	addRestore	start-safety
-tabload.test.js	add-more.js	<any>	<loaded>	checkArrivals
+tabload.test.js	add-keep.js	<loaded>	addKeep	addRestore	start-safety
+tabload.test.js	add-more.js	<loaded>	checkArrivals
 tabload.test.js	add-paste.js	<loaded>
-tabload.test.js	add-save.js	<any>	<loaded>
-tabload.test.js	add-sheet.js	<any>	<loaded>	@servenpsid	page-shown
-tabload.test.js	add.js	<any>	<loaded>	@document.addEventListenerclick
+tabload.test.js	add-save.js	<loaded>
+tabload.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
+tabload.test.js	add.js	<loaded>	@document.addEventListenerclick
 tabload.test.js	analysis.js	<loaded>
 tabload.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	@document.addEventListenervisibilitychange	addEventListener.once	afterDom	afterScripts	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	put	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
 tabload.test.js	asm-cm-job.js	<loaded>
@@ -21103,19 +21123,20 @@ tabload.test.js	asm-pocket.js	<loaded>
 tabload.test.js	asm-today.js	<loaded>
 tabload.test.js	asm-watch.js	<loaded>
 tabload.test.js	assemble.js	<loaded>	@	@defineddocument.addEventListenervisibilitychange	asmIdleArm
-tabload.test.js	back.js	<any>	<loaded>	backApp	backDrop	backLand	backOn	backOver
-tabload.test.js	backupfile.js	<any>	<loaded>
+tabload.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
+tabload.test.js	backupfile.js	<loaded>
 tabload.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
-tabload.test.js	calendar.js	<any>	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-tabload.test.js	care.js	<any>	<loaded>	careBadge	careBandSoon	careCounts	careDayState	careFrame	careNote	careState	careTop
+tabload.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
+tabload.test.js	care.js	<loaded>	careBadge	careBandSoon	careCounts	careDayState	careFrame	careNote	careState	careTop
 tabload.test.js	checklist.js	<loaded>
 tabload.test.js	colpick-new.js	<any>	<loaded>
 tabload.test.js	colpick-read.js	<any>	<loaded>
 tabload.test.js	colpick.js	<any>	<loaded>
+tabload.test.js	colpick.js	<loaded>
 tabload.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	LUM	accentOf	acctBase	applyCustom	askPersist	camoPat	careLimit	casualTop	colBase	colName	colOf	colourNameRe	dayClimate	dayFields	di	dressOut	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	listAnd	lum	lumCol	metalWord	mix	nameHtml	needsJacket	nextStamp	nm	nowMs	occOf	offDays	offName	patBase	patOf	planCol	prettyCols	primaryCol	rgbHex	sentence	setWardrobe	settingsOpen	shortCol	shortDesc	styleWord	subHashes	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	wearsJacket	wearsTie	workOnDay
-tabload.test.js	cost.js	<any>	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwFlush	cpwOf	cpwPriced	cpwStats	cpwStatsCard
+tabload.test.js	cost.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwFlush	cpwOf	cpwPriced	cpwStats	cpwStatsCard
 tabload.test.js	days.js	<loaded>	idsOf	lockIds	releaseLocks	saveDay
-tabload.test.js	daysoff.js	<any>	<loaded>	refreshHolidays
+tabload.test.js	daysoff.js	<loaded>	refreshHolidays
 tabload.test.js	detect.js	<loaded>	@	camoLook	lookOf	ownSett	settToTag	usableSett
 tabload.test.js	draw-accessories.js	<loaded>
 tabload.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	tieFabric	tieMarks
@@ -21125,29 +21146,29 @@ tabload.test.js	dress.js	<any>	<loaded>	legacyVest	migrateVests
 tabload.test.js	fav.js	<any>	<loaded>	favAny	favChip	favLookFrom	favMark	favPillSeg	favStatsCard
 tabload.test.js	fields.js	<loaded>
 tabload.test.js	history.js	<loaded>	canPick	checkPlanRules	dayActions	dropLearn	recordDays	resetCard	slotLabel	whenPulled
-tabload.test.js	index.html	<any>	<loaded>
-tabload.test.js	item-photo.js	<any>	<loaded>	smallPhotos
-tabload.test.js	item-view.js	<any>	<loaded>	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
-tabload.test.js	itemsheet.js	<any>	<loaded>	@{constel$wardrobe}	page-shown	renderWardrobe
-tabload.test.js	kit.js	<any>	<loaded>	@servekitquiet	homeAbout	homeLabel	kitFixOldImports	kitHasSample	kitSampleBanner	kitSampleMigrate	kitStartRow	kitUserEdit	start-safety
-tabload.test.js	locale.js	<any>	<loaded>	appLocale
+tabload.test.js	index.html	<loaded>
+tabload.test.js	item-photo.js	<loaded>	smallPhotos
+tabload.test.js	item-view.js	<loaded>	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
+tabload.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	page-shown	renderWardrobe
+tabload.test.js	kit.js	<loaded>	@servekitquiet	homeAbout	homeLabel	kitFixOldImports	kitHasSample	kitSampleBanner	kitSampleMigrate	kitStartRow	kitUserEdit	start-safety
+tabload.test.js	locale.js	<loaded>	appLocale
 tabload.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
 tabload.test.js	look-base.js	<loaded>
-tabload.test.js	look.js	<any>	<loaded>
+tabload.test.js	look.js	<loaded>
 tabload.test.js	mannequin.js	<loaded>	@{}	@{}>btnCol	@{}>esc	@{}>hex	@{}>mqData	@{}>outfitMannequinSvg	@{}>pattern	@{}>pocketSvg	@{}>shirtButton
 tabload.test.js	measure.js	<loaded>
 tabload.test.js	merge.js	<loaded>	dayFlat	dayStamp	fsOk	fsPack	sameVal	setEntries	setHash	setKeys	setStampOf	stamp	subOk
-tabload.test.js	migrate.js	<any>	<loaded>	fixBlackBackdrops	recolourSpecSetts	remakeAfterPull	upgradeCloseups	upgradePhotos
-tabload.test.js	missed.js	<any>	<loaded>	firstReal	missedCard	missedNote	missedOpen
-tabload.test.js	month.js	<any>	<loaded>	dayMarks	dayOnly	homeDay	monthFill	monthFillSoon	monthGridHtml	monthLink	nextWorkday	piecesLine	piecesParts	planOn	recentWork	setMonthOpen	shirtWords	shortRest	shortTop	stackSVG	tieWord	wardShort
-tabload.test.js	mq/shirt-open.js	<any>	<loaded>
-tabload.test.js	mq/shirt-tie.js	<any>	<loaded>
-tabload.test.js	mq/suit-open.js	<any>	<loaded>
-tabload.test.js	mq/suit.js	<any>	<loaded>
-tabload.test.js	mq/vest.js	<any>	<loaded>
+tabload.test.js	migrate.js	<loaded>	fixBlackBackdrops	recolourSpecSetts	remakeAfterPull	upgradeCloseups	upgradePhotos
+tabload.test.js	missed.js	<loaded>	firstReal	missedCard	missedNote	missedOpen
+tabload.test.js	month.js	<loaded>	dayMarks	dayOnly	homeDay	monthFill	monthFillSoon	monthGridHtml	monthLink	nextWorkday	piecesLine	piecesParts	planOn	recentWork	setMonthOpen	shirtWords	shortRest	shortTop	stackSVG	tieWord	wardShort
+tabload.test.js	mq/shirt-open.js	<loaded>
+tabload.test.js	mq/shirt-tie.js	<loaded>
+tabload.test.js	mq/suit-open.js	<loaded>
+tabload.test.js	mq/suit.js	<loaded>
+tabload.test.js	mq/vest.js	<loaded>
 tabload.test.js	nav.js	<loaded>	pageIn	setPagesOn	settingsClosed	show	showWanted
-tabload.test.js	own-lists.js	<any>	<loaded>
-tabload.test.js	pack.js	<any>	<loaded>	packShow	page-shown
+tabload.test.js	own-lists.js	<loaded>
+tabload.test.js	pack.js	<loaded>	packShow	page-shown
 tabload.test.js	pattern-read.js	<loaded>
 tabload.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	lookSig	picsDrawn	shirtPatterned	shirtTextured	workerBase
 tabload.test.js	photos.js	<loaded>	asmLive	fetchRemoteRender	fixItemBackdrops	prefetchRenders	renderFor	schedulePrefetch	wardPic
@@ -21155,32 +21176,32 @@ tabload.test.js	pickscore.js	<loaded>
 tabload.test.js	planner.js	<loaded>	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	isFavItem	lockStale	pairSeen	patInfo	patsHard	patsOf	pcol	rateOutfit	shirtGroup	shirtJacketHard	tieAsShirt	tieFlat
 tabload.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindHidden	remindPrefs	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
 tabload.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errSoon	pruneTagImgs	safetyStart
-tabload.test.js	scorecard.js	<any>	<loaded>
+tabload.test.js	scorecard.js	<loaded>
 tabload.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	refreshToday	setLock	setSetSeen	setWanted	weekFirst
-tabload.test.js	setup.js	<any>	<loaded>	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield
-tabload.test.js	shop.js	<any>	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown	shopButton	shopGate
+tabload.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield
+tabload.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown	shopButton	shopGate
 tabload.test.js	snapshots.js	<loaded>
 tabload.test.js	srgb.js	<loaded>	linSrgb	srgbLin	srgbLin8
 tabload.test.js	start.js	<loaded>	applyStored	loadStored	retryDone	startChecks	startJobs	startUp	tabTap
-tabload.test.js	stats.js	<any>	<loaded>	@afterScripts	buildStats	page-shown	renderStats	statDate	statTypeRows	statsDraw	statsPlanned	statsShort	statsShow	wornDays
+tabload.test.js	stats.js	<loaded>	@afterScripts	buildStats	page-shown	renderStats	statDate	statTypeRows	statsDraw	statsPlanned	statsShort	statsShow	wornDays
 tabload.test.js	styles.css	#col-backdrop	#col-sheet	#item-backdrop	#item-view	#mannequin-container	#modal-backdrop	#modal-backdrop,#settings-modal	#nps-backdrop,#shop-backdrop	#nps-sheet,#shop-sheet	#pick-backdrop	#pick-backdrop,#ask-backdrop,#col-backdrop,#cu-backdrop,#rd-backdrop,#kit-backdrop,#item-backdrop,#modal-backdrop,#nps-backdrop,#shop-backdrop	#pick-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet	#settings-modal	#settings-modal,#setup,#kitsheet	#shop-sheet	#stats .card	#stats .shopbtn	#stats .st-card h3	#stats .st-tile	#stats .st-tiles	#toast	#toast,body.iv-on #toast	#toast:not(.on)	#today	#today .plegend	#today .plegend span	#today .plegrow	#today .plegrow .plegend	#today .row	#today .row .dot	#today .row>.mut:first-child	#undo-fab	#ward-add	#ward-add svg	#wardrobe	#wardrobe .chip	#wardrobe .chip.on	#wardrobe .chip::after	#wardrobe .chips	#wardrobe .gi	#wardrobe .gi img.ph,#wardrobe .gi .giopen .thumb	#wardrobe .grid	#wardrobe .wclear	#wardrobe .wsearch input	#wardrobe .wsort	#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal	#wardrobe:not([hidden])~#ward-add	*	.btns	.cap	.chip	.chip.on	.chips	.day h2	.day h2 .dshort	.day h2 .wx	.day h2 .wx .wxc	.day h2 .wx a	.day h2 .wx.haspill	.day h2 .wx.haspill .wxc	.day h2 .wx.haspill:has(.wpgrp)	.dot	.dot svg	.dot,.shop-rechead .rec-img .thumb,.shop-toprow .rec-img .thumb,.st-pic,.pick-pic	.favic	.fig	.fig>svg	.firstrun	.firstrun h3	.fr-add	.fr-it	.fr-it.done .fr-t	.fr-it.done .fr-tick	.fr-it:first-child	.fr-list	.fr-st	.fr-sub	.fr-t	.fr-t small	.fr-tick	.gi	.gi,.card	.gimeta	.gimeta .gtype	.gimeta b	.giopen	.grid	.hbtns	.hgear	.ibox	.ibox .list	.ibox .row>.mut:first-child	.ibox .rpanel-in	.kit-start	.linkbtn	.linkbtn,.day h2 .wx a,.sicw	.linkbtn::after	.list	.list .ritem	.list .ritem:last-child	.list .ritem>.row	.mbox	.mbox .chev	.mli	.mli .stack	.mli small	.mlstrip	.mlstrip,.pstrip	.mltxt	.month-link	.month-link .chev	.mpanel	.mpanel-in	.mut,small	.nav	.nav.day	.nav.day>button	.nav.day>button,.row .swap,#wardrobe .chip	.nav.day>button::after	.pchip	.pchip svg	.phead	.phead h2	.pri	.pstrip	.row	.row .mut	.row .mut.none	.row .swap	.row .swap::after	.row:last-child	.rowtap	.rowtap .cap	.rpanel	.rpanel-in	.shopbtn-t	.shopbtn-t b	.shopbtn-t small	.shopbtn.locked	.shopbtn.locked small	.side>.mbox:last-child	.side>.score,.side>.mbox,.side>.dayact,.side>p	.slide	.st-card h3	.st-card>p	.st-col	.st-col i	.st-col i.low	.st-key	.st-key.p	.st-key.w	.st-tile	.st-tile b	.st-tile small	.st-tiles	.st-trend	.st-type	.st-type summary	.st-type summary b	.st-type summary::after	.st-wk	.st-wk b	.st-wk small	.stack	.stack .strep	.stage	.stage .firstrun	.thumb	.thumb svg	.unib	.unib .uniic	.unib::after	.unitip	.vh	.wfind	.wpfav	.wpfav::after	.wpgrp	.wpgrp .wpill	.wpgrp,.lwfav,.favpick,.favmark,.favtog,.favchip,.st-fav	.wpill	.wpill.yes	.wpill::after	.wsearch	.wsicon	.wslide	.wxc.wxlk	.wxl	::placeholder	:is(#setup,#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal,#shop-sheet,#today) :is(input:not([type=checkbox],[type=radio],[type=file],[type=range]),select,textarea),#add .paste-box	:is(#wardrobe,#item-view,#add,#stats) .card,#wardrobe .gi	:is(#wardrobe,#stats) .shopbtn	:is(input:not([type=range],[type=color],[type=checkbox],[type=radio],[type=file],[type=hidden],[type=button],[type=submit]),select,textarea)	:root	:where(#today) .mbox	:where(#today) .mltxt b	:where(#today) .mltxt small	:where(#today) .month-link	:where(#today) .mpanel-in	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) .btns	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(button,.btn).pri	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(button,.btn):where(:not(.giopen,.chip,.month-link,.slink,.linkbtn,.chipbtn,.dtog,.mc,.pick-it,.fchip button))	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(select,input[type=text]):is(select)	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(select,input[type=text],input[type=url],input[type=date],input[type=number])	<loaded>	[hidden]	body	body:not(.iv-on):has(main:not([inert]) #wardrobe:not([hidden])) #toast	button	button,.btn,select,input	h1	h1,h2	h2	header	header button	header button,.linkbtn,#toast button,#settings-modal .dtog	header button::after	header button::after,.linkbtn::after,#toast button::after,#settings-modal .dtog::after	header h1	html	html,body	main	nav	nav button	nav button.on	nav::before	select,input[type="text"],input[type="range"]
-tabload.test.js	sync-photos.js	<any>	<loaded>
-tabload.test.js	sync-status.js	<any>	<loaded>	@onbackupchanged	showSyncStatus
-tabload.test.js	sync.js	<any>	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	syncNeedsPull	syncNow	syncOnce	syncPaused	syncStart	syncWaiting
+tabload.test.js	sync-photos.js	<loaded>
+tabload.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
+tabload.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	syncNeedsPull	syncNow	syncOnce	syncPaused	syncStart	syncWaiting
 tabload.test.js	tag-request.js	<loaded>	tagStatsCard
-tabload.test.js	tagging.js	<any>	<loaded>
+tabload.test.js	tagging.js	<loaded>
 tabload.test.js	tests/fixedplan.js	<any>
 tabload.test.js	theme.js	<loaded>	applyTheme
 tabload.test.js	toast.js	<loaded>
 tabload.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup
-tabload.test.js	today-photofold.js	<any>	<loaded>
-tabload.test.js	today-picture.js	<any>	<loaded>	@{constel$todayinPice}	applyZoom	swApply	zoomTarget
+tabload.test.js	today-photofold.js	<loaded>
+tabload.test.js	today-picture.js	<loaded>	@{constel$todayinPice}	applyZoom	swApply	zoomTarget
 tabload.test.js	today-plan.js	<loaded>	hasOutfit	planDirty	planFor	planMonth	planSnapSoon	planSnapUse	planStartDay
-tabload.test.js	today.js	<any>	<loaded>	@document.addEventListenervisibilitychange	addForSlot	figureStage	goToday	goneNote	offBtn	offOn	piecesBox	pocketRow	renderToday	restWarn	rollRow	slots	todaySay	todayTabTap	vestRow	wornBar	wornPill	wxFit	wxPreload
+tabload.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	addForSlot	figureStage	goToday	goneNote	offBtn	offOn	piecesBox	pocketRow	renderToday	restWarn	rollRow	slots	todaySay	todayTabTap	vestRow	wornBar	wornPill	wxFit	wxPreload
 tabload.test.js	ui.js	<loaded>	layerInert	layerUp	noMotion
-tabload.test.js	uniform.js	<any>	<loaded>	uniBtn	uniDay	uniOn
-tabload.test.js	wardrobe.js	<any>	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
-tabload.test.js	weather.js	<any>	<loaded>	loadWeather
+tabload.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
+tabload.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
+tabload.test.js	weather.js	<loaded>	loadWeather
 tabload.test.js	who.js	<loaded>	acctRole	applyRole	isTester
 tabmove.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 tabmove.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctStart
@@ -23329,7 +23350,7 @@ uniform.test.js	wardrobe.js	<loaded>	@afterScripts	giNote	giTag	ivOn	matMigrate	
 uniform.test.js	weather.js	<loaded>	loadWeather
 uniform.test.js	who.js	<loaded>	acctRole	applyRole
 uniformsync.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
-uniformsync.test.js	account.js	<loaded>	acctStart
+uniformsync.test.js	account.js	<loaded>	acctStart	loadAccount	renderAccountUI
 uniformsync.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
 uniformsync.test.js	add-card.js	<loaded>
 uniformsync.test.js	add-ids.js	<loaded>
@@ -23362,7 +23383,7 @@ uniformsync.test.js	checklist.js	<loaded>
 uniformsync.test.js	colpick-new.js	<loaded>
 uniformsync.test.js	colpick-read.js	<loaded>
 uniformsync.test.js	colpick.js	<loaded>
-uniformsync.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	applyCustom	camoPants	camoPat	careLimit	casualTop	cleanDay	cleanRecord	cleanState	colBase	colName	colOf	dayClimate	dayFields	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isOcp	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	leatherWord	lum	mergeState	metalWord	mix	nameHtml	needsJacket	needsTie	nextStamp	nm	normCol	now	nowMs	occOf	ocpImage	offDays	offName	patBase	patLabel	patName	patOf	planCol	primaryCol	recClean	recCol	recFree	rgbHex	sentence	set TODAY_OVERRIDE	set weather	setClockSkew	setWardrobe	settingsOpen	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trouserKind	trueToday	typeWord	watchOpts	wearsJacket	wearsTie	workOnDay
+uniformsync.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	acctCall	acctEsc	applyCustom	camoPants	camoPat	careLimit	casualTop	cleanDay	cleanRecord	cleanState	colBase	colName	colOf	dayClimate	dayFields	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isOcp	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	leatherWord	lum	mergeState	metalWord	mix	nameHtml	needsJacket	needsTie	nextStamp	nm	normCol	now	nowMs	occOf	ocpImage	offDays	offName	patBase	patLabel	patName	patOf	planCol	primaryCol	recClean	recCol	recFree	rgbHex	sentence	set TODAY_OVERRIDE	set weather	setClockSkew	setWardrobe	settingsOpen	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trouserKind	trueToday	typeWord	watchOpts	wearsJacket	wearsTie	workOnDay
 uniformsync.test.js	cost.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwFlush
 uniformsync.test.js	days.js	<loaded>	idsOf	lockIds	notAhead	releaseLocks	saveDay
 uniformsync.test.js	daysoff.js	<loaded>	refreshHolidays
@@ -23403,7 +23424,7 @@ uniformsync.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	listPaused	lo
 uniformsync.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	remoteHold	remoteList	renderFor	schedulePrefetch	shareLocalPics
 uniformsync.test.js	pickscore.js	<loaded>	bootsOff	keepHand	keepOff	pocketOn	suitPants
 uniformsync.test.js	planner.js	<loaded>	dCol	fam	favLookOf	favRead	idsAhead	jacketGroup	lockStale	pairSeen	shirtGroup	spokenCol	tieGroup
-uniformsync.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindHidden	remindPrefs	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
+uniformsync.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
 uniformsync.test.js	safety.js	<loaded>	dbWatch	errSoon	pruneTagImgs	safetyStart
 uniformsync.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	rerollHtml	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
 uniformsync.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	refreshToday	setLock	setSetSeen	setWanted	weekFirst
@@ -23412,7 +23433,7 @@ uniformsync.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	page-show
 uniformsync.test.js	snapshots.js	<loaded>
 uniformsync.test.js	srgb.js	<loaded>	linSrgb	srgbLin	srgbLin8
 uniformsync.test.js	start.js	<loaded>	applyStored	loadStored	onSyncedData	retryDone	startChecks	startJobs	startUp
-uniformsync.test.js	stats.js	<loaded>	@afterScripts	page-shown	wornDays
+uniformsync.test.js	stats.js	<loaded>	@afterScripts	page-shown	statsPlan	statsPlanned	wornDays
 uniformsync.test.js	styles.css	#col-backdrop	#col-sheet	#item-backdrop	#item-view	#mannequin-container	#mbox .mhead	#mbox .mswipe	#modal-backdrop	#modal-backdrop,#settings-modal	#mpanel-in .mc[data-mv]	#nps-backdrop,#shop-backdrop	#nps-sheet,#shop-sheet	#pick-backdrop	#pick-backdrop,#ask-backdrop,#col-backdrop,#cu-backdrop,#rd-backdrop,#kit-backdrop,#item-backdrop,#modal-backdrop,#nps-backdrop,#shop-backdrop	#pick-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet	#sbox .month-link	#sbox:not(.open) #spanel .mpanel-in	#settings-modal	#settings-modal,#setup,#kitsheet	#shop-sheet	#spanel .mpanel-in	#toast	#toast button	#toast button::after	#toast,body.iv-on #toast	#toast.act	#toast.on	#toast:not(.on)	#today	#today .plegend	#today .plegend span	#today .plegrow	#today .plegrow .plegend	#today .row	#today .row .dot	#today .row>.mut:first-child	#undo-fab	#ward-add	#wardrobe	#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal	*	.b-good	.b-low,.b-bad	.b-ok	.bbox	.bbox .rpanel-in	.below	.below .tile	.below .tile .ph.thumb	.below .tile small	.below .tile svg	.c-good	.c-low,.c-bad	.c-ok	.cap	.day h2	.day h2 .dshort	.day h2 .wx	.day h2 .wx .wxc	.day h2 .wx a	.day h2 .wx.haspill	.day h2 .wx.haspill .wxc	.day h2 .wx.haspill:has(.wpgrp)	.dial	.dial .darc	.dial .dtrack	.dial small	.dial svg	.dial text	.dial.d-good	.dial.d-low,.dial.d-bad	.dial.d-ok	.dialrow	.dot	.dot svg	.dot,.shop-rechead .rec-img .thumb,.shop-toprow .rec-img .thumb,.st-pic,.pick-pic	.favic	.fig	.fig .cband	.fig .cband .cdots	.fig .cband .cdots em	.fig .cband .cdots i	.fig .cband .cdots i.on	.fig .cband .crow	.fig .cband .ctxt	.fig .cband .ctxt b	.fig .cband path	.fig .cband svg	.fig .cframe	.fig .lastworn	.fig .wornbar	.fig .wornbar .lastworn:only-child	.fig .wornbar>*	.fig.cb	.fig.cb .wornbar	.fig.cb.care-last,.fig.cb.care-over	.fig>svg	.firstrun	.firstrun h3	.foldbar	.foldbar .fchev	.fr-add	.fr-it	.fr-it:first-child	.fr-list	.fr-st	.fr-sub	.fr-t	.fr-t small	.fr-tick	.hbtns	.hgear	.ibox	.ibox .list	.ibox .row>.mut:first-child	.ibox .rpanel-in	.kit-start	.linkbtn	.linkbtn,.day h2 .wx a,.sicw	.linkbtn::after	.list	.list .ritem	.list .ritem:last-child	.list .ritem>.row	.mbox	.mbox .chev	.mbox.instant .mpanel,.mbox.instant .mpanel-in,.mbox.instant .chev	.mbox.open .chev	.mbox.open .mpanel	.mbox.open .mpanel-in	.mc	.mc .dn	.mc.rest	.mc.today	.mc.worn	.mdow	.mgrid	.mhead	.mhead h3	.mli	.mli .stack	.mli small	.mlstrip	.mlstrip,.pstrip	.mltxt	.month-link	.month-link .chev	.mpanel	.mpanel-in	.mut,small	.nav	.nav.day	.nav.day>button	.nav.day>button,.row .swap,#wardrobe .chip	.nav.day>button::after	.pchip	.pchip svg	.pri	.pstrip	.resetbox .month-link	.resetbox .rsicon	.row	.row .mut	.row .mut.none	.row .swap	.row .swap::after	.row:last-child	.rowtap	.rowtap .cap	.rpanel	.rpanel-in	.rrall	.rrbtn	.rrbtn::before	.rrbtn>*	.rrdot	.rrhint	.rric	.rrnm	.rrrow	.rrside	.rrside small	.rrwrap	.score	.score .srank	.score .srules	.score .ssec	.score .ssec b	.score .swhy	.score .swx	.sdb	.sdb i	.sdh	.sdh b	.sdl	.sdl small	.side>.mbox:last-child	.side>.score,.side>.mbox,.side>.dayact,.side>p	.slide	.snone	.srl	.srl li	.srl li::before	.srules.ok	.ssec+.sdl	.sswaps	.sswaps .ssec	.stack	.stack .strep	.stack.rest	.stage	.stage .firstrun	.sweeks	.sweeks .wn	.sweeks li	.sweeks li.cur	.sweeks li:first-child	.sweeks li>span:last-child	.sweeks small	.swhy::before	.thumb	.thumb svg	.unib	.unib .uniic	.unib.on	.unib::after	.unick	.unitip	.vh	.wpfav	.wpfav::after	.wpgrp	.wpgrp .wpill	.wpgrp,.lwfav,.favpick,.favmark,.favtog,.favchip,.st-fav	.wpill	.wpill.yes	.wpill::after	.wxc.wxlk	.wxl	:root	:where(#today) .mbox	:where(#today) .mbox.open .mpanel-in	:where(#today) .mltxt b	:where(#today) .mltxt small	:where(#today) .month-link	:where(#today) .mpanel-in	<loaded>	[hidden]	body	button	button,.btn,select,input	h1	h1,h2	h2	header	header button	header button,.linkbtn,#toast button,#settings-modal .dtog	header button::after	header button::after,.linkbtn::after,#toast button::after,#settings-modal .dtog::after	header h1	html	html,body	main	nav	nav button	nav button.on	nav::before
 uniformsync.test.js	sync-photos.js	<loaded>	isPh	phBatch	phIn	phMap	phOut	phStrings
 uniformsync.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
@@ -23431,12 +23452,12 @@ uniformsync.test.js	ui.js	<loaded>	layerInert	layerUp
 uniformsync.test.js	uniform.js	<loaded>	bot	shirt	shoes	top	uniBack	uniBtn	uniDay	uniKeep	uniLast	uniNear	uniOn	uniPick	uniRestore	uniRot	uniSet	uniWear	uniWhen
 uniformsync.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 uniformsync.test.js	weather.js	<loaded>	loadWeather
-uniformsync.test.js	who.js	<loaded>	acctRole	applyRole
+uniformsync.test.js	who.js	<loaded>	acctRole	applyRole	rememberRole
 uniformsync.test.js	worker.js	<loaded>	corsFor	fetch	serve
 uniformsync.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 uniformsync.test.js	worker/caps.js	<loaded>	countWrites	spend	spendUpTo	utcDay
 uniformsync.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
-uniformsync.test.js	worker/people.js	<loaded>	sameText	sha256Hex	whoIs
+uniformsync.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 uniformsync.test.js	worker/photostore.js	<loaded>	isPhoto	phCollect	putPhotos	splitPhotos	storePhotos
 uniformsync.test.js	worker/records.js	<loaded>	colOk	dayWrong	freeOk	getRender	itemWrong	recCheck
 uniformsync.test.js	worker/render.js	<loaded>	hubOf
@@ -23854,6 +23875,7 @@ wardrobetap.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncSta
 wardrobetap.test.js	tag-request.js	<loaded>
 wardrobetap.test.js	tagging.js	<loaded>	tagNotes
 wardrobetap.test.js	tests/fixedplan.js	<any>
+wardrobetap.test.js	tests/side.js	<any>
 wardrobetap.test.js	theme.js	<loaded>	applyTheme
 wardrobetap.test.js	toast.js	<loaded>	toast	toastDrop	undoFab	undoHere	undoOff
 wardrobetap.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold

@@ -52,9 +52,10 @@ module.exports=async({ok,engines,url,settle,ROOT})=>{
   ok(app.length>60&&!evals.length,`no app file compiles code from text (eval, new Function, a string timer, javascript:), which script-src refuses (${evals.join(', ')||app.length+' files'})`);
   /* ---- 2. the app under the policy ---- */
   const worker=await server(ROOT);
-  for(const [eng,launch] of engines){let browser;
+  try{for(const [eng,launch] of engines){let browser;
     try{browser=await launch()}catch(e){ok(false,`${eng}: the browser starts (${e.message.split('\n')[0]})`);continue}
-    try{await run(eng,browser,{ok,url,settle,ROOT,worker})}finally{await browser.close()}}
+    try{await run(eng,browser,{ok,url,settle,ROOT,worker})}finally{await browser.close()}}}
+  finally{worker.close()}
 };
 module.exports.realPlanner=true;
 module.exports.assembled=true;
@@ -80,8 +81,11 @@ async function server(ROOT){const mod=await import(pathToFileURL(path.join(ROOT,
   const hubs=new Map(),hubOf=name=>{if(!hubs.has(name)){const st=new Map();hubs.set(name,new mod.RenderHub({storage:{get:async k=>st.get(k),put:async(k,v)=>{st.set(k,v)},delete:async k=>{st.delete(k)},deleteAll:async()=>{st.clear()}}},{}))}return hubs.get(name)};
   const env={APP_TOKEN:'owner-secret',OPENAI_API_KEY:'k',ANTHROPIC_API_KEY:'a',WARDROBE:KV,RENDER_QUEUE:{send:async()=>{}},RENDER_HUB:{idFromName:x=>x,get:name=>({fetch:(u,init)=>hubOf(name).fetch(new Request(u,init))})}};
   const ctxObj={waitUntil(p){Promise.resolve(p).catch(()=>{})},passThroughOnException(){}};
-  return {call:async(method,href,headers,body)=>{globalThis.fetch=outside;
-    try{return await worker.fetch(new Request(href,{method,headers,body:['GET','HEAD'].includes(method)?undefined:body}),env,ctxObj)}finally{globalThis.fetch=realFetch}}}}
+  // the stand-in fetch for the whole test, as the other worker tests have it (R4): it was swapped in per call, and pages ask several
+  // things at once, so the first call to end put the real fetch back under the others (and under work left to waitUntil)
+  globalThis.fetch=outside;
+  return {call:async(method,href,headers,body)=>worker.fetch(new Request(href,{method,headers,body:['GET','HEAD'].includes(method)?undefined:body}),env,ctxObj),
+    close:()=>{globalThis.fetch=realFetch}}}
 
 const HOST='https://w.test/',DAY=new Date(2026,10,16,12);   // a Monday, a workday (the day's pose is the seeded outfit's)
 async function run(eng,browser,{ok,url,settle,ROOT,worker}){
@@ -136,8 +140,10 @@ async function run(eng,browser,{ok,url,settle,ROOT,worker}){
   if(seedSeen.length)all['the first start and seeding']=seedSeen;
 
   /* ---- the painter: on the graphics chip (where there is one), on the processor in its worker, on the page ---- */
-  const painted={};
-  for(const [how,opt] of [['default',null],['processor',()=>{localStorage.setItem('asm_gl','0')}],['page',()=>{self.ASM_NO_WORKER=true}]]){
+  // the three painters, the start-up card and the service worker run side by side, three at a time, each in a context of its own (R4,
+  // 2026-11-30: one after another they took about 70 s an engine); the plants below run side by side too
+  const painted={};let card=false,reg=false;
+  const painter=async([how,opt])=>{
     const ctx=await ctxOf({storageState:state},opt),p=await ctx.newPage();
     await step(p,'Today painted ('+how+')',async()=>{await p.goto(url);await p.waitForFunction(()=>window.appReady,null,{timeout:90000});
       await p.waitForFunction(()=>!!document.querySelector('#today .fig img'),null,{timeout:60000}).catch(()=>{});
@@ -171,32 +177,40 @@ async function run(eng,browser,{ok,url,settle,ROOT,worker}){
         await p.evaluate(()=>{try{HOOK.setupClose()}catch(e){}});await settle(p,500);await p.evaluate(()=>HOOK.tourAgain());await settle(p,800);await p.keyboard.press('Escape');await settle(p,400);
         await p.evaluate(()=>HOOK.kitImportOpen());await settle(p,600);await p.keyboard.press('Escape');await settle(p,400)});
     }
-    await ctx.close()}
-  ok(/^painted/.test(painted.default||'')||eng==='WebKit',T+`the painter paints Today under the policy (graphics chip or worker: ${painted.default}; on the processor: ${painted.processor}; on the page: ${painted.page})`);
+    await ctx.close()};
 
   /* ---- the start-up card (start.js refused) ---- */
-  {const ctx=await ctxOf({storageState:state});await ctx.route(u=>u.href.startsWith(origin)&&new URL(u.href).pathname==='/start.js',r=>r.fulfill({status:404,body:''}));const p=await ctx.newPage();
-    let card=false;await step(p,'the start-up card',async()=>{await p.goto(url);card=await p.waitForSelector('#start-fail',{timeout:20000}).then(()=>true).catch(()=>false)});
-    ok(card,T+'with start.js refused, the start-up card still shows (its inline script is allowed by its hash)');await ctx.close()}
+  const startCard=async()=>{const ctx=await ctxOf({storageState:state});await ctx.route(u=>u.href.startsWith(origin)&&new URL(u.href).pathname==='/start.js',r=>r.fulfill({status:404,body:''}));const p=await ctx.newPage();
+    await step(p,'the start-up card',async()=>{await p.goto(url);card=await p.waitForSelector('#start-fail',{timeout:20000}).then(()=>true).catch(()=>false)});
+    await ctx.close()};
   /* ---- the service worker registers under worker-src ---- */
-  {const ctx=await browser.newContext({serviceWorkers:'allow'});await ctx.route(u=>/^https?:/.test(u.href)&&!u.href.startsWith(origin),answer);await ctx.addInitScript(NOTES);await ctx.addInitScript(()=>{self.__swReal=1});
-    const p=await ctx.newPage();let reg=false;
+  const swReg=async()=>{const ctx=await browser.newContext({serviceWorkers:'allow'});await ctx.route(u=>/^https?:/.test(u.href)&&!u.href.startsWith(origin),answer);await ctx.addInitScript(NOTES);await ctx.addInitScript(()=>{self.__swReal=1});
+    const p=await ctx.newPage();
     await step(p,'the service worker',async()=>{await p.goto(url);await p.waitForFunction(()=>window.appReady,null,{timeout:90000});reg=await p.evaluate(()=>Promise.race([navigator.serviceWorker.ready.then(()=>true),new Promise(r=>setTimeout(()=>r(false),15000))]))});
-    ok(reg||eng==='WebKit',T+`sw.js registers and activates under the policy (${reg})`);await ctx.close()}
+    await ctx.close()};
+  await side([()=>painter(['default',null]),()=>painter(['processor',()=>{localStorage.setItem('asm_gl','0')}]),()=>painter(['page',()=>{self.ASM_NO_WORKER=true}]),startCard,swReg],f=>f(),3);
+  ok(/^painted/.test(painted.default||'')||eng==='WebKit',T+`the painter paints Today under the policy (graphics chip or worker: ${painted.default}; on the processor: ${painted.processor}; on the page: ${painted.page})`);
+  ok(card,T+'with start.js refused, the start-up card still shows (its inline script is allowed by its hash)');
+  ok(reg||eng==='WebKit',T+`sw.js registers and activates under the policy (${reg})`);
 
   const list=Object.entries(all).map(([k,v])=>k+': '+v.join(' | '));
   ok(!list.length,T+'no security policy violation anywhere the app was used'+(list.length?': '+list.join(' ;; '):''));
   ok(!away.length,T+'nothing was asked of any other site'+(away.length?': '+[...new Set(away)].join(', '):''));
 
   /* ---- the plants: an inline script added to the page, one served in index.html, and a head script changed: each refused and seen ---- */
-  {const ctx=await ctxOf({storageState:state});const p=await ctx.newPage();await p.goto(url);await p.waitForFunction(()=>window.appReady,null,{timeout:90000});await seen(p);
+  const injected=async()=>{const ctx=await ctxOf({storageState:state});const p=await ctx.newPage();await p.goto(url);await p.waitForFunction(()=>window.appReady,null,{timeout:90000});await seen(p);
     await p.evaluate(()=>{const s=document.createElement('script');s.textContent='window.__planted=1';document.head.appendChild(s)});await wait(300);
-    const v=await seen(p),ran=await p.evaluate(()=>window.__planted===1);
-    ok(!ran&&v.length===1&&/^script-src/.test(v[0]),T+`an inline script injected into the page doesn't run and the listener sees it (${v.join(' | ')||'nothing seen'})`);await ctx.close()}
-  for(const [label,swap] of [['an inline script added to index.html',h=>h.replace('<title>','<script>window.__planted=1</script><title>')],
-    ['the theme script changed without its hash',h=>h.replace('if(t==="light"||t==="dark")','window.__planted=1;if(t==="light"||t==="dark")')]]){
+    const v=await seen(p),ran=await p.evaluate(()=>window.__planted===1);await ctx.close();
+    return ()=>ok(!ran&&v.length===1&&/^script-src/.test(v[0]),T+`an inline script injected into the page doesn't run and the listener sees it (${v.join(' | ')||'nothing seen'})`)};
+  const served=([label,swap])=>async()=>{
     const ctx=await ctxOf({storageState:state});await ctx.route(u=>u.href.startsWith(origin)&&/^\/(index\.html)?$/.test(new URL(u.href).pathname),r=>r.fulfill({status:200,contentType:'text/html',body:swap(fs.readFileSync(path.join(ROOT,'index.html'),'utf8'))}));
     const p=await ctx.newPage();await p.goto(url);await p.waitForFunction(()=>window.appReady,null,{timeout:90000}).catch(()=>{});await wait(300);
-    const v=await seen(p),ran=await p.evaluate(()=>window.__planted===1).catch(()=>null);
-    ok(ran===false&&v.length===1&&/^script-src/.test(v[0]),T+`${label}: refused, and the listener sees it (${v.join(' | ')||'nothing seen'})`);await ctx.close()}
+    const v=await seen(p),ran=await p.evaluate(()=>window.__planted===1).catch(()=>null);await ctx.close();
+    return ()=>ok(ran===false&&v.length===1&&/^script-src/.test(v[0]),T+`${label}: refused, and the listener sees it (${v.join(' | ')||'nothing seen'})`)};
+  // (side by side; their checks are reported in this order once all three ended)
+  const said=[];
+  await side([injected,served(['an inline script added to index.html',h=>h.replace('<title>','<script>window.__planted=1</script><title>')]),
+    served(['the theme script changed without its hash',h=>h.replace('if(t==="light"||t==="dark")','window.__planted=1;if(t==="light"||t==="dark")')])],async(f,i)=>{said[i]=await f()});
+  for(const s of said)s();
 }
+const {side}=require('./side');

@@ -24,9 +24,9 @@ module.exports=async({ok})=>{
     // four processes, 25 single takes each, against a limit of 60: exactly 60 granted
     fresh(60);
     const code=`const b=require(${JSON.stringify(mod)});let n=0;for(let i=0;i<25;i++)if(b.take(1))n++;console.log(n)`;
-    const one=()=>new Promise(r=>{const c=spawn(process.execPath,['-e',code],{env:{...process.env,DW_UPLOAD_LEDGER:L,DW_UPLOAD_LIMIT:'60'}});let o='';c.stdout.on('data',d=>o+=d);c.on('close',()=>r(+o.trim()||0))});
+    const errs=[],one=()=>new Promise(r=>{const c=spawn(process.execPath,['-e',code],{env:{...process.env,DW_UPLOAD_LEDGER:L,DW_UPLOAD_LIMIT:'60'}});let o='';c.stdout.on('data',d=>o+=d);c.stderr.on('data',d=>errs.push(String(d).split('\n').find(l=>/Error/.test(l))||''));c.on('close',()=>r(+o.trim()||0))});
     const got=await Promise.all([one(),one(),one(),one()]),sum=got.reduce((a,c)=>a+c,0);
-    ok(sum===60&&JSON.parse(fs.readFileSync(L,'utf8')).used===60&&!fs.existsSync(L+'.lock'),`four processes at once are granted exactly the limit (${got.join('+')} = ${sum} of 60), and the lock is gone`);
+    ok(sum===60&&JSON.parse(fs.readFileSync(L,'utf8')).used===60&&!fs.existsSync(L+'.lock'),`four processes at once are granted exactly the limit (${got.join('+')} = ${sum} of 60), and the lock is gone${errs.filter(Boolean).length?' ('+errs.filter(Boolean).join(' | ')+')':''}`);
   }finally{
     fs.rmSync(L,{force:true});
     if(keep.ledger===undefined)delete process.env.DW_UPLOAD_LEDGER;else process.env.DW_UPLOAD_LEDGER=keep.ledger;

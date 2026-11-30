@@ -13,8 +13,13 @@ module.exports=async({ok,chromium,engines,url,settle})=>{
     try{await run(eng,browser,{ok,url,settle})}finally{await browser.close()}}
 };
 const SAT=59;   // an iPhone's status bar with the Dynamic Island, in CSS px (as tests/wardrobetap.test.js)
+// the three sizes run side by side, each in a context of its own (R4, 2026-11-30): nearly all of a size's 40 s is waiting for the
+// sheets' slides to end (settle), so one after another they were the suite's longest test (about 120 s an engine)
+const {side}=require('./side');
 async function run(eng,browser,{ok,url,settle}){
-  for(const [w,h] of [[390,844],[690,960],[1180,820]]){
+  await side([[390,844],[690,960],[1180,820]],([w,h])=>size(eng,browser,{ok,url,settle},w,h))}
+async function size(eng,browser,{ok,url,settle},w,h){
+  {
     const T=`${eng} ${w}×${h}: `,H={'content-type':'application/json','access-control-allow-origin':'*'},phone=w===390;
     const ctx=await browser.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:eng==='Chromium'});
     await ctx.route('https://w.test/**',route=>{const q=route.request(),u=new URL(q.url());

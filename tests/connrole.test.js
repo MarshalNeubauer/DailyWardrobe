@@ -19,7 +19,10 @@ module.exports=async({ok,engines,url})=>{
           const spin=()=>{if(performance.now()<end)s.get('lab-hold').onsuccess=spin};spin();t.oncomplete=()=>d.close();yes()}}),ms);return h};
       // (a sync still on its way when the page goes: WebKit rejects its fetch "due to access control checks" and the leaving page reports it, a
       // test-timing error that failed this test 1 run in many under load (A9): the reload and the close wait for the sync to finish)
-      const idle=o=>o.p.waitForFunction(()=>!HOOK.syncing,null,{timeout:8000}).catch(()=>{});
+      // R4: no sync for four looks 150 ms apart, then the scheduled one called off: start-up's sync comes 300 ms after connRestored, so a
+      // single look right after a restart passed before it began and the reload cut it (main, a local full run, 2026-11-30)
+      const idle=o=>o.p.evaluate(async()=>{for(let same=0,t0=Date.now();same<4&&Date.now()-t0<8000;){await new Promise(r=>setTimeout(r,150));same=HOOK.syncing||HOOK.syncRun?0:same+1}
+        clearTimeout(HOOK.syncTimer)}).catch(()=>{});
       const restart=async(o,ms=1200)=>{await idle(o);const h=await hold(o.ctx,ms);await o.p.reload();await o.p.waitForFunction(()=>window.appReady);await o.p.evaluate(()=>HOOK.connRestored);await o.p.waitForTimeout(150);await h.close()};
       for(const role of ['tester','owner']){const o=await open(role),p=o.p;
         await p.evaluate(async([h,role])=>{localStorage.setItem('worker_url',h);localStorage.setItem('app_token','lab-code');await HOOK.connKeep();HOOK.rememberRole({role,id:'u1'})},[HOST,role]);

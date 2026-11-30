@@ -6,7 +6,10 @@ module.exports=async({ok,chromium,url,settle,ROOT})=>{
   try{
     const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
     let dialogs=0;p.on('dialog',d=>{dialogs++;d.accept()});
-    await p.goto(url);await p.evaluate(()=>{try{localStorage.removeItem('ward_sort')}catch{}});await p.reload();await p.waitForFunction(()=>window.appReady);await p.evaluate(()=>{HOOK.CK_OPEN['*']=true});
+    // no stored sort at the first start, by an init script before the one load (R4): a reload while the first page was still starting
+    // timed out waiting for appReady on two busy cloud shards (30 s, before any check)
+    await p.addInitScript(()=>{try{if(!sessionStorage.getItem('__wsort')){sessionStorage.setItem('__wsort','1');localStorage.removeItem('ward_sort')}}catch{}});
+    await p.goto(url);await p.waitForFunction(()=>window.appReady);await p.evaluate(()=>{HOOK.CK_OPEN['*']=true});
     await p.evaluate(()=>{const I=(id,type,primaryColor,added,x={})=>({id,type,primaryColor,pattern:'solid',added,...x});
       HOOK.items=[I('be1','belt','black',1,{leather:'calf',metal:'silver'}),I('so1','socks','charcoal',2,{material:'merino wool'}),
         I('ti1','tie','burgundy',3,{pattern:'stripe',secondaryColor:'navy',material:'grenadine',brand:'Marlowe & Finch'}),I('ti2','tie','navy',9),
