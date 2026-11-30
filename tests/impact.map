@@ -1,5 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	c1fe6593e80f537aef00
+# tested	af0c6f81399fedd10c9b
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -3379,7 +3379,7 @@ backup-storage.test.js	worker/ownkeys.js	<any>	<loaded>
 backup-storage.test.js	worker/pattern.js	<any>	<loaded>
 backup-storage.test.js	worker/patternbits.js	<any>	<loaded>
 backup-storage.test.js	worker/people.js	<any>	<loaded>	ownerOnly	plainFor	sameText	sha256Hex	smallBody	whoIs
-backup-storage.test.js	worker/photostore.js	<any>	<loaded>	convertSnaps	gcDue	gcKey	gcSpace	isPhoto	listAll	nsOf	phCollect	phHash	phMapStr	phThere	photoGc	putPhotos	pvResponse	refsInUse	scanPhotos	splitPhotos	storePhotos
+backup-storage.test.js	worker/photostore.js	<any>	<loaded>	convertSnaps	gcDue	gcKey	gcOne	gcSpace	gcSpaces	isPhoto	listAll	nsOf	phCollect	phHash	phMapStr	phThere	photoGc	photoGcQueue	putPhotos	pvResponse	refsInUse	scanPhotos	splitPhotos	storePhotos
 backup-storage.test.js	worker/records.js	<any>	<loaded>	colOk	dayWrong	freeOk	itemWrong	picBytesOk	recCheck
 backup-storage.test.js	worker/remind.js	<any>	<loaded>	pushReady	sendReminders
 backup-storage.test.js	worker/render.js	<any>	<loaded>	hubOf	logHub
@@ -9903,7 +9903,7 @@ keptphotos.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	
 keptphotos.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 keptphotos.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 keptphotos.test.js	worker.js	<loaded>	corsFor	fetch	serve
-keptphotos.test.js	worker/backup.js	<loaded>	handleSync
+keptphotos.test.js	worker/backup.js	handleSync
 keptphotos.test.js	worker/caps.js	<loaded>	handleMe	spend	spendEach	usedOf	utcDay
 keptphotos.test.js	worker/invites.js	<loaded>	handleInvites
 keptphotos.test.js	worker/items.js	<loaded>	ITEM_BG	ITEM_REF_PROMPT	dataUrlToBlob	itemPhoto	kvIsFull	renderItem
@@ -17227,9 +17227,9 @@ servercost.test.js	worker/records.js	<loaded>	itemWrong	recCheck
 servercost.test.js	worker/remind.js	<loaded>	handlePush	localNow	pushReady	subId
 servercost.test.js	worker/render.js	<loaded>	RenderHub	fetch	hubCall	hubOf	sget	sput
 servercost.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	txt	wbOf
-servercron.test.js	worker.js	<loaded>	scheduled
+servercron.test.js	worker.js	<loaded>	queue	scheduled
 servercron.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	readText	refsIn	storedVersion
-servercron.test.js	worker/photostore.js	<loaded>	convertSnaps	gcDue	gcKey	gcSpace	listAll	photoGc	refsInUse
+servercron.test.js	worker/photostore.js	<loaded>	convertSnaps	gcDue	gcKey	gcOne	gcSpace	gcSpaces	listAll	photoGc	photoGcQueue	refsInUse	runGc
 servercron.test.js	worker/remind.js	<loaded>	b64u	dueDay	localNow	pushReady	pushTo	sendReminders	unb64u	vapidAuth
 serverrecord.test.js	tests/fixtures/server-record.json	<any>
 serverrecord.test.js	tests/serverrecord.js	<any>
@@ -20076,8 +20076,8 @@ syncwrite.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 syncwrite.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole	set acct	setAcct
 syncwrite.test.js	worker.js	<loaded>	corsFor	fetch	serve
 syncwrite.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
-syncwrite.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	usedOf	utcDay
-syncwrite.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
+syncwrite.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
+syncwrite.test.js	worker/invites.js	handleInvites	invitesGet
 syncwrite.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
 syncwrite.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 syncwrite.test.js	worker/photostore.js	<loaded>	isPhoto	phCollect	putPhotos	splitPhotos	storePhotos
@@ -23260,7 +23260,7 @@ workerfix.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	phKey	pvMeta	p
 workerfix.test.js	worker/links.js	<loaded>	fetchLinked	handleFetchImage	publicHost	readCapped	readJson
 workerfix.test.js	worker/pattern.js	<loaded>	cleanPattern	handlePattern
 workerfix.test.js	worker/people.js	<loaded>	ownerOnly	plainFor	sameText	sha256Hex	smallBody	whoIs
-workerfix.test.js	worker/photostore.js	<loaded>	convertSnaps	gcDue	gcKey	gcSpace	isPhoto	listAll	phCollect	phHash	phThere	photoGc	putPhotos	splitPhotos	storePhotos
+workerfix.test.js	worker/photostore.js	<loaded>	convertSnaps	gcDue	gcKey	gcOne	gcSpace	gcSpaces	isPhoto	listAll	phCollect	phHash	phThere	photoGc	photoGcQueue	putPhotos	splitPhotos	storePhotos
 workerfix.test.js	worker/records.js	<loaded>	getRender	itemWrong	putRender	recCheck	renderId	renderTtl	sharedKeys
 workerfix.test.js	worker/remind.js	<loaded>	b64u	dueDay	handlePush	localNow	pushReady	pushTo	sendReminders	subId	unb64u	vapidAuth
 workerfix.test.js	worker/render.js	<loaded>	RenderHub	fetch	handleRender	hubCall	hubOf	sget	sput
