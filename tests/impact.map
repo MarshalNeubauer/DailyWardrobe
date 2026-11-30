@@ -1,5 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	4b9baa04ee8a6b0294af
+# tested	f55ba725b724d6b29e02
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -368,7 +368,7 @@ accounts.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidde
 accounts.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	@servetagnetlast	@servetagwhy	db.then.dbDown	errList	errMsg	errNoise	errNote	errReporting	errSend	errSoon	errWhere	guardUnsaved	pruneTagImgs	safetyStart	tagFailText	tagFailed
 accounts.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
 accounts.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
-accounts.test.js	setup.js	<loaded>	@servesetupconndraw	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
+accounts.test.js	setup.js	<loaded>	page-shown	setupAuto	setupConnDraw	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 accounts.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 accounts.test.js	snapshots.js	<loaded>
 accounts.test.js	srgb.js	<loaded>	srgbLin	srgbLin8
@@ -2860,7 +2860,7 @@ back.test.js	index.html	<any>	<loaded>
 back.test.js	item-photo.js	<loaded>	paperHint	photoTools	ptIcon	setPhEdit	smallPhotos
 back.test.js	item-view.js	<loaded>	@backLand	@backOnitem	@serveitemopen	@{constb$ivbody}	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 back.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	E	itemBody	ivCareSum	ivDetailSum	ivSummary	page-shown	renderWardrobe
-back.test.js	kit.js	<loaded>	@backOnkit	@servekithomeclose	@servekitquiet	get body	get kit	homeAbout	homeLabel	kitBs	kitClose	kitDraw	kitEdited	kitEl	kitFixOldImports	kitHasSample	kitHist	kitInert	kitOpen	kitSampleBanner	kitSampleMigrate	kitSampleNote	kitSampleTag	kitScorePic	kitStartRow	kitWears	start-safety	today-parts	tourAgain	tourOpen
+back.test.js	kit.js	<loaded>	@backOnkit	@servekitquiet	get body	get kit	homeAbout	homeLabel	kitBs	kitClose	kitDraw	kitEdited	kitEl	kitFixOldImports	kitHasSample	kitHist	kitHomeClose	kitInert	kitOpen	kitSampleBanner	kitSampleMigrate	kitSampleNote	kitSampleTag	kitScorePic	kitStartRow	kitWears	start-safety	today-parts	tourAgain	tourOpen
 back.test.js	locale.js	<loaded>	appLocale
 back.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
 back.test.js	look-base.js	<loaded>	lookCu	lookHasPat	lookOn
@@ -2888,7 +2888,7 @@ back.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	rem
 back.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 back.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
 back.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageback	@onpageshowing	@onsubback	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
-back.test.js	setup.js	<loaded>	@backOnsetup	get SETUP_STEPS	get setup	page-shown	setupAuto	setupBack	setupBefore	setupCityOpen	setupClose	setupConnected	setupDays	setupDraw	setupDress	setupEl	setupFinish	setupGo	setupGoDouble	setupHolCountry	setupHolidays	setupHtml	setupInert	setupKeep	setupNeeds	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupSwitch	setupTapGuard	setupToday	setupVestChosen	setupWardEmpty	setupWx	setupYield	today-parts	tzCountry
+back.test.js	setup.js	<loaded>	@backOnsetup	get SETUP_STEPS	get setup	page-shown	setupAuto	setupBack	setupBefore	setupCityOpen	setupClose	setupConnected	setupDays	setupDraw	setupDress	setupEl	setupFinish	setupGo	setupGoDouble	setupHolCountry	setupHolidays	setupHtml	setupInert	setupKeep	setupNeeds	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupSwitch	setupTapGuard	setupToday	setupVestChosen	setupWardEmpty	setupYield	today-parts	tzCountry
 back.test.js	shop.js	<loaded>	@backOnshop	@db.then	@db.thenmetaGetshop.then	closeShop	get shopOpen	openShop	page-shown	renderShop	set shopBusy	shopBusyText	shopButton	shopFresh	shopGate	shopRecs	shopSwipe
 back.test.js	snapshots.js	<loaded>	loadSnapshots	snapsRead
 back.test.js	srgb.js	<loaded>	linSrgb	srgbLin	srgbLin8
@@ -3164,7 +3164,7 @@ backgesture.test.js	index.html	<loaded>
 backgesture.test.js	item-photo.js	<loaded>	applyCrop	cropDirty	cropDiscard	cropEditor	cropGeom	cropKeep	cropUndo	get phEdit	layoutCrop	paperHint	paperLine	paperRetake	paperTip	photoTools	picUndo	ptIcon	setPhEdit	setPhoto	setPic	startCrop	undoPhoto
 backgesture.test.js	item-view.js	<loaded>	@backLand	@backOnitem	@serveitemopen	@{constb$ivbody}	closeItem	itemCloseTap	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 backgesture.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	E	itemBody	ivCareSum	ivDetailSum	ivSummary	page-shown	renderWardrobe
-backgesture.test.js	kit.js	<loaded>	@backOnkit	@servekithomeclose	@servekitquiet	get body	get kit	get title	homeAbout	homeAgain	homeIPad	homeLabel	homeNote	homePic	homeRisk	homeShareStep	homeSteps	homeTester	kitBd	kitBs	kitBsAway	kitClose	kitClothPic	kitDraw	kitEl	kitHasSample	kitHist	kitImportOpen	kitImportSwipe	kitInert	kitLastImp	kitLastRow	kitOpen	kitSampleBanner	kitSampleNote	kitScorePic	kitShut	kitStartRow	kitUserEdit	kitWears	pic	start-safety	today-parts	tourOpen
+backgesture.test.js	kit.js	<loaded>	@backOnkit	@servekitquiet	get body	get kit	get title	homeAbout	homeAgain	homeIPad	homeLabel	homeNote	homePic	homeRisk	homeShareStep	homeSteps	homeTester	kitBd	kitBs	kitBsAway	kitClose	kitClothPic	kitDraw	kitEl	kitHasSample	kitHist	kitHomeClose	kitImportOpen	kitImportSwipe	kitInert	kitLastImp	kitLastRow	kitOpen	kitSampleBanner	kitSampleNote	kitScorePic	kitShut	kitStartRow	kitUserEdit	kitWears	pic	start-safety	today-parts	tourOpen
 backgesture.test.js	locale.js	<loaded>	appLocale
 backgesture.test.js	locks.js	<loaded>
 backgesture.test.js	look-base.js	<loaded>	lookCu	lookHasPat	lookOn
@@ -3192,7 +3192,7 @@ backgesture.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPr
 backgesture.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
 backgesture.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
 backgesture.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageback	@onpageshowing	@onsubback	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setSetSeen	setWanted	settingsSummaries	showCost	weekFirst
-backgesture.test.js	setup.js	<loaded>	@backOnsetup	page-shown	setupAuto	setupBack	setupBefore	setupCancel	setupClose	setupConnected	setupDraw	setupDress	setupEl	setupHtml	setupInert	setupKeep	setupNeeds	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupTapGuard	setupToday	setupWx	setupYield	today-parts	tzCountry
+backgesture.test.js	setup.js	<loaded>	@backOnsetup	page-shown	setupAuto	setupBack	setupBefore	setupCancel	setupClose	setupConnected	setupDraw	setupDress	setupEl	setupHtml	setupInert	setupKeep	setupNeeds	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupTapGuard	setupToday	setupYield	today-parts	tzCountry
 backgesture.test.js	shop.js	<loaded>	@backOnshop	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	closeShop	get shopOpen	openShop	page-shown	renderShop	set shopBusy	shopBusyText	shopButton	shopCloseTap	shopFresh	shopGate	shopRecs	shopSwipe
 backgesture.test.js	snapshots.js	<loaded>	errWords	loadSnapshots	snapsRead
 backgesture.test.js	srgb.js	<loaded>	linSrgb	linSrgb8	srgbLin	srgbLin8
@@ -5933,7 +5933,7 @@ connkeep.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidde
 connkeep.test.js	safety.js	<loaded>	db.then.dbDown	errSoon	pruneTagImgs	safetyStart
 connkeep.test.js	scorecard.js	<loaded>
 connkeep.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
-connkeep.test.js	setup.js	<loaded>	@servesetupconndraw	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
+connkeep.test.js	setup.js	<loaded>	page-shown	setupAuto	setupConnDraw	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 connkeep.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 connkeep.test.js	snapshots.js	<loaded>
 connkeep.test.js	srgb.js	<loaded>	srgbLin	srgbLin8
@@ -6214,7 +6214,7 @@ csp.test.js	index.html	<any>	<loaded>
 csp.test.js	item-photo.js	<any>	<loaded>	paperHint	photoTools	ptIcon	setPhEdit	smallPhotos
 csp.test.js	item-view.js	<any>	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	@{constb$ivbody}>@document.addEventListenerkeydown	closeItem	itemCloseTap	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	synced	wardList
 csp.test.js	itemsheet.js	<any>	<loaded>	@{constel$wardrobe}	@{constel$wardrobe}>@document.addEventListenerkeydown	E	itemBody	ivCareSum	ivDetailSum	ivSummary	page-shown	renderWardrobe
-csp.test.js	kit.js	<any>	<loaded>	@addEventListenerkeydown	@servekithomeclose	@servekitquiet	get body	homeAbout	homeLabel	kitBd	kitBs	kitBsAway	kitClose	kitDraw	kitEl	kitFixOldImports	kitHasSample	kitHist	kitImportOpen	kitImportSwipe	kitInert	kitLastImp	kitLastRow	kitOpen	kitSampleBanner	kitSampleMigrate	kitSampleNote	kitScorePic	kitSends	kitSentStamp	kitShareDone	kitShareFilter	kitStartRow	kitUserEdit	kitWears	safariRemind	start-safety	sync-send	today-parts	tourAgain	tourOpen
+csp.test.js	kit.js	<any>	<loaded>	@addEventListenerkeydown	@servekitquiet	get body	homeAbout	homeLabel	kitBd	kitBs	kitBsAway	kitClose	kitDraw	kitEl	kitFixOldImports	kitHasSample	kitHist	kitHomeClose	kitImportOpen	kitImportSwipe	kitInert	kitLastImp	kitLastRow	kitOpen	kitSampleBanner	kitSampleMigrate	kitSampleNote	kitScorePic	kitSends	kitSentStamp	kitShareDone	kitShareFilter	kitStartRow	kitUserEdit	kitWears	safariRemind	start-safety	sync-send	today-parts	tourAgain	tourOpen
 csp.test.js	locale.js	<any>	<loaded>	appLocale
 csp.test.js	locks.js	<any>	<loaded>	lockPast	lockSpan	lockUpcoming
 csp.test.js	look-base.js	<any>	<loaded>	lookCu	lookHasPat	lookOn
@@ -6243,7 +6243,7 @@ csp.test.js	remind.js	<any>	<loaded>	remindAny	remindCan	remindCareOn	remindHidd
 csp.test.js	safety.js	<any>	<loaded>	@addEventListenererror	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errMsg	errNoise	errNote	errReport	errReporting	errSend	errSoon	errTell	errWhere	guardUnsaved	pruneTagImgs	safetyStart
 csp.test.js	scorecard.js	<any>	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	itemWord	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	scoreTap	swapsHtml	toggleScore	weekOf	weekVariety	weeksHtml	whyText	wxLine
 csp.test.js	settings.js	<any>	<loaded>	@constsetChan{try}	@onpageback	@onpageshowing	@onsubopening	backupSummary	callEach	catTap	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setDoneTap	setLock	setOpenTap	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	toggleCat	weekFirst
-csp.test.js	setup.js	<any>	<loaded>	page-shown	setupAuto	setupBefore	setupCityOpen	setupClose	setupConnected	setupDays	setupDraw	setupDress	setupEl	setupGo	setupGoDouble	setupHtml	setupInert	setupKeep	setupNeeds	setupNextTap	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupToday	setupWx	setupYield	today-parts
+csp.test.js	setup.js	<any>	<loaded>	page-shown	setupAuto	setupBefore	setupCityOpen	setupClose	setupConnected	setupDays	setupDraw	setupDress	setupEl	setupGo	setupGoDouble	setupHtml	setupInert	setupKeep	setupNeeds	setupNextTap	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupToday	setupYield	today-parts
 csp.test.js	shop.js	<any>	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	analyzeWardrobe	closeShop	openShop	page-shown	renderShop	shopBusyText	shopButton	shopCat	shopFindIn	shopFresh	shopGate	shopHid	shopKeep	shopLeft	shopPlanned	shopRec	shopRecs	shopSig	shopSwipe
 csp.test.js	snapshots.js	<any>	<loaded>	loadSnapshots	snapCount	snapDay	snapLabel	snapsRead
 csp.test.js	srgb.js	<any>	<loaded>	linSrgb	linSrgb8	srgbLin	srgbLin8
@@ -8875,7 +8875,7 @@ homescreen.test.js	index.html	<loaded>
 homescreen.test.js	item-photo.js	<loaded>	smallPhotos
 homescreen.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
 homescreen.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	page-shown
-homescreen.test.js	kit.js	<loaded>	@addEventListenerbeforeinstallprompt	@servekithomeclose	@servekitquiet	get body	get title	homeAbout	homeAgain	homeAgainTap	homeCopyBtn	homeIPad	homeInstall	homeInstallTap	homeLabel	homeNote	homeOpen	homePic	homeRisk	homeShareStep	homeSteps	homeStepsAndroid	homeSync	homeTester	kitBs	kitClose	kitDraw	kitEl	kitFixOldImports	kitHasSample	kitHist	kitInert	kitOpen	kitSampleBanner	kitSampleMigrate	kitStartRow	pic	start-safety	today-parts
+homescreen.test.js	kit.js	<loaded>	@addEventListenerbeforeinstallprompt	@servekitquiet	get body	get title	homeAbout	homeAgain	homeAgainTap	homeCopyBtn	homeIPad	homeInstall	homeInstallTap	homeLabel	homeNote	homeOpen	homePic	homeRisk	homeShareStep	homeSteps	homeStepsAndroid	homeSync	homeTester	kitBs	kitClose	kitDraw	kitEl	kitFixOldImports	kitHasSample	kitHist	kitHomeClose	kitInert	kitOpen	kitSampleBanner	kitSampleMigrate	kitStartRow	pic	start-safety	today-parts
 homescreen.test.js	locale.js	<loaded>	appLocale
 homescreen.test.js	locks.js	<loaded>
 homescreen.test.js	look-base.js	<loaded>	lookOn
@@ -8903,7 +8903,7 @@ homescreen.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPre
 homescreen.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errSoon	pruneTagImgs	safetyStart
 homescreen.test.js	scorecard.js	<loaded>
 homescreen.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	weekFirst
-homescreen.test.js	setup.js	<loaded>	get SETUP_STEPS	get home	page-shown	setupAuto	setupCityOpen	setupClose	setupConnected	setupDays	setupDraw	setupDress	setupEl	setupGo	setupGoDouble	setupHtml	setupInert	setupKeep	setupNeeds	setupNextTap	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupToday	setupWx	setupYield	today-parts	tzCountry
+homescreen.test.js	setup.js	<loaded>	get SETUP_STEPS	get home	page-shown	setupAuto	setupCityOpen	setupClose	setupConnected	setupDays	setupDraw	setupDress	setupEl	setupGo	setupGoDouble	setupHtml	setupInert	setupKeep	setupNeeds	setupNextTap	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupToday	setupYield	today-parts	tzCountry
 homescreen.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 homescreen.test.js	snapshots.js	<loaded>
 homescreen.test.js	srgb.js	<loaded>	srgbLin	srgbLin8
@@ -9176,7 +9176,7 @@ invite.test.js	index.html	<loaded>
 invite.test.js	item-photo.js	<loaded>	smallPhotos
 invite.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
 invite.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	page-shown
-invite.test.js	kit.js	<loaded>	@servekithomeclose	@servekitquiet	@servekitshown	get body	get title	homeAbout	homeCopy	homeCopyBtn	homeCopyTap	homeIPad	homeLabel	homeNote	homeOpen	homePic	homeRisk	homeShareStep	homeSteps	homeTester	kitBs	kitClose	kitDraw	kitEdited	kitEl	kitFixOldImports	kitGo	kitHasSample	kitHist	kitInert	kitNextTap	kitOpen	kitSampleBanner	kitSampleMigrate	kitSdGet	kitSends	kitShareDone	kitShareFilter	kitStartRow	kitUserEdit	pic	safariRemind	start-safety	sync-send	today-parts
+invite.test.js	kit.js	<loaded>	@servekitquiet	get body	get title	homeAbout	homeCopy	homeCopyBtn	homeCopyTap	homeIPad	homeLabel	homeNote	homeOpen	homePic	homeRisk	homeShareStep	homeSteps	homeTester	kitBs	kitClose	kitDraw	kitEdited	kitEl	kitFixOldImports	kitGo	kitHasSample	kitHist	kitHomeClose	kitInert	kitNextTap	kitOpen	kitSampleBanner	kitSampleMigrate	kitSdGet	kitSends	kitShareDone	kitShareFilter	kitStartRow	kitUserEdit	pic	safariRemind	start-safety	sync-send	today-parts
 invite.test.js	locale.js	<loaded>	appLocale
 invite.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
 invite.test.js	look-base.js	<loaded>	lookOn
@@ -9204,7 +9204,7 @@ invite.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	
 invite.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errReport	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart	tagFailed
 invite.test.js	scorecard.js	<loaded>
 invite.test.js	settings.js	<loaded>	@constsetChan{try}	@constsetChan{try}>@c.onmessage	@onpageshowing	backupSummary	callEach	closeSettings	get setOther	openSettings	pausedUntil	refreshToday	renderPicturesUI	renderSettingsExtras	saveSettings	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	weekFirst
-invite.test.js	setup.js	<loaded>	@servesetupconndraw	page-shown	setupAuto	setupConnected	setupDraw	setupDress	setupEl	setupHtml	setupInert	setupKeep	setupNeeds	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupToday	setupWx	setupYield	today-parts	tzCountry
+invite.test.js	setup.js	<loaded>	page-shown	setupAuto	setupConnDraw	setupConnected	setupDraw	setupDress	setupEl	setupHtml	setupInert	setupKeep	setupNeeds	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupToday	setupYield	today-parts	tzCountry
 invite.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 invite.test.js	snapshots.js	<loaded>
 invite.test.js	srgb.js	<loaded>	srgbLin	srgbLin8
@@ -9788,7 +9788,7 @@ kit.test.js	index.html	<loaded>
 kit.test.js	item-photo.js	<loaded>	paperHint	paperTip	paperTipTap	photoTools	ptIcon	setPhEdit	smallPhotos
 kit.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	@{constb$ivbody}>@document.addEventListenerkeydown	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 kit.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	@{constel$wardrobe}>@document.addEventListenerkeydown	E	itemBody	itemDup	ivCareSum	ivDetailSum	ivSummary	page-shown	patSummary	renderWardrobe
-kit.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekithomeclose	@servekitquiet	@servepapertip	get body	get kitImp	get kitImpBusy	get kitSampling	homeAbout	homeLabel	importOpenTap	kitAdds	kitAdopt	kitApply	kitAsNew	kitAsNewTap	kitBackTap	kitBd	kitBs	kitBsAway	kitClose	kitCloseupGuide	kitClothPic	kitColList	kitColour	kitCols	kitDayOwn	kitDecode	kitDelMany	kitDiff	kitDiffText	kitDraw	kitDupKey	kitDupMark	kitDuplicate	kitEdited	kitEl	kitFail	kitFixOldImports	kitFree	kitGo	kitGuideTap	kitHasSample	kitHead	kitHist	kitImpBtn	kitImpTap	kitImpTick	kitImportFile	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitInert	kitItem	kitKeepSample	kitKeepTap	kitLastImp	kitLastRow	kitLeather	kitLeft	kitMaterial	kitMetal	kitNear	kitNextTap	kitNorm	kitOpen	kitPasteFocus	kitPasteShow	kitPasteType	kitPatWords	kitPattern	kitPatternPic	kitPrevDraw	kitQtyIn	kitQtyOut	kitRead	kitReadList	kitRow	kitSampleBanner	kitSampleBusy	kitSampleCards	kitSampleDay	kitSampleDone	kitSampleLoad	kitSampleMigrate	kitSampleNote	kitSampleRemove	kitSampleRemoveTap	kitSampleSig	kitSampleTag	kitSampleTap	kitSaved	kitScorePic	kitSetupSampleTap	kitShadePic	kitSplit	kitStartRow	kitStore	kitTemplate	kitTickPick	kitTombs	kitTx	kitType	kitTypeNear	kitTypeOne	kitUnimport	kitUnimportTap	kitUnsave	kitUpds	kitUserEdit	kitWears	kitWords	pic	start-safety	today-parts	tourOpen
+kit.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekitquiet	@servepapertip	get body	get kitImp	get kitImpBusy	get kitSampling	homeAbout	homeLabel	importOpenTap	kitAdds	kitAdopt	kitApply	kitAsNew	kitAsNewTap	kitBackTap	kitBd	kitBs	kitBsAway	kitClose	kitCloseupGuide	kitClothPic	kitColList	kitColour	kitCols	kitDayOwn	kitDecode	kitDelMany	kitDiff	kitDiffText	kitDraw	kitDupKey	kitDupMark	kitDuplicate	kitEdited	kitEl	kitFail	kitFixOldImports	kitFree	kitGo	kitGuideTap	kitHasSample	kitHead	kitHist	kitHomeClose	kitImpBtn	kitImpTap	kitImpTick	kitImportFile	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitInert	kitItem	kitKeepSample	kitKeepTap	kitLastImp	kitLastRow	kitLeather	kitLeft	kitMaterial	kitMetal	kitNear	kitNextTap	kitNorm	kitOpen	kitPasteFocus	kitPasteShow	kitPasteType	kitPatWords	kitPattern	kitPatternPic	kitPrevDraw	kitQtyIn	kitQtyOut	kitRead	kitReadList	kitRow	kitSampleBanner	kitSampleBusy	kitSampleCards	kitSampleDay	kitSampleDone	kitSampleLoad	kitSampleMigrate	kitSampleNote	kitSampleRemove	kitSampleRemoveTap	kitSampleSig	kitSampleTag	kitSampleTap	kitSaved	kitScorePic	kitSetupSampleTap	kitShadePic	kitSplit	kitStartRow	kitStore	kitTemplate	kitTickPick	kitTombs	kitTx	kitType	kitTypeNear	kitTypeOne	kitUnimport	kitUnimportTap	kitUnsave	kitUpds	kitUserEdit	kitWears	kitWords	pic	start-safety	today-parts	tourOpen
 kit.test.js	locale.js	<loaded>	appLocale
 kit.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
 kit.test.js	look-base.js	<loaded>	lookCu	lookHasPat	lookOn
@@ -9816,7 +9816,7 @@ kit.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	
 kit.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart	saveFailed
 kit.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
 kit.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	closeSettings	refreshToday	saveUserSettings	setLock	setSetSeen	setWanted	todayDirty	weekFirst
-kit.test.js	setup.js	<loaded>	get SETUP_STEPS	get setup	page-shown	setupAuto	setupClose	setupConnected	setupDraw	setupDress	setupEl	setupFinish	setupHolCountry	setupHolidays	setupHtml	setupInert	setupKeep	setupLinkChecking	setupNeeds	setupOpen	setupResume	setupSample	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupTapGuard	setupToday	setupVestChosen	setupWardEmpty	setupWx	setupYield	today-parts	tzCountry
+kit.test.js	setup.js	<loaded>	get SETUP_STEPS	get setup	page-shown	setupAuto	setupClose	setupConnected	setupDraw	setupDress	setupEl	setupFinish	setupHolCountry	setupHolidays	setupHtml	setupInert	setupKeep	setupLinkChecking	setupNeeds	setupOpen	setupResume	setupSample	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupTapGuard	setupToday	setupVestChosen	setupWardEmpty	setupYield	today-parts	tzCountry
 kit.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	@serveshopopen	closeShop	page-shown
 kit.test.js	snapshots.js	<loaded>
 kit.test.js	srgb.js	<loaded>	linSrgb	srgbLin	srgbLin8
@@ -9886,7 +9886,7 @@ kitsetup-taps.test.js	index.html	<loaded>
 kitsetup-taps.test.js	item-photo.js	<loaded>	paperHint	paperLine	paperRetake	photoTools	ptIcon	setPhEdit	smallPhotos
 kitsetup-taps.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	@{constb$ivbody}>@b.addEventListenertouchstart	@{constb$ivbody}>@document.addEventListenerkeydown	@{constb$ivbody}>end	@{constb$ivbody}>inn	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 kitsetup-taps.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	@{constel$wardrobe}>@document.addEventListenerkeydown	@{constel$wardrobe}>@el.addEventListenertouchstart	@{constel$wardrobe}>end	@{constel$wardrobe}>slide	E	itemBody	ivCareSum	ivDetailSum	ivSummary	page-shown	patSummary	renderWardrobe
-kitsetup-taps.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekithomeclose	@servekitquiet	get body	get kit	homeAbout	homeLabel	kitAddOwnTap	kitAdds	kitAdopt	kitAsNew	kitAsNewTap	kitBackTap	kitBd	kitBs	kitBsAway	kitClose	kitCloseupGuide	kitClothPic	kitColList	kitColour	kitCols	kitDayOwn	kitDecode	kitDelMany	kitDiff	kitDiffText	kitDraw	kitDupKey	kitDupMark	kitEdited	kitEl	kitFilePick	kitFixOldImports	kitFree	kitGo	kitGuideTap	kitHasSample	kitHead	kitHist	kitImpBtn	kitImpTap	kitImpTick	kitImportFile	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitInert	kitItem	kitKeepSample	kitKeepTap	kitLastImp	kitLastRow	kitLeft	kitNear	kitNextTap	kitNorm	kitOpen	kitPasteFocus	kitPasteShow	kitPasteType	kitPatWords	kitPattern	kitPrevDraw	kitQtyIn	kitQtyOut	kitRead	kitReadList	kitRow	kitSampleBanner	kitSampleBusy	kitSampleCards	kitSampleDay	kitSampleDone	kitSampleLoad	kitSampleMigrate	kitSampleNote	kitSampleRemove	kitSampleRemoveTap	kitSampleSig	kitSampleTap	kitScorePic	kitSetupSampleTap	kitShut	kitSplit	kitStartRow	kitStore	kitTemplate	kitTemplateTap	kitTickPick	kitTombs	kitTourTap	kitTx	kitType	kitTypeNear	kitTypeOne	kitUnimport	kitUnimportTap	kitUpds	kitUserEdit	kitWears	kitWords	pic	start-safety	today-parts	tourOpen
+kitsetup-taps.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekitquiet	get body	get kit	homeAbout	homeLabel	kitAddOwnTap	kitAdds	kitAdopt	kitAsNew	kitAsNewTap	kitBackTap	kitBd	kitBs	kitBsAway	kitClose	kitCloseupGuide	kitClothPic	kitColList	kitColour	kitCols	kitDayOwn	kitDecode	kitDelMany	kitDiff	kitDiffText	kitDraw	kitDupKey	kitDupMark	kitEdited	kitEl	kitFilePick	kitFixOldImports	kitFree	kitGo	kitGuideTap	kitHasSample	kitHead	kitHist	kitHomeClose	kitImpBtn	kitImpTap	kitImpTick	kitImportFile	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitInert	kitItem	kitKeepSample	kitKeepTap	kitLastImp	kitLastRow	kitLeft	kitNear	kitNextTap	kitNorm	kitOpen	kitPasteFocus	kitPasteShow	kitPasteType	kitPatWords	kitPattern	kitPrevDraw	kitQtyIn	kitQtyOut	kitRead	kitReadList	kitRow	kitSampleBanner	kitSampleBusy	kitSampleCards	kitSampleDay	kitSampleDone	kitSampleLoad	kitSampleMigrate	kitSampleNote	kitSampleRemove	kitSampleRemoveTap	kitSampleSig	kitSampleTap	kitScorePic	kitSetupSampleTap	kitShut	kitSplit	kitStartRow	kitStore	kitTemplate	kitTemplateTap	kitTickPick	kitTombs	kitTourTap	kitTx	kitType	kitTypeNear	kitTypeOne	kitUnimport	kitUnimportTap	kitUpds	kitUserEdit	kitWears	kitWords	pic	start-safety	today-parts	tourOpen
 kitsetup-taps.test.js	locale.js	<loaded>	appLocale
 kitsetup-taps.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
 kitsetup-taps.test.js	look-base.js	<loaded>	lookCu	lookHasPat	lookOn
@@ -9914,7 +9914,7 @@ kitsetup-taps.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remind
 kitsetup-taps.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 kitsetup-taps.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
 kitsetup-taps.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setLock	setSetSeen	setVestMode	setWanted	settingsSummaries	todayDirty	toggleDay	weekFirst
-kitsetup-taps.test.js	setup.js	<loaded>	get setup	page-shown	setupAddTap	setupAuto	setupBackTap	setupBefore	setupCancel	setupCancelTap	setupCityKey	setupCityOpen	setupCityTap	setupCityType	setupClose	setupConnect	setupConnectTap	setupConnected	setupDay	setupDayTap	setupDays	setupDraw	setupDress	setupEl	setupFindTap	setupFinish	setupGeoTap	setupGo	setupGoDouble	setupHolCountry	setupHolidays	setupHtml	setupInert	setupKeep	setupLinkChecking	setupLinkKey	setupLinkWaiting	setupLocate	setupNeeds	setupNextTap	setupOpen	setupPick	setupResume	setupSample	setupSave	setupSearch	setupSetDress	setupShown	setupSkipTap	setupStart	setupStep	setupStepsNow	setupSwTap	setupSwitch	setupTapGuard	setupToday	setupUnitTap	setupUnits	setupVest	setupVestChosen	setupVestPick	setupWardEmpty	setupWx	setupYield	today-parts	tzCountry	wemptyImportTap	wemptySampleTap
+kitsetup-taps.test.js	setup.js	<loaded>	get setup	page-shown	setupAddTap	setupAuto	setupBackTap	setupBefore	setupCancel	setupCancelTap	setupCityKey	setupCityOpen	setupCityTap	setupCityType	setupClose	setupConnect	setupConnectTap	setupConnected	setupDay	setupDayTap	setupDays	setupDraw	setupDress	setupEl	setupFindTap	setupFinish	setupGeoTap	setupGo	setupGoDouble	setupHolCountry	setupHolidays	setupHtml	setupInert	setupKeep	setupLinkChecking	setupLinkKey	setupLinkWaiting	setupLocate	setupNeeds	setupNextTap	setupOpen	setupPick	setupResume	setupSample	setupSave	setupSearch	setupSetDress	setupShown	setupSkipTap	setupStart	setupStep	setupStepsNow	setupSwTap	setupSwitch	setupTapGuard	setupToday	setupUnitTap	setupUnits	setupVest	setupVestChosen	setupVestPick	setupWardEmpty	setupYield	today-parts	tzCountry	wemptyImportTap	wemptySampleTap
 kitsetup-taps.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	@serveshopopen	closeShop	page-shown
 kitsetup-taps.test.js	snapshots.js	<loaded>
 kitsetup-taps.test.js	srgb.js	<loaded>	linSrgb	srgbLin	srgbLin8
@@ -9936,7 +9936,7 @@ kitsetup-taps.test.js	today-plan.js	<loaded>	hasOutfit	planDirty	planFor	planMon
 kitsetup-taps.test.js	today.js	<loaded>	addForSlot	belowBox	figureStage	goToday	goneNote	keepHome	offBtn	offOn	piecesBox	pocketRow	renderToday	restWarn	rollRow	slots	todaySay	vestRow	wornBar	wornPill	wxFit	wxMissing	wxPreload
 kitsetup-taps.test.js	ui.js	<loaded>	@window.addEventListenerkeydown	addGate	askAnswer	askConfirm	askEls	askYesTap	closeupBtn	connSummary	cuTouch	layerInert	layerOpen	layerUp	needConn	noMotion	renderConnUI	sheetSwipe	tell	uiEsc
 kitsetup-taps.test.js	wardrobe.js	<loaded>	@whenPulled	giNote	giTag	ivOn	matMigrate	matOnItem	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
-kitsetup-taps.test.js	weather.js	<loaded>	@servewxcityfound	cityEnglish	cityLang	cityList	findCity	loadClimate	loadWeather	locCC	renderWxLoc	setCityFound	setLocation	setUnits	temp	today-parts	unit	unitCC	useMyLocation	wxChip	wxIcon
+kitsetup-taps.test.js	weather.js	<loaded>	cityEnglish	cityLang	cityList	findCity	loadClimate	loadWeather	locCC	renderWxLoc	setCityFound	setLocation	setUnits	temp	today-parts	unit	unitCC	useMyLocation	wxChip	wxIcon
 kitsetup-taps.test.js	who.js	<loaded>	acctRole	applyRole	isTester	setAcct
 labbench.test.js	lab/gl-bench.html	<loaded>
 labbench.test.js	tests/fixtures/cm/suit/mask-background.png	<loaded>
@@ -11829,7 +11829,7 @@ newuser.test.js	index.html	<loaded>
 newuser.test.js	item-photo.js	<loaded>	smallPhotos
 newuser.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
 newuser.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	page-shown
-newuser.test.js	kit.js	<loaded>	@servekithomeclose	@servekitquiet	homeAbout	homeLabel	kitFixOldImports	kitHasSample	kitSampleBanner	kitSampleMigrate	kitStartRow	start-safety	today-parts
+newuser.test.js	kit.js	<loaded>	@servekitquiet	homeAbout	homeLabel	kitFixOldImports	kitHasSample	kitHomeClose	kitSampleBanner	kitSampleMigrate	kitStartRow	start-safety	today-parts
 newuser.test.js	locale.js	<loaded>	appLocale
 newuser.test.js	locks.js	<loaded>
 newuser.test.js	look-base.js	<loaded>	lookOn
@@ -11857,7 +11857,7 @@ newuser.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	
 newuser.test.js	safety.js	<loaded>	db.then.dbDown	errSoon	pruneTagImgs	safetyStart	tagFailText	tagReason
 newuser.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	setScoreOpen	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
 newuser.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
-newuser.test.js	setup.js	<loaded>	get SETUP_STEPS	get setup	page-shown	setupAuto	setupCityOpen	setupClose	setupConnected	setupDraw	setupDress	setupEl	setupFinish	setupGo	setupGoDouble	setupHolCountry	setupHolidays	setupHtml	setupInert	setupKeep	setupLinkChecking	setupLinkWaiting	setupNeeds	setupOpen	setupResume	setupSave	setupSearch	setupShown	setupStart	setupStep	setupStepsNow	setupTapGuard	setupToday	setupVestChosen	setupWx	setupYield	today-parts	tzCountry
+newuser.test.js	setup.js	<loaded>	get SETUP_STEPS	get setup	page-shown	setupAuto	setupCityOpen	setupClose	setupConnected	setupDraw	setupDress	setupEl	setupFinish	setupGo	setupGoDouble	setupHolCountry	setupHolidays	setupHtml	setupInert	setupKeep	setupLinkChecking	setupLinkWaiting	setupNeeds	setupOpen	setupResume	setupSave	setupSearch	setupShown	setupStart	setupStep	setupStepsNow	setupTapGuard	setupToday	setupVestChosen	setupYield	today-parts	tzCountry
 newuser.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 newuser.test.js	snapshots.js	<loaded>
 newuser.test.js	srgb.js	<loaded>	linSrgb	srgbLin	srgbLin8
@@ -11878,7 +11878,7 @@ newuser.test.js	today-plan.js	<loaded>	hasOutfit	planDirty	planFor	planMonth	pla
 newuser.test.js	today.js	<loaded>	addForSlot	belowBox	figureStage	foldAll	goneNote	keepHome	offBtn	offOn	piecesBox	pocketRow	renderToday	restWarn	rollRow	slots	stepDay	todaySay	vestRow	wornBar	wornPill	wxFit	wxPreload
 newuser.test.js	ui.js	<loaded>	addGate	advClose	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	ownerHere	plainErr	renderConnUI	setFoldQuiet	uiEsc
 newuser.test.js	wardrobe.js	<loaded>	@whenPulled	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
-newuser.test.js	weather.js	<loaded>	@servewxcityfound	cityEnglish	cityLang	cityList	findCity	loadWeather	locCC	renderWxLoc	setCityFound	today-parts	unit	unitCC
+newuser.test.js	weather.js	<loaded>	cityEnglish	cityLang	cityList	findCity	loadWeather	locCC	renderWxLoc	setCityFound	today-parts	unit	unitCC
 newuser.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
 occasions.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 occasions.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
@@ -14617,7 +14617,7 @@ rollback.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidde
 rollback.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errReport	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 rollback.test.js	scorecard.js	<loaded>
 rollback.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	todayDirty	toggleCat	weekFirst
-rollback.test.js	setup.js	<loaded>	@servesetupconndraw	get setup	page-shown	set setup	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupVestChosen	setupYield	today-parts	tzCountry
+rollback.test.js	setup.js	<loaded>	get setup	page-shown	set setup	setupAuto	setupConnDraw	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupVestChosen	setupYield	today-parts	tzCountry
 rollback.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown
 rollback.test.js	snapshots.js	<loaded>	loadSnapshots	rollBack	rollBackState	rollSay	snapCount	snapDay	snapFocus	snapLabel	snapPreSetup	snapsRead
 rollback.test.js	srgb.js	<loaded>	linSrgb	srgbLin	srgbLin8
@@ -16328,7 +16328,7 @@ sample.test.js	index.html	<loaded>
 sample.test.js	item-photo.js	<loaded>	photoTools	ptIcon	setPhEdit	smallPhotos
 sample.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	@{constb$ivbody}>@document.addEventListenerkeydown	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	synced	wardList
 sample.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	@{constel$wardrobe}>@document.addEventListenerkeydown	E	itemBody	ivCareSum	ivDetailSum	ivSummary	page-shown	renderWardrobe	sete	togglePause
-sample.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekithomeclose	@servekitquiet	get kitImp	get kitSampling	homeAbout	homeLabel	kitAdds	kitAdopt	kitBd	kitBs	kitBsAway	kitClose	kitColour	kitCols	kitDayOwn	kitDelMany	kitDupKey	kitDupMark	kitEdited	kitEl	kitFixOldImports	kitHasSample	kitHead	kitHist	kitImpBtn	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitInert	kitItem	kitLastImp	kitLastRow	kitLeft	kitMetal	kitNorm	kitOldMine	kitPasteFocus	kitPasteShow	kitPatWords	kitPattern	kitPrevDraw	kitQtyIn	kitQtyOut	kitRead	kitRow	kitSampleBanner	kitSampleBusy	kitSampleCards	kitSampleDay	kitSampleDone	kitSampleLoad	kitSampleMigrate	kitSampleNote	kitSampleRemove	kitSampleSig	kitSampleTag	kitSampleUndo	kitSdGet	kitSdSig	kitSends	kitSentStamp	kitSetupSampleTap	kitShareDone	kitShareFilter	kitSplit	kitStartRow	kitStore	kitTombs	kitTx	kitType	kitTypeOne	kitUpds	kitUserEdit	kitWords	set kitSdNew	setKitNoMine	start-safety	sync-send	today-parts
+sample.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekitquiet	get kitImp	get kitSampling	homeAbout	homeLabel	kitAdds	kitAdopt	kitBd	kitBs	kitBsAway	kitClose	kitColour	kitCols	kitDayOwn	kitDelMany	kitDupKey	kitDupMark	kitEdited	kitEl	kitFixOldImports	kitHasSample	kitHead	kitHist	kitHomeClose	kitImpBtn	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitInert	kitItem	kitLastImp	kitLastRow	kitLeft	kitMetal	kitNorm	kitOldMine	kitPasteFocus	kitPasteShow	kitPatWords	kitPattern	kitPrevDraw	kitQtyIn	kitQtyOut	kitRead	kitRow	kitSampleBanner	kitSampleBusy	kitSampleCards	kitSampleDay	kitSampleDone	kitSampleLoad	kitSampleMigrate	kitSampleNote	kitSampleRemove	kitSampleSig	kitSampleTag	kitSampleUndo	kitSdGet	kitSdSig	kitSends	kitSentStamp	kitSetupSampleTap	kitShareDone	kitShareFilter	kitSplit	kitStartRow	kitStore	kitTombs	kitTx	kitType	kitTypeOne	kitUpds	kitUserEdit	kitWords	set kitSdNew	setKitNoMine	start-safety	sync-send	today-parts
 sample.test.js	locale.js	<loaded>	appLocale
 sample.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
 sample.test.js	look-base.js	<loaded>	lookCu	lookHasPat	lookOn
@@ -16356,7 +16356,7 @@ sample.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindHidden	remindPref
 sample.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 sample.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	failText	itemWord	lowFirst	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
 sample.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	refreshToday	saveUserSettings	setLock	setSetSeen	setWanted	todayDirty	weekFirst
-sample.test.js	setup.js	<loaded>	get SETUP_STEPS	get setup	page-shown	setupAuto	setupClose	setupConnected	setupDraw	setupDress	setupEl	setupFinish	setupHolCountry	setupHolidays	setupHtml	setupInert	setupKeep	setupLinkChecking	setupNeeds	setupOpen	setupResume	setupSample	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupTapGuard	setupToday	setupVestChosen	setupWx	setupYield	today-parts	tzCountry
+sample.test.js	setup.js	<loaded>	get SETUP_STEPS	get setup	page-shown	setupAuto	setupClose	setupConnected	setupDraw	setupDress	setupEl	setupFinish	setupHolCountry	setupHolidays	setupHtml	setupInert	setupKeep	setupLinkChecking	setupNeeds	setupOpen	setupResume	setupSample	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupTapGuard	setupToday	setupVestChosen	setupYield	today-parts	tzCountry
 sample.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	@serveshopopen	page-shown
 sample.test.js	snapshots.js	<loaded>	rollBackState	snapPreSetup
 sample.test.js	srgb.js	<loaded>	linSrgb	srgbLin	srgbLin8
@@ -16770,7 +16770,7 @@ server-limits.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remind
 server-limits.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errList	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 server-limits.test.js	scorecard.js	<loaded>
 server-limits.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	callEach	closeSettings	openSettings	pausedUntil	refreshToday	renderPicturesUI	renderSettingsExtras	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	todayDirty	weekFirst
-server-limits.test.js	setup.js	<loaded>	@servesetupconndraw	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
+server-limits.test.js	setup.js	<loaded>	page-shown	setupAuto	setupConnDraw	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield	today-parts	tzCountry
 server-limits.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	page-shown
 server-limits.test.js	snapshots.js	<loaded>	loadSnapshots	snapsRead
 server-limits.test.js	srgb.js	<loaded>	srgbLin	srgbLin8
@@ -17376,7 +17376,7 @@ setup.test.js	index.html	<loaded>
 setup.test.js	item-photo.js	<loaded>	smallPhotos
 setup.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	@{constb$ivbody}>@document.addEventListenerkeydown	itemShown	page-shown	renderItem	synced
 setup.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	@{constel$wardrobe}>@document.addEventListenerkeydown	page-shown	renderWardrobe
-setup.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekithomeclose	@servekitquiet	@servekitshown	get body	get title	homeAbout	homeCopyBtn	homeIPad	homeLabel	homeNote	homeOpen	homePic	homeRisk	homeShareStep	homeSteps	homeTester	kitAdopt	kitBs	kitClose	kitClothPic	kitDraw	kitEdited	kitEl	kitFixOldImports	kitGo	kitHasSample	kitHist	kitInert	kitItem	kitNextTap	kitOpen	kitPatternPic	kitSampleBanner	kitSampleBusy	kitSampleCards	kitSampleDone	kitSampleLoad	kitSampleMigrate	kitSampleSig	kitScorePic	kitSends	kitSetupSampleTap	kitShadePic	kitShareDone	kitShareFilter	kitStartRow	kitStore	kitTx	kitUserEdit	kitWears	pic	safariRemind	start-safety	sync-send	today-parts	tourAgain	tourAgainTap	tourOpen
+setup.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekitquiet	get body	get title	homeAbout	homeCopyBtn	homeIPad	homeLabel	homeNote	homeOpen	homePic	homeRisk	homeShareStep	homeSteps	homeTester	kitAdopt	kitBs	kitClose	kitClothPic	kitDraw	kitEdited	kitEl	kitFixOldImports	kitGo	kitHasSample	kitHist	kitHomeClose	kitInert	kitItem	kitNextTap	kitOpen	kitPatternPic	kitSampleBanner	kitSampleBusy	kitSampleCards	kitSampleDone	kitSampleLoad	kitSampleMigrate	kitSampleSig	kitScorePic	kitSends	kitSetupSampleTap	kitShadePic	kitShareDone	kitShareFilter	kitStartRow	kitStore	kitTx	kitUserEdit	kitWears	pic	safariRemind	start-safety	sync-send	today-parts	tourAgain	tourAgainTap	tourOpen
 setup.test.js	locale.js	<loaded>	appLocale
 setup.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
 setup.test.js	look-base.js	<loaded>	lookOn
@@ -17404,7 +17404,7 @@ setup.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	r
 setup.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 setup.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
 setup.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	dayTap	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setDarkShirts	setLock	setOpenTap	setSetSeen	setVestMode	setWanted	settingsSummaries	todayDirty	toggleDay	weekFirst
-setup.test.js	setup.js	<loaded>	@servesetupconndraw	page-shown	setupAddTap	setupAgainTap	setupAuto	setupBackTap	setupBefore	setupCancel	setupCancelTap	setupCityOpen	setupCityTap	setupCityType	setupClose	setupConnect	setupConnectTap	setupConnected	setupDay	setupDayTap	setupDays	setupDraw	setupDress	setupEl	setupFindTap	setupFinish	setupGeoTap	setupGo	setupGoDouble	setupHolCountry	setupHolidays	setupHomeLink	setupHtml	setupInert	setupKeep	setupLinkChecking	setupLinkWaiting	setupLocate	setupNeeds	setupNextTap	setupOpen	setupPick	setupResume	setupSample	setupSave	setupSearch	setupSetDress	setupShown	setupSkipTap	setupStart	setupStep	setupStepsNow	setupSwTap	setupSwitch	setupTapGuard	setupToday	setupUnitTap	setupUnits	setupVest	setupVestChosen	setupVestPick	setupWardEmpty	setupWx	setupYield	today-parts	tzCountry
+setup.test.js	setup.js	<loaded>	page-shown	setupAddTap	setupAgainTap	setupAuto	setupBackTap	setupBefore	setupCancel	setupCancelTap	setupCityOpen	setupCityTap	setupCityType	setupClose	setupConnDraw	setupConnect	setupConnectTap	setupConnected	setupDay	setupDayTap	setupDays	setupDraw	setupDress	setupEl	setupFindTap	setupFinish	setupGeoTap	setupGo	setupGoDouble	setupHolCountry	setupHolidays	setupHomeLink	setupHtml	setupInert	setupKeep	setupLinkChecking	setupLinkWaiting	setupLocate	setupNeeds	setupNextTap	setupOpen	setupPick	setupResume	setupSample	setupSave	setupSearch	setupSetDress	setupShown	setupSkipTap	setupStart	setupStep	setupStepsNow	setupSwTap	setupSwitch	setupTapGuard	setupToday	setupUnitTap	setupUnits	setupVest	setupVestChosen	setupVestPick	setupWardEmpty	setupYield	today-parts	tzCountry
 setup.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	@document.addEventListenerkeydown	@serveshopopen	closeShop	page-shown	shopButton
 setup.test.js	snapshots.js	<loaded>
 setup.test.js	srgb.js	<loaded>	linSrgb	srgbLin	srgbLin8
@@ -17427,7 +17427,7 @@ setup.test.js	today-plan.js	<loaded>	hasOutfit	planDirty	planFor	planMonth	planS
 setup.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	addForSlot	belowBox	figureStage	goToday	goneNote	keepHome	offBtn	offOn	piecesBox	pocketRow	renderToday	restWarn	rollRow	slots	todaySay	vestRow	wornBar	wornPill	wxFit	wxMissing	wxPreload
 setup.test.js	ui.js	<loaded>	@window.addEventListenerkeydown	addGate	advClose	connSummary	layerClose	layerInert	layerOpen	layerUp	needConn	netErr	noMotion	plainErr	renderConnUI	tell	uiEsc
 setup.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	@whenPulled	itemFieldNow	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardSynced	wardView
-setup.test.js	weather.js	<loaded>	@servewxcityfound	cityEnglish	cityKey	cityLang	cityList	cityPick	findCity	geoName	loadClimate	loadWeather	locCC	renderWxLoc	setCityFound	setLocation	setUnits	today-parts	unit	unitCC	useMyLocation	wxChip
+setup.test.js	weather.js	<loaded>	cityEnglish	cityKey	cityLang	cityList	cityPick	findCity	geoName	loadClimate	loadWeather	locCC	renderWxLoc	setCityFound	setLocation	setUnits	today-parts	unit	unitCC	useMyLocation	wxChip
 setup.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
 shade.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 shade.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctStart
@@ -19601,8 +19601,8 @@ syncwrite.test.js	worker/people.js	<loaded>	countWrites	handleInvites	handleMe	o
 syncwrite.test.js	worker/photostore.js	<loaded>	handleSync	isPv	loadAny	putPhotos	pvMeta	pvText	readPv	refsIn	refsOf	storePhotos
 syncwrite.test.js	worker/records.js	<loaded>	colOk	dayWrong	freeOk	getRender	itemWrong	recCheck
 syncwrite.test.js	worker/render.js	<loaded>	hubOf
-tabload.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
-tabload.test.js	account.js	<loaded>	acctStart
+tabload.test.js	about.js	<any>	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
+tabload.test.js	account.js	<any>	<loaded>	acctStart
 tabload.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
 tabload.test.js	add-card.js	<any>	<loaded>
 tabload.test.js	add-ids.js	<loaded>
@@ -19627,7 +19627,7 @@ tabload.test.js	asm-today.js	<loaded>
 tabload.test.js	asm-watch.js	<loaded>
 tabload.test.js	assemble.js	<loaded>	@	@defineddocument.addEventListenervisibilitychange	asmIdleArm
 tabload.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
-tabload.test.js	backupfile.js	<loaded>
+tabload.test.js	backupfile.js	<any>	<loaded>
 tabload.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 tabload.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@whenPulled	calAuto	calBanner	calLink	today-parts
 tabload.test.js	care.js	<any>	<loaded>	careBadge	careBandSoon	careCounts	careDayState	careFrame	careNote	careState	careTop	today-parts
@@ -19683,7 +19683,7 @@ tabload.test.js	start.js	<loaded>	applyStored	loadStored	retryDone	startChecks	s
 tabload.test.js	stats.js	<any>	<loaded>	@afterScripts	buildStats	page-shown	renderStats	statDate	statTypeRows	statsDraw	statsPlanned	statsShort	statsShow	wornDays
 tabload.test.js	styles.css	#col-backdrop	#col-sheet	#item-backdrop	#item-view	#mannequin-container	#modal-backdrop	#modal-backdrop,#settings-modal	#nps-backdrop,#shop-backdrop	#nps-sheet,#shop-sheet	#pick-backdrop	#pick-backdrop,#ask-backdrop,#col-backdrop,#cu-backdrop,#rd-backdrop,#kit-backdrop,#item-backdrop,#modal-backdrop,#nps-backdrop,#shop-backdrop	#pick-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet	#settings-modal	#settings-modal,#setup,#kitsheet	#shop-sheet	#stats .card	#stats .shopbtn	#stats .st-card h3	#stats .st-tile	#stats .st-tiles	#toast	#toast,body.iv-on #toast	#toast:not(.on)	#today	#today .plegend	#today .plegend span	#today .row	#today .row .dot	#today .row>.mut:first-child	#undo-fab	#ward-add	#ward-add svg	#wardrobe	#wardrobe .chip	#wardrobe .chip.on	#wardrobe .chip::after	#wardrobe .chips	#wardrobe .gi	#wardrobe .gi img.ph,#wardrobe .gi .giopen .thumb	#wardrobe .grid	#wardrobe .wclear	#wardrobe .wsearch input	#wardrobe .wsort	#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal	#wardrobe:not([hidden])~#ward-add	*	.btns	.cap	.chip	.chip.on	.chips	.day h2	.day h2 .dshort	.day h2 .wx	.day h2 .wx .wxc	.day h2 .wx a	.day h2 .wx.haspill	.day h2 .wx.haspill .wxc	.day h2 .wx.haspill:has(.wpgrp)	.dot	.dot svg	.dot,.shop-rechead .rec-img .thumb,.shop-toprow .rec-img .thumb,.st-pic,.pick-pic	.favic	.fig	.fig>svg	.firstrun	.firstrun h3	.fr-add	.fr-it	.fr-it.done .fr-t	.fr-it.done .fr-tick	.fr-it:first-child	.fr-list	.fr-st	.fr-sub	.fr-t	.fr-t small	.fr-tick	.gi	.gi,.card	.gimeta	.gimeta .gtype	.gimeta b	.giopen	.grid	.hbtns	.hgear	.ibox	.ibox .list	.ibox .row>.mut:first-child	.ibox .rpanel-in	.kit-start	.linkbtn	.linkbtn,.day h2 .wx a,.sicw	.linkbtn::after	.list	.list .ritem	.list .ritem:last-child	.list .ritem>.row	.mbox	.mbox .chev	.mli	.mli .stack	.mli small	.mlstrip	.mlstrip,.pstrip	.mltxt	.month-link	.month-link .chev	.mpanel	.mpanel-in	.mut,small	.nav	.nav.day	.nav.day>button	.nav.day>button,.row .swap,#wardrobe .chip	.nav.day>button::after	.pchip	.pchip svg	.phead	.phead h2	.pri	.pstrip	.row	.row .mut	.row .mut.none	.row .swap	.row .swap::after	.row:last-child	.rowtap	.rowtap .cap	.rpanel	.rpanel-in	.shopbtn-t	.shopbtn-t b	.shopbtn-t small	.shopbtn.locked	.shopbtn.locked small	.side>.mbox:last-child	.side>.score,.side>.mbox,.side>.dayact,.side>p	.slide	.st-card h3	.st-card>p	.st-col	.st-col i	.st-col i.low	.st-key	.st-key.p	.st-key.w	.st-tile	.st-tile b	.st-tile small	.st-tiles	.st-trend	.st-type	.st-type summary	.st-type summary b	.st-type summary::after	.st-wk	.st-wk b	.st-wk small	.stack	.stack .strep	.stage	.stage .firstrun	.thumb	.thumb svg	.vh	.wfind	.wpfav	.wpfav::after	.wpgrp	.wpgrp .wpill	.wpgrp,.lwfav,.favpick,.favmark,.favtog,.favchip,.st-fav	.wpill	.wpill.yes	.wpill::after	.wsearch	.wsicon	.wslide	.wxc.wxlk	.wxl	::placeholder	:is(#setup,#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal,#shop-sheet,#today) :is(input:not([type=checkbox],[type=radio],[type=file],[type=range]),select,textarea),#add .paste-box	:is(#wardrobe,#item-view,#add,#stats) .card,#wardrobe .gi	:is(#wardrobe,#stats) .shopbtn	:is(input:not([type=range],[type=color],[type=checkbox],[type=radio],[type=file],[type=hidden],[type=button],[type=submit]),select,textarea)	:root	:where(#today) .mbox	:where(#today) .mltxt b	:where(#today) .mltxt small	:where(#today) .month-link	:where(#today) .mpanel-in	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) .btns	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(button,.btn).pri	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(button,.btn):where(:not(.giopen,.chip,.month-link,.slink,.linkbtn,.chipbtn,.dtog,.mc,.pick-it,.fchip button))	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(select,input[type=text]):is(select)	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(select,input[type=text],input[type=url],input[type=date],input[type=number])	<loaded>	[hidden]	body	body:not(.iv-on):has(main:not([inert]) #wardrobe:not([hidden])) #toast	button	button,.btn,select,input	h1	h1,h2	h2	header	header button	header button,.linkbtn,#toast button,#settings-modal .dtog	header button::after	header button::after,.linkbtn::after,#toast button::after,#settings-modal .dtog::after	header h1	html	html,body	main	nav	nav button	nav button.on	nav::before	select,input[type="text"],input[type="range"]
 tabload.test.js	sync-photos.js	<loaded>
-tabload.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
+tabload.test.js	sync-status.js	<any>	<loaded>	@onbackupchanged	showSyncStatus
 tabload.test.js	sync.js	<loaded>	@addEventListenerpagehide	@connRestored.then	@document.addEventListenervisibilitychange	afterPull	pulledYet	scheduleSync	setSyncStatus	syncNeedsPull	syncNow	syncOnce	syncPaused	syncWaiting
 tabload.test.js	tag-request.js	<loaded>	tagStatsCard
 tabload.test.js	tagging.js	<any>	<loaded>
@@ -21468,7 +21468,7 @@ ui.test.js	index.html	<loaded>
 ui.test.js	item-photo.js	<loaded>	paperHint	paperLine	paperRetake	photoTools	ptIcon	setPhEdit	smallPhotos
 ui.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 ui.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	E	itemBody	ivCareSum	ivDetailSum	ivSummary	page-shown	patSummary	renderWardrobe
-ui.test.js	kit.js	<loaded>	@servekithomeclose	@servekitquiet	homeAbout	homeLabel	kitFixOldImports	kitHasSample	kitSampleBanner	kitSampleMigrate	kitSampleNote	kitStartRow	start-safety	today-parts
+ui.test.js	kit.js	<loaded>	@servekitquiet	homeAbout	homeLabel	kitFixOldImports	kitHasSample	kitHomeClose	kitSampleBanner	kitSampleMigrate	kitSampleNote	kitStartRow	start-safety	today-parts
 ui.test.js	locale.js	<loaded>	appLocale
 ui.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
 ui.test.js	look-base.js	<loaded>	lookCu	lookHasPat	lookOn
@@ -21496,7 +21496,7 @@ ui.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remin
 ui.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	db.then.dbDown	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 ui.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
 ui.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	@onsubopening	backupSummary	callEach	closeSettings	openSettings	refreshToday	renderPicturesUI	renderSettingsExtras	saveUserSettings	scheduleWear	setCatOpen	setLock	setSetSeen	setWanted	settingsSummaries	showCost	toggleCat	weekFirst
-ui.test.js	setup.js	<loaded>	page-shown	setupAuto	setupCityOpen	setupConnected	setupDays	setupDraw	setupDress	setupEl	setupGo	setupGoDouble	setupHtml	setupInert	setupKeep	setupLinkChecking	setupLinkWaiting	setupNeeds	setupNextTap	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupSwitch	setupToday	setupVestChosen	setupWardEmpty	setupWx	setupYield	today-parts	tzCountry
+ui.test.js	setup.js	<loaded>	page-shown	setupAuto	setupCityOpen	setupConnected	setupDays	setupDraw	setupDress	setupEl	setupGo	setupGoDouble	setupHtml	setupInert	setupKeep	setupLinkChecking	setupLinkWaiting	setupNeeds	setupNextTap	setupOpen	setupResume	setupSave	setupShown	setupStart	setupStep	setupStepsNow	setupSwitch	setupToday	setupVestChosen	setupWardEmpty	setupYield	today-parts	tzCountry
 ui.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown	shopButton	shopGate	shopRecs
 ui.test.js	snapshots.js	<loaded>	loadSnapshots	snapsRead
 ui.test.js	srgb.js	<loaded>	linSrgb	srgbLin	srgbLin8
@@ -21805,7 +21805,6 @@ wardfab.test.js	sync.js	<loaded>	@connRestored.then	afterPull	pulledYet	schedule
 wardfab.test.js	tag-request.js	<loaded>	tagStatsCard
 wardfab.test.js	tagging.js	<loaded>
 wardfab.test.js	tests/fixedplan.js	<any>
-wardfab.test.js	tests/webkit.js	<any>
 wardfab.test.js	theme.js	<loaded>	applyTheme
 wardfab.test.js	toast.js	<loaded>	toast	toastDrop	undoFab	undoHere	undoOff
 wardfab.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold

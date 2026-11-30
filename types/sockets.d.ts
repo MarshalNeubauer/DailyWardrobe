@@ -9,8 +9,6 @@ export type Args<F> = F extends (...a: infer P) => any ? {[I in keyof P]: unknow
 
 /** every socket: serve, ask, askFor and served take these names */
 export interface Sockets {
-  /** the role this phone is connected as: owner, tester or null (acctRole) (who.js) */
-  'acct-role': typeof import('../who.js').acctRole;
   /** a value written to the database's meta store (metaPut): the settings (app.js) */
   'meta-put': typeof import('../app.js').metaPut;
   /** a transaction on a store (txs): start-up reads the days (app.js) */
@@ -57,40 +55,18 @@ export interface Sockets {
   'week-first': typeof import('../settings.js').weekFirst;
   /** Settings' occasions drawn again (renderFormalUI) (the restructure S6f) (daysoff.js) */
   'formal-ui': typeof import('../daysoff.js').renderFormalUI;
-  /** the countries with a holiday list (COUNTRY_CODES) (the restructure S6g) (daysoff.js) */
-  'country-codes': () => typeof import('../daysoff.js').COUNTRY_CODES;
-  /** the time zone's holidays fetched at the setup's end (setHolidayCountry) (the restructure S6g) (daysoff.js) */
-  'holiday-country-set': typeof import('../daysoff.js').setHolidayCountry;
   /** the weather loaded (loadWeather): start-up, a sync (weather.js) */
   'weather-load': typeof import('../weather.js').loadWeather;
   /** a temperature in the person's units (temp) (the restructure S6f) (weather.js) */
   'temp': typeof import('../weather.js').temp;
-  /** the person's temperature unit (unit); served = the setup's Weather step is shown (the restructure S6h) (weather.js) */
-  'wx-unit': typeof import('../weather.js').unit;
-  /** the temperature unit chosen (setUnits) (the restructure S6h) (weather.js) */
-  'wx-units-set': typeof import('../weather.js').setUnits;
-  /** the weather location set (setLocation) (the restructure S6h) (weather.js) */
-  'wx-location-set': typeof import('../weather.js').setLocation;
-  /** Use my location (useMyLocation) (the restructure S6h) (weather.js) */
-  'wx-locate': typeof import('../weather.js').useMyLocation;
-  /** the city search (findCity) (the restructure S6h) (weather.js) */
-  'wx-city-find': typeof import('../weather.js').findCity;
-  /** the city search's answers (cityFound) (the restructure S6h) (weather.js) */
-  'wx-city-found': () => any;
-  /** the city search's answers cleared (setCityFound) (the restructure S6h) (weather.js) */
-  'wx-city-found-set': typeof import('../weather.js').setCityFound;
   /** an error noted for the error report (errNote) (safety.js) */
   'err-note': typeof import('../safety.js').errNote;
-  /** a failed save on this phone told (saveFailed) (safety.js) */
-  'save-failed': typeof import('../safety.js').saveFailed;
   /** why the last tag request failed (safety.js tagWhy) (the restructure S6f) (safety.js) */
   'tag-why': () => typeof import('../safety.js').tagWhy;
   /** whether the last tag request failed on the network (tagNetLast) (the restructure S6f) (safety.js) */
   'tag-net-last': () => typeof import('../safety.js').tagNetLast;
   /** the words for a failed tag request (tagFailText) (the restructure S6f) (safety.js) */
   'tag-fail-text': typeof import('../safety.js').tagFailText;
-  /** the dress code looked at again after a new item (dressNewItem) (dress.js) */
-  'dress-new-item': typeof import('../dress.js').dressNewItem;
   /** a favorite's heart on its tile (favMark) (fav.js) */
   'fav-mark': typeof import('../fav.js').favMark;
   /** the picker's favorite looks strip (favStrip) (the restructure S6f) (fav.js) */
@@ -139,8 +115,6 @@ export interface Sockets {
   'after-pull': typeof import('../sync.js').afterPull;
   /** whether the first pull is merged (pulledYet) (the restructure S6f) (sync.js) */
   'pulled-yet': typeof import('../sync.js').pulledYet;
-  /** a backup file downloaded (downloadBackup) (backupfile.js) */
-  'backup-download': typeof import('../backupfile.js').downloadBackup;
   /** whether an invitation link is being checked (inviteChecking) (account.js) */
   'invite-checking': () => typeof import('../account.js').inviteChecking;
   /** why the last invitation link didn't connect (acctWhy) (account.js) */
@@ -155,44 +129,12 @@ export interface Sockets {
   'kit-quiet': () => typeof import('../kit.js').kitQuiet;
   /** the white paper tip opened (kitOpen([PAPER_CARD])) (kit.js) */
   'paper-tip': () => void;
-  /** whether the kit's sheet is open (kit.js) */
-  'kit-shown': () => boolean;
-  /** the Home Screen sheet opened (homeOpen) (kit.js) */
-  'home-open': typeof import('../kit.js').homeOpen;
-  /** the kit's Home Screen sheet closed when the setup shows its own step (kit.js) */
-  'kit-home-close': () => void;
-  /** the tour of the app, then what comes after it (tourOpen) (kit.js) */
-  'tour-open': typeof import('../kit.js').tourOpen;
-  /** the Home Screen steps, for the setup's step (homeSteps) (kit.js) */
-  'home-steps': typeof import('../kit.js').homeSteps;
-  /** Import from a spreadsheet and Try a sample wardrobe (kitStartRow) (kit.js) */
-  'kit-start-row': typeof import('../kit.js').kitStartRow;
-  /** whether a tester's invitation link can be copied (homeTester) (kit.js) */
-  'home-tester': typeof import('../kit.js').homeTester;
-  /** Copy my invitation link (homeCopyBtn) (kit.js) */
-  'home-copy-btn': typeof import('../kit.js').homeCopyBtn;
-  /** the sample wardrobe loaded (kitSampleLoad) (kit.js) */
-  'kit-sample-load': typeof import('../kit.js').kitSampleLoad;
-  /** the spreadsheet import opened (kitImportOpen) (kit.js) */
-  'kit-import-open': typeof import('../kit.js').kitImportOpen;
   /** an edit in the item sheet makes a sample piece his (kitUserEdit) (the restructure S6f) (kit.js) */
   'kit-user-edit': typeof import('../kit.js').kitUserEdit;
   /** what the wardrobe still needs before a day can be dressed (setupNeeds), for Insights (setup.js) */
   'setup-needs': typeof import('../setup.js').setupNeeds;
-  /** whether the setup is on screen (setupShown) (setup.js) */
-  'setup-shown': typeof import('../setup.js').setupShown;
-  /** the setup finished (setupFinish) (setup.js) */
-  'setup-finish': typeof import('../setup.js').setupFinish;
-  /** the sample wardrobe from the setup's last step (setupSample) (setup.js) */
-  'setup-sample': typeof import('../setup.js').setupSample;
-  /** the setup's Connection and All set steps drawn again, when showing (setup.js) */
-  'setup-conn-draw': () => void;
   /** the reminders sent again soon (remindSoon) (remind.js) */
   'remind-soon': typeof import('../remind.js').remindSoon;
-  /** this phone cleared (wipeDevice) (about.js) */
-  'wipe-device': typeof import('../about.js').wipeDevice;
-  /** the key of About's one-time note (ABOUT_NOTE) (about.js) */
-  'about-note': () => typeof import('../about.js').ABOUT_NOTE;
   /** the app's version, for the error report (appVersion) (about.js) */
   'app-version': typeof import('../about.js').appVersion;
 }

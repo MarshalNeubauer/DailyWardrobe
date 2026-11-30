@@ -17,9 +17,6 @@ const ROOT=path.resolve(__dirname,'..'),OUT='types/sockets.d.ts';
 /* inline answers whose type can't be read from an export: written out */
 const WRITTEN={
   'paper-tip':'() => void',
-  'kit-shown':'() => boolean',
-  'kit-home-close':'() => void',
-  'setup-conn-draw':'() => void',
 };
 
 /* the lifecycle moments (bus.js register/runHooks; owner decision D1: a feature that didn't load registered nothing and is absent).

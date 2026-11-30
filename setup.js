@@ -11,11 +11,14 @@ import {renderToday} from './today.js';
 import {openAdd,show} from './nav.js';
 import {announce,keepFocus} from './app.js';
 import {acts} from './act.js';
+import {acctFailText,acctWhy,connectFromLink,inviteChecking} from './account.js';
+import {homeCopyBtn,homeSteps,homeTester,kitHomeClose,kitImportOpen,kitSampleLoad,kitStartRow,tourOpen} from './kit.js';
+import {cityFound,findCity,setCityFound,setLocation,setUnits,unit,useMyLocation} from './weather.js';
+import {COUNTRY_CODES,setHolidayCountry} from './daysoff.js';
+import {backedUpWords} from './sync.js';
 const SETUP_BASE=['welcome','week','wear','weather','connect','done'];
 let SETUP_STEPS=SETUP_BASE.slice();
-/* without weather.js the Weather step is left out, and the setup goes on without it (the restructure S6h, the owner's choice of 2026-11-27) */
-const setupWx=()=>served('wx-unit');
-const setupStepsNow=()=>{const s=homeNeeded()?['welcome','home',...SETUP_BASE.slice(1)]:SETUP_BASE.slice();return setupWx()?s:s.filter(k=>k!=='weather')};
+const setupStepsNow=()=>homeNeeded()?['welcome','home',...SETUP_BASE.slice(1)]:SETUP_BASE.slice();
 const SETUP_TITLES={welcome:'Welcome',get home(){return homeAndroid()?'Install the app':'Home Screen'},week:'Your week',wear:'What you wear',weather:'Weather',connect:'Connection',done:'All set'};
 /* the flow's state: at = the step shown (-1 = closed); first = it opened by itself on a new install (not "Run setup again") */
 let setup={at:-1,first:false,vestSet:false,q:'',cities:null,cityMsg:'',msg:'',busy:false,watch:null};
@@ -25,8 +28,8 @@ let setupNo=false;   // the app was already driven somewhere before start-up loo
 const setupDress=()=>({jacket:!(settings.dress&&settings.dress.jacket===false),tie:!(settings.dress&&settings.dress.tie===false)});
 const setupConnected=()=>isConnected();
 /* an invitation link from the address being checked (account.js), or one the server couldn't be reached for (it stays in the address) */
-const setupLinkChecking=()=>askFor('invite-checking');
-const setupLinkWaiting=()=>askFor('acct-why')==='offline'&&hasInviteHash();
+const setupLinkChecking=()=>inviteChecking;
+const setupLinkWaiting=()=>acctWhy==='offline'&&hasInviteHash();
 const setupShown=()=>setup.at>=0;
 
 /* start-up, once the wardrobe, history and settings are read: a new install (nothing in the wardrobe, no day ever recorded,
@@ -65,24 +68,22 @@ function setupInert(on){if(!on)return layerInert();   // closing: the page stays
   for(const s of['header','main','nav']){const el=$(s);if(el)el.inert=on}}
 function setupOpen(again,resume){
   closeSettings();
-  askFor('kit-home-close');   // the setup has its own Home Screen step (one explanation)
+  kitHomeClose();   // the setup has its own Home Screen step (one explanation)
   setup={at:0,first:!again,vestSet:!!(resume&&resume.vestSet),q:'',cities:null,cityMsg:'',msg:'',busy:false,watch:null,before:again?(resume&&resume.before)||setupBefore():null};SETUP_STEPS=setupStepsNow();
-  if(resume){const i=SETUP_STEPS.indexOf(resume.k==='weather'&&!setupWx()?'connect':resume.k);if(i>0)setup.at=i}
+  if(resume){const i=SETUP_STEPS.indexOf(resume.k);if(i>0)setup.at=i}
   setupInert(true);setupEl().classList.add('on');setupDraw();setupSave();setupEl().focus({preventScroll:true});
   backPush('setup');   // the phone's Back steps back through the setup instead of leaving the app (setupBack)
 }
 /* the phone's Back is its ‹ Back; on the first step a first setup stays open, "Run setup again" closes as its Cancel (the Back audit,
    2026-11-15: Back did nothing there) */
 function setupBack(){if(!setupShown())return;if(setup.at>0){setupGo(-1);backPush('setup')}else if(!setup.first)setupCancel();else backPush('setup')}
-/* the socket nav.js asks as a page is shown (bus.js): a setup that opened by itself steps aside; and the backup's words for the
-   Connection step, which sync.js serves (without sync.js the step says the wardrobe is backed up, as ui.js's Connection line does;
-   this file reads nothing of app.js's own ask(), the server request) */
-import {serve,ask,askFor,served,register} from './bus.js';
+/* the socket month.js and stats.js ask (bus.js), and the hooks core runs */
+import {serve,register} from './bus.js';
 import {clearLocks} from './days.js';
 serve('setup-needs',setupNeeds);   // (and what the wardrobe still needs, for Insights: stats.js)
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,setupCancel,setupClose,setupDress,setupGo,setupOpen,setupSearch,setupVestChosen,get setup(){return setup},set setup(v){setup=v},get SETUP_STEPS(){return SETUP_STEPS},setupDraw,setupFinish,setupShown,setupToday,tzCountry};
-export {SETUP_STEPS,setup,setupDress,setupShown,setupStart,setupVestChosen,setupOpen,setupClose,setupCancel,setupFinish,tzCountry,setupYield,setupGo,setupSample,setupDraw,setupSearch,setupNeeds,setupToday,setupWardEmpty};
+export {SETUP_STEPS,setup,setupDress,setupShown,setupStart,setupVestChosen,setupOpen,setupClose,setupCancel,setupFinish,tzCountry,setupYield,setupGo,setupSample,setupDraw,setupSearch,setupNeeds,setupToday,setupWardEmpty,setupConnDraw};
 backOn('setup',()=>setupBack());
 function setupClose(){
   if(setup.watch)clearInterval(setup.watch);setup.watch=null;setup.at=-1;setupKeep(null);
@@ -100,7 +101,7 @@ function setupTapGuard(e){if(!e||!e.detail)return;setupTap={x:e.clientX,y:e.clie
 function setupCancel(e){setupTapGuard(e);const b=setup.before||{},changed=SETUP_UNDO.filter(k=>JSON.stringify(settings[k]===undefined?null:settings[k])!==JSON.stringify(b[k]===undefined?null:b[k]));
   setupClose();if(!changed.length)return;
   for(const k of changed){if(k==='location')continue;if(b[k]===null||b[k]===undefined)delete settings[k];else settings[k]=b[k]}
-  if(changed.includes('location'))askFor('wx-location-set',b.location||null);
+  if(changed.includes('location'))setLocation(b.location||null);
   saveUserSettings().then(clearLocks);todayDirty(false);renderToday();tell('Setup canceled: your answers are as they were.')}
 /* Skip (stay on Today) and Done (go and add the first item) both finish it for good.
    A new person who didn't choose gets no vest: the stored default is the three-piece suit on cooler days. */
@@ -109,7 +110,7 @@ function setupCancel(e){setupTapGuard(e);const b=setup.before||{},changed=SETUP_
   // (fix round 2) the time zone's country is stored with setupDone, its list to come (fetched 0): swiped away right after, the setup was
   // done with no holidays and nothing tried again; now the next start's refreshHolidays fetches it
   const first=setup.first;if(first)setupHolCountry();settings.setupDone=Date.now();setupClose();saveUserSettings().then(()=>{if(first)setupHolidays()});
-  if(toAdd&&!items.length){const go=()=>{show('wardrobe');openAdd()};if(first&&served('tour-open')&&!tourSeen())askFor('tour-open',go,'Add my first item');else go()}else show('today');   // Add is a page of the Wardrobe: its ‹ goes there
+  if(toAdd&&!items.length){const go=()=>{show('wardrobe');openAdd()};if(first&&!tourSeen())tourOpen(go,'Add my first item');else go()}else show('today');   // Add is a page of the Wardrobe: its ‹ goes there
 }
 /* the public holidays of the country the phone's time zone is in, chosen for a new person (audit 2026-11-13: the work week was set,
    the holidays were not); Settings → Days off changes it. Without a list yet (Nager.Date lacks the Gulf states, whose list comes from
@@ -118,12 +119,10 @@ const TZ_CC={'Asia/Kuwait':'KW','Asia/Riyadh':'SA','Asia/Dubai':'AE','Asia/Qatar
   'Europe/London':'GB','Europe/Dublin':'IE','Europe/Paris':'FR','Europe/Berlin':'DE','Europe/Madrid':'ES','Europe/Rome':'IT','Europe/Amsterdam':'NL','Europe/Brussels':'BE','Europe/Zurich':'CH','Europe/Vienna':'AT','Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Copenhagen':'DK','Europe/Helsinki':'FI','Europe/Warsaw':'PL','Europe/Lisbon':'PT','Europe/Athens':'GR','Europe/Istanbul':'TR','Europe/Moscow':'RU',
   'America/New_York':'US','America/Chicago':'US','America/Denver':'US','America/Phoenix':'US','America/Los_Angeles':'US','America/Anchorage':'US','Pacific/Honolulu':'US','America/Toronto':'CA','America/Vancouver':'CA','America/Mexico_City':'MX','America/Sao_Paulo':'BR','America/Argentina/Buenos_Aires':'AR','Africa/Johannesburg':'ZA','Africa/Lagos':'NG','Africa/Nairobi':'KE'};
 function tzCountry(){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
-  if(TZ_CC[tz])return TZ_CC[tz];const m=/-([A-Z]{2})$/.exec(navigator.language||'');return m&&(askFor('country-codes')||[]).includes(m[1])?m[1]:null}
+  if(TZ_CC[tz])return TZ_CC[tz];const m=/-([A-Z]{2})$/.exec(navigator.language||'');return m&&COUNTRY_CODES.includes(m[1])?m[1]:null}
 function setupHolCountry(){if(settings.holidays&&settings.holidays.country)return;const cc=tzCountry();if(cc)settings.holidays={country:cc,list:[],skip:[],fetched:0}}
-/* (the restructure S6g, the owner's choice of 2026-11-27) without daysoff.js no holiday list is fetched and the setup goes on: the country
-   stays stored with fetched 0 (setupHolCountry), so a later start with daysoff.js fetches it (refreshHolidays) */
-async function setupHolidays(){if(!served('holiday-country-set'))return;const h=settings.holidays;if(h&&h.country&&(h.fetched||(h.list||[]).length))return;const cc=h&&h.country||tzCountry();if(!cc)return;
-  try{await askFor('holiday-country-set',cc,true)}catch(e){console.warn('holidays not loaded',e)}
+async function setupHolidays(){const h=settings.holidays;if(h&&h.country&&(h.fetched||(h.list||[]).length))return;const cc=h&&h.country||tzCountry();if(!cc)return;
+  try{await setHolidayCountry(cc,true)}catch(e){console.warn('holidays not loaded',e)}
   if(!(settings.holidays&&settings.holidays.country)){settings.holidays={country:cc,list:[],skip:[],fetched:0};await saveUserSettings()}}
 /* the app is being driven past a setup that opened by itself (items came in from a sync or a restore, another page was
    opened): it steps aside without being marked as done. One the user started from Settings stays. */
@@ -162,20 +161,20 @@ const setupSwitch=(k,on,title,sub)=>`<button type="button" class="su-sw" id="su-
 const setupDays=(kind,list,shown)=>`<div class="su-days" id="su-${kind}" role="group" aria-label="${kind==='workdays'?'Workdays':'Blazer days'}">${DAY_NAMES.map((n,i)=>shown.includes(i)?`<button type="button" class="su-day${list.includes(i)?' on':''}" aria-pressed="${list.includes(i)}" data-act="setupDayTap" data-k="${kind}" data-s="${i}">${n.slice(0,3)}</button>`:'').join('')}</div>`;
 function setupStep(k){const d=setupDress();
   if(k==='welcome')return `<p class="su-lead">Daily Wardrobe picks what you wear each workday from the clothes you own.</p><p class="su-lead">It rotates your pieces so nothing is worn out or forgotten, and keeps the colors and patterns working together.</p><p class="su-help">A few short questions first. You can change every answer later in Settings.</p>${setupConnected()?'':'<p class="su-help" id="su-before">Used the app before with an invitation link? Open that link again: your wardrobe, day history and settings come back from your backup. Do that before adding anything here.</p>'}`;   // (audit 2026-11-15, W1-11-01: after Safari cleared the site, nothing said the wardrobe was safe)
-  if(k==='home')return askFor('home-steps',true)??'';
+  if(k==='home')return homeSteps(true);
   if(k==='week')return `<div class="su-group"><div class="su-label">Workdays</div><p class="su-help">You get an outfit on these days.</p>${setupDays('workdays',settings.workdays,[0,1,2,3,4,5,6])}</div>`+
     (d.jacket?`<div class="su-group"><div class="su-label">Blazer days</div><p class="su-help">Business-casual days get a blazer and pants; other workdays get a suit. Leave them all off for a suit every day.</p>${setupDays('blazer',settings.blazerDays,settings.workdays)}</div>`:'');
   if(k==='wear'){const v=setup.first&&!setupVestChosen()?'never':(settings.vestMode||'auto');
     // the vest only with ties, as Settings (a waistcoat is never planned without a tie; audit 2026-11-15)
     return `<p class="su-help">Outfits are planned around what you actually wear to work.</p>${setupSwitch('jacket',d.jacket,'Jackets','A suit or a blazer on workdays')}${setupSwitch('tie',d.tie,'Ties','A tie with every outfit')}`+
     (d.jacket&&d.tie?`<label class="su-row">Suit vest <select id="su-vest" data-act-change="setupVestPick">${[['never','No vest'],['auto','On cooler suit days'],['always','Every suit day']].map(o=>`<option value="${o[0]}"${o[0]===v?' selected':''}>${o[1]}</option>`).join('')}</select></label>`:'')}
-  if(k==='weather'){const u=askFor('wx-unit'),loc=settings.location;
+  if(k==='weather'){const u=unit(),loc=settings.location;
     return `<div class="su-group"><div class="su-label">Where you are</div><p class="su-help" id="su-loc">${loc?`<span class="su-tick" aria-hidden="true">✓</span> Weather for ${esc(loc.name)}.`:'With a location, outfits follow the forecast: lighter cloth on hot days, no suede in the rain. Without one they follow the calendar season.'}</p>
 <div class="su-acts"><button type="button" id="su-geo" data-act="setupGeoTap">Use my location</button></div>
 <div class="su-form"><input type="text" id="su-city" placeholder="Search a city" aria-label="City" value="${esc(setup.q)}" data-act-input="setupCityType" data-act-keydown="setupCityKey"><button type="button" id="su-find" data-act="setupFindTap">Search</button></div>
 <div class="su-acts" id="su-cities">${(setup.cities||[]).map((c,i)=>`<button type="button" data-act="setupCityTap" data-s="${i}">${esc(c.name)}${c.alt?` <span dir="auto">(${esc(c.alt)})</span>`:''}</button>`).join('')}</div>${setup.cityMsg?`<p class="su-help" role="status">${esc(setup.cityMsg)}</p>`:''}</div>
 <div class="su-group"><div class="su-label">Temperatures in</div><div class="su-days" id="su-units" role="group" aria-label="Temperatures in">${['C','F'].map(x=>`<button type="button" class="su-day${u===x?' on':''}" aria-pressed="${u===x}" data-act="setupUnitTap" data-k="${x}">°${x}</button>`).join('')}</div></div>`}
-  if(k==='connect')return setupConnected()?`<p class="su-ok" id="su-conn"><span class="su-tick" aria-hidden="true">✓</span> Connected</p><p class="su-help">Photos of your clothes are read automatically, item pictures can be made, and ${ask('backed-up-words')||'your wardrobe is backed up'}.</p>${setup.joined&&items.length?`<p class="su-help" id="su-came">Your wardrobe came across: ${items.length} item${items.length===1?'':'s'}. The answers are your account’s.</p>`:''}${setupHomeLink()}`
+  if(k==='connect')return setupConnected()?`<p class="su-ok" id="su-conn"><span class="su-tick" aria-hidden="true">✓</span> Connected</p><p class="su-help">Photos of your clothes are read automatically, item pictures can be made, and ${backedUpWords()}.</p>${setup.joined&&items.length?`<p class="su-help" id="su-came">Your wardrobe came across: ${items.length} item${items.length===1?'':'s'}. The answers are your account’s.</p>`:''}${setupHomeLink()}`
     :setupLinkChecking()?'<p class="su-ok" id="su-conn" role="status"><span class="spin" aria-hidden="true"></span> Checking your invitation…</p><p class="su-help">This can take a moment on a slow connection. You can carry on with Next meanwhile.</p>'
     :`<p class="su-help">${inviteOver()?'Your invitation has ended, so the link you used no longer works: nothing is read or backed up. If you were given a new invitation link, paste it here.':setupLinkWaiting()?'Your invitation link couldn’t be checked: the server couldn’t be reached. It is tried again when you come back to the app or your connection returns, or tap Connect.':'If you were given an invite link, paste it here. It turns on automatic reading of your photos, item pictures and a backup. Used the app before? The same link brings your backed-up wardrobe back.'}</p>
 <div class="su-form"><input type="text" id="su-link" placeholder="Paste your invite link" aria-label="Invite link"${setupLinkWaiting()?` value="${esc(location.href)}"`:''} autocomplete="off" autocapitalize="off" spellcheck="false" data-act-keydown="setupLinkKey"><button type="button" id="su-connect" data-act="setupConnectTap"${setup.busy?' disabled':''}>${setup.busy?'Connecting…':'Connect'}</button></div>
@@ -190,14 +189,14 @@ ${setup.msg?`<p class="su-help su-err" role="alert">${esc(setup.msg)}</p>`:''}
   const wear=[d.jacket?'jackets':'no jackets',d.tie?'ties':'no ties',...(d.jacket&&d.tie?[vest]:[])].join(', ');
   const bl=settings.blazerDays.filter(x=>settings.workdays.includes(x));
   return `<p class="su-lead">${items.length?'That’s everything.':'That’s everything. Now add your clothes.'}</p>
-<ul class="su-sum"><li><span>Workdays</span><b>${days(settings.workdays)}</b></li>${d.jacket?`<li><span>Blazer days</span><b>${bl.length?days(bl):'none: a suit every day'}</b></li>`:''}<li><span>You wear</span><b>${wear}</b></li>${setupWx()?`<li><span>Weather</span><b>${settings.location?esc(settings.location.name):'by the calendar'} · °${askFor('wx-unit')}</b></li>`:''}<li><span>Connection</span><b>${setupConnected()?'connected':setupLinkChecking()?'checking your invitation…':inviteOver()?'invitation ended':'not connected'}</b></li></ul>
-${items.length?'':`<p class="su-help">Today shows your first outfit once you have ${must}${opt?', plus pants if you wear a blazer rather than a suit':''}.</p>${askFor('kit-start-row',true)??''}`}`;
+<ul class="su-sum"><li><span>Workdays</span><b>${days(settings.workdays)}</b></li>${d.jacket?`<li><span>Blazer days</span><b>${bl.length?days(bl):'none: a suit every day'}</b></li>`:''}<li><span>You wear</span><b>${wear}</b></li><li><span>Weather</span><b>${settings.location?esc(settings.location.name):'by the calendar'} · °${unit()}</b></li><li><span>Connection</span><b>${setupConnected()?'connected':setupLinkChecking()?'checking your invitation…':inviteOver()?'invitation ended':'not connected'}</b></li></ul>
+${items.length?'':`<p class="su-help">Today shows your first outfit once you have ${must}${opt?', plus pants if you wear a blazer rather than a suit':''}.</p>${kitStartRow(true)}`}`;
 }
 /* connected at the Connection step in Safari on an iPhone: the Home Screen app needs the link too (kit.js homeCopy) */
-const setupHomeLink=()=>setup.joined&&homeIOS()&&homeNeeded()&&askFor('home-tester')?`<p class="su-help">For the app on your Home Screen: copy your invitation link here and paste it at its Connection step.</p>${askFor('home-copy-btn')??''}`:'';
+const setupHomeLink=()=>setup.joined&&homeIOS()&&homeNeeded()&&homeTester()?`<p class="su-help">For the app on your Home Screen: copy your invitation link here and paste it at its Connection step.</p>${homeCopyBtn()}`:'';
 /* "Try a sample wardrobe" on the last step loads it, and the setup finishes (holidays, the vest) once it is stored (kit.js kitSampleDone;
    audit 2026-11-15); finished first, a kill before the sample was stored left the setup done and no sample (re-audit 2026-11-15) */
-/** @param {*} e */ function setupSample(e){setupTapGuard(e);askFor('kit-sample-load')}
+/** @param {*} e */ function setupSample(e){setupTapGuard(e);kitSampleLoad()}
 function setupDraw(){if(!setupShown())return;const k=SETUP_STEPS[setup.at],n=SETUP_STEPS.length,last=setup.at===n-1;
   keepFocus(setupEl(),()=>setupHtml(k,n,last))}
 function setupHtml(k,n,last){
@@ -212,24 +211,24 @@ function setupDay(kind,i){toggleDay(kind==='workdays'?'#cfg-workdays':'#cfg-blaz
 /* the rest of the dress code stays (audit 2026-11-15: "Run setup again" erased "Jeans with a blazer") */
 function setupSetDress(k){const d=setupDress();d[k]=!d[k];settings.dress={...(settings.dress||{}),...d};saveUserSettings().then(clearLocks);setupDraw();const b=$('#su-sw-'+k);if(b)b.focus({preventScroll:true})}   // saved first (fix round 2: swiped away at once, it was lost)
 function setupVest(v){setup.vestSet=true;setVestMode(v);setupSave()}
-function setupUnits(v){askFor('wx-units-set',v);setupDraw()}
-/* the city search is the Settings one (weather.js findCity reads Settings' own field and keeps its answers in its cityFound: the wx-city-* sockets) */
+function setupUnits(v){setUnits(v);setupDraw()}
+/* the city search is the Settings one (weather.js findCity reads Settings' own field and keeps its answers in its cityFound) */
 async function setupSearch(){const q=(setup.q||'').trim();if(!q&&(setup.cities||setup.cityMsg)){setup.cities=null;setup.cityMsg='';setupDraw();return}if(!q||!$('#cfg-city'))return;
-  $('#cfg-city').value=q;askFor('wx-city-found-set',null);setup.cities=null;setup.cityMsg='Searching…';setupDraw();
-  await askFor('wx-city-find');if($('#city-results'))$('#city-results').innerHTML='';$('#cfg-city').value='';
-  const res=askFor('wx-city-found');setup.cities=res||null;setup.cityMsg=!res?'City search is unavailable right now.':res.length?'':'No matches. Try the name in English or a nearby larger city, or Use my location.';setupDraw();announce(setup.cityMsg||`${res.length} place${res.length===1?'':'s'} found`)}
-function setupPick(i){const c=(setup.cities||[])[i];if(!c)return;setup.cities=null;setup.cityMsg='';setup.q='';askFor('wx-location-set',c);setupDraw()}
+  $('#cfg-city').value=q;setCityFound(null);setup.cities=null;setup.cityMsg='Searching…';setupDraw();
+  await findCity();if($('#city-results'))$('#city-results').innerHTML='';$('#cfg-city').value='';
+  const res=cityFound;setup.cities=res||null;setup.cityMsg=!res?'City search is unavailable right now.':res.length?'':'No matches. Try the name in English or a nearby larger city, or Use my location.';setupDraw();announce(setup.cityMsg||`${res.length} place${res.length===1?'':'s'} found`)}
+function setupPick(i){const c=(setup.cities||[])[i];if(!c)return;setup.cities=null;setup.cityMsg='';setup.q='';setLocation(c);setupDraw()}
 /* useMyLocation answers later (the permission prompt): the step is drawn again once the location has changed */
-function setupLocate(){const was=JSON.stringify(settings.location);askFor('wx-locate');
+function setupLocate(){const was=JSON.stringify(settings.location);useMyLocation();
   if(setup.watch)clearInterval(setup.watch);let n=0;
   setup.watch=setInterval(()=>{if(!setupShown()||++n>400){clearInterval(setup.watch);setup.watch=null;return}
     if(JSON.stringify(settings.location)!==was){clearInterval(setup.watch);setup.watch=null;setup.cities=null;setup.cityMsg='';setupDraw()}},150)}
 async function setupConnect(){const el=$('#su-link'),t=(el&&el.value||'').trim();if(!t||setup.busy)return;
   setup.busy=true;setup.msg='';setupDraw();if($('#su-link'))$('#su-link').value=t;let ok=false;
-  try{ok=!!(await askFor('connect-link',t))}catch(e){ok=false}
+  try{ok=!!(await connectFromLink(t))}catch(e){ok=false}
   // why, in the setup's words: offline is not a wrong link (it said "check that you copied all of it" while offline)
-  const why=askFor('acct-why');
-  setup.busy=false;if(ok)setup.joined=true;setup.msg=ok||why==='kept'?'':why==='offline'?'Couldn’t reach the server: you may be offline. Connect when you’re back online, or tap Next and connect later in Settings.':why==='refused'?askFor('acct-fail-text')+' Or carry on without it.':'That link didn’t work. Check that you copied all of it, or carry on without it.';
+  const why=acctWhy;
+  setup.busy=false;if(ok)setup.joined=true;setup.msg=ok||why==='kept'?'':why==='offline'?'Couldn’t reach the server: you may be offline. Connect when you’re back online, or tap Next and connect later in Settings.':why==='refused'?acctFailText()+' Or carry on without it.':'That link didn’t work. Check that you copied all of it, or carry on without it.';
   if(!setupShown())return;setupDraw();if(!ok&&$('#su-link'))$('#su-link').value=t}
 
 /* ---- Today with an empty or too-small wardrobe: what is still needed for a first outfit ---- */
@@ -246,7 +245,7 @@ function setupToday(){
   const rows=setupNeeds(),left=rows.filter(r=>!r.ok).length;if(!left)return '';
   return `<div class="firstrun" id="firstrun"><h3>Get your first outfit</h3><p class="fr-sub">${left===rows.length?'Add these and Today picks an outfit for every workday.':`${rows.length-left} of ${rows.length} added. Add the rest and Today picks an outfit for every workday.`}</p>
 <ul class="fr-list">${rows.map(r=>`<li class="fr-it${r.ok?' done':''}" data-need="${r.k}"><span class="fr-tick" aria-hidden="true">${r.ok?'✓':''}</span><span class="fr-t">${r.t}${r.sub&&!r.ok?` <small>(${r.sub})</small>`:''}</span><small class="fr-st">${r.ok?'Added':r.sub?'If no suit':'Needed'}</small></li>`).join('')}</ul>
-<button type="button" class="fr-add pri" id="fr-add" data-act="setupAddTap">Add an item</button>${askFor('kit-start-row')??''}</div>`;
+<button type="button" class="fr-add pri" id="fr-add" data-act="setupAddTap">Add an item</button>${kitStartRow()}</div>`;
 }
 /* the Wardrobe tab with nothing in it */
 function setupWardEmpty(){
@@ -279,14 +278,14 @@ function setupLinkKey(el,ev){if(ev.key==='Enter'){ev.preventDefault();setupConne
 function setupConnectTap(){setupConnect()}
 /* Today's checklist and the empty Wardrobe: Add, Import from a spreadsheet, Try a sample wardrobe (kit.js) */
 function setupAddTap(){openAdd()}
-function wemptyImportTap(){askFor('kit-import-open')}
-function wemptySampleTap(){askFor('kit-sample-load')}
+function wemptyImportTap(){kitImportOpen()}
+function wemptySampleTap(){kitSampleLoad()}
 /* index.html's (act.js): Settings' "Run setup again" */
 function setupAgainTap(){setupOpen(true)}
 acts({setupCancelTap,setupSkipTap,setupBackTap,setupNextTap,setupDayTap,setupSwTap,setupVestPick,setupGeoTap,setupCityType,setupCityKey,setupFindTap,
   setupCityTap,setupUnitTap,setupLinkKey,setupConnectTap,setupAddTap,wemptyImportTap,wemptySampleTap,
   setupAgainTap});
-/* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('setup-shown',setupShown);serve('setup-finish',setupFinish);serve('setup-sample',setupSample);serve('setup-conn-draw',()=>{if(setupShown()&&/^(connect|done)$/.test(SETUP_STEPS[setup.at]))setupDraw()});
+/* the connection changed (account.js acctLinkDrawn): the Connection and All set steps are drawn again */
+function setupConnDraw(){if(setupShown()&&/^(connect|done)$/.test(SETUP_STEPS[setup.at]))setupDraw()}
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
 register('setup',{'page-shown':()=>({setupYield}),'today-parts':()=>({setupToday})});

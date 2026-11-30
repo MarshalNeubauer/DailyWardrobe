@@ -4,7 +4,7 @@
    (outfit: without jackets every workday is a shirt and trousers, without ties none is picked; a formal day, a wedding
    or a funeral is still dressed in full from what is owned). This file holds the Settings switches and the one-time
    change of the waistcoat default. */
-import {askFor,serve} from './bus.js';
+import {askFor} from './bus.js';
 import {$,items,settings,syncUrl,wearsJacket,wearsTie} from './core.js';
 import {saveUserSettings,settingsSummaries,todayDirty} from './settings.js';
 import {planDirty} from './today-plan.js';
@@ -82,5 +82,4 @@ function dressSwTap(el){setDress(el.dataset.k,el.getAttribute('aria-checked')!==
 globalThis.HOOK={__proto__:globalThis.HOOK||null,get vestMigrating(){return vestMigrating},dressSynced,migrateVests,newSuitVest};
 export {renderDressUI,newSuitVest,dressSummary,dressWhyUnused,vestMigrating,migrateVests,dressNewItem,dressSynced};
 acts({dressSwTap});
-/* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('dress-new-item',dressNewItem);
+

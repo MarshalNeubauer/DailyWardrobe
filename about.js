@@ -292,4 +292,4 @@ function delAllTap(){deleteMyData(true)}
 function delCancelTap(){cancelDelete()}
 acts({updCheckTap,updNowTap,fbSendTap,delAskTap,delDeviceTap,delAllTap,delCancelTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('wipe-device',wipeDevice);serve('about-note',()=>ABOUT_NOTE);serve('app-version',appVersion);
+serve('app-version',appVersion);
