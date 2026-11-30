@@ -78,4 +78,4 @@ async function itemPhoto({ item, ref }, env) {
   return { ok: true, rec: { sig: 'item|' + item, img: `data:image/jpeg;base64,${b64}`, model, t: Date.now() } };
 }
 
-export { itemPhoto, kvLimit, renderItem, noteKvFull };
+export { kvLimit, renderItem, noteKvFull };

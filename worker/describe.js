@@ -508,4 +508,4 @@ async function describeBoth(req, env, json, who, b, cm) {
   return json({ colour: co.fail ? err(co) : co.body, pattern: pa.fail ? err(pa) : pa.body, model: (co.fail ? pa : co).model, lookups: who.caps ? 2 - failed : 0 });
 }
 
-export { DESCRIBE_MODEL, DESC_MAX, baseFor, cleanDescribeColour, cleanDescribePattern, cleanLook, colourSchema, descTables, handleDescribe, patternSchema };
+export { baseFor, colourSchema, descTables, handleDescribe, patternSchema };

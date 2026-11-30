@@ -61,8 +61,8 @@ const knowsSock = known => (known || []).includes('sockpat');
 const knowsCombat = known => (known || []).includes('combat');
 const CB_COLS = ['coyote'];   // the colours only a combat-aware app is offered
 /* (the pocket squares' branch, merged 2026-11-16) the pocket square is offered on request too (an older app reads it as a suit), but unlike the
-   new garments its colour, pattern and material rows are listed for every app, as main did; knowsPq is its flag */
-const knowsPq = body => knownTypes(body).includes('pocketsquare');
+   new garments its colour, pattern and material rows are listed for every app, as main did (its flag, knowsPq(body), was read by nothing and
+   went in R1-a, 2026-11-30: knownTypes(body).includes('pocketsquare') says the same) */
 /* a known list from a caller that still passes the pocket square's flag (true / false) */
 const knownOf = k => k === true ? ['pocketsquare'] : Array.isArray(k) ? k : [];
 const CAS_P = ['white','cream','lightgrey','midgrey','grey','charcoal','black','navy','darknavy','blue','lightblue','steelblue','slate','green','olive','khaki','tan','brown','burgundy','wine','red','rust','pink','purple','gold'],
@@ -820,4 +820,4 @@ async function tagWithWorkersAi(env, image, known = []) {
   catch { return { status: 502, body: { error: 'unparseable model output', detail: m[0].slice(0, 300) } }; }
 }
 
-export { readAiBody, badPics, AI_BODY_MAX, DIAL_COLS, knowsPq, OPT_TYPES, OPT_KINDS, PATTERN_KEYS, knownTypes, tagTypes, tagRules, tagPatterns, tagKinds, materialExtra, multiPrompt, ACCENT_MAX, ACCENT_READ_RULES, ACCENT_RULES, ACCENT_SCHEMA, cleanAccents, COLOR_HEX, COLOR_LIST, FREE_EXTRA, FREE_PAT_EXTRA, HEX_RE, MATERIALS_BY, MATERIAL_EXTRA, MATERIAL_RULES, PATTERN_BY_TYPE, PATTERN_LIST, SINGLE_EXTRA, cleanMaterial, cleanOwnMaterials, matName, materialSchema, ownMaterialsText, TAG_INTRO, TAG_RULES, TYPE_COLORS, TYPE_LIST, claudeCall, cleanCustom, cleanTag, correctionsText, customText, handleTagMany, lightText, measuredText, ownTxt, promptOf, tagSchema, tagWithClaude, tagWithWorkersAi, txt, wbOf };
+export { readAiBody, badPics, DIAL_COLS, PATTERN_KEYS, knownTypes, tagRules, materialExtra, ACCENT_READ_RULES, ACCENT_SCHEMA, cleanAccents, COLOR_HEX, COLOR_LIST, FREE_EXTRA, FREE_PAT_EXTRA, HEX_RE, MATERIALS_BY, MATERIAL_EXTRA, MATERIAL_RULES, PATTERN_BY_TYPE, PATTERN_LIST, SINGLE_EXTRA, cleanMaterial, cleanOwnMaterials, materialSchema, ownMaterialsText, TAG_INTRO, TYPE_COLORS, TYPE_LIST, claudeCall, cleanCustom, cleanTag, correctionsText, customText, handleTagMany, lightText, measuredText, ownTxt, promptOf, tagSchema, tagWithClaude, tagWithWorkersAi, txt, wbOf };
