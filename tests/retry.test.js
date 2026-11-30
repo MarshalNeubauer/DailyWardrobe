@@ -198,21 +198,23 @@ async function run(eng,browser,{ok,url,page,src,S}){
       const s=await look(c.p),m=await cached(c.p),core=await c.p.evaluate(()=>window.__core||'');
       ok(s.ready&&!s.card&&core==='v2'&&m.k!==v0&&!m.broken&&s.loads.length<=n+3,T+`a newer version published meanwhile (${v0} → ${m.k}): the retry takes it at once, and every file is the new release (core.js "${core}", ${s.loads.length-n} loads)`)}
     finally{S.st.bump=0;S.st.marker='';await csp(c.p);await c.ctx.close()}}
-  // no service worker, a broken copy kept by the browser's cache (GitHub Pages' max-age=600): the retry fetches each file past it
-  {const ctx=await browser.newContext({viewport:{width:402,height:874},serviceWorkers:'block'});await ctx.addInitScript(LOADS);await ctx.addInitScript(FAST);await ctx.addInitScript(CSPV);
-    let p;try{p=await ctx.newPage();S.st.maxAge=true;S.st.once['/core.js']='const broken=;';await p.goto(S.url);const s=await until(p,s=>s.ready||!!s.card,30000);
-      ok(s.ready&&!s.card&&s.loads.length===2,T+`no service worker, core.js broken on its first fetch and kept 10 minutes by the browser's cache: the retry fetches it afresh and the app starts after one reload (${s.loads.length} loads)`)}
-    finally{S.st.maxAge=false;S.st.once={};if(p)await csp(p);await ctx.close()}}
+  // no service worker, a broken copy kept by the browser's cache (GitHub Pages' max-age=600): the retry fetches each file past it.
+  // On a server of its own (R4): the service workers of the contexts above, closed or not, can still be fetching core.js from S
+  // (a release's install), and one that took the broken copy left this page a good one (WebKit, 1 load, 4 cloud runs in 40)
+  {const S2=await swServer(S.root),ctx=await browser.newContext({viewport:{width:402,height:874},serviceWorkers:'block'});await ctx.addInitScript(LOADS);await ctx.addInitScript(FAST);await ctx.addInitScript(CSPV);
+    let p;try{p=await ctx.newPage();S2.st.maxAge=true;S2.st.once['/core.js']='const broken=;';await p.goto(S2.url);const s=await until(p,s=>s.ready||!!s.card,30000);
+      ok(s.ready&&!s.card&&s.loads.length===2&&S2.st.served['/core.js']>=2,T+`no service worker, core.js broken on its first fetch and kept 10 minutes by the browser's cache: the retry fetches it afresh and the app starts after one reload (${s.loads&&s.loads.length} loads, core.js asked ${S2.st.served['/core.js']} times; ready ${s.ready}, card ${!!s.card}${s.gone?', '+s.gone:''}; ${(s.log||[]).join(' | ')})`)}
+    finally{if(p)await csp(p);await ctx.close();await S2.close()}}
   // the retry under index.html's security policy (these contexts don't bypass it): its fetches, sw.js's refresh and the reloads
   ok(!viol.length,T+`the retry, sw.js's refresh, the newer version taken and the reloads cause no security-policy violation (${viol.length?viol.join('; '):'none'})`)
 }
 /* the test's own server for the service-worker cases: the repo's files; st.down drops every connection (offline), st.bump raises sw.js's
    CACHE (a release), st.marker marks that release's index.html and core.js, st.once answers a file once with other text, st.maxAge
    lets the browser keep files 10 minutes */
-async function swServer(ROOT){const st={down:false,bump:0,marker:'',once:{},maxAge:false};
+async function swServer(ROOT){const st={down:false,bump:0,marker:'',once:{},maxAge:false,served:{}};
   const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.jpg':'image/jpeg'};
   const srv=http.createServer((q,r)=>{if(st.down){q.socket.destroy();return}
-    let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(ROOT,u);
+    let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(ROOT,u);st.served[u]=(st.served[u]||0)+1;
     fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}
       if(st.once[u]!=null){d=Buffer.from(st.once[u]);delete st.once[u]}
       else{if(u==='/index.html'&&st.marker)d=Buffer.from(String(d).replace('<h1>Daily Wardrobe</h1>',`<h1>Daily Wardrobe ${st.marker}</h1>`));
@@ -220,4 +222,4 @@ async function swServer(ROOT){const st={down:false,bump:0,marker:'',once:{},maxA
         if(u==='/sw.js'&&st.bump)d=Buffer.from(String(d).replace(/dw-v(\d+)/,(m,n)=>'dw-v'+(+n+st.bump)))}
       r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream','cache-control':st.maxAge?'max-age=600':'no-cache'});r.end(d)})});
   const port=await require('./safeport').listenSafe(srv,'127.0.0.1');
-  return {st,url:`http://127.0.0.1:${port}/`,close:()=>new Promise(r=>{srv.closeAllConnections&&srv.closeAllConnections();srv.close(()=>r())})}}
+  return {st,root:ROOT,url:`http://127.0.0.1:${port}/`,close:()=>new Promise(r=>{srv.closeAllConnections&&srv.closeAllConnections();srv.close(()=>r())})}}

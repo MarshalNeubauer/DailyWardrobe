@@ -221,4 +221,5 @@ const a11yround3=async({ok,chromium,url})=>{
 };
 
 // the parts run one after another; one that throws is reported and the rest still run (each was its own file)
-module.exports=async t=>{for(const [name,part] of [['a11yfix',a11yfix],['a11yround3',a11yround3]]){try{await part(t)}catch(e){t.ok(false,`threw (${name}): ${e.message}`)}}};
+// (the parts side by side, each with its own contexts: R4, tests/side.js)
+module.exports=async t=>require('./side').parts(t,[['a11yfix',a11yfix],['a11yround3',a11yround3]]);

@@ -100,7 +100,9 @@ async function run(eng,browser,{ok,url,settle}){
   ok(!(await p.evaluate(()=>window.__calls.filter(x=>/^missing/.test(x)).join())),T+'every function index.html’s controls call is there to be watched');
   const reset=()=>p.evaluate(()=>{window.__calls.length=0});
   const calls=()=>p.evaluate(()=>window.__calls.slice());
-  const tap=async sel=>{const l=p.locator(sel).first();await l.scrollIntoViewIfNeeded();await l.tap()};
+  // (up to 20 s for the target to be visible and still: on a busy machine WebKit's frames come far apart, and the page's 8 s ran out
+  // once with 16 tests running, which ended the whole file: R4)
+  const tap=async sel=>{const l=p.locator(sel).first();await l.scrollIntoViewIfNeeded({timeout:20000});await l.tap({timeout:20000})};
   const tapAt=(sel,x,y)=>p.locator(sel).tap({position:{x,y}});   // a backdrop, where it shows beside or above its sheet
   const until=(f,a)=>p.waitForFunction(f,a,{timeout:5000}).catch(()=>{});
   /* one step: do it, then the first function that ran must be `want`, before document heard the click; `eff` (optional) is what the app did */

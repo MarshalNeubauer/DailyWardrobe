@@ -154,8 +154,10 @@ const sheetswipe=async({ok,chromium,url,settle})=>{
   const browser=await chromium.launch();const WK=process.env.TEST_BROWSER==='webkit',SHOTS=process.env.SHOTS;
   const PH='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNoaGgAAAMEAYFL09IQAAAAAElFTkSuQmCC';
   const SAT=59;   // an iPhone's status bar with the Dynamic Island, in CSS px
+  // the sizes and the Add cards run side by side, 4 at a time, each in a context of its own (R4, 2026-11-30: nearly all of a size's
+  // time is waiting out the sheet's slides; one after another this file was the suite's longest Chromium-only test, about 100 s)
   try{
-    for(const [w,h] of [[390,844],[690,960],[760,1000],[840,1100],[744,1133],[1024,1366],[1180,820]]){
+    await side([[390,844],[690,960],[760,1000],[840,1100],[744,1133],[1024,1366],[1180,820]],async([w,h])=>{
       const tag=`${w}×${h}`;
       const ctx=await browser.newContext({viewport:{width:w,height:h},hasTouch:true,...(WK?{}:{isMobile:true})});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
       await p.goto(url);await p.waitForFunction(()=>window.appReady);
@@ -197,9 +199,9 @@ const sheetswipe=async({ok,chromium,url,settle})=>{
       await p.evaluate(()=>HOOK.closeItem());await settle(p,500);
       ok(!errs.length,`${tag}: no page errors (${errs.join('; ')})`);
       await ctx.close();
-    }
+    },4);
     // the Add page's item card: a × in its top corner does what Cancel does
-    for(const [w,h,scheme] of [[390,844,'light'],[390,844,'dark'],[690,960,'light'],[690,960,'dark']]){
+    await side([[390,844,'light'],[390,844,'dark'],[690,960,'light'],[690,960,'dark']],async([w,h,scheme])=>{
       const tag=`${w}px ${scheme}`;
       const ctx=await browser.newContext({viewport:{width:w,height:h},colorScheme:scheme,hasTouch:true,...(WK?{}:{isMobile:true})});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
       await p.goto(url);await p.waitForFunction(()=>window.appReady);await p.evaluate(()=>{HOOK.queue.length=0;HOOK.show('add')});await settle(p,500);
@@ -219,9 +221,10 @@ const sheetswipe=async({ok,chromium,url,settle})=>{
       ok(c.q===0&&c.n===0,`${tag}: (and Cancel still closes it)`);
       ok(!errs.length,`${tag}: no page errors (${errs.join('; ')})`);
       await ctx.close();
-    }
+    },4);
   }finally{await browser.close()}
 };
 
-// the parts run one after another; one that throws is reported and the rest still run (each was its own file)
-module.exports=async t=>{for(const [name,part] of [['wardrobetap',wardrobetap],['sheetswipe',sheetswipe]]){try{await part(t)}catch(e){t.ok(false,`threw (${name}): ${e.message}`)}}};
+// the parts run side by side (R4), each with its own contexts; one that throws is reported and the other still runs (each was its own file)
+const {side,parts}=require('./side');
+module.exports=async t=>parts(t,[['wardrobetap',wardrobetap],['sheetswipe',sheetswipe]]);

@@ -41,7 +41,8 @@ module.exports=async({ok,chromium,url,ROOT})=>{
     await p.evaluate(()=>{HOOK.show('add');HOOK.errNote(new Error('boom'),'Close-up answer not applied (suit)')});
     await p.waitForFunction(()=>true);for(let k=0;k<80&&!p.posts.length;k++)await p.waitForTimeout(100);
     ok(p.posts.length===1&&p.posts[0].errs.length>=1&&p.posts[0].errs.some(e=>e.m==='Close-up answer not applied (suit): boom'&&e.w==='add'&&e.v),'a tester\'s error is sent by itself within seconds, with what was going on, the page and the version ('+JSON.stringify(p.posts[0]||{}).slice(0,200)+')');
-    ok(await p.evaluate(()=>HOOK.errList().filter(x=>/boom/.test(x.m)).every(x=>x.s===1)),'and marked sent (kept for feedback)');
+    // (marked once the server's answer is back, which comes after the route saw the request: waited for, R4)
+    ok(await p.waitForFunction(()=>HOOK.errList().filter(x=>/boom/.test(x.m)).every(x=>x.s===1),null,{timeout:5000}).then(()=>true,()=>false),'and marked sent (kept for feedback)');
     // a photo the server didn't tag is reported too; one a phone offline couldn't send is not
     await p.evaluate(()=>{HOOK.tagWhy='Claude declined this photo.';HOOK.tagNetLast=false;const q={id:'x'};HOOK.tagFailed(q);HOOK.tagNetLast=true;HOOK.tagWhy='offline';HOOK.tagFailed({id:'y'})});
     ok(await p.evaluate(()=>HOOK.errList().some(x=>x.m==='Photo not tagged: Claude declined this photo.')&&!HOOK.errList().some(x=>/offline/.test(x.m))),'a photo not tagged is noted for the report; a phone offline is not');
