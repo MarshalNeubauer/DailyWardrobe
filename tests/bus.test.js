@@ -1,5 +1,5 @@
 // The notice board (bus.js; the restructure, step 0's pilot, 2026-11-25): how a file tells a screen something without naming it.
-// Node only. bus.js itself (pin order, one throw doesn't stop the rest, the first error thrown on, heard), and the topics the app
+// Node only. bus.js itself (pin order, one throw doesn't stop the rest, the first error thrown on), and the topics the app
 // uses: TOPICS lists each with who announces it and who listens, and the test fails on a topic the files use that isn't listed, a
 // listed announcer or listener that no longer does it, a listener with nobody announcing, or an announcement nobody hears.
 // The typed registry (types/sockets.d.ts, N1, 2026-11-27): it fails on a socket the files use that it doesn't declare, a declared one
@@ -21,7 +21,6 @@ const TOPICS={
   'page-back':{emit:['nav.js'],on:['settings.js'],what:'the phone\'s Back with no page over Settings: Settings, when open, does what Done does'},
   'sub-opening':{emit:['nav.js'],on:['settings.js'],what:'a page opens over another (subOpen): Settings, when open, fills in S.set, its open categories and scroll'},
   'sub-back':{emit:['nav.js'],on:['settings.js'],what:'that page goes back to Settings (subBack, with what S.set held): Settings opens as it was'},
-  'sample-asked':{emit:['stats.js'],on:['kit.js'],what:'"Try a sample wardrobe" tapped on an empty Insights or Packing list (heard: whether the button is offered)'},
   'card-changed':{emit:['measure.js','pattern-read.js','tagging.js','checklist.js','add-keep.js','own-lists.js','colpick.js','add-more.js','add-save.js','add-card.js','add-sheet.js','account.js'],on:['add.js'],what:'an Add card changed (a field, a reading, a measurement): Add is drawn again (the restructure S3c: the files loaded before add.js never call renderAdd; S6c: nor account.js, another group)'},
 };
 
@@ -29,12 +28,10 @@ const TOPICS={
    file calls into one it doesn't import (a lower layer calling up, or tests/load-contract.json's `optional`); A3-A10 turn most into imports */
 const SOCKETS={
   'add-draw':{serve:'add.js',ask:['nav.js'],what:'Add is shown: it is drawn (renderAdd)'},
-  'setup-needs':{serve:'setup.js',ask:['month.js','stats.js'],what:'what the wardrobe still needs before a day can be dressed (setupNeeds), for Insights'},
-  'item-open':{serve:'item-view.js',ask:['toast.js','nav.js','checklist.js','item-photo.js'],what:'which piece the item sheet has open: its id, or null (editing; the restructure S3d)'},
+  'setup-needs':{serve:'setup.js',ask:['month.js'],what:'what the wardrobe still needs before a day can be dressed (setupNeeds), for Insights'},
+  'item-open':{serve:'item-view.js',ask:['toast.js','nav.js','checklist.js'],what:'which piece the item sheet has open: its id, or null (editing; the restructure S3d)'},
   'item-draw':{serve:'item-view.js',ask:['nav.js','checklist.js'],what:'the item sheet is drawn again, or put away when nothing is open (renderItem)'},
   'backed-up-words':{serve:'sync.js',ask:['ui.js','setup.js'],what:'how the backup stands, in words, for the setup\'s Connection step (backedUpWords)'},
-  'care-log':{serve:'care.js',ask:['add-more.js'],what:'a piece back from the cleaner noted in its record (careLog)'},
-  'care-back-text':{serve:'care.js',ask:['add-more.js'],what:'the toast for pieces back from the cleaner (careBackText)'},
   // the painter's (the restructure S6p, 2026-11-27): where a today-no-picture file (assemble, asm-look, asm-today, draw), a required one
   // (settings, start), another optional group (today-picture, look, itemsheet, mannequin's typeof reads) or a lower layer (fav) calls into
   // the painter's optional files, or the painter into a file that loads after it
@@ -45,7 +42,6 @@ const SOCKETS={
   'asm-cu-tile':{serve:'asm-cm-job.js',ask:['today-picture.js'],what:'the close-up block (asmCuTile)'},
   'asm-cm-tile':{serve:'asm-cm-job.js',ask:['today-picture.js'],what:'a shirt\'s painted cloth tile, for its swatch (asmCmTile)'},
   'asm-hb-shirt':{serve:'asm-cm-job.js',ask:['today-picture.js'],what:'whether a shirt is painted as herringbone (asmHbShirt)'},
-  'asm-gap-note':{serve:'asm-cm-job.js',ask:['look.js','itemsheet.js'],what:'the item sheet\'s "Outfit pictures: …" line (asmGapNote)'},
   'refresh-today':{serve:'settings.js',ask:['asm-today.js','asm-cm-page.js','photos.js','missed.js','today.js','migrate.js'],what:'Today redrawn when its picture is ready, or a read sett was recolored at start-up (refreshToday; settings.js loads after the painter)'},
   'plan-on':{serve:'month.js',ask:['asm-today.js','asm-cm-page.js'],what:'a day\'s planned outfit, for building ahead and Pictures ahead (planOn; month.js loads after the painter)'},
   // the restructure S6b (2026-11-27, STEP6 rule 2): what a required or today-no-picture file asks of a file it may not import, through
@@ -80,25 +76,19 @@ const SOCKETS={
   'ovl-piece':{serve:'today-picture.js',ask:['today.js'],what:"a cloth swatch on the picture (ovlPiece)"},
   'sw-tap':{serve:'today-picture.js',ask:['today.js'],what:"a swatch tapped: it opens up close (swTap)"},
   'ph-edit':{serve:'item-photo.js',ask:['photos.js'],what:"the photo editor's state (phEdit): a crop under way holds the Wardrobe's redraw"},
-  'horizon-keys':{serve:'analysis.js',ask:['stats.js'],what:"the workdays Insights and What to buy measure (horizonKeys)"},
-  'dress-why-unused':{serve:'dress.js',ask:['stats.js'],what:"why shoes are never worn, without jackets (dressWhyUnused)"},
   // the restructure S6c (2026-11-27, STEP6 rule 3): an optional file's call into another group it doesn't need, or into a file of its own
   // group that loads after it
   'sync-soon':{serve:'sync.js',ask:['app.js','days.js','locks.js','missed.js','history.js','add-save.js','pack.js','wardrobe.js','kit.js'],what:'a backup soon, after a change (scheduleSync; the restructure S6c: sync.js loads after its callers)'},
   'sync-now':{serve:'sync.js',ask:['daysoff.js','dress.js','kit.js'],what:'a backup now, its answer whether it went (syncNow)'},
   'sync-redraw':{serve:'sync.js',ask:['pattern-read.js','photos.js'],what:'a sync\'s redraw of a page, which waits while Settings is open (syncRedraw)'},
   'sync-later-run':{serve:'sync.js',ask:['history.js','today-gestures.js','item-view.js'],what:'the redraw a gesture or the item sheet held back runs now (syncLaterRun)'},
-  'err-note':{serve:'safety.js',ask:['pattern-read.js','tagging.js','scorecard.js','add-save.js','add-card.js','add.js','shop.js'],what:'an error noted for the error report (errNote)'},
-  'save-failed':{serve:'safety.js',ask:['add-save.js','kit.js'],what:'a failed save on this phone told (saveFailed)'},
-  'tag-failed':{serve:'safety.js',ask:['add.js'],what:'a card\'s failed tagging noted on it (tagFailed)'},
-  'guard-unsaved':{serve:'safety.js',ask:['add-keep.js'],what:'the warning before the tab closes over unsaved cards (guardUnsaved)'},
+  'err-note':{serve:'safety.js',ask:['pattern-read.js','scorecard.js'],what:'an error noted for the error report (errNote)'},
+  'save-failed':{serve:'safety.js',ask:['kit.js'],what:'a failed save on this phone told (saveFailed)'},
   'app-version':{serve:'about.js',ask:['safety.js'],what:'the app\'s version, for the error report (appVersion)'},
   'acct-role':{serve:'who.js',ask:['kit.js'],what:'the role this phone is connected as: owner, tester or null (acctRole)'},
-  'acct-me':{serve:'who.js',ask:['photos.js','colpick.js','look.js'],what:'the account the server answered (acct.me), whose lookups count is kept up to date'},
+  'acct-me':{serve:'who.js',ask:['photos.js'],what:'the account the server answered (acct.me), whose lookups count is kept up to date'},
   'kit-quiet':{serve:'kit.js',ask:['add-keep.js'],what:'whether the sample or an import is being written (kitQuiet)'},
   'paper-tip':{serve:'kit.js',ask:['item-photo.js'],what:'the white paper tip opened (kitOpen([PAPER_CARD]))'},
-  'kit-duplicate':{serve:'kit.js',ask:['wardrobe.js'],what:'a piece duplicated (kitDuplicate)'},
-  'kit-no-mine':{serve:'kit.js',ask:['itemsheet.js'],what:'a change that doesn\'t make a sample piece his, on and off (setKitNoMine)'},
   'kit-shown':{serve:'kit.js',ask:['account.js'],what:'whether the kit\'s sheet is open'},
   'home-open':{serve:'kit.js',ask:['account.js'],what:'the Home Screen sheet opened (homeOpen)'},
   'kit-home-close':{serve:'kit.js',ask:['setup.js'],what:'the kit\'s Home Screen sheet closed when the setup shows its own step'},
@@ -109,12 +99,10 @@ const SOCKETS={
   'home-copy-btn':{serve:'kit.js',ask:['setup.js'],what:'Copy my invitation link (homeCopyBtn)'},
   'kit-sample-load':{serve:'kit.js',ask:['setup.js'],what:'the sample wardrobe loaded (kitSampleLoad)'},
   'kit-import-open':{serve:'kit.js',ask:['setup.js'],what:'the spreadsheet import opened (kitImportOpen)'},
-  'kit-open':{serve:'kit.js',ask:['calendar.js'],what:'a walkthrough opened over the app (kitOpen)'},
   'setup-shown':{serve:'setup.js',ask:['account.js','kit.js'],what:'whether the setup is on screen (setupShown)'},
   'setup-finish':{serve:'setup.js',ask:['kit.js'],what:'the setup finished (setupFinish)'},
   'setup-sample':{serve:'setup.js',ask:['kit.js'],what:'the sample wardrobe from the setup\'s last step (setupSample)'},
   'setup-conn-draw':{serve:'setup.js',ask:['account.js'],what:'the setup\'s Connection and All set steps drawn again, when showing'},
-  'tz-country':{serve:'setup.js',ask:['weather.js'],what:'the country of the phone\'s time zone (tzCountry)'},
 'country-codes':{serve:'daysoff.js',ask:['setup.js'],what:'the countries with a holiday list (COUNTRY_CODES) (the restructure S6g)'},
 'holiday-country-set':{serve:'daysoff.js',ask:['setup.js'],what:"the time zone's holidays fetched at the setup's end (setHolidayCountry) (the restructure S6g)"},
   'invite-checking':{serve:'account.js',ask:['ui.js','add.js','setup.js'],what:'whether an invitation link is being checked (inviteChecking)'},
@@ -125,26 +113,15 @@ const SOCKETS={
   'wipe-device':{serve:'about.js',ask:['account.js'],what:'this phone cleared (wipeDevice)'},
   'about-note':{serve:'about.js',ask:['account.js'],what:'the key of About\'s one-time note (ABOUT_NOTE)'},
   'add-keep':{serve:'add-keep.js',ask:['pattern-read.js','toast.js'],what:'the Add cards kept now (addKeep)'},
-  'add-keep-soon':{serve:'add-keep.js',ask:['cost.js'],what:'the Add cards kept soon (addKeepSoon)'},
-  'dress-new-item':{serve:'dress.js',ask:['add-save.js','shop.js','kit.js'],what:'the dress code looked at again after a new item (dressNewItem)'},
+  'dress-new-item':{serve:'dress.js',ask:['kit.js'],what:'the dress code looked at again after a new item (dressNewItem)'},
   'care-band-soon':{serve:'care.js',ask:['today-picture.js'],what:'the cleaning banner\'s cut follows the swatches (careBandSoon)'},
-  'care-unlock':{serve:'locks.js',ask:['add-more.js','care.js'],what:'the locks made while a piece was away released (careUnlock)'},
-  'check-arrivals':{serve:'add-more.js',ask:['today.js','care.js'],what:'the pieces on order that arrived put in rotation (checkArrivals)'},
+  'check-arrivals':{serve:'add-more.js',ask:['today.js'],what:'the pieces on order that arrived put in rotation (checkArrivals)'},
   'remind-soon':{serve:'remind.js',ask:['days.js','care.js'],what:'the reminders sent again soon (remindSoon)'},
-  'fav-ward':{serve:'fav.js',ask:['wardrobe.js'],what:'whether the Wardrobe shows the favorite pieces'},
-  'fav-mark':{serve:'fav.js',ask:['history.js','wardrobe.js'],what:'a favorite\'s heart on its tile (favMark)'},
-  'fav-chip':{serve:'fav.js',ask:['itemsheet.js'],what:'the Wardrobe\'s Favorites chip (favChip)'},
-  'fav-off':{serve:'fav.js',ask:['itemsheet.js'],what:'the Favorites chip let go (favOff)'},
-  'item-show':{serve:'item-view.js',ask:['cost.js'],what:'a piece opened in the item sheet (openItem)'},
+  'fav-mark':{serve:'fav.js',ask:['history.js'],what:'a favorite\'s heart on its tile (favMark)'},
   'zoomed':{serve:'today-picture.js',ask:['today-gestures.js'],what:'the picture\'s zoom, or null'},
   'shop-open':{serve:'shop.js',ask:['today-gestures.js'],what:'whether What to buy is open (shopOpen)'},
   'today-busy':{serve:'today-gestures.js',ask:['sync.js'],what:'whether a finger is on Today (todayBusy)'},
-  'day-off-add':{serve:'daysoff.js',ask:['calendar.js'],what:'a day off added (dayOffAdd)'},
-  'pack-set-trip':{serve:'pack.js',ask:['calendar.js'],what:'a trip set (packSetTrip)'},
-  'pack-open':{serve:'pack.js',ask:['calendar.js'],what:'the packing list opened (openPack)'},
   'backup-download':{serve:'backupfile.js',ask:['kit.js'],what:'a backup file downloaded (downloadBackup)'},
-  'worn-days':{serve:'stats.js',ask:['care.js'],what:'the days really worn, for the wears since cleaning (wornDays; care.js asks: with an import, a missing stats.js left care.js unrun and Today drew its picture, where main\'s contract says none)'},
-  'stat-pic':{serve:'stats.js',ask:['care.js'],what:'a piece\'s small picture in Laundry & cleaning (statPic)'},
   // the restructure S6f (2026-11-27): the required and today-no-picture files' last reads of later or optional files, and the up-reads
   'look-on':{serve:'look-base.js',ask:['core.js'],what:"whether the Look beta is on (lookOn), for what a tag request names (core.js tagTypesNow; the restructure S6f)"},
   'ended-answer':{serve:'app.js',ask:['photo-keys.js'],what:"whether a server answer says the invitation ended (endedAnswer) (the restructure S6f)"},
@@ -190,26 +167,21 @@ const SOCKETS={
 /* moment -> {run: the files that run it (runHooks, slotsOf), register: the features (each its file) with a hook for it,
    in load order}. What each moment means, and which are run and which are slots, is tools/sockets-dts.js HOOKS (types/sockets.d.ts Hooks) */
 const HOOKS={
-  'start-safety':{run:['safety.js'],register:['add-keep.js','wardrobe.js','kit.js']},
+  'start-safety':{run:['safety.js'],register:['add-keep.js','kit.js','wardrobe.js']},
   'synced':{run:['sync.js'],register:['item-view.js']},
-  'page-shown':{run:['nav.js'],register:['stats.js','item-view.js','itemsheet.js','add-sheet.js','setup.js','pack.js','shop.js']},
-  'today-parts':{run:['today.js'],register:['today-picture.js','weather.js','kit.js','setup.js','care.js','calendar.js','fav.js']},
+  'page-shown':{run:['nav.js'],register:['setup.js','item-view.js','shop.js','stats.js','itemsheet.js','add-sheet.js','pack.js']},
+  'today-parts':{run:['today.js'],register:['today-picture.js','setup.js','weather.js','fav.js','kit.js','care.js','calendar.js']},
   'today-fold':{run:['today.js'],register:['today-picture.js']},
   'day-changed':{run:['month.js','history.js'],register:['today.js']},
-  'insights-cards':{run:['stats.js'],register:['tag-request.js','cost.js','fav.js','shop.js']},
-  'item-sheet-parts':{run:['itemsheet.js'],register:['kit.js','care.js','cost.js','fav.js']},
-  'wardrobe-tile':{run:['wardrobe.js'],register:['kit.js','setup.js','care.js']},
   'wardrobe-changed':{run:['app.js','pattern-read.js','checklist.js','photos.js','colpick.js','add-card.js','look.js','fav.js','item-photo.js','item-view.js','wardrobe.js','care.js','shop.js','sync.js','kit.js'],register:['itemsheet.js']},
-  'add-card-sections':{run:['add-card.js'],register:['dress.js','look.js','cost.js']},
-  'card-saved':{run:['add-save.js'],register:['dress.js','look.js','kit.js','cost.js']},
   'sync-send':{run:['sync.js'],register:['kit.js']},
   'invite-ended':{run:['app.js'],register:['sync-status.js','account.js']},
 };
 
 module.exports=async({ok,ROOT})=>{
   /* bus.js itself, run as a script with its export blanked */
-  const ctx=vm.createContext({});vm.runInContext(appSrc(ROOT,'bus.js')+';this.B={on,emit,heard,serve,ask,served,need,needFn,register,runHooks,slotsOf}',ctx);
-  const {on,emit,heard,serve,ask,served,need,needFn,register,runHooks}=ctx.B,log=[];
+  const ctx=vm.createContext({});vm.runInContext(appSrc(ROOT,'bus.js')+';this.B={on,emit,serve,ask,served,need,needFn,register,runHooks,slotsOf}',ctx);
+  const {on,emit,serve,ask,served,need,needFn,register,runHooks}=ctx.B,log=[];
   /* the hooks (N1; owner decision D1: a feature that didn't load registered nothing and is absent, nothing throws) */
   {const got=[];
     ok(Array.isArray(runHooks('nobody',1))&&!runHooks('nobody').length,'runHooks for a moment nobody registered for calls nothing and answers [] (a missing feature is just absent)');
@@ -239,10 +211,10 @@ module.exports=async({ok,ROOT})=>{
   ok(nthrew&&nthrew.name==='ReferenceError'&&need('sum',2,3)===6,'need: what is served is called and answers, as ask; nothing served throws a ReferenceError, as the missing name did');
   let fthrew=null;try{needFn('nobody')}catch(e){fthrew=e}const nf=needFn('sum');
   ok(fthrew&&fthrew.name==='ReferenceError'&&typeof nf==='function'&&nf(2,4)===8,'needFn: nothing served throws at once; else a fn that asks the socket');
-  on('pinned',()=>'heard');ok(emit('sum')===0&&!heard('sum')&&ask('pinned')===undefined&&emit('pinned')===1,'sockets and topics are apart: a served name is no topic, a pinned topic no socket');
-  ok(emit('nobody')===0&&!heard('nobody'),'a topic nobody pinned: emit calls nothing and says 0, heard is false');
+  on('pinned',()=>'heard');ok(emit('sum')===0&&ask('pinned')===undefined&&emit('pinned')===1,'sockets and topics are apart: a served name is no topic, a pinned topic no socket');
+  ok(emit('nobody')===0,'a topic nobody pinned: emit calls nothing and says 0');
   const a=x=>log.push('a'+x),b=x=>log.push('b'+x);on('t',a);on('t',b);on('t',a);
-  ok(emit('t',1)===2&&log.join()==='a1,b1'&&heard('t'),'each pinned fn is called once, in pin order, with the arguments');
+  ok(emit('t',1)===2&&log.join()==='a1,b1','each pinned fn is called once, in pin order, with the arguments');
   log.length=0;const boom=new Error('boom'),late=new Error('late');on('u',()=>{log.push(1);throw boom});on('u',()=>log.push(2));on('u',()=>{log.push(3);throw late});
   let got=null;try{emit('u')}catch(e){got=e}
   ok(got===boom&&log.join()==='1,2,3','one that throws does not stop the others, and the first error is thrown on once all have run');

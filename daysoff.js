@@ -154,10 +154,9 @@ function countryPick(el){setHolidayCountry(el.value)}
 function dayOffAddTap(){addDayOff()}
 function occAddTap(){addFormalDay()}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
-globalThis.HOOK={__proto__:globalThis.HOOK||null,addDayOff,builtinHolidays,holYears,get holidayMsg(){return holidayMsg},nagerKeep,toggleHoliday,refreshHolidays,setHolidayCountry,dayOffAdd};
+globalThis.HOOK={__proto__:globalThis.HOOK||null,addDayOff,builtinHolidays,holYears,get holidayMsg(){return holidayMsg},nagerKeep,toggleHoliday,refreshHolidays,setHolidayCountry};
 export {COUNTRY_CODES,countryName,holidayMsg,nagerKeep,builtinHolidays,holYears,setHolidayCountry,refreshHolidays,toggleHoliday,addDayOff,dayOffAdd,renderDaysOffUI,renderFormalUI};
 acts({occClear,countryPick,dayOffAddTap,occAddTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('day-off-add',dayOffAdd);
 serve('formal-ui',renderFormalUI);   // the restructure S6f: history.js redraws Settings' occasions
 serve('country-codes',()=>COUNTRY_CODES);serve('holiday-country-set',setHolidayCountry);   // the restructure S6g: setup.js's holidays (without this file the setup fetches none)

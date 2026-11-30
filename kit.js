@@ -31,15 +31,14 @@ function kitInert(on){for(const el of /** @type {NodeListOf<HTMLElement>} */(doc
 function kitHist(){if(kit&&kit.hist===undefined)kit.hist=backBorrow('kit')}
 /* the setters other files call to assign these lets (restructure S1a, 2026-11-25): once files import each other an imported binding is read-only */
 function setKitNoMine(v){kitNoMine=v}
-/* the notice board (bus.js): "Try a sample wardrobe" on an empty Insights or Packing list (stats.js no longer names this file) */
-import {on,askFor,served,serve,runHooks,register} from './bus.js';
+/* the notice board (bus.js): the sockets and hooks below */
+import {askFor,served,serve,runHooks,register} from './bus.js';
 import {savedTitle} from './add-save.js';
 import {addKeep,addRevive} from './add-keep.js';
 import {multiMsg,renderAdd} from './add.js';
 import {WARD_MAX,wardSaveFields} from './fields.js';
 import {openItem} from './item-view.js';
 import {goToday,recordRun} from './today.js';
-on('sample-asked',kitSampleLoad);
 backOn('kit',()=>{if(kit)kitClose(true)});
 /** @param {*} cards @param {*} [then] */ function kitOpen(cards,then){const prev=kit?kit.hist:undefined;kit={cards,at:0,then:then||null,from:document.activeElement};if(prev!==undefined)kit.hist=prev;kitBs(false);kitDraw();kitEl().classList.add('on');kitInert(true);kitHist();
   const t=$('#kit-next');if(t)t.focus({preventScroll:true})}
@@ -822,8 +821,8 @@ acts({kitShut,kitBackTap,kitNextTap,kitGuideTap,kitUnimportTap,kitTemplateTap,ki
   kitKeepTap,kitAddOwnTap,kitSampleRemoveTap,kitTourTap,kitSampleTap,kitSetupSampleTap,homeInstallTap,homeCopyTap,
   importOpenTap,tourAgainTap,homeAgainTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('kit-quiet',()=>kitQuiet);serve('paper-tip',()=>kitOpen([PAPER_CARD]));serve('kit-duplicate',kitDuplicate);serve('kit-no-mine',setKitNoMine);serve('kit-shown',()=>!!kit);serve('home-open',homeOpen);serve('kit-home-close',()=>{if(kit&&kit.cards[0]===HOME_CARD)kitClose()});serve('tour-open',tourOpen);serve('home-steps',homeSteps);serve('kit-start-row',kitStartRow);serve('home-tester',homeTester);serve('home-copy-btn',homeCopyBtn);serve('kit-sample-load',kitSampleLoad);serve('kit-import-open',kitImportOpen);serve('kit-open',kitOpen);
+serve('kit-quiet',()=>kitQuiet);serve('paper-tip',()=>kitOpen([PAPER_CARD]));serve('kit-shown',()=>!!kit);serve('home-open',homeOpen);serve('kit-home-close',()=>{if(kit&&kit.cards[0]===HOME_CARD)kitClose()});serve('tour-open',tourOpen);serve('home-steps',homeSteps);serve('kit-start-row',kitStartRow);serve('home-tester',homeTester);serve('home-copy-btn',homeCopyBtn);serve('kit-sample-load',kitSampleLoad);serve('kit-import-open',kitImportOpen);
 serve('kit-user-edit',kitUserEdit);   // the restructure S6f: what required and today-no-picture files ask of this file
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
 register('kit',{'start-safety':()=>({safariRemind}),'today-parts':()=>({kitSampleBanner}),
-  'item-sheet-parts':()=>({kitSampleNote}),'wardrobe-tile':()=>({kitSampleTag}),'card-saved':()=>({kitSaved}),'sync-send':()=>({kitShareFilter,kitSentStamp,kitShareDone})});
+  'sync-send':()=>({kitShareFilter,kitSentStamp,kitShareDone})});

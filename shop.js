@@ -30,11 +30,13 @@ const shopFresh=()=>!!shop&&shop.sig===shopSig()&&Date.now()-(shop.at||0)<SHOP_S
 const shopHid=x=>(settings.shopSkip||[]).includes(x.key);
 const shopRecs=r=>r?r.cats.reduce((a,c)=>a+c.recs.filter(x=>!shopHid(x)).length,0):0;
 const shopFind=key=>{const r=shopPart||(shop&&shop.res);if(!r)return null;for(const c of r.cats){const x=c.recs.find(x=>x.key===key);if(x)return x}return null};
-/* What to buy closes as another page is shown, and its button on Insights (bus.js register, at the end) */
-import {serve,askFor,runHooks,register} from './bus.js';
+/* What to buy closes as another page is shown (bus.js register, at the end); Insights imports its button */
+import {serve,runHooks,register} from './bus.js';
 import {loadFailed} from './toast.js';
 import {layerClose,layerOpen} from './ui.js';
 import {CLASS_NAMES,TYPE_WORD,groupLabel,runAnalysis} from './analysis.js';
+import {dressNewItem} from './dress.js';
+import {errNote} from './safety.js';
 db.then(()=>metaGet('shop')).then(v=>{if(v&&v.res&&v.res.v===2&&!shop){shop=v;if(!$('#wardrobe').hidden&&!editing)runHooks('wardrobe-changed')}}).catch(()=>{});
 
 /* the button on the Wardrobe tab */
@@ -110,7 +112,7 @@ function analyzeWardrobe(){
   shopBusy={i:-1,n:1,label:'',t0:Date.now()};shopPart=null;redraw();
   let w=null;try{w=new Worker('analysis-worker.js',{type:'module'})}catch(e){}
   if(w){shopWorker=w;w.onmessage=e=>{const d=e.data;if(w!==shopWorker)return;if(d.progress)progress(...d.progress);else if(d.cat)part(d.cat);else{w.terminate();if(d.error)fail(d.error);else finish(d.done)}};
-    w.onerror=e=>{if(!(e instanceof ErrorEvent)){askFor('err-note',new Error('The background check (analysis-worker.js) didn\u2019t start: it or a file it imports didn\u2019t load'));loadFailed()}   // (as scorecard.js rankWorker: a load failure the page doesn't hear)
+    w.onerror=e=>{if(!(e instanceof ErrorEvent)){errNote(new Error('The background check (analysis-worker.js) didn\u2019t start: it or a file it imports didn\u2019t load'));loadFailed()}   // (as scorecard.js rankWorker: a load failure the page doesn't hear)
       w.terminate();if(w===shopWorker){shopWorker=null;onMain()}};w.postMessage(JSON.parse(JSON.stringify(payload)))}
   else onMain();
   function onMain(){setTimeout(()=>{try{finish(runAnalysis(items,todayDate(),SHOP_WEEKS,progress))}catch(e){fail(String(e&&e.message||e))}},30)}   // where workers aren't available
@@ -182,7 +184,7 @@ function shopGo(key){shopShown[key]=true;renderShop();const el=[.../** @type {No
 /* bought: into the wardrobe as on its way, then check again */
 async function shopBought(key){
   const rec=shopFind(key);if(!rec)return;const v=($('#shop-arr')||{}).value||'',arrives=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null,now=nowMs();
-  askFor('dress-new-item');
+  dressNewItem();
   for(const x of rec.items){const it={...x,...(x.type==='suit'?{vest:'no'}:{}),id:crypto.randomUUID(),added:now,paused:true,order:true,...(arrives?{arrives}:{})};await put(it);items.push(it)}
   planDirty();shopForm=null;shopMsg=`Added to your wardrobe as on the way: ${rec.name}${arrives?`, arriving ${fmtDay(arrives)}`:''}.`;
   if(!$('#wardrobe').hidden&&!editing)runHooks('wardrobe-changed');
@@ -211,4 +213,4 @@ acts({shopBackdropTap,shopOpenTap,shopCloseTap,shopAgainTap,shopGoTap,shopRecTap
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('shop-open',()=>shopOpen);
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('shop',{'page-shown':()=>({closeShop}),'insights-cards':()=>({shopButton})});
+register('shop',{'page-shown':()=>({closeShop})});

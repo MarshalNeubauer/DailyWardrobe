@@ -4,8 +4,8 @@
    the pieces that never get worn and why, what costs outfits points, the colour balance, the most-worn pairings, rest
    between wears.
    The page's parts in other files (the setup's checklist, the sample wardrobe, What to buy's button, the favorites and cost-per-wear
-   cards) are reached through bus.js (the restructure S3f): without the file nothing is asked, as the `typeof f==='function'` guards did. */
-import {emit,heard,ask,serve,need,slotsOf,register} from './bus.js';   // (this file reads nothing of app.js's own ask(), the server request)
+   cards) are imported and called where they belong (A6, 2026-11-28: every page file loads, or none). */
+import {register} from './bus.js';
 import {$,COLORS,CUSTOM_COL,SHOP_WEEKS,SLOTS,TYPES,avgText,colName,dayRecs,di,dressOut,fmtDay,isHandPick,isWorkday,itemName,itemSeason,items,keyDate,listAnd,nameHtml,nm,phSm,prettyCols,primaryCol,sentence,settings,shortDesc,titleCls,todayDate,wearsJacket,wearsTie,esc} from './core.js';
 import {cache,hasOutfit,planMonth,planStartDay} from './today-plan.js';
 import {HARD_CAP,QWIN,beltFit,beltWait,clothesScore,darkShirt,finish,jacketGroup,pairScore,patternScore,planSim,planStart,rateOutfit,shirtGroup,shirtScore,shoeSuits,shoesWhyUnused,tieGroup} from './planner.js';
@@ -17,6 +17,14 @@ import {closeSettings} from './settings.js';
 import {openAdd,show} from './nav.js';
 import {openDay} from './month.js';
 import {acts} from './act.js';
+import {setupNeeds} from './setup.js';
+import {dressWhyUnused} from './dress.js';
+import {tagStatsCard} from './tag-request.js';
+import {cpwStatsCard} from './cost.js';
+import {horizonKeys} from './analysis.js';
+import {favStatsCard} from './fav.js';
+import {kitSampleLoad} from './kit.js';
+import {shopButton} from './shop.js';
 const STATS_MONTHS=6,TREND_WEEKS=8;
 let statsOpen={};   // which item-type sections are unfolded
 /* the workdays really worn so far: [{date, d, ids, suitDay, vestOn}] */
@@ -29,20 +37,20 @@ function wornDays(){const T=todayDate(),out=[];
   return out.sort((a,b)=>a.d.getTime()-b.d.getTime())}
 /* the planned outfits of the next six months: [[key, outfit]]. The same workdays What to buy measures (analysis.js horizonKeys:
    SHOP_WEEKS weeks from tomorrow), so the two count the same outfits; they counted 122 and 126 (re-audit 2026-11-15) */
-const statsDays=()=>need('horizon-keys',todayDate(),SHOP_WEEKS);
+const statsDays=()=>horizonKeys(todayDate(),SHOP_WEEKS);
 function plannedDays(){const out=[];
   for(const k of statsDays()){const d=keyDate(k),o=planMonth(d.getFullYear(),d.getMonth())[k];if(hasOutfit(o))out.push([k,o])}
   return out}
 /* the wardrobe can't dress a day yet (Today shows the "Get your first outfit" checklist, setup.js setupNeeds): the plan's numbers would
    score half-outfits ("121 outfits planned, 50.0 average", re-audit 2026-11-15), so Insights leaves them out and says what is missing */
-const statsShort=()=>{const n=ask('setup-needs');return n?n.filter(r=>!r.ok).map(r=>r.short):[]};
+const statsShort=()=>{const n=setupNeeds();return n?n.filter(r=>!r.ok).map(r=>r.short):[]};
 /* why a piece is never worn, in a sentence (by the planner's own rules) */
 function whyUnused(i){
   if(i.paused&&i.away)return (i.away.why==='laundry'?'It\'s in the laundry':'It\'s at the cleaner\'s')+(i.away.back?`: it joins your outfits again after ${fmtDay(i.away.back)}.`:': it joins your outfits again once you mark it back.');
   if(i.paused&&i.order)return i.arrives?`It's on the way: it joins your outfits after ${fmtDay(i.arrives)}.`:'It\'s on the way: put it back in rotation once it arrives.';
   if(i.paused)return 'You took it out of rotation, so the planner leaves it out.';
   if(dressOut(i.type))return `Your dress code leaves out ${i.type==='tie'||i.type==='tieclip'?'ties':'jackets'} (Settings, Schedule), so it is planned only for a formal day, a wedding or a funeral.`;
-  if(!wearsJacket()){const w=ask('dress-why-unused',i);if(w)return w}
+  if(!wearsJacket()){const w=dressWhyUnused(i);if(w)return w}
   const by=t=>items.filter(x=>x.type===t),suitDays=settings.workdays.some(d=>!settings.blazerDays.includes(d)),blazerDays=settings.workdays.some(d=>settings.blazerDays.includes(d));
   const day={formal:false,clim:{season:'mild',rain:false,cold:false},hasLinks:by('cufflinks').length>0},jackets=[...(suitDays||!by('blazer').length?by('suit'):[]),...(blazerDays||!by('suit').length?by('blazer'):[])];
   // each jacket's best outfit, and its best with the one shirt or tie asked about, worked out only for the pieces that need a reason and
@@ -116,7 +124,7 @@ function buildStats(){
    "My charcoal pinstripe", audit 2026-11-14) */
 const statName=i=>itemName(i)||sentence(shortDesc(i)||nm(i)),statName1=i=>itemName(i)||sentence(nm(i)),statName2=i=>itemName(i)||nm(i);   // (statName1/2: with the type, "Navy suit"; statName2 later in a line, not capitalised)
 /* an empty wardrobe's pages (Insights, Packing list, Laundry & cleaning): the way to start, as on the empty Wardrobe */
-const emptyAdd=()=>`<div class="btns emptyadd"><button type="button" class="pri" data-act="emptyAddTap">Add your first item</button>${heard('sample-asked')?'<button type="button" data-act="emptySampleTap">Try a sample wardrobe</button>':''}</div>`;
+const emptyAdd=()=>`<div class="btns emptyadd"><button type="button" class="pri" data-act="emptyAddTap">Add your first item</button><button type="button" data-act="emptySampleTap">Try a sample wardrobe</button></div>`;
 const statDate=d=>d?d.toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
 /** @param {*} i */ const statPic=i=>`<span class="st-pic">${i.photo?`<img src="${phSm(i)}" alt="">`:itemPic(i)?`<img src="${srcOk(itemPic(i).img)}" alt="">`:itemThumb(i,true)}</span>`;
 const GROUP_NAMES={grey:'Gray',navy:'Navy',blue:'Blue',brown:'Brown',tan:'Tan',black:'Black',green:'Green',red:'Burgundy / red',white:'White',lightblue:'Light blue',pink:'Pink',purple:'Purple',yellow:'Yellow',beige:'Beige',gold:'Gold',cream:'Cream',charcoal:'Charcoal'};
@@ -132,7 +140,7 @@ function statRowsHtml(S,t){const rs=statTypeRows(S,t),max=Math.max(1,...rs.map(r
 let statsLast=null;   // the numbers the page was last drawn from, with the plan they came from (a fold fills its rows from them)
 /* Insights drawn again keeps the focus where it was (What to buy's button lost it to <body> when a redraw came after its sheet closed: CR-9-04) */
 function renderStats(){const el=$('#stats');if(!el)return;keepFocus(el,statsDraw);}
-function statsDraw(){const C=slotsOf('insights-cards');   // Insights' cards of other features (bus.js slots), each where main drew it
+function statsDraw(){   // Insights' cards of other features (shop.js, fav.js, cost.js, tag-request.js), each where main drew it
   const el=$('#stats');if(!el)return;
   if(!items.length){el.innerHTML=`<div class="phead"><h2>Insights</h2></div><p class="mut empty">Your wardrobe is empty.</p>${emptyAdd()}`;return}
   const S=buildStats(),nPlan=S.plan.length,bar=statBar;statsLast={S,c:cache,n:items.length};
@@ -149,9 +157,9 @@ function statsDraw(){const C=slotsOf('insights-cards');   // Insights' cards of 
   const mix=(title,list)=>!list.length?'':`<div class="st-mix"><small class="mut">${title}</small>${list.slice(0,7).map(([g,n])=>`<div class="st-mixrow"><span class="st-dot" style="background:${groupCol(g)}"></span><span class="st-mixnm">${esc(groupName(g))}</span>${bar(n,list[0][1])}<small class="mut">${Math.round(100*n/nPlan)}%</small></div>`).join('')}</div>`;
   const missList=Object.entries(S.miss).sort((a,b)=>b[1].lost-a[1].lost).slice(0,6);
   const planLine=S.short.length?'':` The plan for the next ${STATS_MONTHS} months averages ${nPlan?avgText(S.avg):'–'}${S.planHard?`, with ${S.planHard} day${S.planHard===1?'':'s'} your wardrobe can't get right`:''}.`;
-  el.innerHTML=`<div class="phead"><h2>Insights</h2></div>${C.shopButton?.()||''}
+  el.innerHTML=`<div class="phead"><h2>Insights</h2></div>${shopButton()||''}
   <div class="st-tiles">${tile(items.length,items.length===1?'item':'items')}${tile(S.worn.length,`day${S.worn.length===1?'':'s'} worn${first?' since '+statDate(first):''}`)}${S.short.length?'':tile(nPlan,`outfit${nPlan===1?'':'s'} planned, next ${STATS_MONTHS} months`)+tile(S.looks,`different outfit${S.looks===1?'':'s'} planned`)+tile(nPlan?avgText(S.avg):'–','average outfit score')+tile(S.unused.length,`item${S.unused.length===1?'':'s'} never worn`)}</div>
-  ${C.favStatsCard?.(S)||''}
+  ${favStatsCard(S)||''}
   ${S.short.length?`<section class="card st-card" id="st-short"><h3>Not a full outfit yet</h3><p class="mut"><small>Your wardrobe still needs ${listAnd(S.short)} for a complete outfit. The plan for the next ${STATS_MONTHS} months, its scores and what is never worn show here once Today can dress a workday.</small></p><div class="btns"><button type="button" class="pri" data-act="emptyAddTap">Add an item</button></div></section>`:`
 
   <section class="card st-card" id="st-unused"><h3>Never worn</h3>
@@ -167,7 +175,7 @@ function statsDraw(){const C=slotsOf('insights-cards');   // Insights' cards of 
 
   <section class="card st-card" id="st-wear"><h3>Wear counts</h3>
   <p class="mut"><small><span class="st-key w"></span>worn so far <span class="st-key p"></span>planned for the next ${STATS_MONTHS} months</small></p>${types.map(sect).join('')}</section>
-  ${C.cpwStatsCard?.()||''}
+  ${cpwStatsCard()||''}
 ${S.short.length?'':`
   <section class="card st-card" id="st-points"><h3>Small deductions</h3>
   ${missList.length?`<p class="mut"><small>Over the ${nPlan} planned outfits: where the score is marked down most, and the usual reason.</small></p>${missList.map(([l,m])=>{const why=Object.entries(m.why).sort((a,b)=>b[1]-a[1])[0];
@@ -181,7 +189,7 @@ ${S.short.length?'':`
   ${S.pairs.length?`<p class="mut"><small>The jacket and tie pairings planned most often.</small></p>${S.pairs.map(p=>`<div class="st-pair"><span class="dot">${swatchSVG(p.a)}</span><span class="dot">${swatchSVG(p.b)}</span><span class="st-nm">${nameHtml(statName1(p.a))} · ${nameHtml(statName2(p.b))}</span><b>${p.n}×</b></div>`).join('')}`:''}
   <p class="mut" style="margin-top:10px"><small>${S.minRest!=null?`A jacket rests at least ${S.minRest} workday${S.minRest===1?'':'s'} before it is worn again. `:''}${S.b2b?`The same shoes are worn two days running ${S.b2b} time${S.b2b===1?'':'s'}: ${(w=>w?`your ${esc(nm(w))} would give them a rest with a ${beltWait(w)} to match.`:'another pair in that color would give them a rest.')(items.find(x=>x.type==='shoes'&&beltWait(x)))}`:'Shoes always get a day off between wears.'}</small></p></section>`}
 
-  ${C.tagStatsCard?.()??''}`;
+  ${tagStatsCard()??''}`;
 }
 /* unfolding a section fills in only its rows, from the numbers the page was drawn from while the plan is the same (it re-drew the whole
    page, W2-18-02); after a change it draws the page again */
@@ -210,7 +218,7 @@ function statsPlan(){if(statsWarm)return statsWarm;if(statsPlanned())return Prom
     idle(step)};idle(step)})}
 function statsShow(){const el=$('#stats');if(!el)return;
   if(!items.length||statsPlanned())return renderStats();
-  el.innerHTML=`<div class="phead"><h2>Insights</h2></div>${slotsOf('insights-cards').shopButton?.()||''}<p class="mut st-wait" role="status"><span class="spin" aria-hidden="true"></span> Planning your next ${STATS_MONTHS} months…</p>`;
+  el.innerHTML=`<div class="phead"><h2>Insights</h2></div>${shopButton()||''}<p class="mut st-wait" role="status"><span class="spin" aria-hidden="true"></span> Planning your next ${STATS_MONTHS} months…</p>`;
   statsPlan().then(()=>{if(!el.hidden&&el.querySelector('.st-wait'))renderStats()})}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,buildStats,get fitMemo(){return fitMemo},groupName,openStats,plannedDays,get statsOpen(){return statsOpen},statsToggle,whyUnused,renderStats,statDate,statName,wornDays};
@@ -220,10 +228,9 @@ afterScripts(()=>setTimeout(()=>{if(items.length&&!document.hidden)statsPlan()},
 /* what the controls do (act.js): an empty page's two buttons and "Add an item" (emptyAdd: Insights, the Packing list), a Wear counts section folded
    or unfolded, and a lowest-scoring day's link (data-t: the day; a link: its jump to # is called off) */
 function emptyAddTap(){openAdd()}
-function emptySampleTap(){emit('sample-asked')}   // (kit.js loads it)
+function emptySampleTap(){kitSampleLoad()}   // (kit.js loads it)
 function statsFold(el){statsToggle(el)}
 function statsDayTap(el,ev){openDay(+el.dataset.t);show('today');ev.preventDefault()}
 acts({emptyAddTap,emptySampleTap,statsFold,statsDayTap});
-serve('worn-days',wornDays);serve('stat-pic',statPic);   // (care.js, the restructure S6c: an import would leave care.js unrun without this file, where Today is then drawn with its picture)
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
 register('stats',{'page-shown':()=>({statsShow,renderStats})});   // nav.js shows Insights
