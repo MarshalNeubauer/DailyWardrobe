@@ -134,4 +134,4 @@ function nostoreAgainTap(){location.reload()}
 acts({nostoreAgainTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('err-note',errNote);serve('save-failed',saveFailed);serve('tag-failed',tagFailed);serve('guard-unsaved',guardUnsaved);
-serve('tag-why',()=>tagWhy);serve('tag-net-last',()=>tagNetLast);serve('tag-fail-text',tagFailText);serve('storage-down',storageDown);serve('safety-start',safetyStart);   // the restructure S6f: what required and today-no-picture files ask of this file
+serve('tag-why',()=>tagWhy);serve('tag-net-last',()=>tagNetLast);serve('tag-fail-text',tagFailText);   // the restructure S6f: what required and today-no-picture files ask of this file

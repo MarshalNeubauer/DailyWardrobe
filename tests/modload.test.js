@@ -49,10 +49,11 @@ module.exports=async({ok,engines,url,settle})=>{
   // rule 2: no import cycle runs code at load: an import of a file that runs later (a cycle's way back) is used only inside functions
   const used=ord.back.filter(b=>b.used.length);
   ok(ord.back.length>0&&!used.length,`rule 2: no import cycle runs code at load: the ${ord.back.length} imports of a file that runs later (${ord.back.map(b=>b.from+' → '+b.to).join(', ')}) read none of their names at load${used.length?'; read at load: '+used.map(b=>b.from+' '+b.used.join(' ')).join('; '):''}`);
-  {// the check itself: a name of a later file read at load is caught (colpick.js reading look.js's lookUsePick as it runs)
-    const PN=['look','Use','Pick'].join('');   // (spelled in parts: tests/bridge.test.js would read a whole name in a string as a test's read of it)
-    const pl=runOrder(ROOT,page,{'colpick.js':s=>s+`\nconst __plant=${PN};\n`}).back.filter(b=>b.used.length);
-    ok(pl.length===1&&pl[0].from==='colpick.js'&&pl[0].used.join()===PN,`planted: a later file's name read at load is caught (${pl.map(b=>b.from+' '+b.used.join(' ')).join('; ')||'nothing caught'})`)}
+  {// the check itself: a name of a later file read at load is caught (the first way back that imports a name, its first name read as the
+    // file runs; it was colpick.js reading look.js's lookUsePick until A3 moved look.js before colpick.js in the run order)
+    const wb=ord.back.find(b=>b.names.length),PN=wb&&wb.names[0];
+    const pl=wb?runOrder(ROOT,page,{[wb.from]:s=>s+`\nconst __plant=${PN};\n`}).back.filter(b=>b.used.length):[];
+    ok(!!wb&&pl.length===1&&pl[0].from===wb.from&&pl[0].used.join()===PN,`planted: a later file's name read at load is caught (${wb?wb.from+' reading '+wb.to+'\'s '+PN:'no way back'}: ${pl.map(b=>b.from+' '+b.used.join(' ')).join('; ')||'nothing caught'})`)}
   // rule 3: the workers' limits: a module worker's closure (its imports, theirs, and so on) is its listed files and `also`, nothing else
   {const bad=workerBad(C,ROOT,imports);
     ok(Object.keys(C.workers).length>0&&!bad.length,`rule 3: ${Object.entries(C.workers).map(([w,e])=>`${w} runs only its ${e.files.length} files, ${e.also.join(' and ')}`).join('; ')}${bad.length?': '+bad.join('; '):''}`);
@@ -70,7 +71,7 @@ module.exports=async({ok,engines,url,settle})=>{
 
   for(const [eng,launch] of engines){let browser;
     try{browser=await launch()}catch(e){ok(false,`${eng}: the browser starts (${e.message.split('\n')[0]})`);continue}
-    try{await ranInOrder(eng,browser,{ok,url,page,ord});await run(eng,browser,{ok,url,settle})}finally{await browser.close()}}
+    try{await ranInOrder(eng,browser,{ok,url,page,ord});await run(eng,browser,{ok,url,settle,ord})}finally{await browser.close()}}
 };
 // the planner and the painter run as on a phone
 module.exports.realPlanner=true;
@@ -121,7 +122,7 @@ function runOrder(root,page,plant={}){const acorn=require('acorn'),imp={},ast={}
       if(n.type==='Identifier'&&names.has(n.name))used.add(n.name);
       for(const k in n){if((k==='key'&&n.type==='Property'||k==='property'&&n.type==='MemberExpression')&&!n.computed)continue;const x=n[k];if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x.type==='string')walk(x)}};
     ast[f].body.forEach(walk);
-    for(const i of later)back.push({from:f,to:i.to,used:i.names.filter(x=>used.has(x))})}
+    for(const i of later)back.push({from:f,to:i.to,names:i.names,used:i.names.filter(x=>used.has(x))})}
   return {order,back}}
 
 /* ---- with every file there: each page script runs to its end (`__ran`, its last line, added as it is served), in the order worked
@@ -142,7 +143,7 @@ async function ranInOrder(eng,browser,{ok,url,page,ord}){
   finally{await ctx.close().catch(()=>{})}}
 
 /* ---- the load model: the page is drawn, and takes taps, before its scripts have run ---- */
-async function run(eng,browser,{ok,url,settle}){
+async function run(eng,browser,{ok,url,settle,ord}){
   const T=eng+': ',origin=new URL(url).origin,wait=ms=>new Promise(r=>setTimeout(r,ms));
   // service workers blocked: once sw.js controls the page it answers every script from its cache, and the routes below that hold or
   // refuse one never see it (on Linux from the second load on; on Windows the test server's 404 for `./` failed sw.js's install)
@@ -173,9 +174,10 @@ async function run(eng,browser,{ok,url,settle}){
   const c=await open({bypassCSP:true});   // (the module this page is handed below is inline: index.html's security policy refuses it, tests/csp.test.js)
   const sw=await c.p.evaluate(async()=>({root:(await fetch('./',{cache:'no-store'})).status,ctl:!!(navigator.serviceWorker&&navigator.serviceWorker.controller),reg:!!(navigator.serviceWorker&&await navigator.serviceWorker.getRegistration())}));
   ok(sw.root===200&&!sw.ctl&&!sw.reg,T+`the test server serves the folder's address (./, ${sw.root}) as on every system, and no service worker is in the way of the routes (controlled ${sw.ctl}, registered ${sw.reg})`);
-  // the script right after act.js (add.js until the restructure S3a moved the ui kit and logic there), and the one after start.js
+  // the script right after act.js (add.js until the restructure S3a moved the ui kit and logic there), and the first that runs after every
+  // file a tag up to start.js's runs (so start.js, settings.js and theme.js have run: settings.js runs after start.js since A3)
   const order=[...fs.readFileSync(path.join(ROOT,'index.html'),'utf8').replace(/<!--[\s\S]*?-->/g,'').matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(m=>m[1]);
-  const afterAct=order[order.indexOf('act.js')+1],afterStart=order[order.indexOf('start.js')+1];
+  const afterAct=order[order.indexOf('act.js')+1],afterStart=ord.order[Math.max(...order.slice(0,order.indexOf('start.js')+1).map(f=>ord.order.indexOf(f)))+1];
   await held(c,afterAct,()=>'ACTS' in HOOK&&typeof HOOK.ACTS==='object');
   const st0=await c.p.evaluate(()=>({n:Object.keys(HOOK.ACTS).length,rs:document.readyState,nav:!!document.querySelector('#n-stats'),late:!('show' in HOOK)&&!('startUp' in HOOK)}));
   ok(st0.n===0&&st0.late&&st0.nav,T+`with ${afterAct}, the script after act.js, held the page is drawn and act.js listens, but no script has registered a handler yet (${JSON.stringify(st0)})`);
@@ -187,11 +189,11 @@ async function run(eng,browser,{ok,url,settle}){
   ok(early===0&&await c.p.evaluate(()=>window.__ad)===1,T+'afterDom waits for the last script: its function didn\'t run while they were loading, and ran once after');
   ok(await c.p.evaluate(()=>{let r=0;HOOK.afterDom(()=>{r++});return r})===1,T+'after that afterDom runs its function at once');
   ok(await shown(c)==='today'&&c.errs.length===0&&await c.p.evaluate(()=>HOOK.items.length===3&&!HOOK.settingsOpen()),T+`those taps are dropped: the app starts on Today with its wardrobe, no page error (${c.errs.join(' | ')||'none'})`);
-  await held(c,'start.js',()=>'todayTabTap' in HOOK&&typeof HOOK.todayTabTap==='function'&&'setOpenTap' in HOOK&&typeof HOOK.setOpenTap==='function'&&'themeTap' in HOOK&&typeof HOOK.themeTap==='function');
+  await held(c,'start.js',()=>'todayTabTap' in HOOK&&typeof HOOK.todayTabTap==='function');
   await tap(c,CTRL.Today);await tap(c,CTRL.Wardrobe);await tap(c,CTRL.Insights);
   ok(c.errs.length===0,T+`the tabs tapped with today.js in and start.js not: no page error (${c.errs.join(' | ')||'none'})`);
   await go(c);ok(await shown(c)==='today'&&c.errs.length===0,T+'and the app starts on Today');
-  await held(c,afterStart,()=>'tabTap' in HOOK&&typeof HOOK.tabTap==='function');
+  await held(c,afterStart,()=>'tabTap' in HOOK&&typeof HOOK.tabTap==='function'&&'setOpenTap' in HOOK&&typeof HOOK.setOpenTap==='function'&&'themeTap' in HOOK&&typeof HOOK.themeTap==='function');
   await tap(c,CTRL['the gear']);const setEarly=await c.p.evaluate(()=>HOOK.settingsOpen());await tap(c,CTRL['the theme button']);
   const themed=await c.p.evaluate(()=>document.documentElement.dataset.theme||'');
   ok(c.errs.length===0,T+`the gear and the theme button tapped with their scripts in and the later ones not: no page error (${c.errs.join(' | ')||'none'}; theme "${themed}")`);
@@ -230,7 +232,7 @@ async function run(eng,browser,{ok,url,settle}){
 
   /* ---- the card never comes on a start that is only slow ---- */
   // an error nobody catches during loading (the catcher hears it), then the stored wardrobe 6 s late: start-up is under way, so it waits
-  const src=fs.readFileSync(path.join(ROOT,'start.js'),'utf8'),slow=src.replace("need('conn-restored').then(()=>","need('conn-restored').then(()=>new Promise(r=>setTimeout(r,6000))).then(()=>");   // (app.js's connRestored, through bus.js since the restructure S6b)
+  const src=fs.readFileSync(path.join(ROOT,'start.js'),'utf8'),slow=src.replace("connRestored.then(()=>","connRestored.then(()=>new Promise(r=>setTimeout(r,6000))).then(()=>");   // (app.js's connRestored, imported since A3)
   ok(slow!==src,T+'(start.js\'s stored read can be slowed for the test)');
   await c.ctx.addInitScript(()=>{window.__card=0;new MutationObserver(()=>{if(document.getElementById('start-fail'))window.__card++}).observe(document,{childList:true,subtree:true});
     try{if(localStorage.getItem('ml_stray'))setTimeout(()=>{throw new Error('modload test: a stray error during loading')},20)}catch(e){}});

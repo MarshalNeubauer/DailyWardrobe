@@ -833,5 +833,5 @@ acts({kitShut,kitBackTap,kitNextTap,kitGuideTap,kitUnimportTap,kitTemplateTap,ki
 serve('kit-quiet',()=>kitQuiet);serve('paper-tip',()=>kitOpen([PAPER_CARD]));serve('kit-duplicate',kitDuplicate);serve('kit-no-mine',setKitNoMine);serve('kit-open',kitOpen);
 serve('kit-user-edit',kitUserEdit);   // the restructure S6f: what required and today-no-picture files ask of this file
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('kit',{'start-checks':()=>({kitFixOldImports,kitSampleMigrate}),'start-safety':()=>({safariRemind}),'today-parts':()=>({kitSampleBanner}),
+register('kit',{'start-safety':()=>({safariRemind}),'today-parts':()=>({kitSampleBanner}),
   'item-sheet-parts':()=>({kitSampleNote}),'wardrobe-tile':()=>({kitSampleTag}),'card-saved':()=>({kitSaved}),'sync-send':()=>({kitShareFilter,kitSentStamp,kitShareDone})});

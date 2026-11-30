@@ -27,21 +27,8 @@ const WRITTEN={
    each feature's hook answers an object of its named parts (`()=>({calBanner})`), bus.js slotsOf joins them, and core calls each part
    where main called it, so the order and the layout stay main's (interface Slots below, written from the register(...) lines) */
 const HOOKS=[
-  ['start-checks','slots','start-up, before Today is drawn: the one-time checks and moves (the plan rules, the learning dropped, the vests, old imports, the sample)'],
-  ['start-jobs','slots','start-up, after Today is drawn: the setup, the holidays, the painter\'s kept pictures and its sync'],
   ['start-safety','slots','safety.js safetyStart\'s parts: the Safari reminder, a Wardrobe name put back, the Add cards put back'],
-  ['after-pull-fixups','() => any','the start-up fix-ups that wait for the first pull, awaited one by one in load order (runHooksSeq): recolor, close-ups, photos, backdrops, then small photos'],
-  ['synced','slots','a sync brought changes: the dress code\'s and the Wardrobe\'s part (start.js onSyncedData), the open item sheet (sync.js applyMerged)'],
-  ['settings-open','() => void','Settings is opening'],
-  ['settings-draw','() => void','Settings is drawn: each part draws its own rows'],
-  ['settings-rows','slots','Settings\' rows drawn where main drew them: item pictures and Start the plan over first, the painter\'s rows after Today\'s outfit, the backup\'s pause'],
-  ['settings-parts','() => void','the Settings parts drawn last'],
-  ['settings-summary','(S: Record<string, any>) => void','the category summaries are written: each part fills in S what only it knows'],
-  ['settings-category','(key: string) => void','a Settings category opened (its key)'],
-  ['settings-saved','() => void','the settings were stored'],
-  ['connection-saved','() => void','Done stored the connection'],
-  ['connection-typed','(url: string, token: string) => void','another address or code typed in Connection'],
-  ['pictures-switched','slots','Painted pictures chosen again (here or on another device): the painter\'s sync and the day on screen, the photos ahead'],
+  ['synced','slots','a sync brought changes: the open item sheet (sync.js applyMerged)'],
   ['page-shown','slots','a page is shown (nav.js show): Add\'s type and sheet, the setup, What to buy, the item sheet, the Wardrobe, Insights, the packing list'],
   ['today-parts','slots','Today is drawn: the favorite\'s icon and pill, the cleaning frame and note, the weather, the setup\'s and the sample\'s banners, the calendar\'s, the open swatch'],
   ['today-fold','slots','Today folds everything (another day, a swipe): the zoom and the open swatch close'],

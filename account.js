@@ -18,6 +18,8 @@ import {localState,syncNow} from './sync.js';
 import {setupConnDraw,setupShown} from './setup.js';
 import {homeOpen,kit} from './kit.js';
 import {ABOUT_NOTE,wipeDevice} from './about.js';
+/* (A7) run before this file, as on main: 'invite-ended' calls sync-status.js's Backup line, then this file's account box, in the order they registered */
+import './sync-status.js';
 const ACCT_CAPS=[['item','Item pictures'],['tag','Photo readings'],['pattern','Pattern readings'],['describe','Color & pattern lookups']];
 /* the parts of an invitation link, or null: the text may be the whole link or only what follows the #. A full stop, comma or bracket
    a mail or chat app put right after the link is not part of it */
@@ -290,7 +292,7 @@ function acctRetryLink(){if(acctWhy==='offline'&&hasInviteHash()&&!acctLinkRun)c
 function acctEndedUI(){setAcct({...acct,me:null,state:'',invites:null});try{applyRole();renderAccountUI();acctLinkDrawn();addGate()}catch(e){console.warn(e)}}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,get acctLinkRun(){return acctLinkRun},acctPending,dropInviteHash,homeScreenGuide,loadAccount,renderAccountUI,get inviteChecking(){return inviteChecking},set inviteChecking(v){inviteChecking=v},get acctWhy(){return acctWhy},connectFromLink};
-export {dropInviteHash,acctWhy,inviteChecking,acctLinkRun,acctFailText,connectFromLink,acctTyped,acctPending,homeScreenGuide,limitNote,loadAccount,renderAccountUI,acctEndedUI};
+export {dropInviteHash,acctWhy,inviteChecking,acctLinkRun,acctFailText,connectFromLink,acctTyped,acctSettingsPart,acctPending,homeScreenGuide,limitNote,loadAccount,renderAccountUI,acctEndedUI};
 acctStart();
 /* what Settings' account controls do (act.js): a tester's "Copy my invitation link"; the owner's Create, a new link's field (focus selects
    it) and Copy, and a tester's New link, Revoke and Delete their data (the invitation's id in data-id) */
@@ -305,6 +307,4 @@ acts({acctMyLinkTap,acctCreateTap,acctLinkFocus,acctCopyTap,acctPurgeTap,acctRei
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('invite-checking',()=>inviteChecking);serve('acct-why',()=>acctWhy);serve('connect-link',connectFromLink);serve('acct-fail-text',acctFailText);serve('limit-note',limitNote);
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('account',{'settings-parts':acctSettingsPart,'settings-summary':()=>applyRole(),
-  'invite-ended':()=>acctEndedUI(),   // an ended invitation (app.js inviteEnded): what said "Connected" is drawn again
-  'connection-typed':(url,code)=>acctTyped(url,code).catch(e=>console.warn('connection not changed',e))});   // another address or code typed in Settings → Connection
+register('account',{'invite-ended':()=>acctEndedUI()});   // an ended invitation (app.js inviteEnded): what said "Connected" is drawn again

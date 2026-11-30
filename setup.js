@@ -290,4 +290,4 @@ function setupConnDraw(){if(setupShown()&&/^(connect|done)$/.test(SETUP_STEPS[se
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('tz-country',tzCountry);
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('setup',{'start-jobs':()=>({setupStart}),'page-shown':()=>({setupYield}),'today-parts':()=>({setupToday}),'wardrobe-tile':()=>({setupWardEmpty})});
+register('setup',{'page-shown':()=>({setupYield}),'today-parts':()=>({setupToday}),'wardrobe-tile':()=>({setupWardEmpty})});

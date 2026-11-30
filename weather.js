@@ -93,4 +93,4 @@ acts({cityPick,cityKey,citySearchTap,myLocTap,unitsPick});
 serve('weather-load',loadWeather);   // the restructure S6b: what required and today-no-picture files ask of this file (bus.js need)
 serve('temp',temp);   // the restructure S6f: what today-no-picture files ask of this file
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('weather',{'settings-draw':()=>{renderWxLoc();if($('#cfg-units'))$('#cfg-units').value=unit()},'settings-summary':S=>{S.unit=unit},'today-parts':()=>({wxChip})});
+register('weather',{'today-parts':()=>({wxChip})});

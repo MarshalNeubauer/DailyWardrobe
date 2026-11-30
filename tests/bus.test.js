@@ -4,7 +4,7 @@
 // listed announcer or listener that no longer does it, a listener with nobody announcing, or an announcement nobody hears.
 // The typed registry (types/sockets.d.ts, N1, 2026-11-27): it fails on a socket the files use that it doesn't declare, a declared one
 // nobody asks, an index signature, a need of a name outside Needs, a hook outside Hooks, and a copy that tools/sockets-dts.js wouldn't
-// write; the hooks (register, runHooks, runHooksSeq, slotsOf, hooked) are checked as bus.js runs them. Every name bus.js exports is
+// write; the hooks (register, runHooks, slotsOf) are checked as bus.js runs them. Every name bus.js exports is
 // imported by a page file (N7, 2026-11-28: `registered`, which nothing asked, went).
 // The hooks (the notice board made clean, N2, 2026-11-27): HOOKS lists each moment with the files that run it and the features that register
 // for it, in load order; it fails on a moment used but not listed, a runner or a feature that changed, a feature that registers twice, under
@@ -28,7 +28,7 @@ const TOPICS={
 /* name -> {serve: files that serve it (one), ask: files that ask for it (in load order), what: what it does}. A socket is how a
    file calls into one it doesn't import (a lower layer calling up, or tests/load-contract.json's `optional`); A3-A10 turn most into imports */
 const SOCKETS={
-  'add-draw':{serve:'add.js',ask:['nav.js','settings.js'],what:'Add is shown: it is drawn (renderAdd)'},
+  'add-draw':{serve:'add.js',ask:['nav.js'],what:'Add is shown: it is drawn (renderAdd)'},
   'setup-needs':{serve:'setup.js',ask:['month.js','stats.js'],what:'what the wardrobe still needs before a day can be dressed (setupNeeds), for Insights'},
   'item-open':{serve:'item-view.js',ask:['toast.js','nav.js','checklist.js','item-photo.js'],what:'which piece the item sheet has open: its id, or null (editing; the restructure S3d)'},
   'item-draw':{serve:'item-view.js',ask:['nav.js','checklist.js'],what:'the item sheet is drawn again, or put away when nothing is open (renderItem)'},
@@ -50,37 +50,11 @@ const SOCKETS={
   'plan-on':{serve:'month.js',ask:['asm-today.js','asm-cm-page.js'],what:'a day\'s planned outfit, for building ahead and Pictures ahead (planOn; month.js loads after the painter)'},
   // the restructure S6b (2026-11-27, STEP6 rule 2): what a required or today-no-picture file asks of a file it may not import, through
   // need (a ReferenceError when nothing is served, as the bare name threw when the file was missing)
-  'today-draw':{serve:'today.js',ask:['nav.js','settings.js'],what:"Today drawn (renderToday): the router, Settings closing, a redraw; without today.js the router still throws, so start-up says \"Today couldn’t be shown\""},
-  'pics-drawn':{serve:'photo-keys.js',ask:['settings.js','start.js'],what:"whether \"Drawing only\" is chosen (picsDrawn)"},
-  'today-home':{serve:'today.js',ask:['settings.js'],what:"Today on the home day follows a workday taken away (keepHome)"},
-  'conn-keep':{serve:'app.js',ask:['settings.js'],what:"the database's copy of the connection follows (connKeep)"},
-  'meta-get':{serve:'app.js',ask:['settings.js','start.js'],what:"a value read from the database's meta store (metaGet): the stored settings, the plan snapshot"},
-  'meta-put':{serve:'app.js',ask:['photo-keys.js','settings.js'],what:"a value written to the database's meta store (metaPut): the settings"},
-  'sel-day':{serve:'app.js',ask:['settings.js','start.js'],what:"the day Today shows (sel)"},
-  'plan-for':{serve:'today-plan.js',ask:['settings.js'],what:"the plan of the month shown (planFor)"},
-  'has-outfit':{serve:'today-plan.js',ask:['settings.js'],what:"whether a planned day has an outfit (hasOutfit)"},
-  'plan-dirty':{serve:'today-plan.js',ask:['app.js','settings.js'],what:"the cached plan is stale (planDirty)"},
-  'asm-live':{serve:'photos.js',ask:['settings.js','start.js'],what:"whether the painter is on (asmLive)"},
-  'locks-clear':{serve:'days.js',ask:['settings.js'],what:"the coming days' locks let go after a rules change (clearLocks)"},
-  'after-dom':{serve:'app.js',ask:['start.js'],what:"fn once the page's scripts have run (afterDom)"},
-  'after-scripts':{serve:'app.js',ask:['start.js'],what:"fn once the page has loaded (afterScripts)"},
-  'stored-clean':{serve:'app.js',ask:['start.js'],what:"the stored items and days checked as start-up reads them (cleanStored)"},
-  'stored-settings-clean':{serve:'app.js',ask:['start.js'],what:"the stored settings checked as start-up reads them (cleanStoredSettings)"},
-  'conn-restored':{serve:'app.js',ask:['start.js'],what:"the connection put back from the database (connRestored, a promise): start-up's reads wait for it"},
-  'sel-set':{serve:'app.js',ask:['start.js'],what:"the day Today shows set (setSel)"},
-  'view-set':{serve:'app.js',ask:['start.js'],what:"the month shown set (setView)"},
-  'tex-swatches':{serve:'app.js',ask:['start.js'],what:"the one-time close-up swatches remade (texSwatches)"},
-  'tx':{serve:'app.js',ask:['start.js'],what:"a transaction on the items store (tx): start-up reads the items"},
-  'txs':{serve:'app.js',ask:['photo-keys.js','start.js'],what:"a transaction on a store (txs): start-up reads the days"},
-  'plan-snap':{serve:'today-plan.js',ask:['start.js'],what:"the plan snapshot's key in the meta store (PLAN_SNAP)"},
-  'plan-snap-use':{serve:'today-plan.js',ask:['start.js'],what:"the stored plan snapshot taken at start-up (planSnapUse)"},
-  'wx-preload':{serve:'today.js',ask:['start.js'],what:"the kept weather put in place at start-up (wxPreload)"},
-  'home-day':{serve:'month.js',ask:['start.js'],what:"the day Today opens on (homeDay)"},
-  'when-pulled':{serve:'history.js',ask:['start.js'],what:"fn once the first pull is in (whenPulled)"},
-  'weather-load':{serve:'weather.js',ask:['today.js','start.js','sync.js'],what:"the weather loaded (loadWeather): start-up, a sync"},
-  'renders-load':{serve:'photo-keys.js',ask:['start.js'],what:"the kept pictures read at start-up (loadRenders)"},
-  'renders':{serve:'photo-keys.js',ask:['start.js'],what:"the kept pictures (renders)"},
-  'item-backdrops-fix':{serve:'photos.js',ask:['start.js'],what:"the one-time gray backdrops of item pictures (fixItemBackdrops)"},
+  'today-draw':{serve:'today.js',ask:['nav.js'],what:"Today drawn (renderToday): the router, Settings closing, a redraw; without today.js the router still throws, so start-up says \"Today couldn’t be shown\""},
+  'meta-put':{serve:'app.js',ask:['photo-keys.js'],what:"a value written to the database's meta store (metaPut): the settings"},
+  'plan-dirty':{serve:'today-plan.js',ask:['app.js'],what:"the cached plan is stale (planDirty)"},
+  'txs':{serve:'app.js',ask:['photo-keys.js'],what:"a transaction on a store (txs): start-up reads the days"},
+  'weather-load':{serve:'weather.js',ask:['today.js','sync.js'],what:"the weather loaded (loadWeather): start-up, a sync"},
   'belt-stuck':{serve:'pickscore.js',ask:['history.js'],what:"the words when the belt has to stay (BELT_STUCK)"},
   'pick-follow':{serve:'pickscore.js',ask:['history.js'],what:"which slots follow a swapped or picked one (FOLLOW)"},
   'beltless':{serve:'pickscore.js',ask:['history.js'],what:"whether a belt would need shoes that don't suit the outfit (beltless)"},
@@ -114,7 +88,7 @@ const SOCKETS={
   'sync-now':{serve:'sync.js',ask:['daysoff.js','dress.js'],what:'a backup now, its answer whether it went (syncNow)'},
   'sync-redraw':{serve:'sync.js',ask:['pattern-read.js','photos.js'],what:'a sync\'s redraw of a page, which waits while Settings is open (syncRedraw)'},
   'sync-later-run':{serve:'sync.js',ask:['history.js','today-gestures.js','item-view.js'],what:'the redraw a gesture or the item sheet held back runs now (syncLaterRun)'},
-  'err-note':{serve:'safety.js',ask:['pattern-read.js','tagging.js','scorecard.js','start.js','add-save.js','add-card.js','add.js','shop.js'],what:'an error noted for the error report (errNote)'},
+  'err-note':{serve:'safety.js',ask:['pattern-read.js','tagging.js','scorecard.js','add-save.js','add-card.js','add.js','shop.js'],what:'an error noted for the error report (errNote)'},
   'save-failed':{serve:'safety.js',ask:['add-save.js'],what:'a failed save on this phone told (saveFailed)'},
   'tag-failed':{serve:'safety.js',ask:['add.js'],what:'a card\'s failed tagging noted on it (tagFailed)'},
   'guard-unsaved':{serve:'safety.js',ask:['add-keep.js'],what:'the warning before the tab closes over unsaved cards (guardUnsaved)'},
@@ -136,8 +110,8 @@ const SOCKETS={
   'dress-new-item':{serve:'dress.js',ask:['add-save.js','shop.js'],what:'the dress code looked at again after a new item (dressNewItem)'},
   'care-band-soon':{serve:'care.js',ask:['today-picture.js'],what:'the cleaning banner\'s cut follows the swatches (careBandSoon)'},
   'care-unlock':{serve:'locks.js',ask:['add-more.js','care.js'],what:'the locks made while a piece was away released (careUnlock)'},
-  'check-arrivals':{serve:'add-more.js',ask:['today.js','start.js','care.js'],what:'the pieces on order that arrived put in rotation (checkArrivals)'},
-  'remind-soon':{serve:'remind.js',ask:['days.js','start.js','care.js'],what:'the reminders sent again soon (remindSoon)'},
+  'check-arrivals':{serve:'add-more.js',ask:['today.js','care.js'],what:'the pieces on order that arrived put in rotation (checkArrivals)'},
+  'remind-soon':{serve:'remind.js',ask:['days.js','care.js'],what:'the reminders sent again soon (remindSoon)'},
   'fav-ward':{serve:'fav.js',ask:['wardrobe.js'],what:'whether the Wardrobe shows the favorite pieces'},
   'fav-mark':{serve:'fav.js',ask:['history.js','wardrobe.js'],what:'a favorite\'s heart on its tile (favMark)'},
   'fav-chip':{serve:'fav.js',ask:['itemsheet.js'],what:'the Wardrobe\'s Favorites chip (favChip)'},
@@ -153,7 +127,6 @@ const SOCKETS={
   'stat-pic':{serve:'stats.js',ask:['care.js'],what:'a piece\'s small picture in Laundry & cleaning (statPic)'},
   // the restructure S6f (2026-11-27): the required and today-no-picture files' last reads of later or optional files, and the up-reads
   'look-on':{serve:'look-base.js',ask:['core.js'],what:"whether the Look beta is on (lookOn), for what a tag request names (core.js tagTypesNow; the restructure S6f)"},
-  'is-tester':{serve:'who.js',ask:['settings.js'],what:"whether this phone is a tester's (isTester) (the restructure S6f)"},
   'ended-answer':{serve:'app.js',ask:['photo-keys.js'],what:"whether a server answer says the invitation ended (endedAnswer) (the restructure S6f)"},
   'invite-ended':{serve:'app.js',ask:['photo-keys.js'],what:"an ended invitation is taken in: the code forgotten, the person told once (inviteEnded) (the restructure S6f)"},
   'toast':{serve:'toast.js',ask:['app.js'],what:"a toast (toast.js toast), for app.js, which loads before it (the restructure S6f)"},
@@ -185,49 +158,34 @@ const SOCKETS={
   'fav-why':{serve:'fav.js',ask:['scorecard.js'],what:"the score card's \"a favorite look\" line (favWhy) (the restructure S6f)"},
   'temp':{serve:'weather.js',ask:['scorecard.js'],what:"a temperature in the person's units (temp) (the restructure S6f)"},
   'pulled-yet':{serve:'sync.js',ask:['today.js'],what:"whether the first pull is merged (pulledYet) (the restructure S6f)"},
-  'storage-down':{serve:'safety.js',ask:['start.js'],what:"the page for a phone whose storage can't be read (storageDown) (the restructure S6f)"},
-  'safety-start':{serve:'safety.js',ask:['start.js'],what:"start-up's safety checks: Add's unsaved cards back, the error report (safetyStart) (the restructure S6f)"},
 };
 
-/* moment -> {run: the files that run it (runHooks, runHooksSeq, slotsOf, hooked), register: the features (each its file) with a hook for it,
+/* moment -> {run: the files that run it (runHooks, slotsOf), register: the features (each its file) with a hook for it,
    in load order}. What each moment means, and which are run and which are slots, is tools/sockets-dts.js HOOKS (types/sockets.d.ts Hooks) */
 const HOOKS={
-  'start-checks':{run:['start.js'],register:['history.js','dress.js','kit.js']},
-  'start-jobs':{run:['start.js'],register:['asm-today.js','daysoff.js','setup.js']},
   'start-safety':{run:['safety.js'],register:['add-keep.js','wardrobe.js','kit.js']},
-  'after-pull-fixups':{run:['start.js'],register:['migrate.js','item-photo.js']},
-  'synced':{run:['start.js','sync.js'],register:['dress.js','item-view.js','wardrobe.js']},
-  'settings-open':{run:['settings.js'],register:['ui.js','sync-status.js']},
-  'settings-draw':{run:['settings.js'],register:['ui.js','daysoff.js','weather.js','dress.js','own-lists.js','care.js','cost.js']},
-  'settings-rows':{run:['settings.js','start.js'],register:['asm-today.js','photos.js','history.js','sync.js']},
-  'settings-parts':{run:['settings.js'],register:['look.js','account.js','calendar.js','remind.js']},
-  'settings-summary':{run:['settings.js'],register:['ui.js','daysoff.js','weather.js','dress.js','account.js','calendar.js','remind.js']},
-  'settings-category':{run:['settings.js'],register:['care.js','snapshots.js','about.js']},
-  'settings-saved':{run:['settings.js'],register:['sync.js']},
-  'connection-saved':{run:['settings.js'],register:['sync.js']},
-  'connection-typed':{run:['settings.js'],register:['account.js']},
-  'pictures-switched':{run:['settings.js'],register:['asm-today.js','photos.js']},
-  'page-shown':{run:['nav.js'],register:['stats.js','pack.js','add-sheet.js','item-view.js','itemsheet.js','shop.js','setup.js']},
-  'today-parts':{run:['today.js'],register:['today-picture.js','weather.js','fav.js','care.js','kit.js','setup.js','calendar.js']},
+  'synced':{run:['sync.js'],register:['item-view.js']},
+  'page-shown':{run:['nav.js'],register:['stats.js','item-view.js','itemsheet.js','add-sheet.js','setup.js','pack.js','shop.js']},
+  'today-parts':{run:['today.js'],register:['today-picture.js','weather.js','setup.js','kit.js','care.js','calendar.js','fav.js']},
   'today-fold':{run:['today.js'],register:['today-picture.js']},
   'day-changed':{run:['month.js','history.js'],register:['today.js']},
-  'insights-cards':{run:['stats.js'],register:['tag-request.js','fav.js','cost.js','shop.js']},
-  'item-sheet-parts':{run:['itemsheet.js'],register:['fav.js','care.js','cost.js','kit.js']},
-  'wardrobe-tile':{run:['wardrobe.js'],register:['care.js','kit.js','setup.js']},
+  'insights-cards':{run:['stats.js'],register:['tag-request.js','cost.js','fav.js','shop.js']},
+  'item-sheet-parts':{run:['itemsheet.js'],register:['kit.js','care.js','cost.js','fav.js']},
+  'wardrobe-tile':{run:['wardrobe.js'],register:['setup.js','kit.js','care.js']},
   'wardrobe-changed':{run:['app.js','pattern-read.js','checklist.js','photos.js','colpick.js','add-card.js','look.js','fav.js','item-photo.js','item-view.js','wardrobe.js','care.js','shop.js','sync.js','kit.js'],register:['itemsheet.js']},
   'add-card-sections':{run:['add-card.js'],register:['dress.js','look.js','cost.js']},
-  'card-saved':{run:['add-save.js'],register:['dress.js','look.js','cost.js','kit.js']},
+  'card-saved':{run:['add-save.js'],register:['dress.js','look.js','kit.js','cost.js']},
   'sync-send':{run:['sync.js'],register:['kit.js']},
   'invite-ended':{run:['app.js'],register:['sync-status.js','account.js']},
 };
 
 module.exports=async({ok,ROOT})=>{
   /* bus.js itself, run as a script with its export blanked */
-  const ctx=vm.createContext({});vm.runInContext(appSrc(ROOT,'bus.js')+';this.B={on,emit,heard,serve,ask,served,need,needFn,register,runHooks,runHooksSeq,slotsOf,hooked}',ctx);
-  const {on,emit,heard,serve,ask,served,need,needFn,register,runHooks,runHooksSeq,hooked}=ctx.B,log=[];
+  const ctx=vm.createContext({});vm.runInContext(appSrc(ROOT,'bus.js')+';this.B={on,emit,heard,serve,ask,served,need,needFn,register,runHooks,slotsOf}',ctx);
+  const {on,emit,heard,serve,ask,served,need,needFn,register,runHooks}=ctx.B,log=[];
   /* the hooks (N1; owner decision D1: a feature that didn't load registered nothing and is absent, nothing throws) */
   {const got=[];
-    ok(Array.isArray(runHooks('nobody',1))&&!runHooks('nobody').length&&!hooked('today-parts'),'runHooks for a moment nobody registered for calls nothing and answers [] (a missing feature is just absent)');
+    ok(Array.isArray(runHooks('nobody',1))&&!runHooks('nobody').length,'runHooks for a moment nobody registered for calls nothing and answers [] (a missing feature is just absent)');
     register('weather',{'today-parts':(P,o)=>{got.push('w');P.wx=o;return 'w'}});register('care',{'settings-draw':()=>got.push('c-draw')});
     register('cal',{'today-parts':P=>{got.push('c');P.cal=1;return 'c'}});
     const P={},ans=runHooks('today-parts',P,'o1');
@@ -237,14 +195,9 @@ module.exports=async({ok,ROOT})=>{
     register('weather',{'today-parts':()=>'w2'});ok(runHooks('today-parts',{}).join()==='w2,c','registering a hook again replaces that feature\'s hook');
     const hb=new Error('hb');got.length=0;register('kit',{'sync-send':()=>{got.push('k');throw hb}});register('fav',{'sync-send':()=>got.push('f')});let hg=null;try{runHooks('sync-send',{})}catch(e){hg=e}
     ok(hg===hb&&got.join()==='k,f','a hook that throws does not stop the others, and the first error is thrown on once all have run (as emit)');
-    got.length=0;register('kit',{'after-pull-fixups':async()=>{await null;got.push('k1');return 1}});register('fav',{'after-pull-fixups':()=>{got.push('f1');return 2}});
-    const seq=await runHooksSeq('after-pull-fixups');
-    ok(seq.join()==='1,2'&&got.join()==='k1,f1','runHooksSeq awaits each hook before the next, in load order, and answers their results');
-    const sb=new Error('sb');got.length=0;register('cal',{'after-pull-fixups':()=>{throw sb}});let sg=null;try{await runHooksSeq('after-pull-fixups')}catch(e){sg=e}
-    ok(sg===sb&&!got.length,'runHooksSeq stops at the first hook that throws: the later ones never run (a .then chain)');
-    const {slotsOf}=ctx.B,f1=()=>1,f2=()=>2;ok(JSON.stringify(slotsOf('nobody'))==='{}'&&!hooked('nobody'),'slotsOf for a moment nobody fills gives {} (each part absent), and hooked says no');
+    const {slotsOf}=ctx.B,f1=()=>1,f2=()=>2;ok(JSON.stringify(slotsOf('nobody'))==='{}','slotsOf for a moment nobody fills gives {} (each part absent)');
     register('weather',{'page-shown':()=>({wxA:f1})});register('kit',{'page-shown':()=>({kitB:f2}),'synced':()=>{}});
-    const SL=slotsOf('page-shown');ok(SL.wxA===f1&&SL.kitB===f2&&Object.keys(SL).join()==='wxA,kitB'&&hooked('page-shown')&&hooked('synced')&&!hooked('today-fold'),'slotsOf joins each feature\'s parts into one object, and hooked says whether any feature has a hook for the moment');
+    const SL=slotsOf('page-shown');ok(SL.wxA===f1&&SL.kitB===f2&&Object.keys(SL).join()==='wxA,kitB','slotsOf joins each feature\'s parts into one object');
     ok(JSON.stringify(slotsOf('synced'))==='{}','a hook that answers no object fills no part')}
   /* the sockets */
   ok(ask('nobody',1,2)===undefined,'ask for a name nobody serves: nothing is called and the answer is undefined (the old typeof guard)');
@@ -288,8 +241,8 @@ module.exports=async({ok,ROOT})=>{
       if(n.type==='CallExpression'&&n.callee.type==='Identifier'){const c0=imp.get(n.callee.name)||null,c=c0==='askFor'||c0==='served'||c0==='need'||c0==='needFn'?'ask':c0,a=n.arguments[0],lit=a&&a.type==='Literal'&&typeof a.value==='string';
         if(c&&/^(?:emit|on|heard)$/.test(c)&&lit)add(c,a.value);
         else if(c&&/^(?:serve|ask)$/.test(c)){if(lit){sock(c,a.value);if(c0==='need'||c0==='needFn')needUsed.add(a.value)}else ok(false,`${f} calls ${n.callee.name}() of bus.js with a name that is not a plain string`)}
-        // (the hooks: runHooks/runHooksSeq/slotsOf/hooked's name, and each key of register's object)
-        else if(/^(?:runHooks|runHooksSeq|slotsOf|hooked)$/.test(c0||'')){if(lit){hookUsed.add(a.value);(hookRun[a.value]=hookRun[a.value]||[]).includes(f)||hookRun[a.value].push(f)}else ok(false,`${f} calls ${n.callee.name}() of bus.js with a name that is not a plain string`)}
+        // (the hooks: runHooks/slotsOf's name, and each key of register's object)
+        else if(/^(?:runHooks|slotsOf)$/.test(c0||'')){if(lit){hookUsed.add(a.value);(hookRun[a.value]=hookRun[a.value]||[]).includes(f)||hookRun[a.value].push(f)}else ok(false,`${f} calls ${n.callee.name}() of bus.js with a name that is not a plain string`)}
         else if(c0==='register'){const o=n.arguments[1];if(o&&o.type==='ObjectExpression')for(const p of o.properties){const k=p.key&&(p.key.type==='Literal'?p.key.value:p.key.name);if(k){hookUsed.add(k);(hookReg[k]=hookReg[k]||[]).push(f)}}}
         else if(!c&&/^(?:emit|heard|serve)$/.test(n.callee.name))ok(false,`${f} calls ${n.callee.name}() without importing it from './bus.js'`)}
       for(const k in n){const v=n[k];if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v.type==='string')walk(v)}};

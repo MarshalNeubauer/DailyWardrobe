@@ -1,5 +1,4 @@
 /* Daily Wardrobe: the server's daily backups and Roll back (split from sync.js, 2026-11-17). */
-import {register} from './bus.js';
 import {$,cleanState,inviteOver,items,nowMs,settingsOpen,stampAllSettings,syncUrl,esc} from './core.js';
 import {applyMerged,localState,setRestoring,syncNow} from './sync.js';
 import {ENDED,endedAnswer,inviteEnded} from './app.js';
@@ -79,5 +78,3 @@ function rollBackTap(){rollBack()}
 globalThis.HOOK={__proto__:globalThis.HOOK||null,rollBack,rollBackState,snapLabel,loadSnapshots};
 export {snapLabel,loadSnapshots,rollBackState,rollBack};
 acts({snapFocus,rollBackTap});
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('snapshots',{'settings-category':k=>{if(k==='backup')loadSnapshots()}});   // the daily backups list is read as Backup opens
