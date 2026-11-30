@@ -32,7 +32,7 @@ const HOOKS=[
   ['start-safety','slots','safety.js safetyStart\'s parts: the Safari reminder, a Wardrobe name put back, the Add cards put back'],
   ['synced','slots','a sync brought changes: the open item sheet (sync.js applyMerged)'],
   ['page-shown','slots','a page is shown (nav.js show): Add\'s type and sheet, the setup, What to buy, the item sheet, the Wardrobe, Insights, the packing list'],
-  ['today-parts','slots','Today is drawn: the sample\'s and the calendar\'s banners (the other parts are today.js imports since A5)'],
+  ['today-parts','slots','Today is drawn: the favorite\'s icon and pill, the cleaning frame and note, the weather, the setup\'s and the sample\'s banners, the calendar\'s (the open swatch is a today.js import since A5)'],
   ['insights-cards','slots','Insights is drawn: What to buy\'s button, the favorites\', the cost per wear\'s and the tagging\'s cards'],
   ['item-sheet-parts','slots','the item sheet is drawn: the favorite\'s row, the cleaning state and card, the cost per wear, the sample\'s note'],
   ['wardrobe-tile','slots','a Wardrobe tile is drawn: the cleaning tag and badge, the sample\'s tag; the empty Wardrobe\'s card'],

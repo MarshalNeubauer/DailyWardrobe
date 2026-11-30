@@ -1,6 +1,6 @@
 /* Daily Wardrobe: the weather: units, the location and its search, the 16-day forecast and the usual weather by month
    (An ES module since 2026-11-23, loaded in index.html's order like the other scripts; split out of settings.js on 2026-11-17.) */
-import {askFor,serve} from './bus.js';
+import {askFor,serve,register} from './bus.js';
 import {$,climate,key,setClimate,setWeather,settings,settingsOpen,weather,esc} from './core.js';
 import {refreshToday,renderSettingsExtras,saveUserSettings,settingsSummaries,todayDirty} from './settings.js';
 import {announce} from './app.js';
@@ -91,4 +91,7 @@ function myLocTap(){useMyLocation()}
 function unitsPick(el){setUnits(el.value)}
 acts({cityPick,cityKey,citySearchTap,myLocTap,unitsPick});
 serve('weather-load',loadWeather);   // the restructure S6b: what required and today-no-picture files ask of this file (bus.js need)
+serve('temp',temp);   // the restructure S6f: what today-no-picture files ask of this file
 serve('wx-unit',unit);serve('wx-units-set',setUnits);serve('wx-location-set',setLocation);serve('wx-locate',useMyLocation);serve('wx-city-find',findCity);serve('wx-city-found',()=>cityFound);serve('wx-city-found-set',setCityFound);   // the restructure S6h: setup.js's Weather step (without this file the step is left out)
+/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
+register('weather',{'today-parts':()=>({wxChip})});

@@ -55,14 +55,26 @@ export interface Sockets {
   'cat-toggle': typeof import('../settings.js').toggleCat;
   /** Settings' parts drawn again (renderSettingsExtras) (the restructure S6f) (settings.js) */
   'settings-extras': typeof import('../settings.js').renderSettingsExtras;
+  /** whether costs are shown (showCost) (the restructure S6f) (settings.js) */
+  'show-cost': typeof import('../settings.js').showCost;
+  /** the settings saved (saveUserSettings) (the restructure S6f) (settings.js) */
+  'settings-save-user': typeof import('../settings.js').saveUserSettings;
+  /** Today drawn again when Settings closes (todayDirty) (the restructure S6f) (settings.js) */
+  'today-dirty': typeof import('../settings.js').todayDirty;
+  /** the work week's first day (weekFirst) (the restructure S6f) (settings.js) */
+  'week-first': typeof import('../settings.js').weekFirst;
   /** a day off added (dayOffAdd) (daysoff.js) */
   'day-off-add': typeof import('../daysoff.js').dayOffAdd;
+  /** Settings' occasions drawn again (renderFormalUI) (the restructure S6f) (daysoff.js) */
+  'formal-ui': typeof import('../daysoff.js').renderFormalUI;
   /** the countries with a holiday list (COUNTRY_CODES) (the restructure S6g) (daysoff.js) */
   'country-codes': () => typeof import('../daysoff.js').COUNTRY_CODES;
   /** the time zone's holidays fetched at the setup's end (setHolidayCountry) (the restructure S6g) (daysoff.js) */
   'holiday-country-set': typeof import('../daysoff.js').setHolidayCountry;
   /** the weather loaded (loadWeather): start-up, a sync (weather.js) */
   'weather-load': typeof import('../weather.js').loadWeather;
+  /** a temperature in the person's units (temp) (the restructure S6f) (weather.js) */
+  'temp': typeof import('../weather.js').temp;
   /** the person's temperature unit (unit); served = the setup's Weather step is shown (the restructure S6h) (weather.js) */
   'wx-unit': typeof import('../weather.js').unit;
   /** the temperature unit chosen (setUnits) (the restructure S6h) (weather.js) */
@@ -113,6 +125,8 @@ export interface Sockets {
   'fav-pieces': typeof import('../fav.js').favPieces;
   /** how long a favorite's Undo stays (FAV_UNDO_MS) (the restructure S6f) (fav.js) */
   'fav-undo-ms': () => typeof import('../fav.js').FAV_UNDO_MS;
+  /** the score card's "a favorite look" line (favWhy) (the restructure S6f) (fav.js) */
+  'fav-why': typeof import('../fav.js').favWhy;
   /** a trip set (packSetTrip) (pack.js) */
   'pack-set-trip': typeof import('../pack.js').packSetTrip;
   /** the packing list opened (openPack) (pack.js) */
@@ -145,6 +159,10 @@ export interface Sockets {
   'care-log': typeof import('../care.js').careLog;
   /** the toast for pieces back from the cleaner (careBackText) (care.js) */
   'care-back-text': typeof import('../care.js').careBackText;
+  /** the cleaning banner's cut follows the swatches (careBandSoon) (care.js) */
+  'care-band-soon': typeof import('../care.js').careBandSoon;
+  /** whether What to buy is open (shopOpen) (shop.js) */
+  'shop-open': () => typeof import('../shop.js').shopOpen;
   /** how the backup stands, in words, for the setup's Connection step (backedUpWords) (sync.js) */
   'backed-up-words': typeof import('../sync.js').backedUpWords;
   /** a backup soon, after a change (scheduleSync; the restructure S6c: sync.js loads after its callers) (sync.js) */
@@ -240,6 +258,9 @@ export interface Needs {
   'settings-close': Sockets['settings-close'];
   'cat-toggle': Sockets['cat-toggle'];
   'settings-extras': Sockets['settings-extras'];
+  'show-cost': Sockets['show-cost'];
+  'settings-save-user': Sockets['settings-save-user'];
+  'today-dirty': Sockets['today-dirty'];
   'tag-fail-text': Sockets['tag-fail-text'];
 }
 
@@ -251,7 +272,7 @@ export interface Hooks {
   'synced': () => Partial<Slots['synced']>;
   /** a page is shown (nav.js show): Add's type and sheet, the setup, What to buy, the item sheet, the Wardrobe, Insights, the packing list */
   'page-shown': () => Partial<Slots['page-shown']>;
-  /** Today is drawn: the sample's and the calendar's banners (the other parts are today.js imports since A5) */
+  /** Today is drawn: the favorite's icon and pill, the cleaning frame and note, the weather, the setup's and the sample's banners, the calendar's (the open swatch is a today.js import since A5) */
   'today-parts': () => Partial<Slots['today-parts']>;
   /** Insights is drawn: What to buy's button, the favorites', the cost per wear's and the tagging's cards */
   'insights-cards': () => Partial<Slots['insights-cards']>;
@@ -306,8 +327,20 @@ export interface Slots {
     setupYield: typeof import('../setup.js').setupYield;
   };
   'today-parts': {
+    /** (weather.js) */
+    wxChip: typeof import('../weather.js').wxChip;
+    /** (fav.js) */
+    favLastIcon: typeof import('../fav.js').favLastIcon;
+    /** (fav.js) */
+    favPillSeg: typeof import('../fav.js').favPillSeg;
+    /** (care.js) */
+    careFrame: typeof import('../care.js').careFrame;
+    /** (care.js) */
+    careNote: typeof import('../care.js').careNote;
     /** (kit.js) */
     kitSampleBanner: typeof import('../kit.js').kitSampleBanner;
+    /** (setup.js) */
+    setupToday: typeof import('../setup.js').setupToday;
     /** (calendar.js) */
     calBanner: typeof import('../calendar.js').calBanner;
   };

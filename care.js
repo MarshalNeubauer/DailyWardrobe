@@ -221,10 +221,10 @@ function careLimitPick(el){setCareLimit(el.dataset.t,el.value)}
 function careDueTap(el,ev){openCare();ev.preventDefault()}
 function careBandKey(el,ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();careBandTap()}}
 /* the laundry's words and record, asked for by wardrobe.js and add-more.js (loaded before this file, of other groups: tests/bus.test.js SOCKETS) */
-serve('care-log',careLog);serve('care-back-text',careBackText);
+serve('care-log',careLog);serve('care-back-text',careBackText);serve('care-band-soon',careBandSoon);
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,careBack,careCleaned,careCounts,careDayState,careLists,careName,careSend,openCare,renderCare,careBadge,careReminders,careState};
 export {careName,careCounts,careState,careTag,careBadge,careBackText,careLog,careCard,careSend,careBack,careCleaned,careLists,renderCare,openCare,careNote,careDayState,careFrame,careBandSoon,careReminders,renderCareUI};
 acts({laundryPick,careSendTap,careDoneTap,careBackDate,careBackTap,careTypeDone,careLimitsTap,careLimitPick,careDueTap,careBandTap,careBandKey});
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('care',{'item-sheet-parts':()=>({careState,careCard}),'wardrobe-tile':()=>({careTag,careBadge})});
+register('care',{'today-parts':()=>({careFrame,careNote}),'item-sheet-parts':()=>({careState,careCard}),'wardrobe-tile':()=>({careTag,careBadge})});
