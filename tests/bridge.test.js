@@ -119,6 +119,8 @@ const BRIDGE={
   'itemsheet.js':[],
   'add-keep.js':[],
   'own-lists.js':[],
+  'colpick-new.js':[],
+  'colpick-read.js':[],
   'colpick.js':[],
   'add-more.js':[],
   'add-save.js':[],

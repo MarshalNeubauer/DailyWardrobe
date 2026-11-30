@@ -15,7 +15,8 @@
   "asm-today.js", "asm-cm-page.js", "nav.js", "fields.js", "checklist.js", "photos.js", "month.js", "missed.js", "history.js", "scorecard.js",
   "today-photofold.js", "today-picture.js", "today.js", "today-gestures.js", "locale.js", "settings.js", "daysoff.js", "weather.js", "theme.js", "start.js",
   "safety.js", "dress.js", "stats.js", "fav.js", "pack.js", "migrate.js", "item-photo.js", "itemsheet.js", "add-keep.js", "own-lists.js",
-  "colpick.js", "add-more.js", "add-save.js", "tagging.js", "add-card.js", "add-sheet.js", "add.js", "look.js", "item-view.js", "wardrobe.js",
+  "colpick-new.js", "colpick-read.js", "colpick.js", "add-more.js", "add-save.js", "tagging.js", "add-card.js", "add-sheet.js", "add.js", "look.js",
+  "item-view.js", "wardrobe.js",
   "add-paste.js", "care.js", "cost.js", "shop.js", "sync.js", "sync-status.js", "sync-photos.js", "snapshots.js", "backupfile.js", "account.js",
   "kit.js", "uniform.js", "setup.js", "calendar.js", "remind.js", "about.js"
  ],
