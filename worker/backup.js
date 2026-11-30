@@ -2,7 +2,7 @@
    (An ES module of worker.js, the entry; split out of it on 2026-11-14.) */
 import { PV, asText, isPv, loadAny, phKey, putWhole, pvMeta, pvResponse, pvText, refsOf, scanPhotos, storePhotos } from './photostore.js';
 import { WIPED_KEY, countWrites, limitBody, sha256Hex, spend, spendUpTo, unspend, utcDay } from './people.js';
-import { PIC_RE, recCheck } from './records.js';
+import { STORED_PIC_RE, recCheck } from './records.js';
 import { hubOf } from './render.js';
 /* the merge rules: merge.js, the app's own file (a classic script there), shared so app and server merge alike (CR-6-12, Round B) */
 import '../merge.js';
@@ -395,7 +395,7 @@ async function syncLitePost(req, env, json, cors, who) {
   let body; try { body = JSON.parse(new TextDecoder().decode(buf)); } catch { return json({ error: 'bad json' }, 400); }
   if (!body || !body.delta || typeof body.delta !== 'object') return json({ error: 'nothing to save' }, 400);
   const wrong = recCheck(body.delta); if (wrong) return json(wrong, 400);   // records of the app's shape only (records.js), before anything is counted
-  for (const s of Object.values(body.photos || {})) if (typeof s !== 'string' || !PIC_RE.test(s)) return json({ error: 'bad photo', message: 'The backup was not saved: a photo in it is not a picture.' }, 400);
+  for (const s of Object.values(body.photos || {})) if (typeof s !== 'string' || !STORED_PIC_RE.test(s)) return json({ error: 'bad photo', message: 'The backup was not saved: a photo in it is not a picture.' }, 400);
   const over = await spend(env, who, 'backup'); if (over) return json(over.body, over.status);
   const give = async r => { await unspend(env, who, 'backup'); return r; };
   // the version check and the write, one save at a time for this person (saveLock)

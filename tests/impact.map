@@ -1,5 +1,6 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
 # tested	791f8f2434d3d1aed56a
+# tested	805cc0572c619a1f2f0d
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -405,7 +406,7 @@ accounts.test.js	worker/people.js	<loaded>	allCaps	capOf	cleanCaps	countWrites	d
 accounts.test.js	worker/photostore.js	<loaded>	handleSync	isPv	loadAny	nsOf	putPhotos	putWhole	pvMeta	pvResponse	pvText	readPv	refsIn	refsOf	storePhotos
 accounts.test.js	worker/records.js	<loaded>	getRender	itemWrong	putRender	recCheck	renderId	renderTtl	sharedKeys
 accounts.test.js	worker/render.js	<loaded>	RenderHub	dataUrlToBlob	fetch	handleRender	hubOf	logHub	logOp	serial	sget	sput
-accounts.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanMaterial	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagMany	knownOf	knownTypes	knowsCoat	knowsCombat	knowsPq	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	txt	wbOf
+accounts.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanMaterial	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagMany	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	txt	wbOf
 accounts.test.js	wrangler.toml	<any>
 acts.test.js	about.js	<any>	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	appVersion	checkForUpdate	swVersionOf
 acts.test.js	account.js	<any>	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
@@ -604,6 +605,7 @@ actsindex.test.js	sync.js	<any>	<loaded>	afterPull	pulledYet	scheduleSync	setSyn
 actsindex.test.js	tag-request.js	<any>	<loaded>	tagStatsCard
 actsindex.test.js	tagging.js	<any>	<loaded>	tagNotes
 actsindex.test.js	tests/fixedplan.js	<any>
+actsindex.test.js	tests/webkit.js	<any>
 actsindex.test.js	theme.js	<any>	<loaded>	applyTheme	cycleTheme	themeTap
 actsindex.test.js	toast.js	<any>	<loaded>	toast	toastDrop	toastOff	undoOff
 actsindex.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup
@@ -3340,6 +3342,7 @@ backup-storage.test.js	tests/fixedplan.js	<any>
 backup-storage.test.js	tests/fixtures/blazer-windowpane-closeup.jpg	<loaded>
 backup-storage.test.js	tests/fixtures/old-worker/worker-036c1d6.js	<any>
 backup-storage.test.js	tests/fixtures/old-worker/worker-ef18d06.js	<any>
+backup-storage.test.js	tests/webkit.js	<any>
 backup-storage.test.js	theme.js	<loaded>	applyTheme
 backup-storage.test.js	toast.js	<loaded>	toast	toastOff
 backup-storage.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>todayTouch	@{constroot$today}	todayBusy
@@ -4022,6 +4025,7 @@ calendar.test.js	tagging.js	<loaded>
 calendar.test.js	tests/fixedplan.js	<any>
 calendar.test.js	tests/fixtures/calendar/outlook.ics	<any>
 calendar.test.js	tests/fixtures/calendar/personal.ics	<any>
+calendar.test.js	tests/webkit.js	<any>
 calendar.test.js	theme.js	<loaded>	@apreferscolorschemedark.addEventListenerchange	applyTheme
 calendar.test.js	toast.js	<loaded>	toast	toastOff
 calendar.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>cancelHold
@@ -4131,6 +4135,7 @@ calfeed.test.js	tests/fixedplan.js	<any>
 calfeed.test.js	tests/fixtures/calendar/main-calendar.js	<any>
 calfeed.test.js	tests/fixtures/calendar/outlook.ics	<any>
 calfeed.test.js	tests/fixtures/calendar/personal.ics	<any>
+calfeed.test.js	tests/webkit.js	<any>
 calfeed.test.js	theme.js	<loaded>	applyTheme
 calfeed.test.js	toast.js	<loaded>
 calfeed.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -4538,6 +4543,7 @@ care.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	clockFix
 care.test.js	tag-request.js	<loaded>
 care.test.js	tagging.js	<loaded>
 care.test.js	tests/fixedplan.js	<any>
+care.test.js	tests/webkit.js	<any>
 care.test.js	theme.js	<loaded>	applyTheme
 care.test.js	toast.js	<loaded>	toast	undoHere
 care.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold	todayBusy
@@ -4658,7 +4664,7 @@ casual.test.js	who.js	<loaded>	acctRole	applyRole	isTester
 casual.test.js	worker.js	<loaded>	corsFor	fetch	serve
 casual.test.js	worker/links.js	<loaded>	readCapped
 casual.test.js	worker/people.js	<loaded>	sameText	sha256Hex	spend	utcDay	whoIs
-casual.test.js	worker/tag.js	<loaded>	accOpts	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	knownOf	knownTypes	knowsCoat	knowsCombat	knowsPq	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
+casual.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
 claudepattern.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 claudepattern.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 claudepattern.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -5516,7 +5522,7 @@ colors.test.js	worker/photostore.js	<any>	<loaded>
 colors.test.js	worker/records.js	<any>	<loaded>
 colors.test.js	worker/remind.js	<any>	<loaded>
 colors.test.js	worker/render.js	<any>	<loaded>
-colors.test.js	worker/tag.js	<any>	<loaded>	accOpts	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
+colors.test.js	worker/tag.js	<any>	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
 colpick.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 colpick.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctStart
 colpick.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -6203,6 +6209,7 @@ costwear.test.js	tag-request.js	<loaded>	tagStatsCard
 costwear.test.js	tagging.js	<loaded>	tagNotes
 costwear.test.js	tests/appsrc.js	<any>
 costwear.test.js	tests/fixedplan.js	<any>
+costwear.test.js	tests/webkit.js	<any>
 costwear.test.js	theme.js	<loaded>	applyTheme
 costwear.test.js	toast.js	<loaded>	toast	toastDrop	undoHere	undoOff
 costwear.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>todayTouch	@{constroot$today}	todayBusy
@@ -6402,7 +6409,7 @@ csp.test.js	worker/photostore.js	<loaded>	handleSync	isPv	loadAny	putPhotos	pvMe
 csp.test.js	worker/records.js	<loaded>	colOk	dayWrong	freeOk	getRender	itemWrong	recCheck	renderId
 csp.test.js	worker/remind.js	<loaded>	handlePush	pushReady
 csp.test.js	worker/render.js	<loaded>	RenderHub	fetch	hubOf	logHub	logOp	serial	sget	sput
-csp.test.js	worker/tag.js	<loaded>	accOpts	claudeCall	cleanCustom	cleanMaterial	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
+csp.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanMaterial	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
 daysoff.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	appVersion	checkForUpdate	swVersionOf
 daysoff.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 daysoff.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -6510,7 +6517,6 @@ daysoff.test.js	worker/records.js	<loaded>	getRender
 deploy.test.js	.github/workflows/deploy-worker.yml	<any>
 deploy.test.js	tests/impact.js	<any>
 deploy.test.js	tests/run.js	<any>
-deploy.test.js	tests/webkit.js	<any>
 deploy.test.js	tests/workersrc.js	<any>
 deploy.test.js	tools/ci-browser-deps.sh	<any>
 deploy.test.js	worker.js	<any>	<loaded>
@@ -7254,6 +7260,7 @@ errreport.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	clo
 errreport.test.js	tag-request.js	<loaded>
 errreport.test.js	tagging.js	<loaded>
 errreport.test.js	tests/fixedplan.js	<any>
+errreport.test.js	tests/webkit.js	<any>
 errreport.test.js	theme.js	<loaded>	applyTheme
 errreport.test.js	toast.js	<loaded>
 errreport.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
@@ -9831,7 +9838,7 @@ keptphotos.test.js	worker.js	<loaded>	corsFor	fetch	serve
 keptphotos.test.js	worker/items.js	<loaded>	ITEM_BG	ITEM_REF_PROMPT	itemPhoto	kvIsFull	renderItem
 keptphotos.test.js	worker/links.js	<loaded>	readCapped
 keptphotos.test.js	worker/people.js	<loaded>	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	spendEach	usedOf	utcDay	whoIs
-keptphotos.test.js	worker/photostore.js	handleSync
+keptphotos.test.js	worker/photostore.js	<loaded>	handleSync
 keptphotos.test.js	worker/records.js	<loaded>	getRender	putRender	renderId	renderTtl
 keptphotos.test.js	worker/render.js	<loaded>	dataUrlToBlob	handleRender
 keptphotos.test.js	worker/tag.js	<loaded>	accOpts	colorText	knownOf	knowsCoat	knowsCombat	knowsSock	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	readAiBody	tagRules	tagTypes
@@ -10690,7 +10697,7 @@ measure.test.js	worker/photostore.js	<any>	<loaded>
 measure.test.js	worker/records.js	<any>	<loaded>
 measure.test.js	worker/remind.js	<any>	<loaded>
 measure.test.js	worker/render.js	<any>	<loaded>
-measure.test.js	worker/tag.js	<any>	<loaded>	accOpts	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
+measure.test.js	worker/tag.js	<any>	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
 mergeshared.test.js	analysis-worker.js	<any>
 mergeshared.test.js	core.js	<any>
 mergeshared.test.js	index.html	<any>
@@ -11353,6 +11360,7 @@ month.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	backedU
 month.test.js	tag-request.js	<loaded>
 month.test.js	tagging.js	<loaded>
 month.test.js	tests/fixedplan.js	<any>
+month.test.js	tests/webkit.js	<any>
 month.test.js	theme.js	<loaded>	applyTheme
 month.test.js	toast.js	<loaded>
 month.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchmove	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchmove	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	@{constroot$today}>start	flyGo	todayBusy	todayFree
@@ -11794,7 +11802,7 @@ multi.test.js	worker.js	<loaded>	corsFor	fetch	serve
 multi.test.js	worker/links.js	<loaded>	readCapped
 multi.test.js	worker/people.js	<loaded>	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	usedOf	utcDay	whoIs
 multi.test.js	worker/photostore.js	<loaded>	handleSync
-multi.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	colorText	correctionsText	customText	handleTagMany	knownOf	knownTypes	knowsCoat	knowsCombat	knowsPq	knowsSock	lightText	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
+multi.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	colorText	correctionsText	customText	handleTagMany	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
 navfit.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 navfit.test.js	account.js	<loaded>	acctStart
 navfit.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -12750,6 +12758,7 @@ ownnames.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus
 ownnames.test.js	tag-request.js	<loaded>
 ownnames.test.js	tagging.js	<loaded>	tagNotes
 ownnames.test.js	tests/fixedplan.js	<any>
+ownnames.test.js	tests/webkit.js	<any>
 ownnames.test.js	theme.js	<loaded>	applyTheme
 ownnames.test.js	toast.js	<loaded>	toast	toastDrop	undoOff
 ownnames.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -13264,6 +13273,7 @@ paste.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 paste.test.js	worker.js	<loaded>	corsFor	fetch	serve
 paste.test.js	worker/links.js	<loaded>	fetchLinked	handleFetchImage	publicHost	readCapped
 paste.test.js	worker/people.js	<loaded>	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	usedOf	utcDay	whoIs
+paste.test.js	worker/tag.js	<loaded>	accOpts	badPics	colorText	handleTagOne	knownOf	knowsCoat	knowsCombat	knowsSock	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	readAiBody	tagRules	tagTypes
 photoedit.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 photoedit.test.js	account.js	<loaded>	acctStart
 photoedit.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -14360,7 +14370,7 @@ records.test.js	worker/people.js	<loaded>	countWrites	sameText	sha256Hex	spend	s
 records.test.js	worker/photostore.js	<loaded>	handleSync	isPv	loadAny	putPhotos	putWhole	pvMeta	pvText	readPv	refsIn	refsOf	storePhotos
 records.test.js	worker/records.js	<loaded>	colOk	dayWrong	freeOk	itemWrong	putRender	recCheck	renderId	renderTtl	strictOk
 records.test.js	worker/render.js	<loaded>	hubOf
-records.test.js	worker/tag.js	<loaded>	accOpts	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	knownOf	knownTypes	knowsCoat	knowsCombat	knowsPq	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
+records.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
 remind.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 remind.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 remind.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -14890,7 +14900,7 @@ rotation-pause.test.js	who.js	<loaded>	acctRole	applyRole	isTester
 run.js: Cloudflare worker (mocked bindings)	worker.js	<loaded>	corsFor	fetch	serve
 run.js: Cloudflare worker (mocked bindings)	worker/links.js	<loaded>	readCapped
 run.js: Cloudflare worker (mocked bindings)	worker/people.js	<loaded>	sameText	sha256Hex	spend	utcDay	whoIs
-run.js: Cloudflare worker (mocked bindings)	worker/tag.js	<loaded>	accOpts	cleanTag	colorText	knownOf	knownTypes	knowsCoat	knowsCombat	knowsPq	knowsSock	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	tagRules	tagTypes	tagWithWorkersAi
+run.js: Cloudflare worker (mocked bindings)	worker/tag.js	<loaded>	accOpts	badPics	cleanTag	colorText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	readAiBody	tagRules	tagTypes	tagWithWorkersAi
 run.js: add an item without a photo; it persists	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 run.js: add an item without a photo; it persists	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctStart
 run.js: add an item without a photo; it persists	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -16650,6 +16660,7 @@ savelease.test.js	worker/photostore.js	<loaded>	gcKey	handleSync	isPv	loadAny	ns
 savelease.test.js	worker/records.js	<loaded>	colOk	itemWrong	recCheck
 savelease.test.js	worker/render.js	<loaded>	RenderHub	fetch	hubOf
 savelock.test.js	merge.js	<loaded>	mergeList	mergeStateBy	stamp	stateSig	tombWins
+savelock.test.js	tests/webkit.js	<any>
 savelock.test.js	worker.js	<loaded>	corsFor	fetch	serve
 savelock.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	conflictBody	dropFuture	dropParts	fsOver	give	hold	isParted	isPhoto	keepSnapshots	kvMeta	liteSig	lockStale	mergeLite	nap	nextRevs	nextSaved	now	over	phCollect	putStored	readText	sampleOnly	saveLock	splitPhotos	storedResponse	storedVersion	syncLiteGet	syncLitePost	syncLiteSave	syncVersion	writeBudget
 savelock.test.js	worker/items.js	<loaded>	kvLimit	nextUtcDay	noteKvFull
@@ -17043,6 +17054,7 @@ server-limits.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged
 server-limits.test.js	tag-request.js	<loaded>
 server-limits.test.js	tagging.js	<loaded>
 server-limits.test.js	tests/fixedplan.js	<any>
+server-limits.test.js	tests/webkit.js	<any>
 server-limits.test.js	theme.js	<loaded>	applyTheme
 server-limits.test.js	toast.js	<loaded>	toast
 server-limits.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold	todayBusy
@@ -17064,7 +17076,7 @@ server-limits.test.js	worker/people.js	<loaded>	allCaps	capOf	cleanCaps	countWri
 server-limits.test.js	worker/photostore.js	<loaded>	handleSync	isPv	loadAny	putPhotos	putWhole	pvMeta	pvText	readPv	refsIn	refsOf	storePhotos
 server-limits.test.js	worker/records.js	<loaded>	colOk	dayWrong	freeOk	getRender	itemWrong	putRender	recCheck	renderId	renderTtl
 server-limits.test.js	worker/render.js	<loaded>	RenderHub	dataUrlToBlob	fetch	handleRender	hubOf	sget	sput
-server-limits.test.js	worker/tag.js	<loaded>	accOpts	claudeCall	cleanCustom	cleanOwnMaterials	colorText	correctionsText	customText	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
+server-limits.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	colorText	correctionsText	customText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
 serverchecks.test.js	merge.js	<loaded>	mergeList	mergeStateBy	stamp	stateSig	tombWins
 serverchecks.test.js	worker.js	<any>	<loaded>	corsFor	fetch	scheduled	serve
 serverchecks.test.js	worker/backup.js	<any>	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	isParted	isPhoto	keepSnapshots	kvMeta	liteSig	lockStale	mergeLite	nextRevs	nextSaved	now	over	phCollect	putParted	putStored	sampleOnly	saveLock	splitPhotos	storedVersion	syncLitePost	syncLiteSave	syncVersion	writeBudget
@@ -17083,6 +17095,42 @@ serverchecks.test.js	worker/records.js	<any>	<loaded>	colOk	getBlob	getRender	it
 serverchecks.test.js	worker/remind.js	<any>	<loaded>	b64u	dueDay	handlePush	localNow	pushReady	pushTo	sendReminders	subId	unb64u	vapidAuth
 serverchecks.test.js	worker/render.js	<any>	<loaded>	RenderHub	dataUrlToBlob	fetch	handleRender	hubOf	logHub	logOp	serial	sget	sput
 serverchecks.test.js	worker/tag.js	<any>	<loaded>	accOpts	colorText	knownOf	knowsCoat	knowsCombat	knowsSock	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	readAiBody	tagRules	tagTypes
+servercost.test.js	merge.js	<loaded>	mergeList	mergeStateBy	stamp	stateSig	tombWins
+servercost.test.js	worker.js	<loaded>	corsFor	fetch	serve
+servercost.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	hold	isParted	isPhoto	keepSnapshots	kvMeta	liteSig	lockStale	mergeLite	nextRevs	nextSaved	now	over	phCollect	putStored	sampleOnly	saveLock	splitPhotos	storedVersion	syncLitePost	syncLiteSave	syncVersion	writeBudget
+servercost.test.js	worker/describe.js	<loaded>	cleanDesc	cleanDescribePattern	cleanLook	colWord	descTables	handleDescribe	num	ownLists	ownerText	patternSchema	patternSchemaOf	perCall	say
+servercost.test.js	worker/holidays.js	<loaded>	handleHolidays	parseHolidayIcs
+servercost.test.js	worker/links.js	<loaded>	publicHost	readCapped
+servercost.test.js	worker/pattern.js	<loaded>	cleanPattern	handlePattern
+servercost.test.js	worker/people.js	<loaded>	allCaps	busyBody	capOf	cleanCaps	countWrites	firstWeek	handleInvites	handleMe	newCode	ownerOnly	plainFor	plainKind	sameText	sha256Hex	smallBody	spend	spendEach	spendUpTo	unspend	useCount	usedOf	utcDay	whoIs
+servercost.test.js	worker/photostore.js	<loaded>	handleSync	putPhotos	pvMeta	pvText	refsIn	refsOf	storePhotos
+servercost.test.js	worker/records.js	<loaded>	itemWrong	recCheck
+servercost.test.js	worker/remind.js	<loaded>	handlePush	localNow	pushReady	subId
+servercost.test.js	worker/render.js	<loaded>	RenderHub	fetch	hubOf	sget	sput
+servercost.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	txt	wbOf
+servercron.test.js	worker.js	<loaded>	scheduled
+servercron.test.js	worker/backup.js	<loaded>	isParted	kvMeta	readText	storedVersion
+servercron.test.js	worker/photostore.js	<loaded>	convertSnaps	gcDue	gcKey	gcSpace	isPv	listAll	photoGc	refsIn	refsInUse
+servercron.test.js	worker/remind.js	<loaded>	b64u	dueDay	localNow	pushReady	pushTo	sendReminders	unb64u	vapidAuth
+serverrecord.test.js	tests/fixtures/server-record.json	<any>
+serverrecord.test.js	tests/serverrecord.js	<any>
+serverrecord.test.js	worker.js	<any>	<loaded>
+serverrecord.test.js	worker/backup.js	<any>	<loaded>
+serverrecord.test.js	worker/calendar.js	<any>	<loaded>
+serverrecord.test.js	worker/colormath.js	<any>	<loaded>
+serverrecord.test.js	worker/describe.js	<any>	<loaded>
+serverrecord.test.js	worker/holidays.js	<any>	<loaded>
+serverrecord.test.js	worker/items.js	<any>	<loaded>
+serverrecord.test.js	worker/links.js	<any>	<loaded>
+serverrecord.test.js	worker/ownkeys.js	<any>	<loaded>
+serverrecord.test.js	worker/pattern.js	<any>	<loaded>
+serverrecord.test.js	worker/patternbits.js	<any>	<loaded>
+serverrecord.test.js	worker/people.js	<any>	<loaded>
+serverrecord.test.js	worker/photostore.js	<any>	<loaded>
+serverrecord.test.js	worker/records.js	<any>	<loaded>
+serverrecord.test.js	worker/remind.js	<any>	<loaded>
+serverrecord.test.js	worker/render.js	<any>	<loaded>
+serverrecord.test.js	worker/tag.js	<any>	<loaded>	accOpts	colorText	knownOf	knowsCoat	knowsCombat	knowsSock	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	tagRules	tagTypes
 setmeta.test.js	bus.js	<any>
 setmeta.test.js	merge.js	<any>
 setmeta.test.js	tests/appsrc.js	<any>
@@ -17176,6 +17224,7 @@ sett.test.js	tests/fixedplan.js	<any>
 sett.test.js	tests/fixtures/blazer-windowpane-closeup.jpg	<loaded>
 sett.test.js	tests/fixtures/blazer-windowpane.jpg	<loaded>
 sett.test.js	tests/fixtures/tie-plaid.jpg	<loaded>
+sett.test.js	tests/webkit.js	<any>
 sett.test.js	theme.js	<loaded>	applyTheme
 sett.test.js	toast.js	<loaded>	toast	toastDrop	toastOff	undoHere	undoOff
 sett.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -17191,7 +17240,7 @@ sett.test.js	who.js	<loaded>	acctRole	applyRole	isTester
 sett.test.js	worker.js	<loaded>	corsFor	fetch	serve
 sett.test.js	worker/links.js	<loaded>	readCapped
 sett.test.js	worker/people.js	<loaded>	sameText	sha256Hex	spend	utcDay	whoIs
-sett.test.js	worker/tag.js	<loaded>	accOpts	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	knownOf	knownTypes	knowsCoat	knowsCombat	knowsPq	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	txt	wbOf
+sett.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	txt	wbOf
 settag.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 settag.test.js	account.js	<loaded>	acctStart
 settag.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -18952,7 +19001,7 @@ sockworker.test.js	worker.js	<loaded>	corsFor	fetch	serve
 sockworker.test.js	worker/links.js	<loaded>	readCapped
 sockworker.test.js	worker/people.js	<loaded>	sameText	sha256Hex	spend	utcDay	whoIs
 sockworker.test.js	worker/records.js	<loaded>	colOk	itemWrong	recCheck
-sockworker.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanAccents	cleanCustom	cleanMaterial	cleanOwnMaterials	cleanTag	cleanToe	colorText	correctionsText	customText	handleTagMany	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matCap	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
+sockworker.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanAccents	cleanCustom	cleanMaterial	cleanOwnMaterials	cleanTag	cleanToe	colorText	correctionsText	customText	handleTagMany	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matCap	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
 sourcerules.test.js	about.js	<any>
 sourcerules.test.js	account.js	<any>
 sourcerules.test.js	act.js	<any>
@@ -20192,7 +20241,7 @@ tagger.test.js	worker/describe.js	<loaded>	askOf	cleanDesc	cleanDescribeColour	c
 tagger.test.js	worker/links.js	<loaded>	readCapped
 tagger.test.js	worker/people.js	<loaded>	sameText	sha256Hex	spend	unspend	utcDay	whoIs
 tagger.test.js	worker/photostore.js	handleSync
-tagger.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanAccents	cleanCustom	cleanMaterial	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagMany	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matCap	matName	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	notMaterial	orNull	ownMaterialsText	ownTxt	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	tagWithWorkersAi	txt	wbOf
+tagger.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanAccents	cleanCustom	cleanMaterial	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagMany	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matCap	matName	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	notMaterial	orNull	ownMaterialsText	ownTxt	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	tagWithWorkersAi	txt	wbOf
 tagging.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 tagging.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 tagging.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -20297,7 +20346,7 @@ tagging.test.js	worker/links.js	<loaded>	readCapped
 tagging.test.js	worker/people.js	<loaded>	handleInvites	handleMe	ownerOnly	sameText	sha256Hex	spend	usedOf	utcDay	whoIs
 tagging.test.js	worker/photostore.js	<loaded>	handleSync
 tagging.test.js	worker/records.js	<loaded>	getRender
-tagging.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagMany	knownOf	knownTypes	knowsCoat	knowsCombat	knowsPq	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	ownTxt	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	txt	wbOf
+tagging.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagMany	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	ownTxt	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	txt	wbOf
 tagreads.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	appVersion	checkForUpdate	swVersionOf
 tagreads.test.js	account.js	<loaded>	acctStart
 tagreads.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -20387,6 +20436,7 @@ tagreads.test.js	tagging.js	<loaded>	confTxt	refineApply	refineContradicts	refin
 tagreads.test.js	tests/fixedplan.js	<any>
 tagreads.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 tagreads.test.js	tests/fixtures/suit-mink.jpg	<loaded>
+tagreads.test.js	tests/webkit.js	<any>
 tagreads.test.js	theme.js	<loaded>	applyTheme
 tagreads.test.js	toast.js	<loaded>
 tagreads.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
@@ -20409,7 +20459,7 @@ tagroutes.test.js	worker/links.js	<loaded>	readCapped
 tagroutes.test.js	worker/pattern.js	<loaded>	cleanPattern	handlePattern
 tagroutes.test.js	worker/people.js	<loaded>	sameText	sha256Hex	spend	unspend	utcDay	whoIs
 tagroutes.test.js	worker/render.js	<loaded>	handleRender
-tagroutes.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagMany	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	txt	wbOf
+tagroutes.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagMany	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	txt	wbOf
 tagswatch.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 tagswatch.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctStart
 tagswatch.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -22125,6 +22175,7 @@ uniformsync.test.js	who.js	<loaded>	acctRole	applyRole
 uniformsync.test.js	worker.js	<loaded>	corsFor	fetch	serve
 uniformsync.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	hold	isParted	isPhoto	keepSnapshots	kvMeta	liteSig	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	phCollect	putStored	readText	sampleOnly	saveLock	splitPhotos	storedVersion	syncLiteGet	syncLitePost	syncLiteSave	syncVersion	writeBudget
 uniformsync.test.js	worker/people.js	<loaded>	countWrites	sameText	sha256Hex	spend	spendUpTo	unspend	utcDay	whoIs
+uniformsync.test.js	worker/people.js	<loaded>	countWrites	handleMe	sameText	sha256Hex	spend	spendUpTo	unspend	usedOf	utcDay	whoIs
 uniformsync.test.js	worker/photostore.js	<loaded>	handleSync	isPv	loadAny	putPhotos	pvMeta	pvText	readPv	refsIn	refsOf	storePhotos
 uniformsync.test.js	worker/records.js	<loaded>	colOk	dayWrong	freeOk	getRender	itemWrong	recCheck
 uniformsync.test.js	worker/render.js	<loaded>	hubOf
@@ -22416,6 +22467,7 @@ wardrobe.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	cloc
 wardrobe.test.js	tag-request.js	<loaded>	describeEstimate	readEstimate	visTok
 wardrobe.test.js	tagging.js	<loaded>	tagNotes
 wardrobe.test.js	tests/fixedplan.js	<any>
+wardrobe.test.js	tests/webkit.js	<any>
 wardrobe.test.js	theme.js	<loaded>	applyTheme
 wardrobe.test.js	toast.js	<loaded>	toast	toastDrop	toastOff	undoFab	undoHere	undoOff
 wardrobe.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold	todayBusy
@@ -23048,7 +23100,7 @@ workerfix.test.js	worker/photostore.js	<loaded>	convertSnaps	gcDue	gcKey	gcSpace
 workerfix.test.js	worker/records.js	<loaded>	getRender	itemWrong	putRender	recCheck	renderId	renderTtl	sharedKeys
 workerfix.test.js	worker/remind.js	<loaded>	b64u	dueDay	handlePush	localNow	pushReady	pushTo	sendReminders	subId	unb64u	vapidAuth
 workerfix.test.js	worker/render.js	<loaded>	RenderHub	dataUrlToBlob	fetch	handleRender	hubOf	sget	sput
-workerfix.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagMany	knownOf	knownTypes	knowsCoat	knowsCombat	knowsPq	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	ownTxt	promptFor	promptOf	readAiBody	sleep	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	tagWithWorkersAi	txt	wbOf
+workerfix.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagMany	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	ownTxt	promptFor	promptOf	readAiBody	sleep	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	tagWithWorkersAi	txt	wbOf
 workersweep.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 workersweep.test.js	account.js	<loaded>	acctStart
 workersweep.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
