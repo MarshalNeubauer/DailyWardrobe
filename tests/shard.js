@@ -12,7 +12,7 @@ const fs=require('fs'),path=require('path');
 const TIMES_FILE=path.join(__dirname,'shard-times.json');
 const WK_HALF=' · WebKit';
 const JOBS=3;   // tests at once on one runner (GitHub's runner has 4 processors; tests/run.js runs one fewer)
-const WK_SETUP=40;   // seconds a runner spends installing WebKit's system packages (measured 25–43 s, 2026-11-18)
+const WK_SETUP=20;   // seconds more a runner with a WebKit half spends before its tests: its system packages from the cache, 13-21 s (R4, 2026-11-30; by apt 25–43 s, 2026-11-18)
 // tests that get a runner to themselves: they keep every processor busy (asmgl paints on SwiftShader, WebGL on the processor) and
 // slow down when they share one: asmgl took 88 s alone and 226 s beside two other tests (2026-11-18)
 const ALONE=new Set(['asmgl.test.js']);

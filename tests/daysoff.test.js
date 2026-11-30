@@ -83,7 +83,11 @@ module.exports=async({ok,chromium,url,ROOT})=>{
     // the list is fetched again after a month, keeping what was unticked
     // (it syncs first, so a device that was away doesn't stamp its old settings over another device's newer ones: the real syncNow, its
     // request answered here: "the backup is still that version", or no network)
-    await p.evaluate(()=>{window.__syncAs=async up=>{clearTimeout(HOOK.syncTimer);await HOOK.syncRun;const f0=window.__f0||(window.__f0=window.fetch);window.__synced=0;
+    // (the device is quiet first, as tests/sync.test.js's quiet: no sync running and its state unchanged over three looks 120 ms apart; the
+    // tick's redraw records the day in the background and its save schedules a sync 2.5 s on, which could land inside the count: R4)
+    await p.evaluate(()=>{window.__syncAs=async up=>{const sig=async()=>stateSig(HOOK.mergeState(await HOOK.localState(),{}));
+      for(let same=0,last=null,t0=Date.now();same<3&&Date.now()-t0<15000;){await new Promise(r=>setTimeout(r,120));const s=await sig();if(!HOOK.syncRun&&s===last)same++;else same=0;last=s}
+      clearTimeout(HOOK.syncTimer);await HOOK.syncRun;const f0=window.__f0||(window.__f0=window.fetch);window.__synced=0;
       localStorage.setItem('sync_mark',JSON.stringify({url:HOOK.syncUrl(),v:'1:1',sig:stateSig(HOOK.mergeState(await HOOK.localState(),{}))}));
       window.fetch=async(u,o)=>{if(!/\/sync(\?|$)/.test(String(u)))return f0(u,o);window.__synced++;if(!up)throw new TypeError('Failed to fetch');return new Response('{"same":true}',{status:200,headers:{'content-type':'application/json'}})}};
       window.__syncOff=()=>{if(window.__f0)window.fetch=window.__f0;for(const k of ['sync_mark','sync_status'])localStorage.removeItem(k)}});
