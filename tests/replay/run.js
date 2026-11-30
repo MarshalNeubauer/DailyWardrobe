@@ -86,7 +86,25 @@ function runOne(id, attempt) {
   });
 }
 
+/* one replay run at a time on this machine (A10, 2026-11-30): every checkout's scripts use the same lab ports (9610-9800 and the CR-
+   scripts' own), so a run another session started meanwhile in another worktree took ports from under this one's scripts (EADDRINUSE,
+   no verdict: A6's 21 that passed on retry, A10's CR-6-12); a run waits while another holds the ports (a lock file naming its process) */
+const LOCK = path.join(os.tmpdir(), 'dw-replay-ports.lock');
+const alive = pid => { try { process.kill(pid, 0); return true } catch (e) { return e.code === 'EPERM' } };
+async function takePorts() {
+  for (let told = false, empty = 0;;) {
+    try { fs.writeFileSync(LOCK, String(process.pid), { flag: 'wx' }); break } catch (e) { if (e.code !== 'EEXIST') return }
+    let pid = 0; try { pid = +fs.readFileSync(LOCK, 'utf8') || 0 } catch { continue }
+    if ((!pid && ++empty > 3) || (pid && !alive(pid))) { try { fs.unlinkSync(LOCK) } catch {} continue }   // (a run that ended without its exit handler)
+    if (pid && !told) { console.log(`Another replay run (process ${pid}) holds the lab ports: waiting for it to end.`); told = true }
+    await new Promise(r => setTimeout(r, pid ? 5000 : 300));
+  }
+  const drop = () => { try { if (+fs.readFileSync(LOCK, 'utf8') === process.pid) fs.unlinkSync(LOCK) } catch {} };
+  process.on('exit', drop); for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { drop(); process.exit(130) });
+}
+
 (async () => {
+  await takePorts();
   const start = Date.now();
   console.log(`Replay: ${ids.length} script${ids.length === 1 ? '' : 's'} in ${groups.size} group${groups.size === 1 ? '' : 's'}, ${Math.min(JOBS, groups.size)} at a time, app ${RP.APP}`);
   prepare();
