@@ -224,6 +224,8 @@ export interface Slots {
     careNote: typeof import('../care.js').careNote;
     /** (kit.js) */
     kitSampleBanner: typeof import('../kit.js').kitSampleBanner;
+    /** (uniform.js) */
+    uniBtn: typeof import('../uniform.js').uniBtn;
     /** (setup.js) */
     setupToday: typeof import('../setup.js').setupToday;
     /** (calendar.js) */

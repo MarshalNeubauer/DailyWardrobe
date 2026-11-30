@@ -218,9 +218,11 @@ function piecesBox(o){
   const pcs=[['top',o.top],['vest',o.vest?o.top:null],['bot',o.suitDay?null:o.bot],['shirt',o.shirt],['tie',o.tie],['clip',o.clip],['links',o.links],['pocket',o.pocket],['watch',o.watch],['belt',o.belt],['socks',o.socks],['shoes',o.shoes],['coat',o.coat]].filter(([,i])=>i);
   const chips=pcs.map(([s,i])=>`<span class="pchip${s==='vest'?' vest':''}" title="${slotLabel(s,o)}: ${esc(s==='vest'?'matching vest':shortDesc(i)||nm(i))}">${swatchSVG(i,true)}</span>`).join('');
   const pp=piecesParts(o),sum=pp.map((t,k)=>nameHtml(k?t:sentence(t))).join(' · ');   // each name kept in its place in an English line (<bdi>, W2-16-10)
+  const leg=canPick(o)&&!o.frozen?`<p class="plegend" aria-hidden="true"><span>⇄</span> choose another${offOn(o)&&(o.top||o.tie||o.pocket)?' · <span>−</span> take off for today':''}</p>`:'';
+  const P=slotsOf('today-parts'),ub=leg&&P.uniBtn?P.uniBtn(o):'';   // the Uniform button at the legend's right end (uniform.js, 2026-11-30)
   return `<section class="mbox ibox${listOpen?' open instant':''}" id="ibox"><button class="month-link" data-act="listTap" aria-expanded="${listOpen}" aria-controls="ipanel" aria-label="Outfit pieces: ${pcs.length}. ${listOpen?'Fold away':'Show the list'}">
     <span class="pstrip" aria-hidden="true" style="--pc:${pcs.length<=6?pcs.length:Math.ceil(pcs.length/2)}">${chips}</span><span class="mltxt"><b>${pcs.length} piece${pcs.length===1?'':'s'}</b><small class="cap">${sum||'Tap to see the list'}</small></span><span class="chev" aria-hidden="true">›</span></button>
-    <div class="mpanel" id="ipanel"><div class="mpanel-in" data-act="listFoldTap"><div class="list">${slots(o)}</div>${canPick(o)&&!o.frozen?`<p class="plegend" aria-hidden="true"><span>⇄</span> choose another${offOn(o)&&(o.top||o.tie||o.pocket)?' · <span>−</span> take off for today':''}</p>`:''}</div></div></section>`}   // (the icons in words, W2-14-10; the buttons have their names already)
+    <div class="mpanel" id="ipanel"><div class="mpanel-in" data-act="listFoldTap"><div class="list">${slots(o)}</div>${ub?`<div class="plegrow">${leg}${ub}</div>`:leg}</div></div></section>`}   // (the icons in words, W2-14-10; the buttons have their names already)
 /* a tap inside the open pieces list that is not on a button, a link or a photo (e.g. on the names on the left) folds the list */
 function foldListTap(e){if(!listOpen||e.target.closest('button,a,input,select,label,.rpanel'))return;toggleList()}
 function toggleList(){const box=$('#ibox');if(!box)return;listOpen=!listOpen;
