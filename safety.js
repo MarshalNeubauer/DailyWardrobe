@@ -5,7 +5,7 @@
 
 /* ---- storage failures ---- */
 // is this error (or IndexedDB error event) a failure of the device's storage: marked by txs/atomic in app.js, a full disk, or a failed request
-import {askFor,served,serve,slotsOf} from './bus.js';
+import {askFor,served,slotsOf} from './bus.js';
 import {db,queue,storeErr,storeFailText,storeFailure} from './app.js';
 import {TAGIMG_CACHE,askPersist,inviteOver,isConnected,items,oneStop,settingsOpen,esc} from './core.js';
 import {toast} from './toast.js';
@@ -24,7 +24,9 @@ function setStoreToldAt(v){storeToldAt=v}
 /* this phone's storage failed during a sync: said in a toast every time (safety.js storeFailText), unless the full-page message already says it */
 /** @param {*} e */ function syncStoreTell(e){console.warn('storage failure during sync',e);if(dbDown)return;
   try{setStoreToldAt(Date.now())}catch{}toast(storeFailText(e),9000)}
-db.then(()=>{dbDown=false},e=>{dbDown=true;dbErr=e});
+/* (A9: app.js calls it once it has opened the storage, right after its own wait on it, connRestored: this file no longer reads app.js's db as it loads,
+   so app.js may import it) */
+/** @param {Promise<any>} p */ function dbWatch(p){p.then(()=>{dbDown=false},e=>{dbDown=true;dbErr=e})}
 /* a storage failure nobody caught is shown; every other rejection is left alone */
 addEventListener('unhandledrejection',ev=>{const e=ev.reason;errNote(e);
   if(dbDown){if(e===dbErr||storeFailure(e))ev.preventDefault();return}   // the full-page message already says it
@@ -128,10 +130,7 @@ function guardUnsaved(){if(guardOn)return;guardOn=true;
 
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,errList,get errTapAt(){return errTapAt},set errTapAt(v){errTapAt=v},pruneTagImgs,get storeToldAt(){return storeToldAt},set storeToldAt(v){storeToldAt=v},get tagWhy(){return tagWhy},set tagWhy(v){tagWhy=v},get tagNetLast(){return tagNetLast},set tagNetLast(v){tagNetLast=v},errNote,storageDown,tagFailText,tagFailed};
-export {storeToldAt,saveFailed,dbDown,errTapAt,errList,errNote,errReport,storageDown,pruneTagImgs,safetyStart,tagWhy,tagNetLast,tagFailText,tagFailed,guardUnsaved,setStoreToldAt,syncStoreTell};
+export {dbWatch,storeToldAt,saveFailed,dbDown,errTapAt,errList,errNote,errReport,storageDown,pruneTagImgs,safetyStart,tagWhy,tagNetLast,tagFailText,tagFailed,guardUnsaved,setStoreToldAt,syncStoreTell};
 /* "Try again" on the page shown when the wardrobe can't be opened (act.js) */
 function nostoreAgainTap(){location.reload()}
 acts({nostoreAgainTap});
-/* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('err-note',errNote);
-serve('tag-why',()=>tagWhy);serve('tag-net-last',()=>tagNetLast);serve('tag-fail-text',tagFailText);   // the restructure S6f: what required and today-no-picture files ask of this file

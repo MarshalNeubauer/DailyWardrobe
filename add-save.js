@@ -1,7 +1,7 @@
 /* Daily Wardrobe: Add, saving (split from add.js, Round C 2026-11-17): Save all, the Saved toast's title and Confirm (save, saveCard).
    (A card found by its id, and whether Claude is still reading it, are add-ids.js's since the restructure S3c.) */
 /* a card changed: add.js redraws Add on it (bus.js 'card-changed'; the restructure S3c, 2026-11-26: this file loads before add.js) */
-import {emit,askFor} from './bus.js';
+import {emit} from './bus.js';
 import {cardReading,closeTagImg,needType} from './add-ids.js';
 import {cardOf,generateSwatch,queue,storeFailure,txs} from './app.js';
 import {$,COLORS,CUSTOM_COL,CUSTOM_PAT,FABRIC,METAL_TYPES,SEASON_TYPES,TEXTURE_TYPES,TYPES,accentsOf,askPersist,blouseTapes,hasPat,itemName,items,nameIso,nowMs,patBase,sentence,settings,shortDesc,styleWord,watchOpts} from './core.js';
@@ -22,6 +22,7 @@ import {errNote,saveFailed} from './safety.js';
 import {lookSave} from './look.js';
 import {dressNewItem,newSuitVest} from './dress.js';
 import {kitSaved} from './kit.js';
+import {scheduleSync} from './sync.js';
 /* save every finished card in the queue (Skip the ones you don't want first) */
 /* a card that can be saved now (Save all and its count) */
 const cardReady=q=>!!q&&!q.busy&&!q.err&&!q.multiErr&&!q.saving&&!needType(q);
@@ -88,7 +89,7 @@ async function saveCard(q){
   // "Confirm 12" saved 3, and the card was gone)
   const copies=[];for(let k=1;k<qtyOf(q);k++){const c=JSON.parse(JSON.stringify(it));c.id=crypto.randomUUID();copies.push(c)}
   const all=[it,...copies],at=nowMs();for(const x of all)x.updated=at;
-  await txs('items','readwrite',s=>{for(const x of all)s.put(x)});askFor('sync-soon');
+  await txs('items','readwrite',s=>{for(const x of all)s.put(x)});scheduleSync();
   items.push(...all);
   const i=queue.indexOf(q);planDirty();if(i>=0)queue.splice(i,1);{const c=addCalm;if(c)c.ok=1}emit('card-changed');   // (only a card that really went closes up the list: a failed save's Confirm can be tapped again at once)
   kitSaved(it,q,Math.max(0,i),copies);   // Saved, with Undo for all of them (kit.js)

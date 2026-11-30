@@ -16,7 +16,6 @@ const ROOT=path.resolve(__dirname,'..'),OUT='types/sockets.d.ts';
 
 /* inline answers whose type can't be read from an export: written out */
 const WRITTEN={
-  'paper-tip':'() => void',
 };
 
 /* the lifecycle moments (bus.js register/runHooks; owner decision D1: a feature that didn't load registered nothing and is absent).
@@ -28,7 +27,6 @@ const HOOKS=[
   ['start-safety','slots','safety.js safetyStart\'s parts: the Safari reminder, a Wardrobe name put back, the Add cards put back'],
   ['synced','slots','a sync brought changes: the open item sheet (sync.js applyMerged)'],
   ['page-shown','slots','a page is shown (nav.js show): Add\'s type and sheet, the setup, What to buy, the item sheet, the Wardrobe, Insights, the packing list'],
-  ['today-parts','slots','Today is drawn: the favorite\'s icon and pill, the cleaning frame and note, the weather, the setup\'s and the sample\'s banners, the calendar\'s (the open swatch is a today.js import since A5)'],
   ['wardrobe-changed','() => void','a piece changed (or the Wardrobe\'s filter): the Wardrobe and the item sheet are drawn again'],
   ['sync-send','slots','a sync is sending: the kit\'s share filter and stamps (not the sample wardrobe)'],
   ['invite-ended','() => void','the invitation this phone uses has ended: the Backup line, then the account box, say so'],

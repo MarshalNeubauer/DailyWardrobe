@@ -831,8 +831,8 @@ acts({kitShut,kitBackTap,kitNextTap,kitGuideTap,kitUnimportTap,kitTemplateTap,ki
   kitKeepTap,kitAddOwnTap,kitSampleRemoveTap,kitTourTap,kitSampleTap,kitSetupSampleTap,homeInstallTap,homeCopyTap,
   importOpenTap,tourAgainTap,homeAgainTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('kit-quiet',()=>kitQuiet);serve('paper-tip',()=>kitOpen([PAPER_CARD]));
+serve('kit-quiet',()=>kitQuiet);
 serve('kit-user-edit',kitUserEdit);   // the restructure S6f: what required and today-no-picture files ask of this file
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('kit',{'start-safety':()=>({safariRemind}),'today-parts':()=>({kitSampleBanner}),
+register('kit',{'start-safety':()=>({safariRemind}),
   'sync-send':()=>({kitShareFilter,kitSentStamp,kitShareDone})});

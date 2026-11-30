@@ -33,6 +33,7 @@ import {wardSynced} from './wardrobe.js';
 import {kitFixOldImports,kitSampleMigrate} from './kit.js';
 import {setupStart} from './setup.js';
 import {remindSoon} from './remind.js';
+import {syncStart} from './sync.js';
 /* The page's one global from a module (the restructure S6f, tests/bridge.test.js GLOBALS): index.html's last script calls startUp(), and
    its start-up catcher looks for window.startUp to tell a start-up that never came */
 Object.assign(globalThis,{startUp});
@@ -75,6 +76,7 @@ function startPlain(){const t=$('#today');if(!t)return;for(const s of PAGES){con
 /* window.startBusy: start-up is under way (index.html's start-up catcher waits for it while the stored wardrobe is being read, however
    long that takes); false again only when startFailed itself couldn't finish, which leaves nobody else to say so */
 async function startUp(){window.startBusy=true;
+  syncStart(onSyncedData);   // (A9: sync.js's listeners and its first sync, which ran as it loaded, right before start-up)
   try{const [r,d,st,sn]=await loadStored();applyStored(r,d,st,sn);startChecks();setPagesOn(true);show('today');startJobs();showWanted();
     if(setWanted())openSettings()}   // the gear tapped during loading (settings.js setOpenTap): Settings opens now, with the stored settings read
   catch(e){try{startFailed(e)}catch(e2){window.startBusy=false;throw e2}}}

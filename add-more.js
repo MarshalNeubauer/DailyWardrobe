@@ -1,7 +1,7 @@
 /* Daily Wardrobe: Add, the More section's rows (split from add.js, Round C 2026-11-17): How many, Bought on the way and its
    Arrives date (one rule with the item sheet), and checkArrivals, which puts items back in rotation once they arrive or are back. */
 /* a card changed: add.js redraws Add on it (bus.js 'card-changed'; the restructure S3c, 2026-11-26: this file loads before add.js) */
-import {emit,serve} from './bus.js';
+import {emit} from './bus.js';
 import {cardAt,cardIx,cardOf,put,queue} from './app.js';
 import {addKeep} from './add-keep.js';
 import {$,TYPES,arriveN,di,fmtDay,isoKey,items,keyDate,todayDate} from './core.js';
@@ -48,5 +48,3 @@ function cardArrives(el){setArrives(cardIx(el),el.value)}
 globalThis.HOOK={__proto__:globalThis.HOOK||null,setArrives,setOrder,checkArrivals};
 export {orderHint,qtyOf,qtyLabel,qtyRow,orderRow,setOrder,arriveVal,ARRIVE_PAST,setArrives,checkArrivals};
 acts({cardQty,cardOrder,cardArrives});
-/* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('check-arrivals',checkArrivals);

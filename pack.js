@@ -149,12 +149,12 @@ async function packLockDays(days,light){
   for(const x of packLive(days)){const r={...(dayRecs[x.k]||{date:x.k}),lock:lockIds(x.o),trip:1};   // trip: a Settings change doesn't release it (history.js clearLocks)
     if(light&&x.o.top&&(r.kind||light[x.k]&&light[x.k].kind))r.kind=x.o.suitDay?'suit':'blazer';   // a day that took the other kind of jacket keeps it
     await saveDay(r,true)}
-  askFor('sync-soon')}
+  scheduleSync()}
 async function packLock(){if(!packNow)return;await packLockDays(packNow.days,packNow.light&&packNow.light.recs);const kept=!!packNow.light;renderPack();
   toast(kept?'Lighter plan kept: these outfits now stay as shown.':'These outfits now stay as shown.')}
 async function packRelease(){if(!packNow)return;let n=0;
   for(const x of packLive(packNow.days)){const r=dayRecs[x.k];if(!r||!r.lock)continue;const c={...r};delete c.lock;delete c.trip;await saveDay(c,true);n++}
-  if(n)askFor('sync-soon');renderPack();toast('Released: the plan can change these days again.')}
+  if(n)scheduleSync();renderPack();toast('Released: the plan can change these days again.')}
 
 /* ---- the trip's settings, ticks and travel wear ---- */
 function packSetDate(which,v){if(!/^\d{4}-\d\d-\d\d$/.test(v||''))return renderPack();const t={...packTrip(),[which]:v};
@@ -234,7 +234,8 @@ function renderPack(){
     (lock.of&&!light?`<div class="card pk-card" id="pk-lock"><h3>Keep these outfits</h3><p class="pk-note" id="pk-lockmsg">${allLocked?'<b>Locked.</b> These outfits stay as shown, whatever you change on other days.':lock.n?`<b>${lock.n} of ${lock.of} day${lock.of===1?'':'s'} locked.</b> The others can still change when another day changes or you add an item.`:'<b>Not locked.</b> The list is only right while the plan doesn’t move: a change on another day or a new item can still change these outfits.'}</p><div class="btns">${allLocked?'':`<button type="button" class="pri" id="pk-lockbtn" data-act="packKeepTap">Keep these outfits</button>`}${lock.n?`<button type="button" id="pk-release" data-act="packReleaseTap">Let the plan change again</button>`:''}</div><p class="mut pk-help">The app keeps today through Friday as shown by itself. A swap you make on one of these days re-plans that day only.</p></div>`:'');
   packProgress()}
 /* nav.js shows or hides the packing list page as a page is shown (bus.js register, at the end) */
-import {askFor,register} from './bus.js';
+import {register} from './bus.js';
+import {scheduleSync} from './sync.js';
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,PACK_TITLE,packComplete,packDefault,packLock,packLockState,packMark,get packNow(){return packNow},set packNow(v){packNow=v},packRelease,packSetCap,packSetDate,get packT(){return packT},set packT(v){packT=v},packTrip,packUses,packWear,renderPack,openPack};
 export {PACK_TITLE,packT,packNow,packDefault,packTrip,packMark,packUses,packComplete,packLockState,packLock,packRelease,packSetDate,packSetTrip,packSetCap,packWear,packShow,openPack,renderPack};

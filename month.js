@@ -1,7 +1,7 @@
 /* Daily Wardrobe: the month view (wear plan): the calendar of fabric stacks
    (An ES module since 2026-11-23, loaded in index.html's order like the other scripts; split out of app.js on 2026-11-14.) */
 /* a day opened from the month draws Today again (today.js renderToday, imported: the all-or-nothing load, A5, 2026-11-28) */
-import {serve,ask,served} from './bus.js';
+import {serve} from './bus.js';
 import {fabricDef} from './draw.js';
 import {$,MONTH_EASE,MONTH_MS,colName,dayRecs,isWorkday,itemName,key,keyDate,occOf,offName,patName,primaryCol,shortCol,todayDate,wearsJacket,workOnDay,esc} from './core.js';
 import {cache,hasOutfit,planFor,planMonth} from './today-plan.js';
@@ -10,6 +10,8 @@ import {sel,setSel,setView,view} from './app.js';
 import {acts} from './act.js';
 import {foldEdge,foldQuiet,keepInView,monthBelow,noMotion,pageScroll,revealNeed} from './ui.js';
 import {renderToday} from './today.js';
+import {weekFirst} from './settings.js';
+import {setupNeeds} from './setup.js';
 /* ---- month view (wear plan): a calendar of fabric stacks, from the design concept ---- */
 /* stacked bands for one outfit: jacket, trousers on blazer days, shirt, tie (drawn from the tagged fabrics) */
 let stkN=0;
@@ -46,7 +48,7 @@ const mvSig=o=>o?[o.top&&o.top.id,o.bot&&o.bot.id,o.shirt&&o.shirt.id,o.tie&&o.t
 /* the wardrobe can't dress a day yet (setup.js setupNeeds: the "Get your first outfit" checklist shows): a half-outfit gets no score,
    no "This look last worn" and no outfit count (after removing the sample a suit and a shirt showed a red "50 Incomplete", "last worn
    Thu, Nov 19" and "12 outfits", re-audit 2026-11-15) */
-const wardShort=()=>served('setup-needs')&&ask('setup-needs').some(r=>!r.ok);
+const wardShort=()=>setupNeeds().some(r=>!r.ok);
 /* a date's calendar day, at midnight */
 const dayOnly=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const shortTop=o=>{const t=o.top;if(!t)return o.bot?(wearsJacket()?`No jacket: ${colName(primaryCol(o.bot))} pants`:`${colName(primaryCol(o.bot))} pants`.replace(/^./,c=>c.toUpperCase())):'No jacket';const p=t.pattern&&t.pattern!=='solid'&&t.pattern!=='other'?' '+patName(t.pattern):'',n=colName(primaryCol(t))+p;
@@ -65,10 +67,10 @@ const piecesLine=o=>piecesParts(o).join(' · ');
 const piecesParts=o=>{const nmd=i=>itemName(i);return [o.top?nmd(o.top)||`${colName(primaryCol(o.top))} ${o.suitDay?'suit':'blazer'}`:o.bot&&(nmd(o.bot)||`${colName(primaryCol(o.bot))} pants`),o.shirt&&(nmd(o.shirt)||`${shirtWords(o.shirt)} shirt`),
   o.tie&&(nmd(o.tie)||`${colName(primaryCol(o.tie))}${o.tie.pattern&&!['solid','other'].includes(o.tie.pattern)?' '+patName(o.tie.pattern):''} tie`)].filter(Boolean)};/* the month plan unfolds in place from the box on Today (no separate page) */
 let monthOpen=false,monthPanel=null;
-const monthPlan=planMonth;
+/** @param {*} y @param {*} m */ function monthPlan(y,m){return planMonth(y,m)}   // (A9: a function, so this file reads today-plan.js's planMonth only when asked, not as it loads)
 function monthGridHtml(){
   const {y,m}=monthPanel,p=monthPlan(y,m),f=new Date(y,m,1),T=todayDate(),cells=[];let n=0;
-  const w0=ask('week-first')??0;   // the week starts on the work week's first day (settings.js weekFirst; audit 2026-11-15)
+  const w0=weekFirst()??0;   // the week starts on the work week's first day (settings.js weekFirst; audit 2026-11-15)
   for(let k=0;k<(f.getDay()-w0+7)%7;k++)cells.push('<span class="mc blank"></span>');
   for(const d=new Date(f);d.getMonth()===m;d.setDate(d.getDate()+1)){const k=key(d),o=p[k],wd=isWorkday(d),off=offName(d),work=wd&&hasOutfit(o),isT=+d===+T,past=d<T;
     // a past day marked "✕ Didn't" is not shown as worn (it was, exactly like one, audit 2026-11-14): faded, its number struck through;

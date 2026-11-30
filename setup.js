@@ -78,9 +78,8 @@ function setupOpen(again,resume){
    2026-11-15: Back did nothing there) */
 function setupBack(){if(!setupShown())return;if(setup.at>0){setupGo(-1);backPush('setup')}else if(!setup.first)setupCancel();else backPush('setup')}
 /* the socket month.js and stats.js ask (bus.js), and the hooks core runs */
-import {serve,register} from './bus.js';
+import {register} from './bus.js';
 import {clearLocks} from './days.js';
-serve('setup-needs',setupNeeds);   // (and what the wardrobe still needs, for Insights: stats.js)
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,setupCancel,setupClose,setupDress,setupGo,setupOpen,setupSearch,setupVestChosen,get setup(){return setup},set setup(v){setup=v},get SETUP_STEPS(){return SETUP_STEPS},setupDraw,setupFinish,setupShown,setupToday,tzCountry};
 export {SETUP_STEPS,setup,setupDress,setupShown,setupStart,setupVestChosen,setupOpen,setupClose,setupCancel,setupFinish,tzCountry,setupYield,setupGo,setupSample,setupDraw,setupSearch,setupNeeds,setupToday,setupWardEmpty,setupConnDraw};
@@ -288,4 +287,4 @@ acts({setupCancelTap,setupSkipTap,setupBackTap,setupNextTap,setupDayTap,setupSwT
 /* the connection changed (account.js acctLinkDrawn): the Connection and All set steps are drawn again */
 function setupConnDraw(){if(setupShown()&&/^(connect|done)$/.test(SETUP_STEPS[setup.at]))setupDraw()}
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('setup',{'page-shown':()=>({setupYield}),'today-parts':()=>({setupToday})});
+register('setup',{'page-shown':()=>({setupYield})});

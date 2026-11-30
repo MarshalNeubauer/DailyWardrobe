@@ -83,7 +83,7 @@ function favWearTap(el){wearFav(el.dataset.k)}
 function favItemTap(el){favToggleItem(el.dataset.id)}
 function favChipTap(){favWard=true;runHooks('wardrobe-changed')}
 /* the socket Insights asks for its favorites card (bus.js; stats.js no longer names this file) */
-import {serve,runHooks,register} from './bus.js';
+import {runHooks} from './bus.js';
 import {saveUserSettings} from './settings.js';
 import {renderToday} from './today.js';
 import {toast} from './toast.js';
@@ -95,8 +95,3 @@ import {acts} from './act.js';
 globalThis.HOOK={__proto__:globalThis.HOOK||null,favData,favSave,favToggleItem,favWhy};
 export {FAV_UNDO_MS,favData,favSave,favPieces,favPillSeg,favLastIcon,favStrip,favItemRow,favToggleItem,favMark,favChip,favWhy,favStatsCard,favWard,favOff};
 acts({favLookTap,favWearTap,favItemTap,favChipTap});
-/* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('fav-mark',favMark);
-serve('fav-strip',favStrip);serve('fav-pieces',favPieces);serve('fav-undo-ms',()=>FAV_UNDO_MS);serve('fav-why',favWhy);   // the restructure S6f: what today-no-picture files ask of this file
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('fav',{'today-parts':()=>({favLastIcon,favPillSeg})});

@@ -4,7 +4,7 @@
 /* fast swipes one after another (audit 2026-11-14: five quick swipes moved three days): a swipe made while the last one's fly-out is still
    running is added to it (fly.n), and the day is drawn only once no finger is down: drawing Today removes the element a touch started on,
    and the browser then stops sending that touch's moves and its end, so the swipe under way was lost */
-import {askFor,served,serve} from './bus.js';
+import {serve} from './bus.js';
 import {foldAll,planWith,renderToday,stepDay} from './today.js';
 import {picker} from './history.js';
 import {$,dayRecs,keyDate,settingsOpen} from './core.js';
@@ -14,16 +14,18 @@ import {idsOf,saveDay} from './days.js';
 import {toast} from './toast.js';
 import {noMotion} from './ui.js';
 import {zoom} from './today-picture.js';
+import {shopOpen} from './shop.js';
+import {syncLaterRun} from './sync.js';
 const fly={n:0,t:null,wait:false,from:0};
 function flyGo(){clearTimeout(fly.t);fly.t=null;fly.wait=false;const n=fly.n;fly.n=0;if(n)stepDay(Math.sign(n),fly.from,Math.abs(n));todayFree()}
 /* a layer over Today: Settings, the piece picker, What to buy, or anything that makes main inert (a sheet, a question) */
-const todayCovered=()=>!!(settingsOpen()||picker||askFor('shop-open')||document.querySelector('main[inert]'));
+const todayCovered=()=>!!(settingsOpen()||picker||shopOpen||document.querySelector('main[inert]'));
 /* a finger is on Today (a swipe under way, a month cell held or moved) or a swipe's fly-out is still to be drawn: a sync's redraw waits
    (sync.js syncRedraw, syncLater; CR-4-11), as drawing Today removes the element the touch started on and the gesture stops */
 let todayTouch=()=>false;
 const todayBusy=()=>!!(todayTouch()||outfitMove||fly.t||fly.wait);
 /* the gesture ended: a sync's redraw that waited runs now */
-const todayFree=()=>{if(!todayBusy()&&served('sync-later-run'))setTimeout(()=>{if(!todayBusy())askFor('sync-later-run','today')},0)};
+const todayFree=()=>{if(!todayBusy())setTimeout(()=>{if(!todayBusy())syncLaterRun('today')},0)};
 (()=>{const el=$('#today');let st=null;todayTouch=()=>!!st;
   const slide=()=>$('#slide');
   el.addEventListener('touchstart',e=>{

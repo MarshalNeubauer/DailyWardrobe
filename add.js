@@ -8,7 +8,7 @@
    item, Several items, reading again once online), the double-tap guard and renderAdd. */
 /* the parts loaded before it announce a changed card on the notice board (bus.js 'card-changed'), and Add is drawn again here:
    they never call renderAdd (the restructure S3c, 2026-11-26) */
-import {on,serve,askFor} from './bus.js';
+import {on,serve} from './bus.js';
 import {aiSignals,applyWb,closeRead,measureCard,measureCloth,nearestCols,wbGains} from './measure.js';
 import {aiError,aiModel,ask,cardAt,cardIx,cardOf,fill,generateSwatch,imgOf,keepFocus,loadImg,normTag,queue,setAiError,setAiModel,shrink} from './app.js';
 import {aiFields,customForTag,tagFixes} from './tag-request.js';
@@ -26,6 +26,7 @@ import {closeColPick,colPick} from './colpick.js';
 import {acts} from './act.js';
 import {measureAndApply} from './pattern-read.js';
 import {errNote,tagFailed} from './safety.js';
+import {acctWhy,inviteChecking} from './account.js';
 /* ---- automatic white balance (wbRead/wbGains/applyWb in measure.js): the light's colour is read from the brightest near-neutral pixels (a white wall, backdrop,
    shirt or label), which should be grey, and every pixel is scaled to make them so. Conservative: no correction when there
    are too few of them, when they fill nearly the whole photo (then they are the item itself, e.g. a close-up of a cream
@@ -181,8 +182,8 @@ function multiAgain(id){const q=queue.find(x=>x.id===id);if(!q||!q.file||q.busy)
 function addNoteText(){const workerSet=isConnected();   // (an ended invitation reads nothing: ui.js)
   // (no model name: a tester read "Last photo read by Claude (claude-…)")
   if(workerSet)return aiError||'Photos are read automatically: the type, colors and pattern are filled in for you.';
-  if(askFor('invite-checking'))return 'Checking your invitation… Photos you add meanwhile can be read once it’s done.';
-  if(askFor('acct-why')==='offline'&&hasInviteHash())return 'Your invitation is checked once you’re back online. Photos you add meanwhile can be read then.';
+  if(inviteChecking)return 'Checking your invitation… Photos you add meanwhile can be read once it’s done.';
+  if(acctWhy==='offline'&&hasInviteHash())return 'Your invitation is checked once you’re back online. Photos you add meanwhile can be read then.';
   if(inviteOver())return 'Your invitation has ended, so photos aren’t read automatically: add items by hand, or paste a new invitation link in Settings → Connection.';
   return 'Photos won’t be read automatically. Paste your invite link in Settings → Connection, or add items by hand.'}
 /* (it no longer closes Settings: a reading coming back or the connection returning redrew Add and shut Settings mid-use; the pages

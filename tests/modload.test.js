@@ -177,10 +177,13 @@ async function run(eng,browser,{ok,url,settle,ord}){
   // the script right after act.js (add.js until the restructure S3a moved the ui kit and logic there), and the first that runs after every
   // file a tag up to start.js's runs (so start.js, settings.js and theme.js have run: settings.js runs after start.js since A3)
   const order=[...fs.readFileSync(path.join(ROOT,'index.html'),'utf8').replace(/<!--[\s\S]*?-->/g,'').matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(m=>m[1]);
-  const afterAct=order[order.indexOf('act.js')+1],afterStart=ord.order[Math.max(...order.slice(0,order.indexOf('start.js')+1).map(f=>ord.order.indexOf(f)))+1];
+  // (since A9 app.js imports safety.js and today-plan.js, so act.js runs in app.js's tag's graph, with ui.js and safety.js, which register
+  // handlers of their own: the script held is the first that runs after every file the tags up to act.js's run)
+  const imps=importsOf(ROOT,order),withAct=new Set(order.slice(0,order.indexOf('act.js')+1).flatMap(f=>[...closure(imps,f)]));
+  const afterAct=ord.order.find(f=>!withAct.has(f)),afterStart=ord.order[Math.max(...order.slice(0,order.indexOf('start.js')+1).map(f=>ord.order.indexOf(f)))+1];
   await held(c,afterAct,()=>'ACTS' in HOOK&&typeof HOOK.ACTS==='object');
-  const st0=await c.p.evaluate(()=>({n:Object.keys(HOOK.ACTS).length,rs:document.readyState,nav:!!document.querySelector('#n-stats'),late:!('show' in HOOK)&&!('startUp' in HOOK)}));
-  ok(st0.n===0&&st0.late&&st0.nav,T+`with ${afterAct}, the script after act.js, held the page is drawn and act.js listens, but no script has registered a handler yet (${JSON.stringify(st0)})`);
+  const st0=await c.p.evaluate(sels=>({n:sels.map(s=>document.querySelector(s)).map(e=>e&&e.dataset.act).filter(a=>a&&a in HOOK.ACTS).length,rs:document.readyState,nav:!!document.querySelector('#n-stats'),late:!('show' in HOOK)&&!('startUp' in HOOK)}),Object.values(CTRL));
+  ok(st0.n===0&&st0.late&&st0.nav,T+`with ${afterAct}, the first script after act.js and the files that run with it, held the page is drawn and act.js listens, but none of the tabs', the gear's or the theme button's handlers is registered yet (${JSON.stringify(st0)})`);
   ok(st0.rs==='interactive',T+`document.readyState is already "interactive" while the deferred scripts run (${st0.rs}): afterDom can't go by it`);
   const early=await c.p.evaluate(()=>{window.__ad=0;HOOK.afterDom(()=>{window.__ad++});return window.__ad});
   for(const sel of Object.values(CTRL))await tap(c,sel);
@@ -255,7 +258,8 @@ async function run(eng,browser,{ok,url,settle,ord}){
   /* ---- an Arabic-language phone: dates are drawn after locale.js's patch ---- */
   const a=await open({locale:'ar-KW',timezoneId:'Asia/Kuwait'});
   ok(await a.p.evaluate(()=>/^ar/.test(navigator.language)),T+'the phone\'s language is Arabic');
-  await held(a,'locale.js',()=>'todayTabTap' in HOOK&&typeof HOOK.todayTabTap==='function');
+  // (since A9 locale.js runs before today.js, in settings.js's graph: held, Today's handlers aren't in either)
+  await held(a,'locale.js',ord.order.indexOf('today.js')<ord.order.indexOf('locale.js')?()=>'todayTabTap' in HOOK&&typeof HOOK.todayTabTap==='function':undefined);
   const raw=await a.p.evaluate(()=>({patched:!!Date.prototype._dwLoc,sample:new Date(2026,10,15).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}),drawn:document.querySelector('#today').textContent.length}));
   ok(!raw.patched&&/[؀-ۿ]/.test(raw.sample)&&raw.drawn===0,T+`with locale.js held the patch is not in (a date would read "${raw.sample}") and nothing is drawn yet`);
   await tap(a,CTRL.Today);await tap(a,CTRL.Wardrobe);

@@ -4,7 +4,6 @@
    (outfit: without jackets every workday is a shirt and trousers, without ties none is picked; a formal day, a wedding
    or a funeral is still dressed in full from what is owned). This file holds the Settings switches and the one-time
    change of the waistcoat default. */
-import {askFor} from './bus.js';
 import {$,items,settings,syncUrl,wearsJacket,wearsTie} from './core.js';
 import {saveUserSettings,settingsSummaries,todayDirty} from './settings.js';
 import {planDirty} from './today-plan.js';
@@ -12,6 +11,7 @@ import {shoeSuits,shoesWhyUnused} from './planner.js';
 import {metaPut,put,tx} from './app.js';
 import {acts} from './act.js';
 import {clearLocks} from './days.js';
+import {syncNow} from './sync.js';
 
 /* ---- Settings → Schedule → Dress code: two switches ---- */
 const DRESS_ROWS=[['jacket','Jackets (suits and blazers)','Off if you don\'t wear a suit or blazer to work: workdays are planned as a shirt and pants.'],
@@ -62,7 +62,7 @@ let vestMigrating=false;
   const old=((await tx('readonly',s=>s.getAll()))||[]).filter(legacyVest);if(!old.length||settings.vestDef||vestMigrating)return 0;
   if(!synced&&syncUrl()&&localStorage.getItem('app_token')){
     // wait for a sync that went through; it calls back here (dressSynced) only if it changed something, so ask again after it
-    vestMigrating=true;let ok=false;try{ok=await askFor('sync-now')}catch(e){}vestMigrating=false;
+    vestMigrating=true;let ok=false;try{ok=await syncNow()}catch(e){}vestMigrating=false;
     return ok&&!settings.vestDef?migrateVests(true):0}
   vestMigrating=true;
   try{for(const r of old){const i=items.find(x=>x.id===r.id)||r;i.vest='yes';await put(i)}

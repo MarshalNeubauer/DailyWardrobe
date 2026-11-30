@@ -19,7 +19,6 @@
      takes them out again (kit.js kitDelMany, a tombstone each, as Delete does). A tester's blouse is drawn: the painted master is the
      owner's own (asm-ocp.js, PERSONAL) */
 import {acts} from './act.js';
-import {register} from './bus.js';
 import {COLORS,SLOTS,camoPants,dayRecs,di,hexRgb,inRotation,isOcp,isWorkday,items,key,keyDate,shortDate,todayDate,wearsJacket} from './core.js';
 import {sel} from './app.js';
 import {planFor} from './today-plan.js';
@@ -125,5 +124,3 @@ function uniPress(el){el.classList.add('pressed');const up=()=>{el.classList.rem
 globalThis.HOOK={__proto__:globalThis.HOOK||null,uniSet,uniWear,uniBack,uniMissing};
 export {uniBtn,uniSet,uniWear,uniBack};
 acts({uniTap,uniPress});
-/* the hooks (bus.js register): the button in Today's pieces legend */
-register('uniform',{'today-parts':()=>({uniBtn})});

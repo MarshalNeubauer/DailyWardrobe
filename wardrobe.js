@@ -1,11 +1,11 @@
 /* Daily Wardrobe: the Wardrobe tab's search and sort, an item's own name, brand, material and notes, and Delete with Undo.
    Loaded after app.js and stats.js (an ES module since 2026-11-23); app.js calls in here from renderWardrobe, wardList,
    itemBody, save and rm. */
-import {askFor,register,runHooks} from './bus.js';   // the Wardrobe's redraw: itemsheet.js, loaded after this file, pins renderWardrobe for 'wardrobe-changed'
+import {register,runHooks} from './bus.js';   // the Wardrobe's redraw: itemsheet.js, loaded after this file, pins renderWardrobe for 'wardrobe-changed'
 import {$,MATERIALS_BY,MAT_ALIAS,TYPES,accentsOf,colName,colorDesc,dayRecs,desc,fmtDay,hasPat,isCargo,itemFields,itemName,itemTitle,items,lumCol,matAlias,nameIso,nextStamp,nm,noBidi,patName,phSm,planCol,primaryCol,setWardrobe,sockPatterned,sockToeKey,strapBand,titleCls,trouserKind,esc} from './core.js';
 import {fam,favItemSet,isFavItem} from './planner.js';
 import {wornDays} from './stats.js';
-import {atomic,cap1,del,editing,fixupRedraw,flt,put,putRaw,setFlt,tx} from './app.js';
+import {afterScripts,atomic,cap1,del,editing,fixupRedraw,flt,put,putRaw,setFlt,tx} from './app.js';
 import {srcOk} from './photo-keys.js';
 import {wardPic} from './photos.js';
 import {itemThumb} from './draw.js';
@@ -22,6 +22,7 @@ import {kitDuplicate,kitSampleTag} from './kit.js';
 import {careBadge,careTag} from './care.js';
 import {setupWardEmpty} from './setup.js';
 import {favMark,favWard} from './fav.js';
+import {scheduleSync} from './sync.js';
 
 /* ---- an item's own name (its fields, sizes and rows are fields.js's since the restructure S3c: WARD_FIELDS, WARD_MAX) ---- */
 const WATCH_DETAILS_MAX=120;   // a watch's Details (itemsheet.js; W2-12-04: 5,036 letters were kept and synced)
@@ -165,10 +166,10 @@ async function matMigrate(){if(matMigrating)return 0;matMigrating=true;let n=0;
   try{const stored=((await tx('readonly',s=>s.getAll()))||[]).filter(matRenameTo);
     for(const r of stored){const i=items.find(x=>x.id===r.id)||r,to=matRenameTo(i);if(!to)continue;i.material=to;i.updated=nextStamp(stamp(i));
       await atomic('items',i.id,cur=>{itemFields(i,cur);return {put:i}});n++}   // (CR-5-08: the material alone stamped, by the corrected clock, as app.js put does; it was the whole item at Date.now())
-    if(n){askFor('sync-soon');wardMemo=null;fixupRedraw()}}
+    if(n){scheduleSync();wardMemo=null;fixupRedraw()}}
   catch(e){console.warn('material rename',e)}finally{matMigrating=false}
   return n}
-whenPulled(()=>matMigrate());
+afterScripts(()=>whenPulled(()=>matMigrate()));   // (A9: history.js's whenPulled is read once the page has loaded, not as this file loads; whenPulled waits for the load event itself, so it runs then, as before)
 /* ---- a sock's toe cap moves to its own field (2026-11-17, sock patterns) ----
    Until now a sock's secondaryColor was its toe cap; now the second and third colours are the pattern's (an argyle's diamonds and lines) and
    the toe cap is item.toeColor. Each sock with no toeColor (from before, or from an older app by sync) gets it from its secondaryColor, or
@@ -183,10 +184,10 @@ async function sockToeMigrate(){if(sockMigrating)return 0;sockMigrating=true;let
     for(const r of stored){const i=items.find(x=>x.id===r.id)||r;if(!sockLegacy(i))continue;
       i.toeColor=sockToeKey(i)||'none';if(!sockPatterned(i)){delete i.secondaryColor;delete i.tertiaryColor}i.updated=nextStamp(stamp(i));
       await atomic('items',i.id,cur=>{itemFields(i,cur);return {put:i}});n++}
-    if(n){askFor('sync-soon');wardMemo=null;fixupRedraw()}}
+    if(n){scheduleSync();wardMemo=null;fixupRedraw()}}
   catch(e){console.warn('sock toe move',e)}finally{sockMigrating=false}
   return n}
-whenPulled(()=>sockToeMigrate());
+afterScripts(()=>whenPulled(()=>sockToeMigrate()));
 /* (copying them from the Add card onto the item being saved: fields.js wardSaveFields) */
 
 /* ---- Delete, with Undo ----
@@ -208,7 +209,7 @@ async function wardUndelete(it,k,days,at){
   it.updated=nextStamp(at);await putRaw(it);   // newer than the tombstone: the item wins the merge (restamped whole: its field stamps no longer match, core.js fsOk)
   items.splice(Math.min(k,items.length),0,it);
   for(const r of days){const cur=dayRecs[r.date];if(!cur||JSON.stringify(cur)!==JSON.stringify(r))await saveDay(r,true)}   // a day re-planned without it meanwhile
-  planDirty();askFor('sync-soon');
+  planDirty();scheduleSync();
   const v=['today','wardrobe','stats'].find(t=>$('#'+t)&&!$('#'+t).hidden);if(v)show(v);
   toast(`${nameIso(cap1(itemName(it)||nm(it)))} is back`)}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
