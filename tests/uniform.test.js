@@ -69,7 +69,8 @@ async function run(eng,browser,{ok,url,settle}){
   ok(!!g&&!g.on&&g.pressed==='false'&&g.label==='Wear uniform'&&!g.ck&&g.legHidden==='true',`${T}idle: "Wear uniform", not pressed, no ✓; the legend's words stay hidden from screen readers (${JSON.stringify(g)})`);
   await shot('1-idle-390-light');
   // a press shows its label above it until the finger lifts
-  const press=async()=>{await p.locator('#unib').scrollIntoViewIfNeeded();await p.evaluate(()=>{const b=document.querySelector('#unib');b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:7,pointerType:'touch',isPrimary:true}))});
+  // (up to 20 s for the button to be visible and still, as actsindex: the page's 10 s ran out once on a busy WebKit runner, R4)
+  const press=async()=>{await p.locator('#unib').scrollIntoViewIfNeeded({timeout:20000});await p.evaluate(()=>{const b=document.querySelector('#unib');b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:7,pointerType:'touch',isPrimary:true}))});
     await settle(p,80);return p.evaluate(()=>{const t=document.querySelector('#unib .unitip'),r=t.getBoundingClientRect(),b=document.querySelector('#unib').getBoundingClientRect();return {shown:getComputedStyle(t).display!=='none',text:t.textContent,above:r.bottom<=b.top,inside:r.left>=0&&r.right<=innerWidth}})};
   const lift=()=>p.evaluate(()=>{dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerId:7,pointerType:'touch'}));return !document.querySelector('#unib.pressed')});
   let pr=await press();await shot('2-pressed-390-light');
