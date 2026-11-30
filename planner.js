@@ -498,11 +498,14 @@ function rerollOf(rec,lock,trip,day,casual){const L=rec&&Array.isArray(rec.rerol
 function rerollTiers(R,top,sd,cands,hardC,lookC){const td=k=>R.has(top,sd?top:k.pt,k.sh,k.x),share=k=>(!!k.sh&&R.shirts.has(k.sh.id))||(!!k.x&&R.ties.has(k.x.id));
   const notTD=cands.filter(k=>!td(k)),clean=notTD.filter(k=>!hardC(k)),strong=R.floor==null?[]:clean.filter(k=>lookC(k)>=R.floor-1e-9);
   return [strong.filter(k=>!share(k)),strong,clean,notTD,cands]}
-/* the floor: the look value of the outfit at the middle of the day's outfits that break no rule (lookSet: rankLooks' own count, over every
+/* the floor: the look value of the outfit at the middle of the day's outfits that break no rule (dayLooks: rankLooks' own count, over every
    jacket of the day's kind, pants, shirt and tie in rotation, with the shoes, belt and watch lookLeather gives them); null when none does */
-function rrFloor(c){const {day,suitDay,noJ,noT,by}=c,P={top:noJ?[]:by(suitDay?'suit':'blazer'),bot:by('pants'),shirt:by('shirt'),tie:noT?[]:by('tie'),shoes:by('shoes'),belt:by('belt'),watch:by('watch')};
+const rrMemo=new WeakMap();   // the floor per simulation's pools (planSim's by) and day: the picker's peeks plan one day again and again
+function rrFloor(c){const {day,suitDay,noJ,noT,by,n}=c,mk=[n,suitDay,noJ,noT,day.occ,!!day.formal,day.clim&&day.clim.season,!!(day.clim&&day.clim.rain)].join('|');
+  let m=rrMemo.get(by);if(!m){m=new Map();rrMemo.set(by,m)}if(!m.has(mk))m.set(mk,rrFloor0(c));return m.get(mk)}
+function rrFloor0(c){const {day,suitDay,noJ,noT,by}=c,P={top:noJ?[]:by(suitDay?'suit':'blazer'),bot:by('pants'),shirt:by('shirt'),tie:noT?[]:by('tie'),shoes:by('shoes'),belt:by('belt'),watch:by('watch')};
   const occ=day.occ||(day.formal?'formal':null),cur={suitDay,clim:day.clim,formal:!!day.formal,occasion:occ,top:P.top[0]||null,bot:P.bot[0]||null,shirt:P.shirt[0]||null,tie:P.tie[0]||null};
-  const look=planLook(day,suitDay,P.shoes,P.belt,P.watch),{scores}=lookSet(P,cur,look);
+  const look=planLook(day,suitDay,P.shoes,P.belt,P.watch),{scores}=dayLooks(P,cur,look);
   return scores.length?scores[Math.max(1,Math.floor(scores.length/2))-1]:null}
 /* the jacket and the clothes for "Another outfit": each jacket the day allows (chooseJacket's order, those new to the day first) with its
    best tier of clothes; the first jacket whose clothes clear the floor in the best way wins. {j, pick, low} */
@@ -1135,7 +1138,7 @@ function planLook(day,sd,S,B,W){const rain=!!(day.clim&&day.clim.rain),occ=day.o
   return (top,bot,shirt,tie)=>{const k=pre+(top?top.id:'-')+'|'+(bot?bot.id:'-')+'|'+(shirt?shirt.id:'-')+'|'+(tie?tie.id:'-');let v=memo.get(k);if(v===undefined){v=val(e.lw,top,bot,shirt,tie);memo.set(k,v)}return v}}
 /* the day's outfits that break no rule and their look values, best first (rankLooks' count; rrFloor's too, with the planner's own look
    function val(top, bot, shirt, tie), which gives the same values from its memo) */
-function lookSet(pools,cur,val){const sd=!!cur.suitDay,day={formal:!!cur.formal,occ:cur.occasion&&cur.occasion!=='formal'?cur.occasion:null,clim:cur.clim||{season:'mild'}};
+function dayLooks(pools,cur,val){const sd=!!cur.suitDay,day={formal:!!cur.formal,occ:cur.occasion&&cur.occasion!=='formal'?cur.occasion:null,clim:cur.clim||{season:'mild'}};
   const base={suitDay:sd,clim:cur.clim,formal:cur.formal,occasion:cur.occasion},S=pools.shoes||[],B=pools.belt||[],W=pools.watch||[],s=day.clim.season;
   const shoeOk=(t,b)=>!S.length||S.some(x=>finish(x.leather)!=='patent'&&shoeSuits(t,b,x));
   const leather=lookLeather(S,B,W,sd,day.clim.rain);
@@ -1147,7 +1150,7 @@ function lookSet(pools,cur,val){const sd=!!cur.suitDay,day={formal:!!cur.formal,
   for(const t of tops)for(const b of bots(t)){const L=leather(t,b);for(const sh of shirts)for(const x of ties){const o={...base,top:t,bot:b,shirt:sh,tie:x,shoes:L.shoes,belt:L.belt,watch:L.watch};
     if(hard(o))continue;scores.push(val?val(t,b,sh,x):dialLook(o))}}
   scores.sort((a,b)=>b-a);return {sd,base,B,hard,scores}}
-function rankLooks(pools,cur){return withColRun(()=>{const t0=Date.now(),{sd,base,B,hard,scores}=lookSet(pools,cur);
+function rankLooks(pools,cur){return withColRun(()=>{const t0=Date.now(),{sd,base,B,hard,scores}=dayLooks(pools,cur);
   const above=v=>{let lo=0,hi=scores.length;while(lo<hi){const m=(lo+hi)>>1;if(scores[m]>v+1e-9)lo=m+1;else hi=m}return lo};
   const strip=o=>({...base,top:o.top,bot:o.bot,shirt:o.shirt,tie:o.tie,shoes:o.shoes,belt:o.belt,watch:o.watch});
   const me=strip(cur),meV=dialLook(me),rank=above(meV)+1,broken=rateOutfit(cur).hard,swaps=[];
@@ -1271,5 +1274,5 @@ return {plan,upTo:end=>withColRun(()=>upTo0(end)),peek}}
 const shoesWhyUnused=(i,ok,what,suedeKept)=>!ok?`${colName(primaryCol(i))} shoes don't suit any of your ${what}.`:finish(i.leather)==='patent'?'Patent shoes are for black tie only.'
   :beltWait(i)?`None of your belts match them, so the planner keeps them back: add a ${beltWait(i)} and they come into your outfits.`:suedeKept?'Suede is kept for blazer days, and you have none.':'Another pair always suits the outfit better.';
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
-globalThis.HOOK={__proto__:globalThis.HOOK||null,RR_MAX,lookSet,FRESH_FULL,HARM,INT_W,JKT_SAME,LOOK_K,PAIR_GAP,clothesHard,colourRepeat,darkUnderLight,dialLook,enamelPref,frozenOutfit,lightTop,lookLeather,lookRepeat,lumOf,metalSame,patsOf,planLook,psEcho,psSameTie,psWhite,shirtRepeat,sockBright,sockPatScore,tieLum,tieRepeat,tieScore,favKey,favLookOf,formalTop,metalOf,outfit,patInfo,pcol,shirtLook,shoeScore,sockEcho,sockScore,tieLook,fam,DIAL_KEYS,DIAL_OF_CHECK,DIAL_RULES,PAIR_DAYS,PLAN_RULES,beltFit,beltWait,clothesScore,darkShirt,dialFreshness,dialHarmony,dialInterest,dialOccasion,dialTexture,favLookKey,finish,jacketGroup,leatherGroup,pairScore,patternScore,rateOutfit,shirtGroup,shirtScore,tieGroup,buildPlan,planSim,planStart,rankLooks};
+globalThis.HOOK={__proto__:globalThis.HOOK||null,FRESH_FULL,HARM,INT_W,JKT_SAME,LOOK_K,PAIR_GAP,clothesHard,colourRepeat,darkUnderLight,dialLook,enamelPref,frozenOutfit,lightTop,lookLeather,lookRepeat,lumOf,metalSame,patsOf,planLook,psEcho,psSameTie,psWhite,shirtRepeat,sockBright,sockPatScore,tieLum,tieRepeat,tieScore,favKey,favLookOf,formalTop,metalOf,outfit,patInfo,pcol,shirtLook,shoeScore,sockEcho,sockScore,tieLook,fam,DIAL_KEYS,DIAL_OF_CHECK,DIAL_RULES,PAIR_DAYS,PLAN_RULES,beltFit,beltWait,clothesScore,darkShirt,dialFreshness,dialHarmony,dialInterest,dialOccasion,dialTexture,favLookKey,finish,jacketGroup,leatherGroup,pairScore,patternScore,rateOutfit,shirtGroup,shirtScore,tieGroup,buildPlan,planSim,planStart,rankLooks};
 export {RR_MAX,LOOK_K,lookLeather,planLook,fam,withColRun,pcol,SH,HARM,colsOf,lumOf,darkShirt,lightTop,darkMode,darkUnderLight,tieLum,shirtScore,tieScore,pairScore,patInfo,patsOf,patternScore,formalTop,clothesScore,shoeScore,sockEcho,sockScore,sockBright,sockBold,sockPatScore,leatherGroup,finish,metalOf,metalSame,enamelPref,psWhite,psSameTie,psEcho,pocketScore,beltFit,beltWait,shoeFormality,watchFit,PLAN_RULES,favKey,favLookKey,favLooks,favItemSet,isFavItem,favLookOf,QWIN,jacketGroup,JKT_SAME,colourRepeat,lockStale,idsAhead,shirtGroup,tieGroup,PAIR_GAP,PAIR_DAYS,shirtLook,tieLook,shirtRepeat,tieRepeat,lookRepeat,shoeSuits,clothesHard,accMetal,outfit,HARD_CAP,rateOutfit,DIAL_KEYS,DIAL_NAMES,DIAL_OF_CHECK,DIAL_RULES,dCol,dialHarmony,dialTexture,dialOccasion,FRESH_FULL,dialFreshness,dialVariety,pairSeen,dialInterest,INT_W,dialLook,rankLooks,frozenOutfit,planSim,planStart,buildPlan,shoesWhyUnused};

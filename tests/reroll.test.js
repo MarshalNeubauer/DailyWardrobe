@@ -157,17 +157,21 @@ async function run(eng,browser,{ok,url,settle,WARDROBES}){
 
   // ---- the row: where it is, how it looks, light and dark; a tap with touch; a long press
   const shot=async name=>{if(!SHOTS)return;fs.mkdirSync(SHOTS,{recursive:true});
-    await p.evaluate(()=>{const b=document.querySelector('#sbox');window.scrollTo(0,b.getBoundingClientRect().top+scrollY-118);const t=document.querySelector('#toast');if(t)t.style.visibility='hidden'});await settle(p,300);
-    try{await p.screenshot({path:path.join(SHOTS,`${name}.png`),animations:'disabled'})}finally{await p.evaluate(()=>{const t=document.querySelector('#toast');if(t)t.style.visibility=''})}};
-  const geo=()=>ev(()=>{const w=document.querySelector('#sswaps>.rrwrap'),b=w&&w.querySelector('.rrbtn'),box=document.querySelector('#sbox');if(!b)return null;const r=b.getBoundingClientRect(),cs=getComputedStyle(b),xr=box.getBoundingClientRect(),bk=w.querySelector('.rrback');
+    // (the unfolded card's head about 120 px from the top, so its first lines and the swaps show; the toast as it stands)
+    await p.evaluate(()=>{const b=document.querySelector('#sbox');window.scrollTo(0,b.getBoundingClientRect().top+scrollY-118)});await settle(p,300);
+    await p.screenshot({path:path.join(SHOTS,`${name}.png`),animations:'disabled'})};
+  const geo=()=>ev(async()=>{const w=document.querySelector('#sswaps>.rrwrap'),b=w&&w.querySelector('.rrbtn'),box=document.querySelector('#sbox');if(!b)return null;const r=b.getBoundingClientRect(),cs=getComputedStyle(b),xr=box.getBoundingClientRect(),bk=w.querySelector('.rrback');
+    // (the callout as the style sheet's text asks for it: Playwright's Linux WebKit neither computes -webkit-touch-callout nor keeps it in
+    // the CSSOM; an iPhone's Safari does)
+    const sheet=await (await fetch('styles.css')).text(),m=/\n\.rrbtn\{([^}]*)\}/.exec(sheet),css=m?m[1]:'';
     return {first:w===document.querySelector('#sswaps').firstElementChild,h:Math.round(r.height),style:cs.borderTopStyle,nm:w.querySelector('.rrnm').textContent,side:w.querySelector('.rrside').textContent,label:b.getAttribute('aria-label'),
-      back:bk?bk.textContent:null,backH:bk?Math.round(bk.getBoundingClientRect().height):0,inBox:r.left>=xr.left&&(bk?bk.getBoundingClientRect().right:r.right)<=xr.right+.5,callout:cs.webkitTouchCallout||'',sel:cs.webkitUserSelect||cs.userSelect,over:document.documentElement.scrollWidth-innerWidth}});
+      back:bk?bk.textContent:null,backH:bk?Math.round(bk.getBoundingClientRect().height):0,inBox:r.left>=xr.left&&(bk?bk.getBoundingClientRect().right:r.right)<=xr.right+.5,callout:cs.webkitTouchCallout||(/touch-callout:\s*none/.test(css)?'none (sheet)':''),sel:cs.webkitUserSelect||cs.userSelect,over:document.documentElement.scrollWidth-innerWidth}});
   const ranked=()=>p.waitForFunction(()=>{const b=document.querySelector('#sbox');return b&&b.classList.contains('ranked')},null,{timeout:15000}).catch(()=>{});
   for(const th of ['light','dark']){
     await p.evaluate(th=>{document.documentElement.dataset.theme=th;HOOK.toastDrop&&HOOK.toastDrop();HOOK.scoreOpen=true;HOOK.renderToday()},th);await ranked();await settle(p,300);
     let g=await geo();
     ok(!!g&&g.first&&g.h>=44&&g.style==='dashed'&&g.nm==='A whole new outfit'&&/↻\s*next best/.test(g.side)&&!g.back&&g.inBox&&g.over<=0,`${T}${th}: the swaps' first row, dashed, ${g&&g.h} px, "A whole new outfit" with "↻ next best", nothing past the edge`);
-    ok(!!g&&/^A whole new outfit for today/.test(g.label)&&g.sel==='none'&&(wk?g.callout==='none':true),`${T}${th}: named for a screen reader; no text selection${wk?' or callout':''} on a long press (${g&&g.sel}/${g&&g.callout})`);
+    ok(!!g&&/^A whole new outfit for today/.test(g.label)&&g.sel==='none'&&(wk?/^none/.test(g.callout):true),`${T}${th}: named for a screen reader; no text selection${wk?' or callout':''} on a long press (${g&&g.sel}/${g&&g.callout})`);
     if(!wk)await shot(`${th}-1-before`);
     // a tap with touch
     await p.locator('#sswaps .rrbtn').tap();await p.waitForFunction(k=>{const r=HOOK.dayRecs[k];return r&&r.reroll&&r.reroll.length===1},K);await still();await ranked();await settle(p,300);
@@ -180,6 +184,7 @@ async function run(eng,browser,{ok,url,settle,WARDROBES}){
     // a long press: pointerdown held 700 ms; Safari may send a click on the lift, which is dropped
     const pickOne=()=>ev(async()=>{const o=HOOK.planFor()[HOOK.key(HOOK.sel)],t=HOOK.items.find(i=>i.type==='tie'&&i.id!==(o.tie&&o.tie.id));await HOOK.pickItem('tie',t.id);HOOK.scoreOpen=true;HOOK.renderToday();return t.id});
     let picked=await pickOne();await still();await ranked();await settle(p,200);
+    if(!wk){await ev(()=>HOOK.toastDrop&&HOOK.toastDrop());await shot(`${th}-3b-with-a-pick`)}
     const hold=async(ms,click,move)=>{await p.locator('#sswaps .rrbtn').scrollIntoViewIfNeeded();const bx=await p.locator('#sswaps .rrbtn').boundingBox(),x=bx.x+bx.width/2,y=bx.y+bx.height/2;
       await ev(([x,y])=>{const b=document.querySelector('#sswaps .rrbtn');b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:9,pointerType:'touch',isPrimary:true,clientX:x,clientY:y}))},[x,y]);
       if(move)await ev(([x,y])=>{dispatchEvent(new PointerEvent('pointermove',{bubbles:true,pointerId:9,pointerType:'touch',clientX:x,clientY:y+30}))},[x,y]);
@@ -189,7 +194,7 @@ async function run(eng,browser,{ok,url,settle,WARDROBES}){
     await hold(700,true);await p.waitForFunction(([k,n])=>HOOK.dayRecs[k].reroll.length===n+1,[K,n0]);await still();await settle(p,300);
     let lp=await ev(k=>{const r=HOOK.dayRecs[k],o=HOOK.planFor()[k];return {n:r.reroll.length,force:r.force||null,own:r.own||null,tie:o.tie&&o.tie.id,toast:HOOK.$('#toast').textContent}},K);
     ok(lp.n===n0+1&&!lp.force&&!lp.own&&lp.tie!==picked&&/your picks replaced/.test(lp.toast),`${T}${th}: a 700 ms press replaces the picked tie too, once (the click on the lift dropped: ${lp.n-n0} new) (${lp.toast})`);
-    if(!wk&&th==='light')await shot(`${th}-4-long-press`);
+    if(!wk){await ranked();await shot(`${th}-4-long-press`)}
     // a press held without a click after it; a press that moves is no hold; a short press is a tap that keeps the pick
     picked=await pickOne();await still();await settle(p,200);
     await hold(700,false);await p.waitForFunction(k=>!HOOK.dayRecs[k].own,K);await still();
@@ -222,7 +227,9 @@ async function run(eng,browser,{ok,url,settle,WARDROBES}){
   const wo=await at('11-30','worn'),td=await at('11-30');
   ok(nx.row&&td.row,`${T}today and a coming workday have the row`);
   ok(fo.card&&!fo.row&&we.card&&!we.row&&fu.card&&!fu.row,`${T}none on a formal day, a wedding or a funeral (the card stays)`);
-  if(SHOTS&&!wk)for(const th of ['light','dark']){await ev(th=>{document.documentElement.dataset.theme=th},th);await ev(async()=>{await HOOK.setOccasion('formal','2026-12-1');HOOK.sel=new Date(2026,11,1);HOOK.view={y:2026,m:11};HOOK.scoreOpen=true;HOOK.renderToday()});await ranked();await shot(`${th}-6-formal-day-hidden`);await ev(()=>HOOK.setOccasion(null,'2026-12-1'))}
+  // (the formal day's shot is the whole page: its "Formal day" tag is under the cards)
+  if(SHOTS&&!wk)for(const th of ['light','dark']){await ev(th=>{document.documentElement.dataset.theme=th;HOOK.toastDrop&&HOOK.toastDrop()},th);await ev(async()=>{await HOOK.setOccasion('formal','2026-12-1');HOOK.sel=new Date(2026,11,1);HOOK.view={y:2026,m:11};HOOK.scoreOpen=true;HOOK.renderToday()});await ranked();await settle(p,300);
+    await p.screenshot({path:path.join(SHOTS,`${th}-6-formal-day-hidden.png`),fullPage:true,animations:'disabled'});await ev(()=>HOOK.setOccasion(null,'2026-12-1'))}
   ok(!un.row,`${T}none on a day in uniform`);
   ok(!pa.row&&!wo.row&&!tr.row,`${T}none on a past day, a day marked worn or a kept trip (${JSON.stringify({pa,wo,tr})})`);
   ok(!errs.length,`${T}no page errors (${errs.join('; ')})`);
