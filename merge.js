@@ -78,7 +78,8 @@ const setKeys=s=>Object.keys(s||{}).filter(k=>!SET_META.includes(k));
 // (the calendar's kept and dismissed events, 2026-11-17: calSeen {id: 'k'|'x'}, entry by entry, so two phones' choices both stay)
 // (favorites, 2026-11-18: fav {looks:[{j,sh,tie,at}], items:[id]}, entry by entry as 'l/j|sh|tie' and 'i/id', so a look loved on one phone
 // and a piece on the other both stay, and a heart taken back on one phone goes on the other)
-const SET_SPLIT={custom:'custom',care:'obj',dress:'obj',workdays:'set',blazerDays:'set',shopSkip:'set',daysOff:'list',ownMaterials:'mats',calSeen:'obj',fav:'fav'};
+// (extra workdays, 2026-11-30: workOn [{d, n?}], by date like the days off, so a Friday worked on one phone and another on the other both stay)
+const SET_SPLIT={custom:'custom',care:'obj',dress:'obj',workdays:'set',blazerDays:'set',shopSkip:'set',daysOff:'list',ownMaterials:'mats',calSeen:'obj',fav:'fav',workOn:'list'};
 /* the entries of setting k's value v (a Map), or null for a value of another shape (then it is merged whole) */
 function setEntries(k,v){const t=SET_SPLIT[k],m=new Map();if(v==null)return m;
   if(t==='obj'){if(typeof v!=='object'||Array.isArray(v))return null;for(const e of Object.keys(v))m.set(e,v[e])}

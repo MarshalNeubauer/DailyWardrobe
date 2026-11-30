@@ -3,7 +3,7 @@
 /* a day opened from the month draws Today again (today.js renderToday, imported: the all-or-nothing load, A5, 2026-11-28) */
 import {serve} from './bus.js';
 import {fabricDef} from './draw.js';
-import {$,MONTH_EASE,MONTH_MS,colName,dayRecs,isWorkday,itemName,key,keyDate,occOf,offName,patName,primaryCol,shortCol,todayDate,wearsJacket,esc} from './core.js';
+import {$,MONTH_EASE,MONTH_MS,colName,dayRecs,isWorkday,itemName,key,keyDate,occOf,offName,patName,primaryCol,shortCol,todayDate,wearsJacket,workOnDay,esc} from './core.js';
 import {cache,hasOutfit,planFor,planMonth} from './today-plan.js';
 import {PAIR_DAYS,pairSeen,rateOutfit} from './planner.js';
 import {sel,setSel,setView,view} from './app.js';
@@ -78,8 +78,8 @@ function monthGridHtml(){
     const skip=past&&work&&dayRecs[k]&&dayRecs[k].worn===false;
     const label=`${d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}: ${work?`${skip?'not worn: ':''}${shortTop(o)}, ${shortRest(o)}`:wd?'no outfit recorded':off?'day off: '+off:'day off'}`;
     const mv=work&&!past&&!o.frozen&&!occOf(dayRecs[k]);   // a day whose outfit can be picked up and moved, or a day it can be dropped on
-    const mk=work?dayMarks(d,o):{},mark=(mk.bad?', a rule broken':'')+(mk.rep?', the same shirt and tie within 10 workdays':'');
-    cells.push(`<button class="mc ${!wd?'rest':skip?'skip':past&&work?'worn':past?'past':'planned'}${off&&!wd?' hol':''}${isT?' today':''}${k===key(sel)?' sel':''}${mk.bad?' bad':''}${mk.rep?' rep':''}" style="--i:${n++}" data-k="${k}"${work?` data-sig="${mvSig(o)}"`:''}${mv?' data-mv="1"':''} aria-label="${esc(label+mark)}"${k===key(sel)?' aria-current="date"':''} data-act="dayCellTap" data-t="${d.getTime()}"><span class="dn">${d.getDate()}</span>${work?stackSVG(o,'',mk.rep):wd?'<span class="stack none"></span>':'<span class="stack rest"></span>'}</button>`)}
+    const mk=work?dayMarks(d,o):{},mark=(mk.bad?', a rule broken':'')+(mk.rep?', the same shirt and tie within 10 workdays':''),xw=wd&&workOnDay(d);   // (xw: an extra workday, core.js workOnDay: its number underlined)
+    cells.push(`<button class="mc ${!wd?'rest':skip?'skip':past&&work?'worn':past?'past':'planned'}${off&&!wd?' hol':''}${xw?' xw':''}${isT?' today':''}${k===key(sel)?' sel':''}${mk.bad?' bad':''}${mk.rep?' rep':''}" style="--i:${n++}" data-k="${k}"${work?` data-sig="${mvSig(o)}"`:''}${mv?' data-mv="1"':''} aria-label="${esc(label+mark+(xw?', an extra workday':''))}"${k===key(sel)?' aria-current="date"':''} data-act="dayCellTap" data-t="${d.getTime()}"><span class="dn">${d.getDate()}</span>${work?stackSVG(o,'',mk.rep):wd?'<span class="stack none"></span>':'<span class="stack rest"></span>'}</button>`)}
   // no arrows, hint or legend: a swipe (or a mouse drag) inside the box moves between months (monthDrag); the title is centred; the cells still
   // show worn / today / planned / rest by their own look
   return `<div class="mswipe" id="mswipe"><div class="mhead"><h3>${f.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h3></div>
