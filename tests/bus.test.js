@@ -81,7 +81,7 @@ const HOOKS={
   'page-shown':{run:['nav.js'],register:['item-view.js','itemsheet.js','add-sheet.js','setup.js','shop.js','stats.js','pack.js']},
   'wardrobe-changed':{run:['app.js','pattern-read.js','checklist.js','photos.js','colpick.js','add-card.js','look.js','fav.js','item-photo.js','item-view.js','wardrobe.js','care.js','shop.js','sync.js','kit.js'],register:['itemsheet.js']},
   'sync-send':{run:['sync.js'],register:['kit.js']},
-  'invite-ended':{run:['app.js'],register:['sync-status.js','account.js']},
+  'invite-ended':{run:['app.js'],register:['account.js']},   // (account.js's hook draws sync-status.js's Backup line, then the account box: A10)
 };
 
 module.exports=async({ok,ROOT})=>{
@@ -139,17 +139,17 @@ module.exports=async({ok,ROOT})=>{
     try{ast=acorn.parse(src,{ecmaVersion:'latest',sourceType:'module'})}catch(e){try{ast=acorn.parse(src,{ecmaVersion:'latest',sourceType:'script'})}catch(e2){continue}}
     // local name -> bus.js's name (a file that also reads app.js's own ask() imports bus.js's second name for it, askFor; served, need and needFn count as asking)
     const imp=new Map(ast.body.filter(s=>s.type==='ImportDeclaration'&&s.source.value==='./bus.js').flatMap(s=>s.specifiers.map(x=>[x.local.name,x.imported?x.imported.name:x.local.name])));
-    const add=(k,t)=>{const u=used[t]=used[t]||{emit:[],on:[],heard:[]};if(!u[k].includes(f))u[k].push(f)};
+    const add=(k,t)=>{const u=used[t]=used[t]||{emit:[],on:[]};if(!u[k].includes(f))u[k].push(f)};
     const sock=(k,t)=>{const u=sockUsed[t]=sockUsed[t]||{serve:[],ask:[]};if(!u[k].includes(f))u[k].push(f)};
     const walk2=(n,fn)=>{if(!n||typeof n.type!=='string')return;fn(n);for(const k in n){const v=n[k];if(Array.isArray(v))v.forEach(x=>walk2(x,fn));else if(v&&typeof v.type==='string')walk2(v,fn)}};
     const walk=n=>{if(!n||typeof n.type!=='string')return;
       if(n.type==='CallExpression'&&n.callee.type==='Identifier'){const c0=imp.get(n.callee.name)||null,c=c0==='askFor'||c0==='served'||c0==='need'||c0==='needFn'?'ask':c0,a=n.arguments[0],lit=a&&a.type==='Literal'&&typeof a.value==='string';
-        if(c&&/^(?:emit|on|heard)$/.test(c)&&lit)add(c,a.value);
+        if(c&&/^(?:emit|on)$/.test(c)&&lit)add(c,a.value);
         else if(c&&/^(?:serve|ask)$/.test(c)){if(lit){sock(c,a.value);if(c0==='need'||c0==='needFn')needUsed.add(a.value)}else ok(false,`${f} calls ${n.callee.name}() of bus.js with a name that is not a plain string`)}
         // (the hooks: runHooks/slotsOf's name, and each key of register's object)
         else if(/^(?:runHooks|slotsOf)$/.test(c0||'')){if(lit){hookUsed.add(a.value);(hookRun[a.value]=hookRun[a.value]||[]).includes(f)||hookRun[a.value].push(f)}else ok(false,`${f} calls ${n.callee.name}() of bus.js with a name that is not a plain string`)}
         else if(c0==='register'){const o=n.arguments[1];if(o&&o.type==='ObjectExpression')for(const p of o.properties){const k=p.key&&(p.key.type==='Literal'?p.key.value:p.key.name);if(k){hookUsed.add(k);(hookReg[k]=hookReg[k]||[]).push(f)}}}
-        else if(!c&&/^(?:emit|heard|serve)$/.test(n.callee.name))ok(false,`${f} calls ${n.callee.name}() without importing it from './bus.js'`)}
+        else if(!c&&/^(?:emit|serve)$/.test(n.callee.name))ok(false,`${f} calls ${n.callee.name}() without importing it from './bus.js'`)}
       for(const k in n){const v=n[k];if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v.type==='string')walk(v)}};
     walk(ast);
     const regs=[];walk2(ast,n=>{if(n.type==='CallExpression'&&n.callee.type==='Identifier'&&imp.get(n.callee.name)==='register')regs.push(n)});
@@ -190,7 +190,7 @@ module.exports=async({ok,ROOT})=>{
   const notListed=Object.keys(used).filter(t=>!TOPICS[t]);
   ok(!notListed.length,`every topic the files use is in TOPICS${notListed.length?': not '+notListed.join(', '):''}`);
   const bad=[];
-  for(const [t,d] of Object.entries(TOPICS)){const u=used[t]||{emit:[],on:[],heard:[]};
+  for(const [t,d] of Object.entries(TOPICS)){const u=used[t]||{emit:[],on:[]};
     const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
     if(!same([...u.emit].sort(),[...d.emit].sort()))bad.push(`${t}: announced by ${u.emit.join(', ')||'nobody'}, listed ${d.emit.join(', ')}`);
     const order=[...u.on].sort((x,y)=>page.indexOf(x)-page.indexOf(y));

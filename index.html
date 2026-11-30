@@ -3,7 +3,7 @@
 <!-- The security policy (2026-11-28): only this app's own files run, plus the four inline scripts below by their sha256 (change one and
      its hash here too: tests/csp.test.js says the new one). connect-src is any https address because the server address is typed in
      Settings > Connection > Advanced, and a photo link may be on any site; loopback http is for a server run on this computer. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-imPZ+F1nECTkTdAO411vmbsYvjCEUrBQNuney85ZRMg=' 'sha256-d4twQfS0ErxBIFkSptmQAXyV43vk7Bp9VaQ1C9dolXY=' 'sha256-nWs1cV8GJlAN+lkXFI2AyOF1nl2Wr6IvXiqT39U9uwk=' 'sha256-imq5vEkax9+mlHBalTfDEcOWSqdyqbvPMHfAU+sHnZc='; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https: data: blob: http://localhost:* http://127.0.0.1:*; font-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-imPZ+F1nECTkTdAO411vmbsYvjCEUrBQNuney85ZRMg=' 'sha256-d4twQfS0ErxBIFkSptmQAXyV43vk7Bp9VaQ1C9dolXY=' 'sha256-DLaTRWKJ50Vqy54ObA3eSdD0q6pKmMSq/VqbxzP/Ty0=' 'sha256-imq5vEkax9+mlHBalTfDEcOWSqdyqbvPMHfAU+sHnZc='; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https: data: blob: http://localhost:* http://127.0.0.1:*; font-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101820">
 <!-- The app has its own dark theme; tell dark-mode extensions not to recolor it (they invert the mannequin's colors). -->
@@ -28,15 +28,42 @@
    be written the address carries ?dwretry=, which no module's address has); start.js clears both once the app is ready. A failure
    within those 2 minutes shows the card at once; its Try again refreshes and reloads the same way, never by itself. Errors after the
    entry ran keep the 4 s rule. window.dwLoad is for a file that fails later (a worker, the calendar's lazy import: toast.js loadFailed):
-   refresh() in the background, reload() for its Reload. */(function(){var w=window,why=[],timer=0,WAIT=4000,waited=0,K="dw_retry",GAP=120000,going=false;
-function note(m){try{var L=JSON.parse(localStorage.getItem("err_log")||"[]");if(!Array.isArray(L))L=[];L.push({t:Date.now(),m:(m+why.join("; ")).slice(0,200),at:"",v:"",w:"today"});localStorage.setItem("err_log",JSON.stringify(L.slice(-20)))}catch(e){}}
+   refresh() in the background, reload() for its Reload.
+   The error report names the file that failed (A10): an error the page heard with its file (doesn't parse, throws, doesn't link) as
+   "x.js: …"; a module that couldn't be loaded stops every tag whose graph reaches it, so the tags that failed are fetched again and the
+   one that doesn't answer is named ("not loaded: x.js (404)"); WebKit's link error names no file, so the file that imports the missing
+   name is looked up in the page's scripts. The line is written once that is known (3 s at most); the reload waits for it. */(function(){var w=window,why=[],failed=[],diag=null,timer=0,WAIT=4000,waited=0,K="dw_retry",GAP=120000,going=false;
+function write(m){try{var L=JSON.parse(localStorage.getItem("err_log")||"[]");if(!Array.isArray(L))L=[];L.push({t:Date.now(),m:m.slice(0,200),at:"",v:"",w:"today"});localStorage.setItem("err_log",JSON.stringify(L.slice(-20)))}catch(e){}}
+function note(m){return diagnose().then(function(d){write(m+d)})}
+/* a page file's address as the page names it (mq/vest.js); "" for the page itself */
+function rel(u){u=String(u||"").split("#")[0].split("?")[0];var b=location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/,"");return u.indexOf(b)===0?u.slice(b.length):u.split("/").pop()}
+var NAMED=/^[\w.\/-]+\.js: /;
+/* what failed, naming the file: the errors heard with their file, the failed tags that don't answer, WebKit's link error's importer */
+function diagnose(){if(diag)return diag;return diag=new Promise(function(done){var over=false,gone=[],sizes={},link=null,linkIn=[];
+  function end(){if(over)return;over=true;var named=[],rest=[],bad=gone.filter(Boolean),lost=bad.filter(function(m){return / \(no answer\)$/.test(m)});
+    why.forEach(function(m){if(link&&m===link.m&&linkIn.length)named.push(linkIn.join(", ")+": "+m);else(NAMED.test(m)?named:rest).push(m)});
+    if(lost.length&&lost.length===failed.length)bad=["not loaded, no answer: "+failed.slice(0,4).join(", ")];   /* offline: every one */
+    /* a 404 gone by now (a deploy under way): the failed tag whose first answer (Resource Timing: its status, or a size other than now)
+       wasn't this file; none named when that can't single out a few */
+    if(!bad.length){var rt={},now=[];try{performance.getEntriesByType("resource").forEach(function(x){var f=rel(x.name);if(x.initiatorType==="script"&&!(f in rt))rt[f]=x})}catch(x){}
+      failed.forEach(function(f){var x=rt[f];if(sizes[f]!=null&&x&&(x.responseStatus>=400||x.decodedBodySize!==sizes[f]))now.push("not loaded: "+f+" (loads now)")});
+      if(now.length<=3)bad=now}
+    var parts=bad.concat(named);
+    done((parts.length?parts.concat(rest):rest.concat(failed.slice(0,4).map(function(f){return "not loaded: "+f}))).join("; "))}
+  setTimeout(end,3000);
+  why.forEach(function(m){var x=/Importing binding name '([\w$]+)' is not found/.exec(m);if(x&&!NAMED.test(m))link={m:m,name:x[1]}});
+  var jobs=failed.map(function(f){return fetch(f).then(function(r){return r.ok?r.arrayBuffer().then(function(b){sizes[f]=b.byteLength;return ""}):"not loaded: "+f+" ("+r.status+")"},function(){return "not loaded: "+f+" (no answer)"})});
+  if(link){var re=new RegExp("import\\s*\\{[^}]*\\b"+link.name.replace(/\$/g,"\\$")+"\\b[^}]*\\}\\s*from");
+    jobs.push(Promise.all([].map.call(document.querySelectorAll("script[src]"),function(s){var f=rel(s.src);return fetch(f).then(function(r){return r.text()}).then(function(t){return re.test(t)?f:""},function(){return ""})}))
+      .then(function(l){linkIn=l.filter(Boolean);return ""}))}
+  Promise.all(jobs).then(function(r){gone=r;end()},end)})}
 function card(){timer=0;var t=document.getElementById("today");if(!t||w.appReady||going||t.firstChild||document.getElementById("nostore"))return;
   if(w.startBusy&&waited<14){waited++;soon(WAIT);return}   /* start-up is reading the stored wardrobe (start.js): a slow start is not a failed one; a minute at most */
   var d=document.createElement("div");d.className="mbox";d.id="start-fail";d.setAttribute("role","alert");
   d.innerHTML='<p><b>The app couldn’t start.</b></p><p class="shelp">Your wardrobe is safe on this phone: nothing was deleted. Check your connection, then try again.</p><div class="sactions"><button type="button">Try again</button></div>';
   d.querySelector("button").addEventListener("click",function(){go("",0)});t.hidden=false;t.appendChild(d);note("Start-up: the app didn’t start: ")}
 function soon(ms){if(!timer&&!w.appReady&&!going)timer=setTimeout(card,ms)}
-function heard(m){if(w.appReady)return;m=String(m).slice(0,80);if(why.length<4&&why.indexOf(m)<0)why.push(m);if(document.readyState==="complete")soon(WAIT)}
+function heard(m,f){if(w.appReady)return;if(m){m=(f?f+": ":"")+String(m).slice(0,80);if(why.length<4&&why.indexOf(m)<0)why.push(m)}if(document.readyState==="complete")soon(WAIT)}
 /* the app's files afresh -> "fresh", "kept" (the cache as it was: offline, or a file still missing), "files" (no service worker: each
    past the browser's cache), "newer" (found and downloading), "taken" (take: the newer version controls the page now), "late" (10 s) */
 function refresh(take){return new Promise(function(done){var S=navigator.serviceWorker,c=S&&S.controller,over=false;function end(r){if(!over){over=true;done(r)}}
@@ -49,17 +76,17 @@ function refresh(take){return new Promise(function(done){var S=navigator.service
   else{var L=["./",location.href.split("#")[0],"asm-worker.js","analysis-worker.js","cal-worker.js","calparse.js"];[].forEach.call(document.querySelectorAll("script[src]"),function(s){L.push(s.src)});
     Promise.all(L.map(function(u){return fetch(u,{cache:"reload"}).then(function(){},function(){})})).then(function(){end("files")})}})}
 /* refresh (taking a newer version), then load the page again (at the marked address, when given), not sooner than `after` ms from now */
-function go(url,after){if(going)return;going=true;var t0=Date.now();
-  refresh(true).then(function(r){setTimeout(function(){if(url)location.replace(url);else location.reload()},r==="taken"||w.DW_RETRY_NOW?0:Math.max(0,after-(Date.now()-t0)))})}
+function go(url,after,first){if(going)return;going=true;var t0=Date.now();
+  Promise.all([refresh(true),first]).then(function(a){var r=a[0];setTimeout(function(){if(url)location.replace(url);else location.reload()},r==="taken"||w.DW_RETRY_NOW?0:Math.max(0,after-(Date.now()-t0)))})}
 function stamp(){var s=0;try{s=+sessionStorage.getItem(K)||0}catch(e){}var m=/[?&]dwretry=(\d+)/.exec(location.search);return Math.max(s,m?+m[1]:0)}
 function retry(){var now=Date.now(),url="";try{sessionStorage.setItem(K,String(now));if(sessionStorage.getItem(K)!==String(now))throw 0}catch(e){try{var u=new URL(location.href);u.searchParams.set("dwretry",String(now));url=u.href}catch(e2){}}
-  note("Start-up: reloaded once: ");go(url,1500)}
+  go(url,1500,note("Start-up: reloaded once: "))}
 w.dwLoad={refresh:function(){return refresh(false)},reload:function(){go("",0)}};
-addEventListener("error",function(ev){var t=ev.target;if(t&&t!==w){if(t.tagName==="SCRIPT"&&t.src)heard("not loaded: "+t.src.split("/").pop().split("?")[0])}else heard(ev.message||"error")},true);
+addEventListener("error",function(ev){var t=ev.target;if(t&&t!==w){if(t.tagName==="SCRIPT"&&t.src){var f=rel(t.src);if(failed.indexOf(f)<0)failed.push(f);heard("")}}else heard(ev.message||"error",ev.filename?rel(ev.filename):"")},true);
 addEventListener("unhandledrejection",function(ev){var r=ev.reason;heard(r&&r.message||r||"rejection")});
-document.addEventListener("DOMContentLoaded",function(){if(w.dwEntry)return;if(!why.length)why.push(typeof w.startUp!=="function"?"no startUp":"the entry didn't run");
+document.addEventListener("DOMContentLoaded",function(){if(w.dwEntry)return;if(!why.length&&!failed.length)why.push(typeof w.startUp!=="function"?"no startUp":"the entry didn't run");
   if(Math.abs(Date.now()-stamp())<GAP)soon(0);else retry()});
-addEventListener("load",function(){if(why.length)soon(WAIT)})})()</script>
+addEventListener("load",function(){if(why.length||failed.length)soon(WAIT)})})()</script>
 <title>Daily Wardrobe</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">

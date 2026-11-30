@@ -112,7 +112,7 @@ async function uniOffer(){const miss=uniMissing();
   return uniWear(list.map(i=>i.id))}
 /* Undo of an offer: the pieces it added and that are still there go (each with a tombstone, as Delete does) */
 async function uniUnadd(ids){const left=ids.filter(id=>items.some(i=>i.id===id));if(left.length)await kitDelMany(left)}
-/* ---- the button: Today's pieces legend (today.js piecesBox asks for it through today-parts) ---- */
+/* ---- the button: Today's pieces legend (today.js piecesBox imports and calls it; A9) ---- */
 /** @param {*} o */ function uniBtn(o){if(!uniDay(o))return '';const on=uniOn(o),label=on?'Back to plan':'Wear uniform';
   return `<button type="button" class="unib${on?' on':''}" id="unib" data-act="uniTap" data-act-pointerdown="uniPress" aria-pressed="${on}" aria-label="${label}">${UNI_ICON}${on?'<span class="unick" aria-hidden="true">✓</span>':''}<span class="unitip" aria-hidden="true">${on?'↺ Back to plan':'Wear uniform'}</span></button>`}
 let uniBusy=false;

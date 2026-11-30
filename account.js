@@ -18,8 +18,7 @@ import {localState,syncNow} from './sync.js';
 import {setupConnDraw,setupShown} from './setup.js';
 import {homeOpen,kit} from './kit.js';
 import {ABOUT_NOTE,wipeDevice} from './about.js';
-/* (A7) run before this file, as on main: 'invite-ended' calls sync-status.js's Backup line, then this file's account box, in the order they registered */
-import './sync-status.js';
+import {showSyncStatus} from './sync-status.js';   // (the Backup line, which 'invite-ended' draws before the account box: below)
 const ACCT_CAPS=[['item','Item pictures'],['tag','Photo readings'],['pattern','Pattern readings'],['describe','Color & pattern lookups']];
 /* the parts of an invitation link, or null: the text may be the whole link or only what follows the #. A full stop, comma or bracket
    a mail or chat app put right after the link is not part of it */
@@ -307,4 +306,4 @@ acts({acctMyLinkTap,acctCreateTap,acctLinkFocus,acctCopyTap,acctPurgeTap,acctRei
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('invite-checking',()=>inviteChecking);serve('acct-why',()=>acctWhy);serve('connect-link',connectFromLink);serve('acct-fail-text',acctFailText);serve('limit-note',limitNote);
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('account',{'invite-ended':()=>acctEndedUI()});   // an ended invitation (app.js inviteEnded): what said "Connected" is drawn again
+register('account',{'invite-ended':()=>{let err=null;try{showSyncStatus()}catch(e){err=e}acctEndedUI();if(err)throw err}});   // an ended invitation (app.js inviteEnded): the Backup line, then what said "Connected", are drawn again (this order, named here: A10; one that throws doesn't stop the other)

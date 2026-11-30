@@ -410,7 +410,7 @@ const ENDED='Your invitation has ended. Your wardrobe stays on this phone, and t
    backs it up there instead of clearing it (account.js connectFromLink; 2026-11-15, the audit: nothing said how to recover) */
 function inviteEnded(token,j){if(j&&j.error==='forbidden token')try{localStorage.setItem('invite_lost',token)}catch{}
   if(localStorage.getItem('invite_ended')===token)return;localStorage.setItem('invite_ended',token);need('tell',endedTold(j));
-  runHooks('invite-ended')}   // what said "Connected" and "backed up" says so too: the Backup line (sync-status.js) and the account box (account.js), through bus.js
+  runHooks('invite-ended')}   // what said "Connected" and "backed up" says so too: account.js's hook draws the Backup line (sync-status.js), then the account box (through bus.js: app.js may not import account.js)
 /* what the one-time message says (fix round 3): a link the owner replaced with a new one (worker/people.js, 'invite off' with replaced) says the
    new link opens the same wardrobe; an account deleted (W1-6-03: after Delete everything on another phone this phone only heard "Your
    invitation has ended") says the backup was deleted; else ENDED */

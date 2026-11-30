@@ -91,7 +91,10 @@ async function run(eng,browser,{ok,url,settle}){
 
   // ---- a tap: the uniform becomes the day's own picks, a toast with Undo; Undo puts the day back exactly as it was
   // (the day first has a pick of its own, the green tie, so "as it was" is more than the plan)
-  await p.evaluate(async()=>{const o=HOOK.planFor()[HOOK.key(HOOK.sel)];await HOOK.pickItem('tie',o.tie&&o.tie.id==='t3'?'t2':'t3');HOOK.listOpen=true;HOOK.renderToday()});await still();
+  await p.evaluate(async()=>{const o=HOOK.planFor()[HOOK.key(HOOK.sel)];await HOOK.pickItem('tie',o.tie&&o.tie.id==='t3'?'t2':'t3');HOOK.listOpen=true;HOOK.renderToday()});
+  // (the record's ids follow its own pick once the background re-plan has written them: a busy WebKit run read "before" with the pick in
+  // force but the old tie in ids, and the settled day after Undo differed from it, A10; waited for, then still)
+  await p.waitForFunction(k=>{const r=HOOK.dayRecs[k];return !!(r&&r.force&&r.ids&&Object.entries(r.force).every(([s,v])=>r.ids[s]===v))},K,{timeout:10000}).catch(()=>{});await still();
   const before=await recNow(),plan0=await plans();
   await p.locator('#unib').tap();await p.waitForFunction(k=>{const r=HOOK.dayRecs[k];return r&&r.uniPrev&&document.querySelector('#unib.on')&&/uniform/.test(HOOK.$('#toast').textContent)},K);await settle(p,300);
   const w=await p.evaluate(k=>{const r=HOOK.dayRecs[k],o=HOOK.planFor()[k];return {force:r.force,lock:!!r.lock,off:!!r.off,skip:!!r.skip,o:HOOK.idsOf(o),toast:HOOK.$('#toast').textContent,prev:r.uniPrev}},K);
