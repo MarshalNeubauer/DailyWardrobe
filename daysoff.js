@@ -1,10 +1,12 @@
 /* Daily Wardrobe: Settings → Days off: public holidays, your own days off and the occasions (formal days)
    (An ES module since 2026-11-23, loaded in index.html's order like the other scripts; split out of settings.js on 2026-11-17.) */
 import {askFor,serve} from './bus.js';
-import {$,OCCASIONS,dayRecs,isoKey,isoToDate,key,keyDate,nameHtml,nowMs,occLabel,occOf,setStr,setWardrobe,settings,settingsOpen,shortDate,syncUrl,takeSettings,todayDate,trueToday,yearDate,esc} from './core.js';
+import {$,OCCASIONS,dayRecs,isWorkday,isoKey,isoToDate,key,keyDate,nameHtml,nowMs,occLabel,occOf,setStr,setWardrobe,settings,settingsOpen,shortDate,syncUrl,takeSettings,todayDate,trueToday,workOnDay,yearDate,esc} from './core.js';
 import {workerBase} from './photo-keys.js';
-import {saveUserSettings,settingsSummaries,todayDirty} from './settings.js';
-import {metaGet} from './app.js';
+import {refreshToday,saveUserSettings,settingsSummaries,todayDirty} from './settings.js';
+import {metaGet,setSel,setView} from './app.js';
+import {unlockClash} from './locks.js';
+import {toast} from './toast.js';
 import {monthPlan,nextWorkday} from './month.js';
 import {aAn} from './photos.js';
 import {setOccasion} from './history.js';
@@ -106,6 +108,7 @@ async function addDayOff(){const f=($('#cfg-off-from')||{}).value,t=($('#cfg-off
   if(b<T)return say(`${yearDate(b)} has passed: only days from today on can be added.`);
   const cur=new Map((settings.daysOff||[]).map(x=>[x.d,x]));let k=0;for(const d=new Date(a<T?T:a);d<=b;d.setDate(d.getDate()+1)){cur.set(isoKey(d),{d:isoKey(d),n:n||'Day off'});k++}
   settings.daysOff=[...cur.values()].sort((x,y)=>x.d<y.d?-1:1);holidayMsg=`${k} day${k===1?'':'s'} off added.`;
+  if((settings.workOn||[]).some(x=>cur.has(x.d)))settings.workOn=settings.workOn.filter(x=>!cur.has(x.d));   // a day can't be both: a day off takes the date's extra workday away
   await saveUserSettings();todayDirty();renderDaysOffUI();return {ok:true,msg:holidayMsg,n:k}}
 /* a holiday's checkbox and a day off's × carry their dates in data-* attributes, read by one listener on each list (fix round A, CR-7-02:
    a date from a Restore file, a sync or a holiday list went into an inline handler and ran as script) */
@@ -126,10 +129,31 @@ function renderDaysOffUI(){const box=$('#cfg-country'),list=$('#holiday-list');i
   const runs=[];for(const x of own){const r=runs[runs.length-1];if(r&&r.n===x.n&&(+isoToDate(x.d)-+isoToDate(r.to))/864e5<=1.5)r.to=x.d,r.ds.push(x.d);else runs.push({from:x.d,to:x.d,n:x.n,ds:[x.d]})}
   if(ol)ol.innerHTML=runs.map(r=>{const l=r.from===r.to?yearDate(isoToDate(r.from)):`${yearDate(isoToDate(r.from))} – ${yearDate(isoToDate(r.to))}`;
     return `<span class="fchip"><span class="fcht">${l}${r.n&&r.n!=='Day off'?' · '+nameHtml(offNameCut(r.n)):''}</span><button type="button" aria-label="Remove ${l}" data-ds="${esc(r.ds.join(','))}">×</button></span>`}).join('');
+  const wl=$('#won-list'),won=(settings.workOn||[]).filter(x=>x.d>=tk&&workOnDay(isoToDate(x.d)));   // the coming extra workdays (one an own day off overrules isn't one)
+  if(wl)wl.innerHTML=won.length?won.map(x=>{const l=yearDate(isoToDate(x.d));return `<span class="fchip"><span class="fcht">${l}</span><button type="button" aria-label="Remove the extra workday ${l}" data-act="workOffTap" data-day="${esc(x.d)}">×</button></span>`}).join('')
+    :'<small class="mut">None coming up.</small>';
   const m=$('#holiday-msg');if(m)m.textContent=holidayMsg||(cc&&up.length?`${up.filter(x=>!skip.has(x.d)).length} public holiday${up.length===1?'':'s'} of ${countryName(cc)} count as days off. Uncheck any you work.`:'');
   const f=$('#cfg-off-from');if(f)f.min=tk;
   if(settingsOpen())settingsSummaries()}   // the Days off summary follows an added or removed day (it kept the old count, audit 2026-11-13)
 async function removeDaysOff(csv){const ds=new Set(csv.split(','));settings.daysOff=(settings.daysOff||[]).filter(x=>!ds.has(x.d));holidayMsg='';await saveUserSettings();todayDirty();renderDaysOffUI()}
+/* ---- extra workdays ("Work this day", 2026-11-30; settings.workOn, core.js workOnDay): Today's "Plan an outfit" on a day that isn't a
+   workday, today or later, makes it one. The date's own day off goes (a day can't be both); on a day of the week's workdays that was off only
+   by that day off, that is all (no extra workday is kept: it is a workday again). The plan is worked out again from the settings (as for a
+   day off: picks and the week's locks kept), and only the locks after the day that now clash with its pieces are let go (locks.js
+   unlockClash). Past days are refused: their outfits are recorded already (history.js recordDays). Remove (Today's "Extra workday" line,
+   Settings' list) gives the day back to the week, or to its public holiday ---- */
+/** @param {string} k YYYY-MM-DD @param {boolean} on */ async function workOnSet(k,on){
+  if(typeof k!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(k))return false;const d=isoToDate(k),T=todayDate();
+  if(on){if(d<T||isWorkday(d))return false;
+    const off=(settings.daysOff||[]).some(x=>x.d===k);if(off)settings.daysOff=settings.daysOff.filter(x=>x.d!==k);
+    if(!isWorkday(d))settings.workOn=[...(settings.workOn||[]).filter(x=>x.d!==k),{d:k}].sort((x,y)=>x.d<y.d?-1:1);
+    await saveUserSettings();setSel(d);setView({y:d.getFullYear(),m:d.getMonth()});await unlockClash(key(d));
+    toast(off?`${shortDate(d)} is a workday now: it is no longer a day off.`:`${shortDate(d)} is a workday now.`)}
+  else{if(!(settings.workOn||[]).some(x=>x.d===k))return false;settings.workOn=settings.workOn.filter(x=>x.d!==k);await saveUserSettings()}
+  renderDaysOffUI();refreshToday();return true}
+/* the markup's (act.js): Today's "Plan an outfit" and "Remove", Settings' × of an extra workday (data-day: YYYY-MM-DD) */
+function workOnTap(el){workOnSet(el.dataset.day,true)}
+function workOffTap(el){workOnSet(el.dataset.day,false)}
 /* ---- Settings: formal days (any upcoming workday) ---- */
 const isoDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 /** @param {*} [msg] */ function renderFormalUI(msg){const list=$('#formal-list'),inp=$('#cfg-formal-date');if(!list)return;
@@ -154,8 +178,8 @@ function countryPick(el){setHolidayCountry(el.value)}
 function dayOffAddTap(){addDayOff()}
 function occAddTap(){addFormalDay()}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
-globalThis.HOOK={__proto__:globalThis.HOOK||null,addDayOff,builtinHolidays,holYears,get holidayMsg(){return holidayMsg},nagerKeep,toggleHoliday,refreshHolidays,setHolidayCountry};
+globalThis.HOOK={__proto__:globalThis.HOOK||null,addDayOff,workOnSet,builtinHolidays,holYears,get holidayMsg(){return holidayMsg},nagerKeep,toggleHoliday,refreshHolidays,setHolidayCountry};
 export {COUNTRY_CODES,countryName,holidayMsg,nagerKeep,builtinHolidays,holYears,setHolidayCountry,refreshHolidays,toggleHoliday,addDayOff,dayOffAdd,renderDaysOffUI,renderFormalUI};
-acts({occClear,countryPick,dayOffAddTap,occAddTap});
+acts({occClear,countryPick,dayOffAddTap,occAddTap,workOnTap,workOffTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('formal-ui',renderFormalUI);   // the restructure S6f: history.js redraws Settings' occasions

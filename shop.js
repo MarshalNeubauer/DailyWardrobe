@@ -25,7 +25,7 @@ const shopPlanned=({photo,photoSm,swatch,stripes,texture,sett,patternText,weave,
 const shopSig=()=>{const T=todayDate(),occ=Object.values(dayRecs).filter(r=>(r.formal||r.occasion)&&keyDate(r.date)>=T).map(r=>r.date+':'+(r.formal?'formal':r.occasion)).sort();
   return strHash(items.map(i=>JSON.stringify(shopPlanned(i))).sort().join(','))+'|'+JSON.stringify([settings.workdays,settings.blazerDays,settings.vestMode||'auto'])
     +'|'+JSON.stringify([settings.laundryDays??1,darkMode(),!!(settings.dress&&settings.dress.jeans),Object.keys(offDays()).sort(),occ])
-    +(wearsJacket()?'':'|nojacket')+(wearsTie()?'':'|notie')};
+    +(wearsJacket()?'':'|nojacket')+(wearsTie()?'':'|notie')+((settings.workOn||[]).length?'|on'+settings.workOn.map(x=>x.d).join():'')};   // (extra workdays: only when there are some, so a wardrobe without them keeps its check)
 const shopFresh=()=>!!shop&&shop.sig===shopSig()&&Date.now()-(shop.at||0)<SHOP_STALE;
 const shopHid=x=>(settings.shopSkip||[]).includes(x.key);
 const shopRecs=r=>r?r.cats.reduce((a,c)=>a+c.recs.filter(x=>!shopHid(x)).length,0):0;
