@@ -1,8 +1,9 @@
 /* Daily Wardrobe worker: kept photo records (render:<key>) and blobs: GET/PUT/DELETE /render, GET/PUT /blob.
    (An ES module of worker.js, the entry; split out of it on 2026-11-14.) */
 import { OWN_COL_RE, OWN_PAT_RE } from './ownkeys.js';
-import { readCapped } from './links.js';
-import { ownerOnly, spend, spendEach } from './people.js';
+import { readJson } from './links.js';
+import { ownerOnly } from './people.js';
+import { spend, spendEach } from './caps.js';
 
 /* photos are stored per outfit combination ("c" + 16 hex digits, kept until replaced). The copies per date (render:<YYYY-M-D>, from
    2026-11-07/08, kept 90 days) are only read now: GET /render?day= (apps before #523, 2026-11-17, still ask, and move one they find to its
@@ -83,9 +84,10 @@ const renderTtl = id => (/^c7e57/.test(id) ? { expirationTtl: 7 * 86400 } : unde
 async function putRender(req, env, json, who) {
   const ns = who.ns;
   if (!env.WARDROBE) return json({ error: 'no KV binding' }, 501);
-  const got = await readCapped(req.body, RENDER_MAX);   // (read no further than the cap: CR-6-07)
+  const got = await readJson(req, RENDER_MAX);   // (read no further than the cap: CR-6-07)
   if (got.over) return json({ error: 'photo too large' }, 413);
-  let b; try { b = JSON.parse(new TextDecoder().decode(got.bytes)); } catch { return json({ error: 'bad json' }, 400); }
+  if (got.bad) return json({ error: 'bad json' }, 400);
+  const b = got.body;
   const rec = b && b.rec;
   const id = renderId(b);
   // the whole string a picture (fix round 3, W2-13-06: any text after the prefix was kept, and the app put it into src)
@@ -160,8 +162,9 @@ async function handleShared(req, env, json, who) {
   const no = ownerOnly(who, json); if (no) return no;
   if (!env.WARDROBE) return json({ error: 'no KV binding' }, 501);
   if (req.method === 'GET') { const v = await env.WARDROBE.get(SHARED_KEY, 'json'); return v ? json(v) : json({ error: 'none' }, 404); }
-  const got = await readCapped(req.body, 200000); if (got.over) return json({ error: 'too large' }, 413);   // (2,000 keys of 17 characters)
-  let b; try { b = JSON.parse(new TextDecoder().decode(got.bytes)); } catch { return json({ error: 'bad json' }, 400); }
+  const got = await readJson(req, 200000); if (got.over) return json({ error: 'too large' }, 413);   // (2,000 keys of 17 characters)
+  if (got.bad) return json({ error: 'bad json' }, 400);
+  const b = got.body;
   const keys = Array.isArray(b && b.keys) ? [...new Set(b.keys.map(String))].sort() : null;
   if (!keys || keys.length > SHARED_MAX || !keys.every(k => COMBO_RE.test(k))) return json({ error: 'bad keys' }, 400);
   const cur = await env.WARDROBE.get(SHARED_KEY, 'json');

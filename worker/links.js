@@ -5,7 +5,7 @@
    A link to a web page (e.g. a shop's product page) returns the page's share image (og:image / twitter:image).
    Requires APP_TOKEN; only http(s); images only; 15 MB cap. Only public web addresses: an IP address, localhost or an internal
    name is refused, for the link itself, every redirect on the way and the page's share image. Nothing is read past the caps. */
-import { spend } from './people.js';
+import { spend } from './caps.js';
 
 const IMG_LIMIT = 15e6, HTML_LIMIT = 600000;
 const IMG_TYPE = /^image\/(jpeg|jpg|pjpeg|png|webp|gif|heic|heif|avif)\s*(;|$)/i;
@@ -27,6 +27,13 @@ async function readCapped(stream, limit) {
   }
   const bytes = new Uint8Array(n); let o = 0; for (const p of parts) { bytes.set(p, o); o += p.byteLength; }
   return { bytes, over };
+}
+/* a JSON body read up to `limit` bytes (readCapped) -> {body} | {over: true} (there was more; the rest was not read) | {bad: true} (not JSON).
+   Each caller answers in its own words (R1-e, 2026-11-30: six routes wrote this out by hand). A stream error is thrown, as readCapped's */
+async function readJson(req, limit) {
+  const got = await readCapped(req.body, limit);
+  if (got.over) return { over: true };
+  try { return { body: JSON.parse(new TextDecoder().decode(got.bytes)) }; } catch { return { bad: true }; }
 }
 async function handleFetchImage(req, env, json, who, cors) {
   let u;
@@ -77,4 +84,4 @@ async function fetchLinked(u, get, json, cors) {
   return new Response(got.bytes, { headers: { ...cors, 'content-type': type, 'cache-control': 'no-store' } });
 }
 
-export { handleFetchImage, publicHost, readCapped };
+export { handleFetchImage, publicHost, readCapped, readJson };
