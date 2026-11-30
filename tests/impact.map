@@ -1,6 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	dd5c506f7c8f3633a224
-# tested	94d813cb97f8fdd5a421
+# tested	28bce2fbfcfd4032e900
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -2036,6 +2035,7 @@ asmgl.test.js	tests/fixtures/cm/suit/part-lapelL.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-lapelR.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-sleeveL.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-sleeveR.png	<any>
+asmgl.test.js	tests/webkit.js	<any>
 asmgl.test.js	theme.js	<loaded>	applyTheme
 asmgl.test.js	toast.js	<loaded>
 asmgl.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
@@ -2253,7 +2253,6 @@ asmroute.test.js	sync.js	<loaded>	afterPull	pulledYet	syncNeedsPull	syncNow	sync
 asmroute.test.js	tag-request.js	<loaded>
 asmroute.test.js	tagging.js	<loaded>
 asmroute.test.js	tests/fixedplan.js	<any>
-asmroute.test.js	tests/webkit.js	<any>
 asmroute.test.js	tests/workersrc.js	<any>
 asmroute.test.js	theme.js	<loaded>	applyTheme
 asmroute.test.js	toast.js	<loaded>
@@ -3128,6 +3127,7 @@ backgesture-item.test.js	tests/backgesture-parts.js	<any>
 backgesture-item.test.js	tests/fixedplan.js	<any>
 backgesture-item.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 backgesture-item.test.js	tests/fixtures/suit-mink.jpg	<loaded>
+backgesture-item.test.js	tests/webkit.js	<any>
 backgesture-item.test.js	theme.js	<loaded>	applyTheme
 backgesture-item.test.js	toast.js	<loaded>	toast	undoHere
 backgesture-item.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -5663,7 +5663,6 @@ colors.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	s
 colors.test.js	tag-request.js	<loaded>
 colors.test.js	tagging.js	<loaded>	tagNotes
 colors.test.js	tests/fixedplan.js	<any>
-colors.test.js	tests/webkit.js	<any>
 colors.test.js	tests/workersrc.js	<any>
 colors.test.js	theme.js	<loaded>	applyTheme
 colors.test.js	toast.js	<loaded>	toastDrop	undoOff
@@ -6703,7 +6702,6 @@ daysoff.test.js	sync.js	<loaded>	afterPull	backedUpWords	clockLearn	clockTell	ge
 daysoff.test.js	tag-request.js	<loaded>
 daysoff.test.js	tagging.js	<loaded>
 daysoff.test.js	tests/fixedplan.js	<any>
-daysoff.test.js	tests/webkit.js	<any>
 daysoff.test.js	theme.js	<loaded>	applyTheme
 daysoff.test.js	toast.js	<loaded>	toast
 daysoff.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -9083,7 +9081,6 @@ herringbone.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	syncNeedsP
 herringbone.test.js	tag-request.js	<loaded>
 herringbone.test.js	tagging.js	<loaded>
 herringbone.test.js	tests/fixedplan.js	<any>
-herringbone.test.js	tests/webkit.js	<any>
 herringbone.test.js	tests/workersrc.js	<any>
 herringbone.test.js	theme.js	<loaded>	applyTheme
 herringbone.test.js	toast.js	<loaded>
@@ -11030,7 +11027,6 @@ measure.test.js	tests/fixtures/walk-shirt-bluestripe-closeup.jpg	<loaded>
 measure.test.js	tests/fixtures/walk-shirt-lightblue-closeup.jpg	<loaded>
 measure.test.js	tests/fixtures/walk-suit-pinstripe-closeup.jpg	<loaded>
 measure.test.js	tests/fixtures/walk-trousers-cream-closeup.jpg	<loaded>
-measure.test.js	tests/webkit.js	<any>
 measure.test.js	tests/workersrc.js	<any>
 measure.test.js	theme.js	<loaded>	applyTheme
 measure.test.js	toast.js	<loaded>
@@ -11856,7 +11852,6 @@ motif.test.js	tests/fixedplan.js	<any>
 motif.test.js	tests/fixtures/shirt-chevron-closeup.png	<loaded>
 motif.test.js	tests/fixtures/tie-neat-closeup.jpg	<loaded>
 motif.test.js	tests/fixtures/tie-neat.jpg	<loaded>
-motif.test.js	tests/webkit.js	<any>
 motif.test.js	tests/workersrc.js	<any>
 motif.test.js	theme.js	<loaded>	applyTheme
 motif.test.js	toast.js	<loaded>	toast	undoHere
@@ -15003,7 +14998,10 @@ reroll.test.js	cost.js	<loaded>
 reroll.test.js	days.js	<loaded>	clearLocks	idsOf	lockIds	notAhead	releaseLocks	saveDay
 reroll.test.js	daysoff.js	<loaded>	refreshHolidays
 reroll.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	lookOf	motifPat	ocpSett	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
-reroll.test.js	draw.js	<loaded>	cargoPockets	drawBelt	drawShoePair	drawShoeSide	drawSock	fabricDef	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	leatherLayers	ocpTileUrl	pantsFabric	pantsMarks	sockPat	swatchSVG	trouserMarks
+reroll.test.js	draw-accessories.js	<loaded>	drawBelt	drawShoePair	drawShoeSide	drawSock	leatherLayers	sockPat
+reroll.test.js	draw-clothes.js	<loaded>	cargoPockets	pantsFabric	pantsMarks	trouserMarks
+reroll.test.js	draw-tex.js	<loaded>	fabricDef	ocpTileUrl
+reroll.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLiftHex	figLiftK	figLifted	figLin	figLum	figStripeLift	figWay	figY	figureSvg	itemThumb	swatchSVG
 reroll.test.js	dress.js	<loaded>	migrateVests
 reroll.test.js	fav.js	<loaded>	favLastIcon	favLookFrom	favPillSeg	favWhy
 reroll.test.js	fields.js	<loaded>
@@ -15052,7 +15050,6 @@ reroll.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
 reroll.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	syncLaterRun	syncNeedsPull	syncNow	syncOnce	syncPaused	syncStart	syncWaiting
 reroll.test.js	tag-request.js	<loaded>
 reroll.test.js	tagging.js	<loaded>
-reroll.test.js	tests/webkit.js	<any>
 reroll.test.js	theme.js	<loaded>	applyTheme
 reroll.test.js	toast.js	<loaded>	toast	toastDrop	undoHere	undoOff
 reroll.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayFree
@@ -18992,7 +18989,6 @@ sharpclose.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	cl
 sharpclose.test.js	tag-request.js	<loaded>	describeEstimate	keepCloseImg	readEstimate	sharpCloseOf	tagImgOf	visTok
 sharpclose.test.js	tagging.js	<loaded>
 sharpclose.test.js	tests/fixedplan.js	<any>
-sharpclose.test.js	tests/webkit.js	<any>
 sharpclose.test.js	theme.js	<loaded>	applyTheme
 sharpclose.test.js	toast.js	<loaded>	toast	undoHere
 sharpclose.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
@@ -19715,7 +19711,6 @@ socktoe.test.js	sync.js	<loaded>	afterPull	applyMerged	clockFix	clockLearn	clock
 socktoe.test.js	tag-request.js	<loaded>	describeEstimate	readEstimate	visTok
 socktoe.test.js	tagging.js	<loaded>	tagNotes
 socktoe.test.js	tests/fixedplan.js	<any>
-socktoe.test.js	tests/webkit.js	<any>
 socktoe.test.js	tests/workersrc.js	<any>
 socktoe.test.js	theme.js	<loaded>	applyTheme
 socktoe.test.js	toast.js	<loaded>
@@ -20727,17 +20722,17 @@ syncwrite.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 syncwrite.test.js	worker/photostore.js	<loaded>	isPhoto	phCollect	putPhotos	splitPhotos	storePhotos
 syncwrite.test.js	worker/records.js	<loaded>	colOk	dayWrong	freeOk	getRender	itemWrong	recCheck
 syncwrite.test.js	worker/render.js	<loaded>	hubOf
-tabload.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
-tabload.test.js	account.js	<loaded>	acctStart
-tabload.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
-tabload.test.js	add-card.js	<loaded>
+tabload.test.js	about.js	<any>	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
+tabload.test.js	account.js	<any>	<loaded>	acctStart
+tabload.test.js	act.js	<any>	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
+tabload.test.js	add-card.js	<any>	<loaded>
 tabload.test.js	add-ids.js	<loaded>
-tabload.test.js	add-keep.js	<loaded>	addKeep	addRestore	start-safety
-tabload.test.js	add-more.js	<loaded>	checkArrivals
+tabload.test.js	add-keep.js	<any>	<loaded>	addKeep	addRestore	start-safety
+tabload.test.js	add-more.js	<any>	<loaded>	checkArrivals
 tabload.test.js	add-paste.js	<loaded>
-tabload.test.js	add-save.js	<loaded>
-tabload.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
-tabload.test.js	add.js	<loaded>	@document.addEventListenerclick
+tabload.test.js	add-save.js	<any>	<loaded>
+tabload.test.js	add-sheet.js	<any>	<loaded>	@servenpsid	page-shown
+tabload.test.js	add.js	<any>	<loaded>	@document.addEventListenerclick
 tabload.test.js	analysis.js	<loaded>
 tabload.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	@document.addEventListenervisibilitychange	addEventListener.once	afterDom	afterScripts	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	put	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
 tabload.test.js	asm-cm-job.js	<loaded>
@@ -20752,49 +20747,49 @@ tabload.test.js	asm-pocket.js	<loaded>
 tabload.test.js	asm-today.js	<loaded>
 tabload.test.js	asm-watch.js	<loaded>
 tabload.test.js	assemble.js	<loaded>	@	@defineddocument.addEventListenervisibilitychange	asmIdleArm
-tabload.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
-tabload.test.js	backupfile.js	<loaded>
+tabload.test.js	back.js	<any>	<loaded>	backApp	backDrop	backLand	backOn	backOver
+tabload.test.js	backupfile.js	<any>	<loaded>
 tabload.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
-tabload.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-tabload.test.js	care.js	<loaded>	careBadge	careBandSoon	careCounts	careDayState	careFrame	careNote	careState	careTop
+tabload.test.js	calendar.js	<any>	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
+tabload.test.js	care.js	<any>	<loaded>	careBadge	careBandSoon	careCounts	careDayState	careFrame	careNote	careState	careTop
 tabload.test.js	checklist.js	<loaded>
-tabload.test.js	colpick.js	<loaded>
+tabload.test.js	colpick.js	<any>	<loaded>
 tabload.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	LUM	accentOf	acctBase	applyCustom	askPersist	camoPat	careLimit	casualTop	colBase	colName	colOf	colourNameRe	dayClimate	dayFields	di	dressOut	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	listAnd	lum	lumCol	metalWord	mix	nameHtml	needsJacket	nextStamp	nm	nowMs	occOf	offDays	offName	patBase	patOf	planCol	prettyCols	primaryCol	rgbHex	sentence	setWardrobe	settingsOpen	shortCol	shortDesc	styleWord	subHashes	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	wearsJacket	wearsTie	workOnDay
-tabload.test.js	cost.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwFlush	cpwOf	cpwPriced	cpwStats	cpwStatsCard
+tabload.test.js	cost.js	<any>	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwFlush	cpwOf	cpwPriced	cpwStats	cpwStatsCard
 tabload.test.js	days.js	<loaded>	idsOf	lockIds	releaseLocks	saveDay
-tabload.test.js	daysoff.js	<loaded>	refreshHolidays
+tabload.test.js	daysoff.js	<any>	<loaded>	refreshHolidays
 tabload.test.js	detect.js	<loaded>	@	camoLook	lookOf	ownSett	settToTag	usableSett
 tabload.test.js	draw-accessories.js	<loaded>
 tabload.test.js	draw-clothes.js	<loaded>	shirtFabric	shirtMarks	tieFabric	tieMarks
 tabload.test.js	draw-tex.js	<loaded>	fabricDef
 tabload.test.js	draw.js	<loaded>	figBg	figFabric	figKind	figureSvg	itemThumb	swatchSVG
-tabload.test.js	dress.js	<loaded>	legacyVest	migrateVests
-tabload.test.js	fav.js	<loaded>	favAny	favChip	favLookFrom	favMark	favPillSeg	favStatsCard
+tabload.test.js	dress.js	<any>	<loaded>	legacyVest	migrateVests
+tabload.test.js	fav.js	<any>	<loaded>	favAny	favChip	favLookFrom	favMark	favPillSeg	favStatsCard
 tabload.test.js	fields.js	<loaded>
 tabload.test.js	history.js	<loaded>	canPick	checkPlanRules	dayActions	dropLearn	recordDays	resetCard	slotLabel	whenPulled
-tabload.test.js	index.html	<loaded>
-tabload.test.js	item-photo.js	<loaded>	smallPhotos
-tabload.test.js	item-view.js	<loaded>	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
-tabload.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	page-shown	renderWardrobe
-tabload.test.js	kit.js	<loaded>	@servekitquiet	homeAbout	homeLabel	kitFixOldImports	kitHasSample	kitSampleBanner	kitSampleMigrate	kitStartRow	kitUserEdit	start-safety
-tabload.test.js	locale.js	<loaded>	appLocale
+tabload.test.js	index.html	<any>	<loaded>
+tabload.test.js	item-photo.js	<any>	<loaded>	smallPhotos
+tabload.test.js	item-view.js	<any>	<loaded>	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
+tabload.test.js	itemsheet.js	<any>	<loaded>	@{constel$wardrobe}	page-shown	renderWardrobe
+tabload.test.js	kit.js	<any>	<loaded>	@servekitquiet	homeAbout	homeLabel	kitFixOldImports	kitHasSample	kitSampleBanner	kitSampleMigrate	kitStartRow	kitUserEdit	start-safety
+tabload.test.js	locale.js	<any>	<loaded>	appLocale
 tabload.test.js	locks.js	<loaded>	lockPast	lockSpan	lockUpcoming
 tabload.test.js	look-base.js	<loaded>
-tabload.test.js	look.js	<loaded>
+tabload.test.js	look.js	<any>	<loaded>
 tabload.test.js	mannequin.js	<loaded>	@{}	@{}>btnCol	@{}>esc	@{}>hex	@{}>mqData	@{}>outfitMannequinSvg	@{}>pattern	@{}>pocketSvg	@{}>shirtButton
 tabload.test.js	measure.js	<loaded>
 tabload.test.js	merge.js	<loaded>	dayFlat	dayStamp	fsOk	fsPack	sameVal	setEntries	setHash	setKeys	setStampOf	stamp	subOk
-tabload.test.js	migrate.js	<loaded>	fixBlackBackdrops	recolourSpecSetts	remakeAfterPull	upgradeCloseups	upgradePhotos
-tabload.test.js	missed.js	<loaded>	firstReal	missedCard	missedNote	missedOpen
-tabload.test.js	month.js	<loaded>	dayMarks	dayOnly	homeDay	monthFill	monthFillSoon	monthGridHtml	monthLink	nextWorkday	piecesLine	piecesParts	planOn	recentWork	setMonthOpen	shirtWords	shortRest	shortTop	stackSVG	tieWord	wardShort
-tabload.test.js	mq/shirt-open.js	<loaded>
-tabload.test.js	mq/shirt-tie.js	<loaded>
-tabload.test.js	mq/suit-open.js	<loaded>
-tabload.test.js	mq/suit.js	<loaded>
-tabload.test.js	mq/vest.js	<loaded>
+tabload.test.js	migrate.js	<any>	<loaded>	fixBlackBackdrops	recolourSpecSetts	remakeAfterPull	upgradeCloseups	upgradePhotos
+tabload.test.js	missed.js	<any>	<loaded>	firstReal	missedCard	missedNote	missedOpen
+tabload.test.js	month.js	<any>	<loaded>	dayMarks	dayOnly	homeDay	monthFill	monthFillSoon	monthGridHtml	monthLink	nextWorkday	piecesLine	piecesParts	planOn	recentWork	setMonthOpen	shirtWords	shortRest	shortTop	stackSVG	tieWord	wardShort
+tabload.test.js	mq/shirt-open.js	<any>	<loaded>
+tabload.test.js	mq/shirt-tie.js	<any>	<loaded>
+tabload.test.js	mq/suit-open.js	<any>	<loaded>
+tabload.test.js	mq/suit.js	<any>	<loaded>
+tabload.test.js	mq/vest.js	<any>	<loaded>
 tabload.test.js	nav.js	<loaded>	pageIn	setPagesOn	settingsClosed	show	showWanted
-tabload.test.js	own-lists.js	<loaded>
-tabload.test.js	pack.js	<loaded>	packShow	page-shown
+tabload.test.js	own-lists.js	<any>	<loaded>
+tabload.test.js	pack.js	<any>	<loaded>	packShow	page-shown
 tabload.test.js	pattern-read.js	<loaded>
 tabload.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	lookSig	picsDrawn	shirtPatterned	shirtTextured	workerBase
 tabload.test.js	photos.js	<loaded>	asmLive	fetchRemoteRender	fixItemBackdrops	prefetchRenders	renderFor	schedulePrefetch	wardPic
@@ -20802,32 +20797,32 @@ tabload.test.js	pickscore.js	<loaded>
 tabload.test.js	planner.js	<loaded>	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	isFavItem	lockStale	pairSeen	patInfo	patsHard	patsOf	pcol	rateOutfit	shirtGroup	shirtJacketHard	tieAsShirt	tieFlat
 tabload.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindHidden	remindPrefs	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
 tabload.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errSoon	pruneTagImgs	safetyStart
-tabload.test.js	scorecard.js	<loaded>
+tabload.test.js	scorecard.js	<any>	<loaded>
 tabload.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	refreshToday	setLock	setSetSeen	setWanted	weekFirst
-tabload.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield
-tabload.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown	shopButton	shopGate
+tabload.test.js	setup.js	<any>	<loaded>	page-shown	setupAuto	setupDress	setupKeep	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield
+tabload.test.js	shop.js	<any>	<loaded>	@db.then	@db.thenmetaGetshop.then	closeShop	page-shown	shopButton	shopGate
 tabload.test.js	snapshots.js	<loaded>
 tabload.test.js	srgb.js	<loaded>	linSrgb	srgbLin	srgbLin8
 tabload.test.js	start.js	<loaded>	applyStored	loadStored	retryDone	startChecks	startJobs	startUp	tabTap
-tabload.test.js	stats.js	<loaded>	@afterScripts	buildStats	page-shown	renderStats	statDate	statTypeRows	statsDraw	statsPlanned	statsShort	statsShow	wornDays
+tabload.test.js	stats.js	<any>	<loaded>	@afterScripts	buildStats	page-shown	renderStats	statDate	statTypeRows	statsDraw	statsPlanned	statsShort	statsShow	wornDays
 tabload.test.js	styles.css	#col-backdrop	#col-sheet	#item-backdrop	#item-view	#mannequin-container	#modal-backdrop	#modal-backdrop,#settings-modal	#nps-backdrop,#shop-backdrop	#nps-sheet,#shop-sheet	#pick-backdrop	#pick-backdrop,#ask-backdrop,#col-backdrop,#cu-backdrop,#rd-backdrop,#kit-backdrop,#item-backdrop,#modal-backdrop,#nps-backdrop,#shop-backdrop	#pick-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet	#settings-modal	#settings-modal,#setup,#kitsheet	#shop-sheet	#stats .card	#stats .shopbtn	#stats .st-card h3	#stats .st-tile	#stats .st-tiles	#toast	#toast,body.iv-on #toast	#toast:not(.on)	#today	#today .plegend	#today .plegend span	#today .plegrow	#today .plegrow .plegend	#today .row	#today .row .dot	#today .row>.mut:first-child	#undo-fab	#ward-add	#ward-add svg	#wardrobe	#wardrobe .chip	#wardrobe .chip.on	#wardrobe .chip::after	#wardrobe .chips	#wardrobe .gi	#wardrobe .gi img.ph,#wardrobe .gi .giopen .thumb	#wardrobe .grid	#wardrobe .wclear	#wardrobe .wsearch input	#wardrobe .wsort	#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal	#wardrobe:not([hidden])~#ward-add	*	.btns	.cap	.chip	.chip.on	.chips	.day h2	.day h2 .dshort	.day h2 .wx	.day h2 .wx .wxc	.day h2 .wx a	.day h2 .wx.haspill	.day h2 .wx.haspill .wxc	.day h2 .wx.haspill:has(.wpgrp)	.dot	.dot svg	.dot,.shop-rechead .rec-img .thumb,.shop-toprow .rec-img .thumb,.st-pic,.pick-pic	.favic	.fig	.fig>svg	.firstrun	.firstrun h3	.fr-add	.fr-it	.fr-it.done .fr-t	.fr-it.done .fr-tick	.fr-it:first-child	.fr-list	.fr-st	.fr-sub	.fr-t	.fr-t small	.fr-tick	.gi	.gi,.card	.gimeta	.gimeta .gtype	.gimeta b	.giopen	.grid	.hbtns	.hgear	.ibox	.ibox .list	.ibox .row>.mut:first-child	.ibox .rpanel-in	.kit-start	.linkbtn	.linkbtn,.day h2 .wx a,.sicw	.linkbtn::after	.list	.list .ritem	.list .ritem:last-child	.list .ritem>.row	.mbox	.mbox .chev	.mli	.mli .stack	.mli small	.mlstrip	.mlstrip,.pstrip	.mltxt	.month-link	.month-link .chev	.mpanel	.mpanel-in	.mut,small	.nav	.nav.day	.nav.day>button	.nav.day>button,.row .swap,#wardrobe .chip	.nav.day>button::after	.pchip	.pchip svg	.phead	.phead h2	.pri	.pstrip	.row	.row .mut	.row .mut.none	.row .swap	.row .swap::after	.row:last-child	.rowtap	.rowtap .cap	.rpanel	.rpanel-in	.shopbtn-t	.shopbtn-t b	.shopbtn-t small	.shopbtn.locked	.shopbtn.locked small	.side>.mbox:last-child	.side>.score,.side>.mbox,.side>.dayact,.side>p	.slide	.st-card h3	.st-card>p	.st-col	.st-col i	.st-col i.low	.st-key	.st-key.p	.st-key.w	.st-tile	.st-tile b	.st-tile small	.st-tiles	.st-trend	.st-type	.st-type summary	.st-type summary b	.st-type summary::after	.st-wk	.st-wk b	.st-wk small	.stack	.stack .strep	.stage	.stage .firstrun	.thumb	.thumb svg	.unib	.unib .uniic	.unib::after	.unitip	.vh	.wfind	.wpfav	.wpfav::after	.wpgrp	.wpgrp .wpill	.wpgrp,.lwfav,.favpick,.favmark,.favtog,.favchip,.st-fav	.wpill	.wpill.yes	.wpill::after	.wsearch	.wsicon	.wslide	.wxc.wxlk	.wxl	::placeholder	:is(#setup,#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal,#shop-sheet,#today) :is(input:not([type=checkbox],[type=radio],[type=file],[type=range]),select,textarea),#add .paste-box	:is(#wardrobe,#item-view,#add,#stats) .card,#wardrobe .gi	:is(#wardrobe,#stats) .shopbtn	:is(input:not([type=range],[type=color],[type=checkbox],[type=radio],[type=file],[type=hidden],[type=button],[type=submit]),select,textarea)	:root	:where(#today) .mbox	:where(#today) .mltxt b	:where(#today) .mltxt small	:where(#today) .month-link	:where(#today) .mpanel-in	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) .btns	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(button,.btn).pri	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(button,.btn):where(:not(.giopen,.chip,.month-link,.slink,.linkbtn,.chipbtn,.dtog,.mc,.pick-it,.fchip button))	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(select,input[type=text]):is(select)	:where(#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal) :is(select,input[type=text],input[type=url],input[type=date],input[type=number])	<loaded>	[hidden]	body	body:not(.iv-on):has(main:not([inert]) #wardrobe:not([hidden])) #toast	button	button,.btn,select,input	h1	h1,h2	h2	header	header button	header button,.linkbtn,#toast button,#settings-modal .dtog	header button::after	header button::after,.linkbtn::after,#toast button::after,#settings-modal .dtog::after	header h1	html	html,body	main	nav	nav button	nav button.on	nav::before	select,input[type="text"],input[type="range"]
-tabload.test.js	sync-photos.js	<loaded>
-tabload.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
-tabload.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	syncNeedsPull	syncNow	syncOnce	syncPaused	syncStart	syncWaiting
+tabload.test.js	sync-photos.js	<any>	<loaded>
+tabload.test.js	sync-status.js	<any>	<loaded>	@onbackupchanged	showSyncStatus
+tabload.test.js	sync.js	<any>	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	syncNeedsPull	syncNow	syncOnce	syncPaused	syncStart	syncWaiting
 tabload.test.js	tag-request.js	<loaded>	tagStatsCard
-tabload.test.js	tagging.js	<loaded>
+tabload.test.js	tagging.js	<any>	<loaded>
 tabload.test.js	tests/fixedplan.js	<any>
 tabload.test.js	theme.js	<loaded>	applyTheme
 tabload.test.js	toast.js	<loaded>
 tabload.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup
-tabload.test.js	today-photofold.js	<loaded>
-tabload.test.js	today-picture.js	<loaded>	@{constel$todayinPice}	applyZoom	swApply	zoomTarget
+tabload.test.js	today-photofold.js	<any>	<loaded>
+tabload.test.js	today-picture.js	<any>	<loaded>	@{constel$todayinPice}	applyZoom	swApply	zoomTarget
 tabload.test.js	today-plan.js	<loaded>	hasOutfit	planDirty	planFor	planMonth	planSnapSoon	planSnapUse	planStartDay
-tabload.test.js	today.js	<loaded>	@document.addEventListenervisibilitychange	addForSlot	figureStage	goToday	goneNote	offBtn	offOn	piecesBox	pocketRow	renderToday	restWarn	rollRow	slots	todaySay	todayTabTap	vestRow	wornBar	wornPill	wxFit	wxPreload
+tabload.test.js	today.js	<any>	<loaded>	@document.addEventListenervisibilitychange	addForSlot	figureStage	goToday	goneNote	offBtn	offOn	piecesBox	pocketRow	renderToday	restWarn	rollRow	slots	todaySay	todayTabTap	vestRow	wornBar	wornPill	wxFit	wxPreload
 tabload.test.js	ui.js	<loaded>	layerInert	layerUp	noMotion
-tabload.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
-tabload.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
-tabload.test.js	weather.js	<loaded>	loadWeather
+tabload.test.js	uniform.js	<any>	<loaded>	uniBtn	uniDay	uniOn
+tabload.test.js	wardrobe.js	<any>	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
+tabload.test.js	weather.js	<any>	<loaded>	loadWeather
 tabload.test.js	who.js	<loaded>	acctRole	applyRole	isTester
 tabmove.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 tabmove.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctStart
@@ -21876,7 +21871,6 @@ tieweave.test.js	sync.js	<loaded>	afterPull	clockLearn	localState	pulledYet	sync
 tieweave.test.js	tag-request.js	<loaded>	describeEstimate	readEstimate	visTok
 tieweave.test.js	tagging.js	<loaded>
 tieweave.test.js	tests/fixedplan.js	<any>
-tieweave.test.js	tests/webkit.js	<any>
 tieweave.test.js	tests/workersrc.js	<any>
 tieweave.test.js	theme.js	<loaded>	applyTheme
 tieweave.test.js	toast.js	<loaded>
