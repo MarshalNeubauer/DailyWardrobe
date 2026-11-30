@@ -1,6 +1,8 @@
 /* Daily Wardrobe worker: GET /holidays: public holidays from Google's calendars.
    (An ES module of worker.js, the entry; split out of it on 2026-11-14.) */
 
+import { readCapped } from './links.js';
+
 /* GET /holidays?country=KW -> {country, holidays: [{date:'YYYY-MM-DD', name}], source}
    Public holidays from Google's public holiday calendars, for the countries the app's first source (Nager.Date, which the
    app asks directly) does not cover, e.g. the Gulf states. Only national public holidays are kept (no observances, no
@@ -40,20 +42,35 @@ const BUILTIN_HOLIDAYS = {
     ['2028-05-25', 'Islamic New Year (expected)'], ['2028-08-03', 'Prophet’s Birthday (expected)'], ['2028-12-14', 'Isra and Mi’raj (expected)'],
   ],
 };
+/* (R1-k, 2026-11-30, the owner's OK; SERVER-SURVEY S-09) a calendar is read up to HOL_MAX bytes (Google's are tens of KB; a larger answer is
+   not a holiday list: the next name is tried, as for a failed one), and each country's list is kept in this isolate's memory for HOL_MS, so a
+   country's calendars are asked at most once an hour per isolate; a list that couldn't be had because a fetch failed is not kept */
+const HOL_MAX = 2e6, HOL_MS = 3600e3, HOL_KEEP = 200;
+const holMemo = new WeakMap();   // the KV binding (one per isolate; each test's mock starts afresh, as items.js keeps kvFullUntil) -> country -> {t, all, source}
+const holOf = env => { const k = env.WARDROBE || env; let m = holMemo.get(k); if (!m) holMemo.set(k, (m = new Map())); return m; };
 const builtinHolidays = cc => (BUILTIN_HOLIDAYS[cc] || []).map(([date, name]) => ({ date, name }));
 async function handleHolidays(req, env, json) {
   const cc = (new URL(req.url).searchParams.get('country') || '').toLowerCase();
   if (!/^[a-z]{2}$/.test(cc)) return json({ error: 'country must be a two-letter code' }, 400);
-  let all = [];
-  for (const id of [`en.${cc}.official`, `en.${cc}`]) {
-    try {
-      const r = await fetch(`https://calendar.google.com/calendar/ical/${encodeURIComponent(id + '#holiday@group.v.calendar.google.com')}/public/basic.ics`);
-      if (r.ok) all = parseHolidayIcs(await r.text());
-    } catch { /* try the next calendar name */ }
-    if (all.length) break;
+  const memo = holOf(env), kept = memo.get(cc);
+  let all = [], source = 'google';
+  if (kept && Date.now() - kept.t < HOL_MS) ({ all, source } = kept);
+  else {
+    let failed = false;
+    for (const id of [`en.${cc}.official`, `en.${cc}`]) {
+      try {
+        const r = await fetch(`https://calendar.google.com/calendar/ical/${encodeURIComponent(id + '#holiday@group.v.calendar.google.com')}/public/basic.ics`);
+        if (r.ok) { const got = await readCapped(r.body, HOL_MAX); if (!got.over) all = parseHolidayIcs(new TextDecoder().decode(got.bytes)); }
+        else try { await r.body?.cancel(); } catch { }
+      } catch { failed = true; /* try the next calendar name */ }
+      if (all.length) break;
+    }
+    if (!all.length && BUILTIN_HOLIDAYS[cc]) { all = builtinHolidays(cc); source = 'built-in'; }
+    if (all.length || !failed) {
+      memo.set(cc, { t: Date.now(), all, source });
+      if (memo.size > HOL_KEEP) for (const [k, v] of memo) if (Date.now() - v.t >= HOL_MS) memo.delete(k);
+    }
   }
-  let source = 'google';
-  if (!all.length && BUILTIN_HOLIDAYS[cc]) { all = builtinHolidays(cc); source = 'built-in'; }
   const holidaysError = 'There is no public holiday list for that country. Add its holidays as your own days off below.';
   if (!all.length) return json({ error: 'no holiday list', holidaysError }, 404);
   const from = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10), to = new Date(Date.now() + 430 * 864e5).toISOString().slice(0, 10);
