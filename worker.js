@@ -31,7 +31,10 @@ import { handleHolidays } from './worker/holidays.js';
 import { handleCalendar, handleCalFeed } from './worker/calendar.js';
 import { handleSync } from './worker/backup.js';
 import { gcDue, photoGc } from './worker/photostore.js';
-import { handleAccount, handleErrors, handleFeedback, handleInvites, handleMe, plainFor, resetDelay, runWipe, whoIs } from './worker/people.js';
+import { handleErrors, handleFeedback, plainFor, whoIs } from './worker/people.js';
+import { handleMe } from './worker/caps.js';
+import { handleInvites } from './worker/invites.js';
+import { handleAccount, resetDelay, runWipe } from './worker/account.js';
 import { handlePush, sendReminders } from './worker/remind.js';
 export { RenderHub } from './worker/render.js';   // the Durable Object class must be exported by the entry (it counts testers' days)
 

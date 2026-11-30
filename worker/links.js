@@ -5,7 +5,7 @@
    A link to a web page (e.g. a shop's product page) returns the page's share image (og:image / twitter:image).
    Requires APP_TOKEN; only http(s); images only; 15 MB cap. Only public web addresses: an IP address, localhost or an internal
    name is refused, for the link itself, every redirect on the way and the page's share image. Nothing is read past the caps. */
-import { spend } from './people.js';
+import { spend } from './caps.js';
 
 const IMG_LIMIT = 15e6, HTML_LIMIT = 600000;
 const IMG_TYPE = /^image\/(jpeg|jpg|pjpeg|png|webp|gif|heic|heif|avif)\s*(;|$)/i;
