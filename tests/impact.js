@@ -298,7 +298,7 @@ const installHook=root=>{try{if(fs.existsSync(path.join(root,'.githooks','pre-pu
    the next, or a path only taken on a weekend, stays known. Names that no longer exist in the sources are dropped, and so
    are tests that no longer exist. A test that passed (ok) has its whole-file entries replaced by this run's */
 // passed: `npm test` (or the whole suite) ran and nothing failed: the map then says which files it stands for
-// fixedOf(test): the files the test ran with switched off (true = ['planner.js']: the fixed plan, tests/fixedplan.js; 'assemble.js':
+// fixedOf(test): the files the test ran with switched off (true = ['planner-rules.js', 'planner-dials.js', 'planner.js']: the fixed plan, tests/fixedplan.js; 'assemble.js':
 // assembled pictures off), so nothing in them runs by a timer: what it used of them is replaced, not added to, and what an earlier run with the real planner left there (or a branch whose map is
 // older) drops out the next time it runs; without that the old entries would select it for every planner change for good
 const save=async(root,results,all,passed,fixedOf)=>{const out=load(root)||new Map(),alive=new Map();
@@ -306,7 +306,7 @@ const save=async(root,results,all,passed,fixedOf)=>{const out=load(root)||new Ma
       if(t!=null){k=true;if(/^[^/]+\.js$/.test(f)||workerFile(f)){const u=await scan(t);if(u)k=new Set(flat(u).map(x=>x.n))}else if(/\.css$/.test(f)){const c=cssScan(t);if(c)k=new Set(c.rules.map(r=>r.key))}}
       alive.set(f,k)}return alive.get(f)};
   for(const [k,r] of results){if(r.bad){out.set(k,new Map([[ANY,new Set([ANY])]]));continue}
-    const e=out.has(k)&&!out.get(k).has(ANY)?out.get(k):new Map();{const r=fixedOf&&fixedOf(k);for(const f of r===true?['planner.js']:r||[])e.delete(f)}
+    const e=out.has(k)&&!out.get(k).has(ANY)?out.get(k):new Map();{const r=fixedOf&&fixedOf(k);for(const f of r===true?['planner-rules.js','planner-dials.js','planner.js']:r||[])e.delete(f)}
     // a test that passed: its files read whole (<any>) and pages' files (<loaded>) are what this run saw, not every file an older version
     // of the test ever read (CR-10-06: about.test.js kept README.md for good). Function and CSS names still add up: a timer fires in one
     // run and not the next. (After CR-10-08, so the helpers a test requires are seen on every run.)

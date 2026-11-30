@@ -242,7 +242,7 @@ const withHalves=(keys,wk=()=>true)=>{const s=new Set(keys);for(const f of DUAL)
    the runner, tests/webkit.js, tests/fixedplan.js or package.json, or the test file itself. The scripts that only compute (the planner,
    the color and pattern math, the merge rules, the Web Workers' entries, sw.js) don't. Unknown changes (`files` null) run it.
    `npm run test:all`, `npm run test:webkit` and a run by name always run it. → {wk: file → bool, why} */
-const PURE=new Set(['planner.js','core.js','analysis.js','analysis-worker.js','detect.js','srgb.js','merge.js','migrate.js','asm-worker.js','sw.js']);
+const PURE=new Set(['planner-rules.js','planner-dials.js','planner.js','core.js','analysis.js','analysis-worker.js','detect.js','srgb.js','merge.js','migrate.js','asm-worker.js','sw.js']);
 const WK_HARNESS=new Set(['tests/run.js','tests/webkit.js','tests/fixedplan.js','package.json']);
 const pageFiles=()=>{try{const m=/const ASSETS=\[([^\]]*)\]/.exec(fs.readFileSync(path.join(ROOT,'sw.js'),'utf8'));return new Set([...m[1].matchAll(/'([^']+)'/g)].map(x=>x[1]).filter(f=>f!=='./'&&!PURE.has(f)))}catch(e){return null}};
 const webkitWanted=files=>{
@@ -428,9 +428,9 @@ const together=(keys,n,done)=>new Promise(resolve=>{const last={...Object.fromEn
   const passed=!failures&&!ONLY&&!SHARD;
   // which tests ran with the fixed plan (their planner.js entries are replaced in the map, not added to)
   // the files a test ran with switched off (the fixed plan: planner.js; assembled pictures off: assemble.js): their entries are replaced
-  const fixedOf=key=>{if(key.startsWith('run.js: '))return REAL_SUITES.has(key.slice(8))?['assemble.js']:['planner.js','assemble.js'];
+  const fixedOf=key=>{if(key.startsWith('run.js: '))return REAL_SUITES.has(key.slice(8))?['assemble.js']:['planner-rules.js','planner-dials.js','planner.js','assemble.js'];
     const src=fs.readFileSync(path.join(__dirname,key),'utf8'),out=[];
-    if(!/module\.exports\.realPlanner\s*=\s*true/.test(src))out.push('planner.js');if(!/module\.exports\.assembled\s*=\s*true/.test(src))out.push('assemble.js');return out};
+    if(!/module\.exports\.realPlanner\s*=\s*true/.test(src))out.push('planner-rules.js','planner-dials.js','planner.js');if(!/module\.exports\.assembled\s*=\s*true/.test(src))out.push('assemble.js');return out};
   if(!process.env.NO_IMPACT&&(results.size||passed))try{await impact.save(ROOT,results,ALL,passed,fixedOf)}catch(e){console.log('could not write '+impact.MAP+': '+e.message)}
   // the slowest files, so the suite can be kept quick
   if(times.length)console.log('\nslowest: '+times.sort((a,b)=>b[1]-a[1]).slice(0,10).map(([f,ms])=>`${label(f)} ${(ms/1000).toFixed(1)}s`).join(', ')+` · total ${((Date.now()-T0)/1000).toFixed(0)}s`+(jobs>1?` (${jobs} at a time; one after another ${(times.reduce((a,t)=>a+t[1],0)/1000).toFixed(0)}s)`:''));
