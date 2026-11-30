@@ -12,7 +12,7 @@
    within CAL_CACHE_MS is answered from memory and costs nothing).
    Since 2026-11-25 the app reads the calendar itself through POST /calendar/feed below (the relay); POST /calendar stays, unchanged, for
    phones on older apps, its parser now in calparse.js (shared with the app). */
-import { publicHost, readCapped } from './links.js';
+import { publicHost, readCapped, readJson } from './links.js';
 import { calHash, tzOk, utcToLocal, isoAdd, calEvents } from '../calparse.js';   // the parser, shared with the app (calparse.js)
 
 const CAL_DAYS = 60, CAL_EVENTS = 300, CAL_MAX_BYTES = 6e6, CAL_FETCH_MS = 15000, CAL_BODY = 8192;
@@ -41,8 +41,7 @@ const CAL_MSG = {
   big: 'This calendar is too large to read. A calendar of its own for the events that matter for clothes works best.',   // (the relay only: over CAL_FEED_MAX)
 };
 async function handleCalendar(req, env, json, who) {
-  const got = await readCapped(req.body, CAL_BODY);
-  let body; try { body = got.over ? null : JSON.parse(new TextDecoder().decode(got.bytes)); } catch { body = null; }
+  const got = await readJson(req, CAL_BODY), body = got.over || got.bad ? null : got.body;
   if (!body || typeof body !== 'object') return json({ error: 'bad request', message: CAL_MSG.bad }, 400);
   const u = calUrl(body.url); if (!u) return json({ error: 'bad link', message: CAL_MSG.bad }, 400);
   const tz = typeof body.tz === 'string' && body.tz.length < 64 && tzOk(body.tz) ? body.tz : 'UTC';
@@ -116,8 +115,7 @@ function calLead(parts) {
 }
 const calHead = v => typeof v === 'string' && v.length <= 200 && /^[\x20-\x7e]+$/.test(v) ? v : '';   // an etag / date sent back as given
 async function handleCalFeed(req, env, json, who, cors) {
-  const got = await readCapped(req.body, CAL_BODY);
-  let body; try { body = got.over ? null : JSON.parse(new TextDecoder().decode(got.bytes)); } catch { body = null; }
+  const got = await readJson(req, CAL_BODY), body = got.over || got.bad ? null : got.body;
   if (!body || typeof body !== 'object') return json({ error: 'bad request', message: CAL_MSG.bad }, 400);
   const u = calUrl(body.url); if (!u) return json({ error: 'bad link', message: CAL_MSG.bad }, 400);
   const tk = await calTicket(env, who, u.href), own = typeof body.tk === 'string' && body.tk === tk, now = Date.now();

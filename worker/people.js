@@ -1,7 +1,7 @@
 /* Daily Wardrobe worker: people: who is calling (the owner, testers), plain error words, daily caps, invitations, feedback, deleting an account.
    (An ES module of worker.js, the entry; split out of it on 2026-11-14.) */
-import { readCapped } from './links.js';
-import { hubOf, logHub } from './render.js';
+import { readJson } from './links.js';
+import { hubCall, hubOf, logHub } from './render.js';
 import { PUSH_KEY } from './remind.js';
 
 /* ================= people: the owner and invited beta testers =================
@@ -82,6 +82,9 @@ const firstWeek = rec => !!(rec && rec.created && Date.now() - rec.created < FIR
 const CAP_WORDS = { describe: 'color and pattern lookups', tag: 'photo readings', pattern: 'pattern readings', item: 'item pictures', upload: 'photo uploads', feedback: 'messages', backup: 'backups', push: 'reminder changes', write: 'saves to the server', list: 'photo list checks', errors: 'error reports', fetch: 'photo links' };
 const USE_RE = /^(tag|pattern|describe|item|upload|feedback|backup|push|write|list|errors|fetch)$/, DAY_KEY = /^\d{4}-\d{2}-\d{2}$/, USE_TTL = { expirationTtl: 3 * 86400 };
 const utcDay = () => new Date(Date.now()).toISOString().slice(0, 10);
+/* the next 00:00 UTC after `now`, in ms: when the daily counts and KV's daily allowances start again (R1-e, 2026-11-30: items.js and resetDelay
+   each worked it out) */
+const nextUtcDay = (now = Date.now()) => { const d = new Date(now); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1); };
 function cleanCaps(c) {
   const out = {};
   if (c && typeof c === 'object') for (const k of Object.keys(DEFAULT_CAPS)) if (c[k] != null && Number.isFinite(+c[k]) && +c[k] >= 0) out[k] = Math.min(100000, Math.round(+c[k]));
@@ -92,8 +95,7 @@ async function useCount(env, id, what, n, cap, day) {
   const hub = hubOf(env, `u:${id}:`);
   if (hub) {
     try {
-      const r = await hub.fetch('https://hub/use', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ what, n, cap, day }) });
-      const j = await r.json();
+      const j = await hubCall(hub, '/use', { what, n, cap, day });
       return j && !j.bad ? j : { ok: false, fail: true };
     } catch (e) { console.log('use count failed', e && e.message); return { ok: false, fail: true }; }
   }
@@ -178,7 +180,7 @@ async function usedOf(env, id, day) {
   let n = {};
   const hub = id !== 'owner' && hubOf(env, `u:${id}:`);
   try {
-    if (hub) n = (await (await hub.fetch(`https://hub/used?day=${day}`)).json()).used || {};
+    if (hub) n = (await hubCall(hub, `/used?day=${day}`)).used || {};
     else if (id !== 'owner' && env.WARDROBE) n = (await env.WARDROBE.get(`use:${id}:${day}`, 'json')) || {};
   } catch { }
   return Object.fromEntries(Object.keys(DEFAULT_CAPS).map(k => [k, +n[k] || 0]));
@@ -188,7 +190,7 @@ async function handleMe(req, env, json, who) {
   const day = utcDay();
   return json({ id: who.id, name: who.name, role: who.role, ...(who.firstUntil ? { firstUntil: who.firstUntil } : {}), caps: who.caps ? Object.fromEntries(Object.keys(DEFAULT_CAPS).map(k => [k, who.caps[k]])) : null, used: await usedOf(env, who.id, day), day });
 }
-const smallBody = async (req, limit) => { try { const r = await readCapped(req.body, limit); return r.over ? null : JSON.parse(new TextDecoder().decode(r.bytes)); } catch { return null; } };
+const smallBody = async (req, limit) => { try { const r = await readJson(req, limit); return r.over || r.bad ? null : r.body; } catch { return null; } };
 const ownerOnly = (who, json) => (who.role === 'owner' ? null : json({ error: 'owner only' }, 403));
 const NO_KV = { error: 'Add a KV namespace binding named WARDROBE to the worker.' };
 
@@ -266,7 +268,7 @@ async function handleInvites(req, env, json, who) {
    (render.js logHub, a RenderHub: one request at a time, a list per UTC day), so adding one is no KV write. What the KV documents
    (feedback:log, errors:log) hold from before is still read and shown with it until it expires; nothing writes them now but a tester's
    deletion, which takes their messages out. Without the RENDER_HUB binding (the tests' plain mocks) the KV document as before. ---- */
-const hubLog = async (env, m) => { const r = await logHub(env).fetch('https://hub/log', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(m) }); const j = await r.json(); if (!j || j.bad) throw new Error('log not kept'); return j; };
+const hubLog = async (env, m) => { const j = await hubCall(logHub(env), '/log', m); if (!j || j.bad) throw new Error('log not kept'); return j; };
 /* the log's items: the KV document's from before and the hub's, those older than `ms` left out */
 async function logItems(env, key, kind, ms, stamp) {
   const now = Date.now(), old = (await env.WARDROBE.get(key, 'json')) || { items: [] };
@@ -397,7 +399,7 @@ async function handleAccount(req, env, json, who) {
   }
 }
 /* seconds until a few minutes after the next 00:00 UTC, when KV's daily allowances start again (a queue delay is at most 12 hours) */
-const resetDelay = (now = Date.now()) => { const d = new Date(now); return Math.min(43200, Math.ceil((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1) - now) / 1000) + 300); };
+const resetDelay = (now = Date.now()) => Math.min(43200, Math.ceil((nextUtcDay(now) - now) / 1000) + 300);
 /* the queue finishing a deleted account: {wipe: 'owner' | 'u:<id>:', n}; a part per message until nothing is left */
 async function runWipe(msg, env) {
   const w = String(msg.body.wipe), ns = w === 'owner' ? '' : NS_RE.test(w) ? w : null, n = +msg.body.n || 1;
@@ -406,4 +408,4 @@ async function runWipe(msg, env) {
 }
 
 
-export { DAY_KEY, INVITE_INDEX, WIPED_KEY, UID_RE, USE_RE, countWrites, resetDelay, handleAccount, handleErrors, handleFeedback, handleInvites, handleMe, limitBody, ownerOnly, plainFor, runWipe, sha256Hex, smallBody, spend, spendEach, spendUpTo, unspend, utcDay, whoIs };
+export { DAY_KEY, INVITE_INDEX, WIPED_KEY, UID_RE, USE_RE, countWrites, nextUtcDay, resetDelay, handleAccount, handleErrors, handleFeedback, handleInvites, handleMe, limitBody, ownerOnly, plainFor, runWipe, sha256Hex, smallBody, spend, spendEach, spendUpTo, unspend, utcDay, whoIs };

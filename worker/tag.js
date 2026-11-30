@@ -3,7 +3,7 @@
    (An ES module of worker.js, the entry; split out of it on 2026-11-14.) */
 import { OWN_COL_RE, OWN_PAT_RE } from './ownkeys.js';
 import { spend, unspend } from './people.js';
-import { readCapped } from './links.js';
+import { readJson } from './links.js';
 
 /* colours each item type really comes in: [main colours, stripe / motif colours]. Must match COLS_BY in core.js. */
 const SUITING = ['black','charcoal','darkgrey','grey','midgrey','lightgrey','navy','darknavy','deepblue','blue','steelblue','slate','brown','deeptaupe','taupe','tan','khaki','olive','green'],
@@ -708,14 +708,15 @@ function cleanTag(t, opts = {}) {
   return { ...plain(t), ...(toe !== undefined ? { toeColor: toe } : {}), confidence: conf(t.confidence), ...(t.conf !== undefined ? { conf: conf(t.conf) } : {}), newColor: sug(t.newColor), newPattern: sug(t.newPattern), clothBox: box, patternBox: boxOf(t.patternBox), weave, ownColors, ownPattern, material, accents };
 }
 /* the body of an AI route (/tag-many, /pattern, /render; CR-2-08), read as POST / reads it (worker.js): a content-length over the limit
-   refused before reading, at most AI_BODY_MAX bytes read (readCapped, the rest never read), JSON, an object -> {body} or {res} (the
+   refused before reading, at most AI_BODY_MAX bytes read (readJson, the rest never read), JSON, an object -> {body} or {res} (the
    answer to give). Before anything is spent */
 const AI_BODY_MAX = 15e6;
 async function readAiBody(req, json, limit = AI_BODY_MAX) {
   const big = () => ({ res: json({ error: 'photo too large', detail: `That photo is too large (over ${Math.round(limit / 1e6)} MB).` }, 413) });
   if (+(req.headers.get('content-length') || 0) > limit) return big();
-  const got = await readCapped(req.body, limit); if (got.over) return big();
-  let body; try { body = JSON.parse(new TextDecoder().decode(got.bytes)); } catch { return { res: json({ error: 'bad json' }, 400) }; }
+  const got = await readJson(req, limit); if (got.over) return big();
+  if (got.bad) return { res: json({ error: 'bad json' }, 400) };
+  const body = got.body;
   return body && typeof body === 'object' ? { body } : { res: json({ error: 'bad json' }, 400) };
 }
 /* the photo (and the close-up, when sent) must each be a whole data:image string before a call is counted (POST /'s rule, fix round 3

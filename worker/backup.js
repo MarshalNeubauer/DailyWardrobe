@@ -4,7 +4,7 @@ import { BACKUP_MAX, PART_MAX, PH_HEX, PH_OLD, PV, SNAP_DAY, SNAP_DAYS, SNAP_MON
 import { phHash, pvResponse, scanPhotos, splitPhotos, storePhotos } from './photostore.js';
 import { WIPED_KEY, countWrites, limitBody, spend, spendUpTo, unspend, utcDay } from './people.js';
 import { STORED_PIC_RE, picBytesOk, recCheck } from './records.js';
-import { hubOf } from './render.js';
+import { hubCall, hubOf } from './render.js';
 /* the merge rules: merge.js, the app's own file (a classic script there), shared so app and server merge alike (CR-6-12, Round B) */
 import '../merge.js';
 
@@ -136,7 +136,7 @@ const nap = ms => new Promise(r => setTimeout(r, ms));
 async function saveLock(env, ns) {
   const hub = hubOf(env, ns);
   if (!hub) return { ...NO_LOCK };
-  const call = b => hub.fetch('https://hub/lock', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.json());
+  const call = b => hubCall(hub, '/lock', b);
   let t, at = 0;
   try {
     for (let i = 0; ; i++) {
