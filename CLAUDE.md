@@ -2907,6 +2907,8 @@ Static app served from `main` by GitHub Pages (no build step): ES modules with a
 #### worker/holidays.js
 
 - `/holidays?country=XX`: public holidays from Google's public holiday calendars, for countries Nager.Date lacks (the app asks Nager.Date itself first)
+- R1-k (2026-11-30, the owner's OK; SERVER-SURVEY S-09): a calendar is read up to `HOL_MAX` (2 MB, `readCapped`; a larger answer is no holiday list and the next name is tried), and each country's list (Google's, the built-in one, or none) is kept in memory for `HOL_MS` (an hour) per KV binding, so once per isolate; a list missed because a calendar couldn't be reached is not kept; a tester's call is still not counted
+- what R1-k changed, measured with the recorded requests (main's worker against the branch's): 818 of 824 requests byte-identical; a country asked again within the hour answers the same with no calendar asked; a calendar over 2 MB answers 404 (main parsed it)
 - when no calendar answers, a built-in list (`BUILTIN_HOLIDAYS`, `source:'built-in'`): Kuwait (2026-11-15, the new-user audit: KW answered 404 on every start), the fixed national days and the Islamic holidays on their expected dates, named "(expected)" (Kuwait announces the exact days off shortly before); dated to the end of 2028: extend it each year (`tests/server-limits.test.js` fails when it reaches under ~10 months ahead)
 
 #### worker/calendar.js
