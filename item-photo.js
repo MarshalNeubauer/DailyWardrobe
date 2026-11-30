@@ -2,7 +2,7 @@
    the white-paper steps. (An ES module since 2026-11-23; split out of itemsheet.js on 2026-11-17, no behavior change.) */
 /* ---- Wardrobe editor: replace, rotate, zoom-crop the item's photo. Only the picture changes: the tags (colour, pattern...)
    and the item itself stay, so the plan and the outfit history are untouched. Each change's toast has Undo (picUndo; phEdit.undo holds the editor's steps). ---- */
-import {serve,askFor,runHooks,register} from './bus.js';   // askFor: the white paper tip (kit.js: importing it here would run add.js before add-keep.js)
+import {serve,askFor,runHooks} from './bus.js';   // askFor: the white paper tip (kit.js: importing it here would run add.js before add-keep.js)
 import {DEAD_MSG,deadPic,editing,fixupRedraw,imgOf,loadImg,put,refreshSwatch,shrink,stillCur} from './app.js';
 import {$,CLOSE_MAX,PH_MAX,TAG_MAX,TAG_Q,TEX_MAX,TEX_MIN_PX,items,paperCloth,phSigOf,texSig,esc} from './core.js';
 import {srcOk} from './photo-keys.js';
@@ -132,5 +132,3 @@ export {phEdit,setPhEdit,smallPhotos,photoTools,paperHint,paperTip,paperRetake,p
 acts({photoFile,photoRotate,photoCrop,photoCuRemove,photoCuFile,paperTipTap,cropDrag,cropZoom,cropApply,cropDiscardTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('ph-edit',()=>phEdit);   // the restructure S6b: what required and today-no-picture files ask of this file (bus.js need)
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('item-photo',{'after-pull-fixups':smallPhotos});   // start-up's small photos, after migrate.js's fix-ups (load order)

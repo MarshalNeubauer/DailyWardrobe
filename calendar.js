@@ -293,4 +293,4 @@ globalThis.HOOK={__proto__:globalThis.HOOK||null,CAL_GUIDES,CAL_X,get calBusy(){
 export {calBusy,CAL_X,calPlan,calNew,calSummary,renderCalUI,calBanner,CAL_GUIDES,calGuide};
 acts({calConnectTap,calReadTap,calOffTap,calGuideTap,calKeepTap,calDismissTap,calUndoTap,calReviewTap,calPackTap});
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('calendar',{'settings-summary':S=>{S.calendar=calSummary},'settings-parts':renderCalUI,'today-parts':()=>({calBanner})});   // (Today's calendar banner)
+register('calendar',{'today-parts':()=>({calBanner})});   // (Today's calendar banner)

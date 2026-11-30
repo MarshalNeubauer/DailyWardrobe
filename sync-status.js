@@ -26,5 +26,4 @@ globalThis.HOOK={__proto__:globalThis.HOOK||null,showSyncStatus};
 on('backup-changed',()=>showSyncStatus());   // the backup's status changed (sync.js)
 export {showSyncStatus};
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('sync-status',{'settings-open':()=>showSyncStatus(),   // the Backup line, as Settings opens
-  'invite-ended':()=>showSyncStatus()});   // the invitation has ended (app.js inviteEnded): nothing backs up any more
+register('sync-status',{'invite-ended':()=>showSyncStatus()});   // the invitation has ended (app.js inviteEnded): nothing backs up any more

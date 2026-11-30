@@ -824,5 +824,5 @@ acts({kitShut,kitBackTap,kitNextTap,kitGuideTap,kitUnimportTap,kitTemplateTap,ki
 serve('kit-quiet',()=>kitQuiet);serve('paper-tip',()=>kitOpen([PAPER_CARD]));serve('kit-shown',()=>!!kit);serve('home-open',homeOpen);serve('kit-home-close',()=>{if(kit&&kit.cards[0]===HOME_CARD)kitClose()});serve('tour-open',tourOpen);serve('home-steps',homeSteps);serve('kit-start-row',kitStartRow);serve('home-tester',homeTester);serve('home-copy-btn',homeCopyBtn);serve('kit-sample-load',kitSampleLoad);serve('kit-import-open',kitImportOpen);
 serve('kit-user-edit',kitUserEdit);   // the restructure S6f: what required and today-no-picture files ask of this file
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('kit',{'start-checks':()=>({kitFixOldImports,kitSampleMigrate}),'start-safety':()=>({safariRemind}),'today-parts':()=>({kitSampleBanner}),
+register('kit',{'start-safety':()=>({safariRemind}),'today-parts':()=>({kitSampleBanner}),
   'sync-send':()=>({kitShareFilter,kitSentStamp,kitShareDone})});

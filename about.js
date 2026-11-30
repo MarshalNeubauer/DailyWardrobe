@@ -1,6 +1,6 @@
 /* Daily Wardrobe: Settings → About. The app's version and updates, feedback, deleting one's data, the privacy note.
    Loaded last (index.html's final file before startUp); an ES module since 2026-11-23. */
-import {serve,register} from './bus.js';
+import {serve} from './bus.js';
 import {$,inviteOver,isConnected,noBidi} from './core.js';
 import {toast} from './toast.js';
 import {ENDED,connKeep,connRestored,db,dbConn,dbUnhold,endedAnswer,inviteEnded,queue,setConnReady,setDbConn,setDbCur,setDbWiping} from './app.js';
@@ -293,5 +293,3 @@ function delCancelTap(){cancelDelete()}
 acts({updCheckTap,updNowTap,fbSendTap,delAskTap,delDeviceTap,delAllTap,delCancelTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('wipe-device',wipeDevice);serve('about-note',()=>ABOUT_NOTE);serve('app-version',appVersion);
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('about',{'settings-category':k=>{if(k==='about')renderAbout()}});   // only as About opens (CR-7-06)

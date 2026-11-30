@@ -1,12 +1,12 @@
 /* Daily Wardrobe: cost per wear (2026-11-17, the owner's ask; loaded after care.js).
    An item may have a price (item.price, a number in the person's currency) and the day it was bought (item.bought, YYYY-MM-DD), set on the
    Add card's More and in the item sheet's Planning & care; synced like any item field (field by field: app.js put / merge.js mergeItem).
-   What a cleaning costs is in Settings → Care (settings.cleanCost: a dry cleaning by type, {suit: 15, …}, and the home laundry as a load's
+   What a cleaning costs is in Settings â†’ Care (settings.cleanCost: a dry cleaning by type, {suit: 15, â€¦}, and the home laundry as a load's
    cost and the pieces in a load, {load, perLoad}); the currency is settings.currency, else from the holiday country or the phone's language.
-   Cost per wear = (price + cleaning so far) ÷ the days it was worn (wornDays, as Insights counts them). Cleanings so far: a piece washed
+   Cost per wear = (price + cleaning so far) Ã· the days it was worn (wornDays, as Insights counts them). Cleanings so far: a piece washed
    after every wear (a limit of 1: shirts; socks) one per wear; else the cleanings recorded (item.cleans: the days it came back from the
    cleaner or the laundry, or was marked cleaned; item.cleaned from before the log), plus, for wears before the first recorded one that
-   were more than one cleaning's worth, the ones that must have come before; with none recorded, about wears ÷ wears per cleaning (care.js
+   were more than one cleaning's worth, the ones that must have come before; with none recorded, about wears Ã· wears per cleaning (care.js
    careLimit). Nothing is shown for an item without a price. */
 import {$,CARE_ABLE,TYPES,careLimit,careWashed,isoKey,items,settings,titleCls,todayDate,esc} from './core.js';
 import {cache} from './today-plan.js';
@@ -36,18 +36,18 @@ function cpwFmt(whole){const c=cpwCur(),k=c+(whole?'|w':'');if(cpwFmts[k])return
 const cpwMoney=(v,whole)=>cpwFmt(!!whole&&Math.abs(v)>=10).format(v);
 function cpwSym(){try{const p=cpwFmt(false).formatToParts(0).find(x=>x.type==='currency');return p?p.value:cpwCur()}catch{return cpwCur()}}
 /* a typed amount -> a number (null: not one). "1,234.50", "1.234,50", "89,90", "$120" */
-function cpwParse(s){s=String(s??'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[^\d.,]/g,'');if(!/\d/.test(s))return null;
+function cpwParse(s){s=String(s??'').replace(/[Ù -Ù©]/g,d=>String('Ù Ù¡Ù¢Ù£Ù¤Ù¥Ù¦Ù§Ù¨Ù©'.indexOf(d))).replace(/[^\d.,]/g,'');if(!/\d/.test(s))return null;
   const lc=s.lastIndexOf(','),ld=s.lastIndexOf('.');
   if(lc>=0&&ld>=0)s=lc>ld?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
   else if(lc>=0)s=/^\d*,\d{1,2}$/.test(s)?s.replace(',','.'):s.replace(/,/g,'');
   else if((s.match(/\./g)||[]).length>1)s=s.replace(/\./g,'');
   const v=parseFloat(s);return isFinite(v)&&v>=0&&v<1e8?Math.round(v*1000)/1000:null}
 const cpwPriced=i=>!!i&&typeof i.price==='number'&&isFinite(i.price)&&i.price>=0;
-/* the days each piece was worn: {id: [YYYY-MM-DD…]}, oldest first; kept on the plan cache like careCounts */
+/* the days each piece was worn: {id: [YYYY-MM-DDâ€¦]}, oldest first; kept on the plan cache like careCounts */
 function cpwWears(){if(cache.cpwW)return cache.cpwW;const w={};
   for(const r of wornDays()){const k=isoKey(r.d);for(const id of new Set(Object.values(r.ids)))if(id)(w[id]||(w[id]=[])).push(k)}
   return cache.cpwW=w}
-/* wears per cleaning: the type's care limit (Settings → Care), else CPW_EVERY; 0 = not cleaned after a set number of wears */
+/* wears per cleaning: the type's care limit (Settings â†’ Care), else CPW_EVERY; 0 = not cleaned after a set number of wears */
 const cpwEvery=t=>careLimit(t)||CPW_EVERY[t]||0;
 const cpwWashed=t=>careWashed(t);
 const cpwCleanable=t=>CARE_ABLE.includes(t);
@@ -77,9 +77,9 @@ function cpwCleanYear(i){const each=cpwCleanCost(i.type);if(!each)return 0;const
   return cpwCleanings(i,cpwWears()[i.id]||[],`${T.getFullYear()}-01-01`).n*each}
 const cpwTimes=n=>n===1?'1 wear':n+' wears';
 const cpwClean=(c,n)=>c.how==='each'?(n===1?'1 wash':n+' washes'):(n===1?'1 cleaning':n+' cleanings');
-/* "$12.40 a wear · 21 wears · $186 + $74 cleaning" (not worn yet: "Not worn yet · $186") */
+/* "$12.40 a wear Â· 21 wears Â· $186 + $74 cleaning" (not worn yet: "Not worn yet Â· $186") */
 function cpwText(c){const cl=c.clean>0?` + ${cpwMoney(c.clean,true)} ${cpwWashed(c.i.type)?'washing':'cleaning'}`:'';
-  return c.wears?`${cpwMoney(c.per)} a wear · ${cpwTimes(c.wears)} · ${cpwMoney(c.price,true)}${cl}`:`Not worn yet · ${cpwMoney(c.price,true)}${cl}`}
+  return c.wears?`${cpwMoney(c.per)} a wear Â· ${cpwTimes(c.wears)} Â· ${cpwMoney(c.price,true)}${cl}`:`Not worn yet Â· ${cpwMoney(c.price,true)}${cl}`}
 /* a gentle hint for an expensive piece worn rarely: "Wear it 6 more times to get under $20 a wear" (the round amount just below) */
 function cpwHint(c){if(!c||c.wears>=10||!(c.total>0))return '';const per=c.per??c.total;
   let t=0;for(let k=-2;k<9;k++)for(const m of [1,2,5]){const v=m*10**k;if(v<per&&v>t)t=v}
@@ -93,13 +93,13 @@ function cpwHow(c){const i=c.i,t=i.type,cl=c.cl,L=[],each=c.each,w=cpwWashed(t);
   if(cl.how==='each')L.push(`${w?'Washed':'Cleaned'} after every wear: ${cpwClean(cl,cl.n)}${cost}.`);
   else if(cl.how==='rec')L.push(`${cpwClean(cl,cl.n)} recorded (back from the ${w?'laundry':'cleaner'} or marked ${w?'washed':'cleaned'})${cost}.`);
   else if(cl.how==='mix')L.push(`${cpwClean(cl,cl.rec)} recorded, and about ${cl.extra} more before ${cl.rec===1?'it':'them'} (${cpwTimes(cl.every)} each)${cost}.`);
-  else if(cl.how==='est')L.push(cl.n?`About ${cpwClean(cl,cl.n)}: none recorded, so ${cpwTimes(c.wears)} ÷ ${cl.every} wears per ${w?'wash':'cleaning'} (Settings → Care)${cost}.`:`No ${w?'wash':'cleaning'} counted yet: one every ${cl.every} wears (Settings → Care).`);
-  else if(cpwCleanable(t))L.push(`No cleanings counted: none recorded, and it has no wear limit in Settings → Care.`);
-  if(cl.n&&!each)L.push(`What a ${w?'wash':'cleaning'} costs isn’t set, so it isn’t counted. <button type="button" class="linkbtn" data-act="cpwCareTap">Set it in Settings → Care</button>`);
-  L.push(c.wears?`(${cpwMoney(c.price)}${c.clean>0?' + '+cpwMoney(c.clean):''}) ÷ ${cpwTimes(c.wears)} = ${cpwMoney(c.per)} a wear.`:'Not worn yet: the cost per wear starts with its first wear.');
-  return `<details class="cpwhow"><summary>How it’s worked out</summary><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
-/* Planning & care's summary: " · $12.40 a wear" */
-const cpwSum=i=>{const c=cpwOf(i);return c&&c.wears?` · ${cpwMoney(c.per)} a wear`:''};
+  else if(cl.how==='est')L.push(cl.n?`About ${cpwClean(cl,cl.n)}: none recorded, so ${cpwTimes(c.wears)} Ã· ${cl.every} wears per ${w?'wash':'cleaning'} (Settings â†’ Care)${cost}.`:`No ${w?'wash':'cleaning'} counted yet: one every ${cl.every} wears (Settings â†’ Care).`);
+  else if(cpwCleanable(t))L.push(`No cleanings counted: none recorded, and it has no wear limit in Settings â†’ Care.`);
+  if(cl.n&&!each)L.push(`What a ${w?'wash':'cleaning'} costs isnâ€™t set, so it isnâ€™t counted. <button type="button" class="linkbtn" data-act="cpwCareTap">Set it in Settings â†’ Care</button>`);
+  L.push(c.wears?`(${cpwMoney(c.price)}${c.clean>0?' + '+cpwMoney(c.clean):''}) Ã· ${cpwTimes(c.wears)} = ${cpwMoney(c.per)} a wear.`:'Not worn yet: the cost per wear starts with its first wear.');
+  return `<details class="cpwhow"><summary>How itâ€™s worked out</summary><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
+/* Planning & care's summary: " Â· $12.40 a wear" */
+const cpwSum=i=>{const c=cpwOf(i);return c&&c.wears?` Â· ${cpwMoney(c.per)} a wear`:''};
 const cpwOut=c=>c?`<p class="cpwline" id="cpw-line">${esc(cpwText(c))}</p>${cpwHint(c)?`<p class="shelp cpwhint">${esc(cpwHint(c))}</p>`:''}${cpwHow(c)}`:'';
 /* the item sheet's block (in Planning & care): Price, Bought, and the cost per wear once priced */
 function cpwBlock(i){const T=isoKey(todayDate());
@@ -137,21 +137,21 @@ function cpwStats(){const all=items.map(cpwOf).filter(Boolean);if(all.length<CPW
   return {all,worn,spent,year,best:worn.slice(0,n),dear:worn.length>1?worn.slice(-Math.min(3,worn.length-n)).reverse():[],idle:all.filter(c=>!c.wears)}}
 function cpwStatsCard(){const S=cpwStats();if(!S)return '';
   const tile=(v,l)=>`<div class="st-tile"><b>${v}</b><small>${l}</small></div>`;
-  const row=c=>`<button type="button" class="st-row cpw-row" data-act="cpwRowTap" data-id="${esc(c.i.id)}">${statPic(c.i)}<span class="st-main"><span class="${titleCls(c.i)} st-nm">${esc(statName1(c.i))}</span><small class="mut">${esc(c.wears?`${cpwMoney(c.per)} a wear · ${cpwTimes(c.wears)}`:`Not worn yet · ${cpwMoney(c.price,true)}`)}</small></span><span class="cpw-go" aria-hidden="true">›</span></button>`;
+  const row=c=>`<button type="button" class="st-row cpw-row" data-act="cpwRowTap" data-id="${esc(c.i.id)}">${statPic(c.i)}<span class="st-main"><span class="${titleCls(c.i)} st-nm">${esc(statName1(c.i))}</span><small class="mut">${esc(c.wears?`${cpwMoney(c.per)} a wear Â· ${cpwTimes(c.wears)}`:`Not worn yet Â· ${cpwMoney(c.price,true)}`)}</small></span><span class="cpw-go" aria-hidden="true">â€º</span></button>`;
   const T=todayDate();
   return `<section class="card st-card" id="st-cpw"><h3>Cost per wear</h3><p class="mut"><small>What each piece has cost per day worn: its price and its cleaning so far, over the days you wore it. ${S.all.length} of ${items.length} items have a price.</small></p>
   <div class="st-tiles cpw-tiles">${tile(esc(cpwMoney(S.spent,true)),'spent on these items')}${tile(esc(cpwMoney(S.year,true)),`on cleaning in ${T.getFullYear()}`)}</div>
   ${S.best.length?`<p class="cpw-h">Best value</p>${S.best.map(row).join('')}`:''}
   ${S.dear.length?`<p class="cpw-h">Most per wear</p>${S.dear.map(row).join('')}`:''}
   ${S.idle.length?`<p class="cpw-h">Not worn yet</p>${S.idle.sort((a,b)=>b.price-a.price).slice(0,3).map(row).join('')}`:''}</section>`}
-/* ---- Settings → Care: the currency and what a cleaning costs ---- */
+/* ---- Settings â†’ Care: the currency and what a cleaning costs ---- */
 function cpwSettingsUI(){const el=$('#cpw-set');if(!el)return;const c=settings.cleanCost||{},cur=cpwCur(),sym=esc(cpwSym());
   let dn=null;try{dn=new Intl.DisplayNames([APP_LOC],{type:'currency'})}catch{}
   const curs=[...new Set([...CPW_CURS,cur])];
   const money=(k,lab,v)=>`<label class="srow cpwset">${lab}<span class="cpwin"><span class="cpwsym" aria-hidden="true">${sym}</span><input type="text" inputmode="decimal" id="cpw-${k}" autocomplete="off" maxlength="12" aria-label="${esc(lab)} (${esc(cur)})" value="${v>0?esc(String(v)):''}" placeholder="Not set" data-act-change="cpwCostDone" data-f="${esc(k)}"></span></label>`;
   const dry=CARE_ABLE.filter(t=>!cpwWashed(t)&&(CPW_DRY_SHOW.includes(t)||items.some(i=>i.type===t)));
-  el.innerHTML=`<div class="slabel">Cost per wear</div><p class="shelp">Add a price to an item (its Planning &amp; care) and it shows what each wear has cost, with its cleaning. Leave a cost empty if you don’t know it.</p>
-    <label class="srow">Currency <select id="cpw-cur" data-act-change="cpwCurPick">${curs.map(k=>`<option value="${k}"${k===cur?' selected':''}>${k}${dn?' · '+esc(dn.of(k)||''):''}</option>`).join('')}</select></label>
+  el.innerHTML=`<div class="slabel">Cost per wear</div><p class="shelp">Add a price to an item (its Planning &amp; care) and it shows what each wear has cost, with its cleaning. Leave a cost empty if you donâ€™t know it.</p>
+    <label class="srow">Currency <select id="cpw-cur" data-act-change="cpwCurPick">${curs.map(k=>`<option value="${k}"${k===cur?' selected':''}>${k}${dn?' Â· '+esc(dn.of(k)||''):''}</option>`).join('')}</select></label>
     <p class="cpw-h">A dry cleaning costs</p>${dry.map(t=>money(t,TYPES[t]||t,+c[t])).join('')}
     <p class="cpw-h">Washing at home</p>${money('load','A laundry load costs',+c.load)}
     <label class="srow cpwset">Pieces in a load<input type="number" inputmode="numeric" id="cpw-perLoad" min="1" max="60" step="1" value="${Math.max(1,Math.round(+c.perLoad)||12)}" data-act-change="cpwCostDone" data-f="perLoad"></label>
@@ -163,7 +163,7 @@ async function cpwSetCost(k,v){const s=String(v??'').trim(),n=s?cpwParse(s):null
   settings.cleanCost=c;await saveUserSettings();const w=$('#cpw-wash');if(w)w.textContent=cpwWashLine()}
 async function cpwSetCurrency(v){if(!cpwCurOk(v))return;settings.currency=v;await saveUserSettings();cpwSettingsUI()}
 /* what the controls do (act.js): the item sheet's Price (as it is typed, and when the field is left) and Bought (the item by its id in data-id), the Add
-   card's two (data-card, add-save.js cardAt; data-f price | bought), "Set it in Settings → Care", an Insights row (data-id), Settings → Care's costs
+   card's two (data-card, add-save.js cardAt; data-f price | bought), "Set it in Settings â†’ Care", an Insights row (data-id), Settings â†’ Care's costs
    (data-f: a type, load or perLoad) and currency */
 function cpwPriceType(el){cpwPriceSoon(el.dataset.id,el.value)}
 function cpwPriceDone(el){cpwSetPrice(el.dataset.id,el.value,true)}
@@ -173,8 +173,7 @@ function cpwCareTap(){openSettings('care')}
 function cpwRowTap(el){cpwOpenItem(el.dataset.id)}
 function cpwCostDone(el){cpwSetCost(el.dataset.f,el.value)}
 function cpwCurPick(el){cpwSetCurrency(el.value)}
-/* Settings' Cost per wear part (bus.js register, at the end); Insights, the item sheet and the Add card import their parts */
-import {register} from './bus.js';
+/* Insights, the item sheet, the Add card and Settings import this file's parts */
 import {itemGoneTell} from './ui.js';
 import {APP_LOC} from './locale.js';
 import {openItem} from './item-view.js';
@@ -183,5 +182,3 @@ import {addKeepSoon} from './add-keep.js';
 globalThis.HOOK={__proto__:globalThis.HOOK||null,cpwCleanYear,cpwCur,cpwHint,cpwMoney,cpwOf,cpwParse,cpwQSet,cpwSetPrice,cpwText};
 export {cpwCur,cpwMoney,cpwParse,cpwOf,cpwCleanYear,cpwText,cpwHint,cpwSum,cpwBlock,cpwSetPrice,cpwQRow,cpwQSet,cpwSaveFields,cpwStatsCard,cpwSettingsUI};
 acts({cpwPriceType,cpwPriceDone,cpwBoughtPick,cpwCardField,cpwCareTap,cpwRowTap,cpwCostDone,cpwCurPick});
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('cost',{'settings-draw':()=>cpwSettingsUI()});

@@ -3,7 +3,7 @@
    Its other parts (split 2026-11-17, the code review's sync plan): sync-status.js (what Backup & sync says; loaded right after this
    file since the restructure S3b, which moved the pause and the status here and an ended invitation to who.js), sync-photos.js (photos as references, batches), snapshots.js (daily backups, Roll back),
    backupfile.js (download and restore a file); what of the sample wardrobe goes up is kit.js kitShareFilter. */
-import {emit,serve,askFor,slotsOf,register,runHooks} from './bus.js';
+import {emit,serve,askFor,slotsOf,runHooks} from './bus.js';
 import {$,CLOCK_AHEAD,CLOCK_MIN,applyCustom,cleanState,clockSkew,homeBrowser,homeIOS,homeStandalone,isoKey,itemName,items,mergeSettings,mergeState,nm,nowMs,setClockSkew,setWardrobe,settings,settingsOpen,syncMark,syncUrl,takeSettings} from './core.js';
 import {ENDED,addTombstones,atomic,connRestored,editing,endedAnswer,inviteEnded,metaGet,metaPut,storeFailText,storeFailure,tx,txs} from './app.js';
 import {planDirty} from './today-plan.js';
@@ -341,7 +341,3 @@ acts({syncNowTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('sync-soon',scheduleSync);serve('sync-now',syncNow);serve('sync-redraw',syncRedraw);serve('sync-later-run',syncLaterRun);
 serve('after-pull',afterPull);serve('pulled-yet',pulledYet);   // the restructure S6f: what required and today-no-picture files ask of this file
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('sync',{'settings-rows':()=>({syncPaused}),   // the Backup line says Paused
-  'settings-saved':()=>scheduleSync(),   // a backup soon after the settings were saved
-  'connection-saved':()=>{syncNow().catch(e=>console.warn('sync not started',e))}});   // Settings' Done: a backup now

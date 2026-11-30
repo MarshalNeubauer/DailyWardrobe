@@ -1,6 +1,6 @@
 /* Daily Wardrobe: Settings → Days off: public holidays, your own days off and the occasions (formal days)
    (An ES module since 2026-11-23, loaded in index.html's order like the other scripts; split out of settings.js on 2026-11-17.) */
-import {askFor,serve,register} from './bus.js';
+import {askFor,serve} from './bus.js';
 import {$,OCCASIONS,dayRecs,isoKey,isoToDate,key,keyDate,nameHtml,nowMs,occLabel,occOf,setStr,setWardrobe,settings,settingsOpen,shortDate,syncUrl,takeSettings,todayDate,trueToday,yearDate,esc} from './core.js';
 import {workerBase} from './photo-keys.js';
 import {saveUserSettings,settingsSummaries,todayDirty} from './settings.js';
@@ -160,5 +160,3 @@ acts({occClear,countryPick,dayOffAddTap,occAddTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
 serve('formal-ui',renderFormalUI);   // the restructure S6f: history.js redraws Settings' occasions
 serve('country-codes',()=>COUNTRY_CODES);serve('holiday-country-set',setHolidayCountry);   // the restructure S6g: setup.js's holidays (without this file the setup fetches none)
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('daysoff',{'start-jobs':()=>({refreshHolidays}),'settings-draw':()=>{renderFormalUI();renderDaysOffUI()},'settings-summary':S=>{S.country=countryName}});
