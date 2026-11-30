@@ -106,7 +106,7 @@ const HOOKS={
   'start-safety':{run:['safety.js'],register:['add-keep.js','wardrobe.js','kit.js']},
   'synced':{run:['sync.js'],register:['item-view.js']},
   'page-shown':{run:['nav.js'],register:['item-view.js','shop.js','stats.js','itemsheet.js','add-sheet.js','setup.js','pack.js']},
-  'today-parts':{run:['today.js'],register:['fav.js','care.js','kit.js','setup.js','weather.js','calendar.js']},
+  'today-parts':{run:['today.js'],register:['fav.js','care.js','kit.js','setup.js','weather.js','calendar.js','uniform.js']},
   'wardrobe-changed':{run:['app.js','pattern-read.js','checklist.js','photos.js','colpick.js','add-card.js','look.js','fav.js','item-photo.js','item-view.js','wardrobe.js','care.js','shop.js','sync.js','kit.js'],register:['itemsheet.js']},
   'sync-send':{run:['sync.js'],register:['kit.js']},
   'invite-ended':{run:['app.js'],register:['sync-status.js','account.js']},
