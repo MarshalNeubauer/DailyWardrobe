@@ -207,7 +207,10 @@ const sepnotes=async({ok,chromium,url,settle})=>{
       const h0=document.createElement('div');h0.innerHTML=HOOK.dialHtml('h',{v:0},false)+HOOK.dialHtml('h',{v:0},true)+HOOK.dialHtml('h',{v:3},false);
       const z=[...h0.querySelectorAll('.dial')].map(e=>({txt:e.querySelector('text').textContent,arc:!!e.querySelector('.darc'),bad:!!e.querySelector('.dbad')}));
       const shown=[...document.querySelectorAll('#today p.warn')].map(e=>e.textContent).join(' | ');
-      return {on:{suitDay:!!on.suitDay,bot:on.bot&&on.bot.id,notes:on.notes},own:{bot:own.bot&&own.bot.id,notes:own.notes},o:{bot:o.bot&&o.bot.id,top:!!o.top,shoes:o.shoes&&o.shoes.id,belt:o.belt&&o.belt.id,notes:o.notes},
+      // the warnings sit under the Reset card (and so under the month): the owner, 2026-11-30
+      const rb=document.querySelector('#today #rbox'),ws=[...document.querySelectorAll('#today p.warn')];
+      const below=!!rb&&ws.length>0&&ws.every(w=>rb.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_FOLLOWING);
+      return {below,on:{suitDay:!!on.suitDay,bot:on.bot&&on.bot.id,notes:on.notes},own:{bot:own.bot&&own.bot.id,notes:own.notes},o:{bot:o.bot&&o.bot.id,top:!!o.top,shoes:o.shoes&&o.shoes.id,belt:o.belt&&o.belt.id,notes:o.notes},
         hard,dials,hbad,z,shown,unmapped:HOOK.DIAL_RULES.map(([l])=>l).filter(l=>!HOOK.DIAL_OF_CHECK[l]),bad:D.bad}});
     // the suit worn whole: its own notes (tan suede boots with a mid gray suit), as before
     ok(r.on.suitDay&&r.on.bot==='suit0'&&r.on.notes.some(t=>/shoes suit/.test(t)),`the suit worn whole keeps its own shoe note (${r.on.notes.join(' / ')})`);
@@ -217,6 +220,7 @@ const sepnotes=async({ok,chromium,url,settle})=>{
     ok(r.o.bot==='pants3'&&!r.o.top&&r.o.shoes==='shoes11'&&r.o.belt==='belt13',`the multicam pants are worn with the boots and the tan belt, as picked (${JSON.stringify({bot:r.o.bot,shoes:r.o.shoes,belt:r.o.belt})})`);
     ok(!r.o.notes.some(t=>/mid gray|suit\b|worsted/i.test(t)),`no note speaks of the suit or its pants (${r.o.notes.join(' / ')})`);
     ok(/gunmetal/.test(r.shown)&&!/mid gray/i.test(r.shown),`Today shows the outfit's notes, none of the suit's (${r.shown})`);
+    ok(r.below,'the warnings sit under the Reset card, at the end of the side column');
     // the metal note in plain words ("other" is gunmetal)
     ok(r.o.notes.includes('The silver watch and the gunmetal belt buckle are different metals.'),`the metal note reads naturally (${r.o.notes.filter(t=>/metal/.test(t)).join(' / ')})`);
     // the dials: "!" with the red ring exactly on the dials with a broken rule; a 0 draws no arc
