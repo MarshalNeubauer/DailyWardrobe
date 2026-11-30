@@ -144,6 +144,8 @@ const BRIDGE={
   'snapshots.js':[],
   'backupfile.js':[],
   'account.js':[],
+  'kit-sample.js':[],
+  'kit-import.js':[],
   'kit.js':[],
   'uniform.js':[],
   'setup.js':[],
