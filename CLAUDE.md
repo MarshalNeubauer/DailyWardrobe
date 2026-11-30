@@ -1040,7 +1040,7 @@
 ### `draw-tex.js`
 
 - texture tiles: `texPlainBand`, `TIE_TEX_K`/`TIE_DARK_L`/`TIE_DARK_X`, `texTones`, `texTileUrl`, `texTileSmooth`, camo and OCP tiles, `fabricDef`, `casualTile`; imports core.js, detect.js, bus.js; own `HOOK` line
-- `fabricDef` builds `fabCtx` (colors, pattern, role flags, twill grain, `tile`, `usableSett` asked once) and draws with the first `FABRIC_RULES` family that holds, else `plainTile`
+- `fabricDef` builds `fabCtx` (colors, pattern, role flags, twill grain, `tile`, `usableSett` asked once) and hands it to the first family that applies, one line each, else `plainTile`
 - reading families, in order: `ocpTile`, `camoTile`, `wovenReadTile` (herringbone/twill reading), `weaveReadTile` (figured bitmap), `motifReadTile` (`motifFigure`), `settReadTile`, `stripesReadTile`, `checkReadTile` (`bandRects`, `fabRot`); then `casualTile` for `HANDPICK_TYPES`
 - generic families (`GENERIC_FAMILY`: pattern → helper): `stripeTile`, `shirtWeaveTile`, `weaveTile`, `checkTile`, `tieMotifTile`; `herringboneTile(F,…)` is shared
 - `tests/fabricdef.test.js`: byte for byte as origin/main's over 270k pattern × type × role × context × reading × coloring calls (with and without a canvas), and V8 block coverage of every fabricDef block

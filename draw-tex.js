@@ -63,12 +63,20 @@ function ocpTileUrl(se){if(typeof document==='undefined'||!se||!se.camo)return n
   const D=x.createImageData(N,N);for(let j=0;j<N*N;j++){D.data[4*j]=im[3*j];D.data[4*j+1]=im[3*j+1];D.data[4*j+2]=im[3*j+2];D.data[4*j+3]=255}
   x.putImageData(D,0,0);const url=cv.toDataURL('image/png');if(TEX_TILES.size>40)TEX_TILES.clear();TEX_TILES.set(key,url);return url}
 /* Pattern tile per garment role. Scale differs by role so a pinstripe suit and a striped shirt read correctly.
-   The first rule of FABRIC_RULES that holds draws the tile: a reading of the item's own cloth first (OCP, camouflage, Claude's woven or
+   The first family that applies draws the tile: a reading of the item's own cloth first (OCP, camouflage, Claude's woven or
    figured weave, a motif, a sett), then Claude's stripes and checks, the casual garments' cloth, the pattern's generic tile; else plain cloth.
    Each family has its own helper, handed the setup every family shares (fabCtx). */
-function fabricDef(id,item,role,ctx){const F=fabCtx(id,item,role,ctx);
-  for(const [when,draw] of FABRIC_RULES)if(when(F))return draw(F);
-  return plainTile(F)}
+function fabricDef(id,item,role,ctx){const F=fabCtx(id,item,role,ctx),{se,st,p}=F;
+  if(se&&se.ocp)return ocpTile(F);
+  if(se&&se.camo)return camoTile(F);
+  if(se&&se.tex&&p!=='solid')return se.tex.kind==='herringbone'||se.tex.kind==='twill'?wovenReadTile(F):weaveReadTile(F);
+  if(se&&se.motif&&p!=='solid')return motifReadTile(F);
+  if(se&&se.v===2&&se.bands&&se.bands.length>1&&p!=='solid')return settReadTile(F);
+  if(st&&(!st.kind||st.kind==='stripes')&&STRIPE_CHECK_PATS.includes(p)&&st.b&&st.b.length>1)return stripesReadTile(F);
+  if(st&&st.kind==='check'&&CHECK_PATS.includes(p))return checkReadTile(F);
+  if(HANDPICK_TYPES.includes(item.type))return casualTile(F.tile,item,p,ctx,F.b);   // the casual garments' own cloth (2026-11-16)
+  const generic=GENERIC_FAMILY.get(p);
+  return generic?generic(F):plainTile(F)}
 /* what every family draws with: the item's colors (b main, a accent, c third else accent), its pattern, the role's flags, the generic twill
    grain, the tile wrapper and the item's readings (se: detect.js usableSett, asked once; st: Claude's stripes) */
 function fabCtx(id,item,role,ctx){
@@ -90,18 +98,6 @@ function fabCtx(id,item,role,ctx){
   const se=usableSett(item);
   return {id,item,role,ctx,b,a,t3,c,p,wool,dk,lt,ink,fineCtx,twill,tile,fine,st,se}}
 const STRIPE_CHECK_PATS=[...STRIPE_PATS,...CHECK_PATS];
-/* the families in the order they are tried: [when, draw] */
-const FABRIC_RULES=[
-  [F=>F.se&&F.se.ocp,ocpTile],
-  [F=>F.se&&F.se.camo,camoTile],
-  [F=>F.se&&F.se.tex&&F.p!=='solid'&&(F.se.tex.kind==='herringbone'||F.se.tex.kind==='twill'),wovenReadTile],
-  [F=>F.se&&F.se.tex&&F.p!=='solid',weaveReadTile],
-  [F=>F.se&&F.se.motif&&F.p!=='solid',motifReadTile],
-  [F=>F.se&&F.se.v===2&&F.se.bands&&F.se.bands.length>1&&F.p!=='solid',settReadTile],
-  [F=>F.st&&(!F.st.kind||F.st.kind==='stripes')&&STRIPE_CHECK_PATS.includes(F.p)&&F.st.b&&F.st.b.length>1,stripesReadTile],
-  [F=>F.st&&F.st.kind==='check'&&CHECK_PATS.includes(F.p),checkReadTile],
-  [F=>HANDPICK_TYPES.includes(F.item.type),F=>casualTile(F.tile,F.item,F.p,F.ctx,F.b)],   // the casual garments' own cloth (2026-11-16)
-  [F=>GENERIC_FAMILY.has(F.p),F=>GENERIC_FAMILY.get(F.p)(F)]];
 /* herringbone: columns of steep twill lines whose slant alternates, with a half-step break at each column edge */
 /* k: contrast (1 as drawn generically; more where the drawing is small, or for the photo generator) */
 /* band: a herringbone stripe's plain band ({w: its width, light: a satin sheen}), after every twill column: slant one way, band,
