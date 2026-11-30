@@ -96,8 +96,11 @@ async function run(eng,browser,{ok,url,settle}){
   // force but the old tie in ids, and the settled day after Undo differed from it, A10; waited for, then still)
   await p.waitForFunction(k=>{const r=HOOK.dayRecs[k];return !!(r&&r.force&&r.ids&&Object.entries(r.force).every(([s,v])=>r.ids[s]===v))},K,{timeout:10000}).catch(()=>{});await still();
   const before=await recNow(),plan0=await plans();
-  await p.locator('#unib').tap();await p.waitForFunction(k=>{const r=HOOK.dayRecs[k];return r&&r.uniPrev&&document.querySelector('#unib.on')&&/uniform/.test(HOOK.$('#toast').textContent)},K);await settle(p,300);
-  const w=await p.evaluate(k=>{const r=HOOK.dayRecs[k],o=HOOK.planFor()[k];return {force:r.force,lock:!!r.lock,off:!!r.off,skip:!!r.skip,o:HOOK.idsOf(o),toast:HOOK.$('#toast').textContent,prev:r.uniPrev}},K);
+  // (the toast's words are kept the moment it shows, and its Undo is focused, which keeps it up as it would under a finger: a busy WebKit
+  // runner read the toast empty a moment later, its 8 s over, and found no Undo to tap, R4)
+  await p.locator('#unib').tap();await p.waitForFunction(k=>{const r=HOOK.dayRecs[k],ok=r&&r.uniPrev&&document.querySelector('#unib.on')&&/uniform/.test(HOOK.$('#toast').textContent);
+    if(ok){window.__toastSeen=HOOK.$('#toast').textContent;const b=document.querySelector('#toast.on button');if(b)b.focus({preventScroll:true})}return ok},K);await settle(p,300);
+  const w=await p.evaluate(k=>{const r=HOOK.dayRecs[k],o=HOOK.planFor()[k];return {force:r.force,lock:!!r.lock,off:!!r.off,skip:!!r.skip,o:HOOK.idsOf(o),toast:window.__toastSeen,prev:r.uniPrev}},K);
   ok(w.force.top==='ub'&&w.force.bot==='up'&&w.force.shirt==='ut2'&&w.force.shoes==='uc'&&w.force.belt==='ul2'&&w.force.socks==='uk2'&&w.force.watch==='w2'&&!w.skip&&!w.off,`${T}a tap makes the uniform the day's own picks, skips and pieces taken off dropped (${JSON.stringify(w.force)})`);
   ok(w.o.top==='ub'&&w.o.bot==='up'&&w.o.shirt==='ut2'&&w.o.shoes==='uc'&&w.o.belt==='ul2'&&w.o.socks==='uk2'&&w.o.watch==='w2'&&!w.o.tie,`${T}Today shows the uniform, no tie (${JSON.stringify(w.o)})`);
   ok(/^Wearing your uniform today\./.test(w.toast)&&/Undo/.test(w.toast),`${T}the toast says "Wearing your uniform today." with Undo (${w.toast})`);
