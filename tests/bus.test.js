@@ -14,7 +14,6 @@ const {appSrc}=require('./appsrc');
 
 /* topic -> {emit: files that announce it, on: files that pin for it (in load order), what: what it means} */
 const TOPICS={
-  'folding-all':{emit:['today.js'],on:['ui.js'],what:'a swipe to another day folds everything at once (true), and is done (false): the folds are quiet meanwhile'},
   'backup-changed':{emit:['sync.js'],on:['sync-status.js'],what:'the backup\'s status changed (a sync ran, failed, paused or was held): the Backup line is written again'},
   'figure-cloth':{emit:['draw.js'],on:['today.js'],what:'the mannequin\'s cloth for an item is ready (draw.js figCuGet): Today\'s figure is drawn again with it'},
   'page-showing':{emit:['nav.js'],on:['settings.js'],what:'a page is being shown (its name): Settings closes'},
@@ -35,13 +34,6 @@ const SOCKETS={
   // the painter's (the restructure S6p, 2026-11-27): where a today-no-picture file (assemble, asm-look, asm-today, draw), a required one
   // (settings, start), another optional group (today-picture, look, itemsheet, mannequin's typeof reads) or a lower layer (fav) calls into
   // the painter's optional files, or the painter into a file that loads after it
-  'asm-cu-v':{serve:'asm-color.js',ask:['today-picture.js'],what:'the close-up block\'s version (ASM_CU.v), in the mannequin\'s and the swatch\'s cloth keys'},
-  'asm-hb-lift':{serve:'asm-color.js',ask:['today-picture.js'],what:'the herringbone shirt\'s lift and row (ASM_HB_COL_LIFT, ASM_HB_SHIRT_Y), in the swatch\'s key'},
-  'asm-cm-route':{serve:'asm-cm-job.js',ask:['today-picture.js'],what:'how the painter lays a piece\'s cloth (asmCmRoute)'},
-  'asm-cu-wants':{serve:'asm-cm-job.js',ask:['today-picture.js'],what:'whether the painter takes the close-up block (asmCuWants)'},
-  'asm-cu-tile':{serve:'asm-cm-job.js',ask:['today-picture.js'],what:'the close-up block (asmCuTile)'},
-  'asm-cm-tile':{serve:'asm-cm-job.js',ask:['today-picture.js'],what:'a shirt\'s painted cloth tile, for its swatch (asmCmTile)'},
-  'asm-hb-shirt':{serve:'asm-cm-job.js',ask:['today-picture.js'],what:'whether a shirt is painted as herringbone (asmHbShirt)'},
   'refresh-today':{serve:'settings.js',ask:['asm-today.js','asm-cm-page.js','photos.js','missed.js','today.js','migrate.js'],what:'Today redrawn when its picture is ready, or a read sett was recolored at start-up (refreshToday; settings.js loads after the painter)'},
   'plan-on':{serve:'month.js',ask:['asm-today.js','asm-cm-page.js'],what:'a day\'s planned outfit, for building ahead and Pictures ahead (planOn; month.js loads after the painter)'},
   // the restructure S6b (2026-11-27, STEP6 rule 2): what a required or today-no-picture file asks of a file it may not import, through
@@ -51,30 +43,6 @@ const SOCKETS={
   'plan-dirty':{serve:'today-plan.js',ask:['app.js'],what:"the cached plan is stale (planDirty)"},
   'txs':{serve:'app.js',ask:['photo-keys.js'],what:"a transaction on a store (txs): start-up reads the days"},
   'weather-load':{serve:'weather.js',ask:['today.js','sync.js'],what:"the weather loaded (loadWeather): start-up, a sync"},
-  'belt-stuck':{serve:'pickscore.js',ask:['history.js'],what:"the words when the belt has to stay (BELT_STUCK)"},
-  'pick-follow':{serve:'pickscore.js',ask:['history.js'],what:"which slots follow a swapped or picked one (FOLLOW)"},
-  'beltless':{serve:'pickscore.js',ask:['history.js'],what:"whether a belt would need shoes that don't suit the outfit (beltless)"},
-  'boots-off':{serve:'pickscore.js',ask:['history.js'],what:"combat boots taken off with pants they don't go with (bootsOff)"},
-  'fit-of':{serve:'pickscore.js',ask:['history.js'],what:"how well a piece fits the outfit, for the picker (fitOf)"},
-  'fit-tag':{serve:'pickscore.js',ask:['history.js'],what:"the picker's words for a fit (fitTag)"},
-  'hand-pool':{serve:'pickscore.js',ask:['history.js'],what:"the picker's \"Casual · pick by hand\" pieces (handPool)"},
-  'hand-why':{serve:'pickscore.js',ask:['history.js'],what:"why a hand-pick piece is offered (handWhy)"},
-  'keep-hand':{serve:'pickscore.js',ask:['history.js'],what:"a hand-pick piece kept through a pick (keepHand)"},
-  'keep-off':{serve:'pickscore.js',ask:['history.js'],what:"a piece taken off stays off through a swap or pick (keepOff)"},
-  'pick-sub':{serve:'pickscore.js',ask:['history.js'],what:"a picker card's second line (pickSub)"},
-  'pocket-on':{serve:'pickscore.js',ask:['history.js'],what:"a pick puts a taken-off pocket square back (pocketOn)"},
-  'slot-pool':{serve:'pickscore.js',ask:['history.js'],what:"the picker's scored pieces (slotPool)"},
-  'suggest-clean':{serve:'pickscore.js',ask:['history.js'],what:"Suggest another keeps the day clean (suggestClean)"},
-  'suit-pants':{serve:'pickscore.js',ask:['history.js'],what:"a suit's own pants follow its jacket (suitPants)"},
-  'unlock-clash':{serve:'locks.js',ask:['history.js'],what:"the coming days' locks that clash with a changed day let go (unlockClash)"},
-  'lock-upcoming':{serve:'locks.js',ask:['today.js'],what:"the coming week locked after Today records its days (lockUpcoming)"},
-  'pic-open-ready':{serve:'today-photofold.js',ask:['today.js'],what:"a piece's photo opened in its row (picOpenReady)"},
-  'pic-shut':{serve:'today-photofold.js',ask:['today.js'],what:"a piece's photo shut (picShut)"},
-  'pic-snap':{serve:'today-photofold.js',ask:['today.js'],what:"another row's photo shut at once (picSnap)"},
-  'pic-stop':{serve:'today-photofold.js',ask:['today.js'],what:"a photo's motion stopped for another tile (picStop)"},
-  'zoom-apply':{serve:'today-picture.js',ask:['today.js'],what:"the picture's zoom put back after a redraw (applyZoom)"},
-  'ovl-piece':{serve:'today-picture.js',ask:['today.js'],what:"a cloth swatch on the picture (ovlPiece)"},
-  'sw-tap':{serve:'today-picture.js',ask:['today.js'],what:"a swatch tapped: it opens up close (swTap)"},
   'ph-edit':{serve:'item-photo.js',ask:['photos.js'],what:"the photo editor's state (phEdit): a crop under way holds the Wardrobe's redraw"},
   // the restructure S6c (2026-11-27, STEP6 rule 3): an optional file's call into another group it doesn't need, or into a file of its own
   // group that loads after it
@@ -84,7 +52,6 @@ const SOCKETS={
   'sync-later-run':{serve:'sync.js',ask:['history.js','today-gestures.js','item-view.js'],what:'the redraw a gesture or the item sheet held back runs now (syncLaterRun)'},
   'err-note':{serve:'safety.js',ask:['pattern-read.js','scorecard.js'],what:'an error noted for the error report (errNote)'},
   'app-version':{serve:'about.js',ask:['safety.js'],what:'the app\'s version, for the error report (appVersion)'},
-  'acct-me':{serve:'who.js',ask:['photos.js'],what:'the account the server answered (acct.me), whose lookups count is kept up to date'},
   'kit-quiet':{serve:'kit.js',ask:['add-keep.js'],what:'whether the sample or an import is being written (kitQuiet)'},
   'paper-tip':{serve:'kit.js',ask:['item-photo.js'],what:'the white paper tip opened (kitOpen([PAPER_CARD]))'},
   'invite-checking':{serve:'account.js',ask:['ui.js','add.js'],what:'whether an invitation link is being checked (inviteChecking)'},
@@ -97,7 +64,6 @@ const SOCKETS={
   'check-arrivals':{serve:'add-more.js',ask:['today.js'],what:'the pieces on order that arrived put in rotation (checkArrivals)'},
   'remind-soon':{serve:'remind.js',ask:['days.js','care.js'],what:'the reminders sent again soon (remindSoon)'},
   'fav-mark':{serve:'fav.js',ask:['history.js'],what:'a favorite\'s heart on its tile (favMark)'},
-  'zoomed':{serve:'today-picture.js',ask:['today-gestures.js'],what:'the picture\'s zoom, or null'},
   'shop-open':{serve:'shop.js',ask:['today-gestures.js'],what:'whether What to buy is open (shopOpen)'},
   'today-busy':{serve:'today-gestures.js',ask:['sync.js'],what:'whether a finger is on Today (todayBusy)'},
   // the restructure S6f (2026-11-27): the required and today-no-picture files' last reads of later or optional files, and the up-reads
@@ -127,7 +93,6 @@ const SOCKETS={
   'fav-strip':{serve:'fav.js',ask:['history.js'],what:"the picker's favorite looks strip (favStrip) (the restructure S6f)"},
   'fav-pieces':{serve:'fav.js',ask:['history.js'],what:"a favorite look's pieces (favPieces) (the restructure S6f)"},
   'fav-undo-ms':{serve:'fav.js',ask:['history.js'],what:"how long a favorite's Undo stays (FAV_UNDO_MS) (the restructure S6f)"},
-  'list-open-set':{serve:'today.js',ask:['history.js'],what:"the pieces list opens (setListOpen) (the restructure S6f)"},
   'today-dirty':{serve:'settings.js',ask:['history.js','today.js'],what:"Today drawn again when Settings closes (todayDirty) (the restructure S6f)"},
   'formal-ui':{serve:'daysoff.js',ask:['history.js'],what:"Settings' occasions drawn again (renderFormalUI) (the restructure S6f)"},
   'fav-why':{serve:'fav.js',ask:['scorecard.js'],what:"the score card's \"a favorite look\" line (favWhy) (the restructure S6f)"},
@@ -141,9 +106,7 @@ const HOOKS={
   'start-safety':{run:['safety.js'],register:['add-keep.js','wardrobe.js','kit.js']},
   'synced':{run:['sync.js'],register:['item-view.js']},
   'page-shown':{run:['nav.js'],register:['item-view.js','shop.js','stats.js','itemsheet.js','add-sheet.js','setup.js','pack.js']},
-  'today-parts':{run:['today.js'],register:['today-picture.js','fav.js','care.js','kit.js','setup.js','weather.js','calendar.js']},
-  'today-fold':{run:['today.js'],register:['today-picture.js']},
-  'day-changed':{run:['month.js','history.js'],register:['today.js']},
+  'today-parts':{run:['today.js'],register:['fav.js','care.js','kit.js','setup.js','weather.js','calendar.js']},
   'wardrobe-changed':{run:['app.js','pattern-read.js','checklist.js','photos.js','colpick.js','add-card.js','look.js','fav.js','item-photo.js','item-view.js','wardrobe.js','care.js','shop.js','sync.js','kit.js'],register:['itemsheet.js']},
   'sync-send':{run:['sync.js'],register:['kit.js']},
   'invite-ended':{run:['app.js'],register:['sync-status.js','account.js']},

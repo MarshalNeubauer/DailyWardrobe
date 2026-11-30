@@ -19,7 +19,6 @@
    A phone paints at 2048; a larger ASM_CM_SIZE (up to the masters' 2880, as some tests set) paints larger and scales to 2048.
    (Settings' switch to turn this off on a phone, localStorage asm_cm = '0', was removed 2026-11-13.) */
 /* ASM_CMV, ASM_CM_KINDS and asmCmKey are in asm-keys.js (the restructure S4, 2026-11-26), which assemble.js reads too */
-import {serve} from './bus.js';
 import {linSrgb,linSrgb8,srgbLin} from './srgb.js';
 import {ASM_CMV,ASM_CM_KINDS} from './asm-keys.js';
 import {ASM_CREASE_DEG,ASM_FLOW,ASM_FORE_K,ASM_LIN,ASM_PX_MM,ASM_SIZE,ASM_SLEEVE_FLOW,asmBarDraw,asmBodyFlow,asmData,asmFlowAt,asmImg,asmJpeg,asmLinenTile,asmPolyAt,asmSleeveFlow,asmSleeveSegs,asmTubeAt,asmTubePart,asmTubeRaw,asmTubeTabs,asmTweedTile} from './assemble.js';
@@ -916,8 +915,6 @@ async function asmBuildAfter(r,job){if(job.watch)r=await asmWatchPaint(r,job.wat
     if(!own(ASM_NK,k))Object.defineProperty(ASM_NK,k,{value:v,enumerable:false});
     if(!own(ASM_CM_KINDS,k))Object.defineProperty(ASM_CM_KINDS,k,{value:{...B,zones:[...B.zones],lapels:v.lapels},enumerable:false});
     ASM_GL_KINDS.add(k)}})();
-/* the painter's sockets (bus.js; the restructure S6p, 2026-11-27): what today-picture.js asks of the painter (the painter's own files import) */
-serve('asm-cu-v',()=>ASM_CU.v);serve('asm-hb-lift',()=>[ASM_HB_COL_LIFT,ASM_HB_SHIRT_Y]);
 /* setters (an imported binding is read-only): asm-worker.js counts the setup's saves (asmCmPack, asmCmDiskPut), lab/gl-bench-run.js holds
    one setup (asmCmMem), asm-cm-page.js's warming (asmCmWarming) */
 const setAsmCmPack=f=>{asmCmPack=f},setAsmCmDiskPut=f=>{asmCmDiskPut=f},setAsmCmMem=v=>{asmCmMem=v},setAsmCmWarming=v=>{asmCmWarming=v};

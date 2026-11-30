@@ -223,11 +223,11 @@ function careLimitPick(el){setCareLimit(el.dataset.t,el.value)}
 /* Today's: "See what is due" (a link: its jump to # is called off), and Enter or Space on the cleaning banner (its tap is careBandTap itself) */
 function careDueTap(el,ev){openCare();ev.preventDefault()}
 function careBandKey(el,ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();careBandTap()}}
+/* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
+serve('care-band-soon',careBandSoon);
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,careBack,careCleaned,careCounts,careDayState,careLists,careName,careSend,openCare,renderCare,careBadge,careReminders,careState};
 export {careName,careCounts,careState,careTag,careBadge,careBackText,careLog,careCard,careSend,careBack,careCleaned,careLists,renderCare,openCare,careNote,careDayState,careFrame,careBandSoon,careReminders,renderCareUI};
 acts({laundryPick,careSendTap,careDoneTap,careBackDate,careBackTap,careTypeDone,careLimitsTap,careLimitPick,careDueTap,careBandTap,careBandKey});
-/* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('care-band-soon',careBandSoon);
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
 register('care',{'today-parts':()=>({careFrame,careNote})});

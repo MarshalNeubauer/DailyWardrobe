@@ -11,6 +11,7 @@ import {askConfirm,needConn,plainErr} from './ui.js';
 import {toast} from './toast.js';
 import {asmShown} from './asm-today.js';
 import {ASM_ON} from './assemble.js';
+import {acct} from './who.js';
 const figureLabel=o=>[o.top,o.shirt,o.tie,o.clip,o.watch].filter(Boolean).map(i=>nm(i)).join(', ');
 // assembled pictures (assemble.js) are in use: ASM_ON, which a test switches off unless it tests them; nothing of assemble.js is
 // called while they are off, so a change there selects only the tests that use them
@@ -167,11 +168,11 @@ const missingItemPics=()=>{const seen=new Set();return items.filter(i=>{if(!ITEM
 /* the question names a tester's daily limit (account.js acct.me: caps.item, used.item from /me; the owner has none): "You can make 18
    more today, of your 40." and, when fewer are left than asked for, which are made (2026-11-15, the re-audit: the question didn't say) */
 const itemPicsUsed=m=>m.day&&m.day!==new Date().toISOString().slice(0,10)?0:+(m.used&&m.used.item)||0;   // (counts from another UTC day start again)
-function itemPicLimitText(n){const m=ask('acct-me');const cap=m&&m.caps&&+m.caps.item;if(!cap)return '';
+function itemPicLimitText(n){const m=acct.me;const cap=m&&m.caps&&+m.caps.item;if(!cap)return '';
   const left=Math.max(0,cap-itemPicsUsed(m));
   if(!left)return '';   // (startItemPics says so instead of asking)
   return `\n\nYou can make ${left} more today, of your daily ${cap}.${left<n?` The first ${left} are made now; the rest can be made after midnight UTC.`:''}`}
-const itemPicsUsedUp=()=>{const m=ask('acct-me');const cap=m&&m.caps&&+m.caps.item;return cap&&itemPicsUsed(m)>=cap?cap:0};
+const itemPicsUsedUp=()=>{const m=acct.me;const cap=m&&m.caps&&+m.caps.item;return cap&&itemPicsUsed(m)>=cap?cap:0};
 let itemBatch=false;
 function renderItemPicUI(){const b=$('#itempic-btn');if(!b||itemBatch)return;const n=missingItemPics().length;
   b.textContent=n?`Generate ${n} item picture${n===1?'':'s'}`:'Every shoe, belt, sock, pants, coat and watch has a picture';b.disabled=!n;needConn(b)}
