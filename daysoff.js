@@ -1,6 +1,5 @@
 /* Daily Wardrobe: Settings → Days off: public holidays, your own days off and the occasions (formal days)
    (An ES module since 2026-11-23, loaded in index.html's order like the other scripts; split out of settings.js on 2026-11-17.) */
-import {serve} from './bus.js';
 import {$,OCCASIONS,dayRecs,isoKey,isoToDate,key,keyDate,nameHtml,nowMs,occLabel,occOf,setStr,setWardrobe,settings,settingsOpen,shortDate,syncUrl,takeSettings,todayDate,trueToday,yearDate,esc} from './core.js';
 import {workerBase} from './photo-keys.js';
 import {saveUserSettings,settingsSummaries,todayDirty} from './settings.js';
@@ -158,5 +157,3 @@ function occAddTap(){addFormalDay()}
 globalThis.HOOK={__proto__:globalThis.HOOK||null,addDayOff,builtinHolidays,holYears,get holidayMsg(){return holidayMsg},nagerKeep,toggleHoliday,refreshHolidays,setHolidayCountry};
 export {COUNTRY_CODES,countryName,holidayMsg,nagerKeep,builtinHolidays,holYears,setHolidayCountry,refreshHolidays,toggleHoliday,addDayOff,dayOffAdd,renderDaysOffUI,renderFormalUI};
 acts({occClear,countryPick,dayOffAddTap,occAddTap});
-/* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('formal-ui',renderFormalUI);   // the restructure S6f: history.js redraws Settings' occasions

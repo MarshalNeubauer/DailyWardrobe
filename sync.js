@@ -16,6 +16,7 @@ import {acts} from './act.js';
 import {syncStoreTell} from './safety.js';
 import {phBatch,phIn,phOut} from './sync-photos.js';
 import {acctRole} from './who.js';
+import {loadWeather} from './weather.js';
 let restoring=false,syncing=false,syncTimer=null,syncAgain=null,syncRun=null,syncDue=0;
 /* a roll-back waiting for its upload (2026-11-15, the audit: Safari killed 200 ms after "Roll back" left the rolled-back wardrobe on the
    phone, and the next start's sync uploaded it as an ordinary save, so the server never kept "Before the last roll-back" and 24 pieces
@@ -320,7 +321,7 @@ async function adoptBackupSettings(local,data){
   if(localStorage.getItem('last_sync')||!data||!data.settings||!local||!local.settings)return false;
   if((local.settings.updated||0)<=(data.settings.updated||0))return false;   // the merge takes the backup's by itself
   const kept={...local.settings,...data.settings};await metaPut('settings',kept);local.settings=kept;
-  setWardrobe({settings:takeSettings(settings,data.settings)});applyCustom(settings.custom);planDirty();askFor('weather-load');
+  setWardrobe({settings:takeSettings(settings,data.settings)});applyCustom(settings.custom);planDirty();loadWeather();
   if(!$('#today').hidden)refreshToday();return true}
 /* the socket the setup's Connection step asks for its words (bus.js; setup.js no longer names this file: the restructure S3f) */
 serve('backed-up-words',backedUpWords);
@@ -345,5 +346,4 @@ export {setSyncStatus,syncNetText,syncWaiting,pauseTillTomorrow,syncPaused,backu
 function syncNowTap(){syncTap()}
 acts({syncNowTap});
 /* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('sync-soon',scheduleSync);serve('sync-now',syncNow);serve('sync-redraw',syncRedraw);serve('sync-later-run',syncLaterRun);
-serve('after-pull',afterPull);serve('pulled-yet',pulledYet);   // the restructure S6f: what required and today-no-picture files ask of this file
+serve('sync-soon',scheduleSync);serve('sync-redraw',syncRedraw);

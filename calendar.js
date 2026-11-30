@@ -14,7 +14,6 @@
    - read again at start-up and on coming back at most every CAL_EVERY, and by Read now; new matches are a small banner on Today
      ("2 new calendar events"), never applied by themselves
    - the last answer is kept on this phone only (localStorage cal_last), for the review list and Today's trip note */
-import {register} from './bus.js';
 import {$,DAY_NAMES,dayRecs,isConnected,isWorkday,isoKey,isoToDate,key,occOf,offName,settings,settingsOpen,todayDate,yearDate,esc} from './core.js';
 import {closeSettings,openSettings,refreshToday,saveUserSettings,settingsSummaries,todayDirty} from './settings.js';
 import {setOccasion,whenPulled} from './history.js';
@@ -292,5 +291,3 @@ function calPackTap(){openPack()}
 globalThis.HOOK={__proto__:globalThis.HOOK||null,CAL_GUIDES,CAL_X,get calBusy(){return calBusy},calGuide,calHere,calNew,calPlan,renderCalUI,calSummary};
 export {calBusy,CAL_X,calPlan,calNew,calSummary,renderCalUI,calBanner,CAL_GUIDES,calGuide};
 acts({calConnectTap,calReadTap,calOffTap,calGuideTap,calKeepTap,calDismissTap,calUndoTap,calReviewTap,calPackTap});
-/* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
-register('calendar',{'today-parts':()=>({calBanner})});   // (Today's calendar banner)

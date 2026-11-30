@@ -5,7 +5,7 @@
 
 /* ---- storage failures ---- */
 // is this error (or IndexedDB error event) a failure of the device's storage: marked by txs/atomic in app.js, a full disk, or a failed request
-import {askFor,served,serve,slotsOf} from './bus.js';
+import {askFor,served,slotsOf} from './bus.js';
 import {db,queue,storeErr,storeFailText,storeFailure} from './app.js';
 import {TAGIMG_CACHE,askPersist,inviteOver,isConnected,items,oneStop,settingsOpen,esc} from './core.js';
 import {toast} from './toast.js';
@@ -134,6 +134,3 @@ export {dbWatch,storeToldAt,saveFailed,dbDown,errTapAt,errList,errNote,errReport
 /* "Try again" on the page shown when the wardrobe can't be opened (act.js) */
 function nostoreAgainTap(){location.reload()}
 acts({nostoreAgainTap});
-/* the sockets other groups ask (the restructure S6c, tests/bus.test.js SOCKETS) */
-serve('err-note',errNote);
-serve('tag-why',()=>tagWhy);serve('tag-net-last',()=>tagNetLast);serve('tag-fail-text',tagFailText);   // the restructure S6f: what required and today-no-picture files ask of this file

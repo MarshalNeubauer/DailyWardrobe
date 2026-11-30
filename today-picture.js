@@ -13,9 +13,9 @@ import {sel} from './app.js';
 import {planFor} from './today-plan.js';
 import {asmCmUse} from './asm-look.js';
 import {ASM_ON} from './assemble.js';
-import {askFor} from './bus.js';
 import {ASM_CU,ASM_HB_COL_LIFT,ASM_HB_SHIRT_Y} from './asm-color.js';
 import {asmCmRoute,asmCmTile,asmCuTile,asmCuWants,asmHbShirt} from './asm-cm-job.js';
+import {careBandSoon} from './care.js';
 const OVL_LINE=.1;
 function ovlItem(i){const s=usableSett(i),sp=i.patternSpec&&i.patternSpec.across;if(!s||!s.bands||i.type==='tie')return i;
   let b=s.bands.map(x=>[x[0],x[1]]);if(sp&&sp.bands&&sp.bands.length===b.length)b=b.map((x,k)=>[sp.bands[k].hex||x[0],x[1]]);
@@ -142,7 +142,7 @@ let swOpen=null;
 const swKind=o=>{let k=null;try{k=typeof asmCmUse==='function'&&typeof ASM_ON!=='undefined'&&ASM_ON?asmCmUse(o):null}catch(e){}return SW_SPOT[k]?k:o.top?(o.vest?'vest':'suit'):o.tie?'shirt-tie':'shirt-open'};
 const swSpot=(o,s)=>(SW_SPOT[swKind(o)]||{})[s]||SW_SPOT.suit[s]||SW_SPOT['shirt-tie'][s];
 /** @param {*} anim */ function swApply(anim){const c=$('#mannequin-container'),t=zoomTarget(),o=planFor()[key(sel)];if(!c)return;
-  askFor('care-band-soon');   // the cleaning banner's cut follows the swatches as they move (care.js)
+  careBandSoon();   // the cleaning banner's cut follows the swatches as they move (care.js)
   const on=!!(swOpen&&swOpen.k===key(sel)&&t&&o&&o[swOpen.s]&&c.classList.contains('photo')&&c.querySelector('.swstack'));if(!on)swOpen=null;
   c.scrollTop=0;c.scrollLeft=0;   // (a zoomed photo made the frame scrollable, and the tapped swatch's focus scrolled it: styles.css clips it too)
   c.classList.toggle('swopen',on);c.querySelectorAll('.swstack .ovsw').forEach(b=>{const me=on&&b.dataset.s===swOpen.s;b.classList.toggle('on',me);b.setAttribute('aria-pressed',me)});

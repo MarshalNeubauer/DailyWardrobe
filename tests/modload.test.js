@@ -258,7 +258,8 @@ async function run(eng,browser,{ok,url,settle,ord}){
   /* ---- an Arabic-language phone: dates are drawn after locale.js's patch ---- */
   const a=await open({locale:'ar-KW',timezoneId:'Asia/Kuwait'});
   ok(await a.p.evaluate(()=>/^ar/.test(navigator.language)),T+'the phone\'s language is Arabic');
-  await held(a,'locale.js',()=>'todayTabTap' in HOOK&&typeof HOOK.todayTabTap==='function');
+  // (since A9 locale.js runs before today.js, in settings.js's graph: held, Today's handlers aren't in either)
+  await held(a,'locale.js',ord.order.indexOf('today.js')<ord.order.indexOf('locale.js')?()=>'todayTabTap' in HOOK&&typeof HOOK.todayTabTap==='function':undefined);
   const raw=await a.p.evaluate(()=>({patched:!!Date.prototype._dwLoc,sample:new Date(2026,10,15).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}),drawn:document.querySelector('#today').textContent.length}));
   ok(!raw.patched&&/[؀-ۿ]/.test(raw.sample)&&raw.drawn===0,T+`with locale.js held the patch is not in (a date would read "${raw.sample}") and nothing is drawn yet`);
   await tap(a,CTRL.Today);await tap(a,CTRL.Wardrobe);

@@ -17,8 +17,6 @@ export interface Sockets {
   'ended-answer': typeof import('../app.js').endedAnswer;
   /** an ended invitation is taken in: the code forgotten, the person told once (inviteEnded) (the restructure S6f) (app.js) */
   'invite-ended': typeof import('../app.js').inviteEnded;
-  /** the cached plan is stale (planDirty) (today-plan.js) */
-  'plan-dirty': typeof import('../today-plan.js').planDirty;
   /** a toast (toast.js toast), for app.js, which loads before it (the restructure S6f) (toast.js) */
   'toast': typeof import('../toast.js').toast;
   /** a file that failed once the app is running: the toast with Reload (toast.js loadFailed; all or nothing, A1), for assemble.js, a painting-worker file, which imports only the painter's (toast.js) */
@@ -45,44 +43,8 @@ export interface Sockets {
   'cat-toggle': typeof import('../settings.js').toggleCat;
   /** Settings' parts drawn again (renderSettingsExtras) (the restructure S6f) (settings.js) */
   'settings-extras': typeof import('../settings.js').renderSettingsExtras;
-  /** whether costs are shown (showCost) (the restructure S6f) (settings.js) */
-  'show-cost': typeof import('../settings.js').showCost;
-  /** the settings saved (saveUserSettings) (the restructure S6f) (settings.js) */
-  'settings-save-user': typeof import('../settings.js').saveUserSettings;
-  /** Today drawn again when Settings closes (todayDirty) (the restructure S6f) (settings.js) */
-  'today-dirty': typeof import('../settings.js').todayDirty;
-  /** the work week's first day (weekFirst) (the restructure S6f) (settings.js) */
-  'week-first': typeof import('../settings.js').weekFirst;
-  /** Settings' occasions drawn again (renderFormalUI) (the restructure S6f) (daysoff.js) */
-  'formal-ui': typeof import('../daysoff.js').renderFormalUI;
-  /** the weather loaded (loadWeather): start-up, a sync (weather.js) */
-  'weather-load': typeof import('../weather.js').loadWeather;
-  /** a temperature in the person's units (temp) (the restructure S6f) (weather.js) */
-  'temp': typeof import('../weather.js').temp;
-  /** an error noted for the error report (errNote) (safety.js) */
-  'err-note': typeof import('../safety.js').errNote;
-  /** why the last tag request failed (safety.js tagWhy) (the restructure S6f) (safety.js) */
-  'tag-why': () => typeof import('../safety.js').tagWhy;
-  /** whether the last tag request failed on the network (tagNetLast) (the restructure S6f) (safety.js) */
-  'tag-net-last': () => typeof import('../safety.js').tagNetLast;
-  /** the words for a failed tag request (tagFailText) (the restructure S6f) (safety.js) */
-  'tag-fail-text': typeof import('../safety.js').tagFailText;
-  /** a favorite's heart on its tile (favMark) (fav.js) */
-  'fav-mark': typeof import('../fav.js').favMark;
-  /** the picker's favorite looks strip (favStrip) (the restructure S6f) (fav.js) */
-  'fav-strip': typeof import('../fav.js').favStrip;
-  /** a favorite look's pieces (favPieces) (the restructure S6f) (fav.js) */
-  'fav-pieces': typeof import('../fav.js').favPieces;
-  /** how long a favorite's Undo stays (FAV_UNDO_MS) (the restructure S6f) (fav.js) */
-  'fav-undo-ms': () => typeof import('../fav.js').FAV_UNDO_MS;
-  /** the score card's "a favorite look" line (favWhy) (the restructure S6f) (fav.js) */
-  'fav-why': typeof import('../fav.js').favWhy;
-  /** the photo editor's state (phEdit): a crop under way holds the Wardrobe's redraw (item-photo.js) */
-  'ph-edit': () => typeof import('../item-photo.js').phEdit;
   /** the Add cards kept now (addKeep) (add-keep.js) */
   'add-keep': typeof import('../add-keep.js').addKeep;
-  /** the pieces on order that arrived put in rotation (checkArrivals) (add-more.js) */
-  'check-arrivals': typeof import('../add-more.js').checkArrivals;
   /** the piece the "Add without a photo" sheet is open for (npsId) (the restructure S6f) (add-sheet.js) */
   'nps-id': () => any;
   /** the rest of Add out of reach around that sheet (npsInert) (the restructure S6f) (add-sheet.js) */
@@ -97,24 +59,12 @@ export interface Sockets {
   'item-open': () => typeof import('../app.js').editing;
   /** the item sheet is drawn again, or put away when nothing is open (renderItem) (item-view.js) */
   'item-draw': typeof import('../item-view.js').renderItem;
-  /** the cleaning banner's cut follows the swatches (careBandSoon) (care.js) */
-  'care-band-soon': typeof import('../care.js').careBandSoon;
-  /** whether What to buy is open (shopOpen) (shop.js) */
-  'shop-open': () => typeof import('../shop.js').shopOpen;
   /** how the backup stands, in words, for the setup's Connection step (backedUpWords) (sync.js) */
   'backed-up-words': typeof import('../sync.js').backedUpWords;
   /** a backup soon, after a change (scheduleSync; the restructure S6c: sync.js loads after its callers) (sync.js) */
   'sync-soon': typeof import('../sync.js').scheduleSync;
-  /** a backup now, its answer whether it went (syncNow) (sync.js) */
-  'sync-now': typeof import('../sync.js').syncNow;
   /** a sync's redraw of a page, which waits while Settings is open (syncRedraw) (sync.js) */
   'sync-redraw': typeof import('../sync.js').syncRedraw;
-  /** the redraw a gesture or the item sheet held back runs now (syncLaterRun) (sync.js) */
-  'sync-later-run': typeof import('../sync.js').syncLaterRun;
-  /** a call once the first pull is merged (afterPull) (the restructure S6f) (sync.js) */
-  'after-pull': typeof import('../sync.js').afterPull;
-  /** whether the first pull is merged (pulledYet) (the restructure S6f) (sync.js) */
-  'pulled-yet': typeof import('../sync.js').pulledYet;
   /** whether an invitation link is being checked (inviteChecking) (account.js) */
   'invite-checking': () => typeof import('../account.js').inviteChecking;
   /** why the last invitation link didn't connect (acctWhy) (account.js) */
@@ -127,12 +77,8 @@ export interface Sockets {
   'limit-note': typeof import('../account.js').limitNote;
   /** whether the sample or an import is being written (kitQuiet) (kit.js) */
   'kit-quiet': () => typeof import('../kit.js').kitQuiet;
-  /** the white paper tip opened (kitOpen([PAPER_CARD])) (kit.js) */
-  'paper-tip': () => void;
   /** an edit in the item sheet makes a sample piece his (kitUserEdit) (the restructure S6f) (kit.js) */
   'kit-user-edit': typeof import('../kit.js').kitUserEdit;
-  /** what the wardrobe still needs before a day can be dressed (setupNeeds), for Insights (setup.js) */
-  'setup-needs': typeof import('../setup.js').setupNeeds;
   /** the reminders sent again soon (remindSoon) (remind.js) */
   'remind-soon': typeof import('../remind.js').remindSoon;
   /** the app's version, for the error report (appVersion) (about.js) */
@@ -143,20 +89,14 @@ export interface Sockets {
 export interface Needs {
   'meta-put': Sockets['meta-put'];
   'txs': Sockets['txs'];
-  'plan-dirty': Sockets['plan-dirty'];
   'toast': Sockets['toast'];
   'tell': Sockets['tell'];
   'picker-close': Sockets['picker-close'];
   'today-draw': Sockets['today-draw'];
-  'refresh-today': Sockets['refresh-today'];
   'settings-open': Sockets['settings-open'];
   'settings-close': Sockets['settings-close'];
   'cat-toggle': Sockets['cat-toggle'];
   'settings-extras': Sockets['settings-extras'];
-  'show-cost': Sockets['show-cost'];
-  'settings-save-user': Sockets['settings-save-user'];
-  'today-dirty': Sockets['today-dirty'];
-  'tag-fail-text': Sockets['tag-fail-text'];
 }
 
 /** the lifecycle moments: bus.js register(feature, {name: fn}) and runHooks(name, ...args) */
@@ -167,8 +107,6 @@ export interface Hooks {
   'synced': () => Partial<Slots['synced']>;
   /** a page is shown (nav.js show): Add's type and sheet, the setup, What to buy, the item sheet, the Wardrobe, Insights, the packing list */
   'page-shown': () => Partial<Slots['page-shown']>;
-  /** Today is drawn: the favorite's icon and pill, the cleaning frame and note, the weather, the setup's and the sample's banners, the calendar's (the open swatch is a today.js import since A5) */
-  'today-parts': () => Partial<Slots['today-parts']>;
   /** a piece changed (or the Wardrobe's filter): the Wardrobe and the item sheet are drawn again */
   'wardrobe-changed': () => void;
   /** a sync is sending: the kit's share filter and stamps (not the sample wardrobe) */
@@ -210,24 +148,6 @@ export interface Slots {
     closeShop: typeof import('../shop.js').closeShop;
     /** (setup.js) */
     setupYield: typeof import('../setup.js').setupYield;
-  };
-  'today-parts': {
-    /** (weather.js) */
-    wxChip: typeof import('../weather.js').wxChip;
-    /** (fav.js) */
-    favLastIcon: typeof import('../fav.js').favLastIcon;
-    /** (fav.js) */
-    favPillSeg: typeof import('../fav.js').favPillSeg;
-    /** (care.js) */
-    careFrame: typeof import('../care.js').careFrame;
-    /** (care.js) */
-    careNote: typeof import('../care.js').careNote;
-    /** (kit.js) */
-    kitSampleBanner: typeof import('../kit.js').kitSampleBanner;
-    /** (setup.js) */
-    setupToday: typeof import('../setup.js').setupToday;
-    /** (calendar.js) */
-    calBanner: typeof import('../calendar.js').calBanner;
   };
   'sync-send': {
     /** (kit.js) */
