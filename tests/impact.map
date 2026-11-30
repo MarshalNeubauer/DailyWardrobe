@@ -1,5 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	af0c6f81399fedd10c9b
+# tested	d633c27121bce5736815
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -2191,6 +2191,7 @@ asmroute.test.js	sync.js	<loaded>	afterPull	pulledYet	syncNeedsPull	syncNow	sync
 asmroute.test.js	tag-request.js	<loaded>
 asmroute.test.js	tagging.js	<loaded>
 asmroute.test.js	tests/fixedplan.js	<any>
+asmroute.test.js	tests/webkit.js	<any>
 asmroute.test.js	tests/workersrc.js	<any>
 asmroute.test.js	theme.js	<loaded>	applyTheme
 asmroute.test.js	toast.js	<loaded>
@@ -5517,6 +5518,7 @@ colors.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	s
 colors.test.js	tag-request.js	<loaded>
 colors.test.js	tagging.js	<loaded>	tagNotes
 colors.test.js	tests/fixedplan.js	<any>
+colors.test.js	tests/webkit.js	<any>
 colors.test.js	tests/workersrc.js	<any>
 colors.test.js	theme.js	<loaded>	applyTheme
 colors.test.js	toast.js	<loaded>	toastDrop	undoOff
@@ -6531,6 +6533,7 @@ daysoff.test.js	sync.js	<loaded>	afterPull	backedUpWords	clockLearn	clockTell	ge
 daysoff.test.js	tag-request.js	<loaded>
 daysoff.test.js	tagging.js	<loaded>
 daysoff.test.js	tests/fixedplan.js	<any>
+daysoff.test.js	tests/webkit.js	<any>
 daysoff.test.js	theme.js	<loaded>	applyTheme
 daysoff.test.js	toast.js	<loaded>	toast
 daysoff.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -6546,13 +6549,15 @@ daysoff.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 daysoff.test.js	worker.js	<loaded>	corsFor	fetch	serve
 daysoff.test.js	worker/backup.js	<loaded>	handleSync
 daysoff.test.js	worker/caps.js	<loaded>	handleMe	usedOf	utcDay
-daysoff.test.js	worker/holidays.js	<loaded>	handleHolidays	parseHolidayIcs
+daysoff.test.js	worker/holidays.js	<loaded>	handleHolidays	holOf	parseHolidayIcs
 daysoff.test.js	worker/invites.js	<loaded>	handleInvites
+daysoff.test.js	worker/links.js	<loaded>	readCapped
 daysoff.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 daysoff.test.js	worker/records.js	<loaded>	getRender
 deploy.test.js	.github/workflows/deploy-worker.yml	<any>
 deploy.test.js	tests/impact.js	<any>
 deploy.test.js	tests/run.js	<any>
+deploy.test.js	tests/webkit.js	<any>
 deploy.test.js	tests/workersrc.js	<any>
 deploy.test.js	tools/ci-browser-deps.sh	<any>
 deploy.test.js	worker.js	<any>	<loaded>
@@ -8846,6 +8851,7 @@ herringbone.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	syncNeedsP
 herringbone.test.js	tag-request.js	<loaded>
 herringbone.test.js	tagging.js	<loaded>
 herringbone.test.js	tests/fixedplan.js	<any>
+herringbone.test.js	tests/webkit.js	<any>
 herringbone.test.js	tests/workersrc.js	<any>
 herringbone.test.js	theme.js	<loaded>	applyTheme
 herringbone.test.js	toast.js	<loaded>
@@ -10740,6 +10746,7 @@ measure.test.js	tests/fixtures/walk-shirt-bluestripe-closeup.jpg	<loaded>
 measure.test.js	tests/fixtures/walk-shirt-lightblue-closeup.jpg	<loaded>
 measure.test.js	tests/fixtures/walk-suit-pinstripe-closeup.jpg	<loaded>
 measure.test.js	tests/fixtures/walk-trousers-cream-closeup.jpg	<loaded>
+measure.test.js	tests/webkit.js	<any>
 measure.test.js	tests/workersrc.js	<any>
 measure.test.js	theme.js	<loaded>	applyTheme
 measure.test.js	toast.js	<loaded>
@@ -11549,6 +11556,7 @@ motif.test.js	tests/fixedplan.js	<any>
 motif.test.js	tests/fixtures/shirt-chevron-closeup.png	<loaded>
 motif.test.js	tests/fixtures/tie-neat-closeup.jpg	<loaded>
 motif.test.js	tests/fixtures/tie-neat.jpg	<loaded>
+motif.test.js	tests/webkit.js	<any>
 motif.test.js	tests/workersrc.js	<any>
 motif.test.js	theme.js	<loaded>	applyTheme
 motif.test.js	toast.js	<loaded>	toast	undoHere
@@ -17178,7 +17186,7 @@ server-limits.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	remem
 server-limits.test.js	worker.js	<loaded>	corsFor	fetch	serve
 server-limits.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	listSnapshots	liteSig	loadAny	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	putWhole	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 server-limits.test.js	worker/caps.js	<loaded>	allCaps	capOf	cleanCaps	countWrites	firstWeek	handleMe	nextUtcDay	spend	spendEach	spendUpTo	unspend	useCount	usedOf	utcDay
-server-limits.test.js	worker/holidays.js	<loaded>	builtinHolidays	handleHolidays
+server-limits.test.js	worker/holidays.js	<loaded>	builtinHolidays	handleHolidays	holOf
 server-limits.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet	invitesPost	newCode
 server-limits.test.js	worker/items.js	<loaded>	ITEM_BG	ITEM_PROMPT	dataUrlToBlob	itemPhoto	kvIsFull	kvLimit	noteKvFull	renderItem
 server-limits.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
@@ -17189,6 +17197,7 @@ server-limits.test.js	worker/records.js	<loaded>	colOk	dayWrong	freeOk	getRender
 server-limits.test.js	worker/render.js	<loaded>	RenderHub	fetch	handleRender	hubCall	hubOf	sget	sput
 server-limits.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	colorText	correctionsText	customText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
 serverchecks.test.js	merge.js	<loaded>	mergeList	mergeStateBy	stamp	stateSig	tombWins
+serverchecks.test.js	tests/webkit.js	<any>
 serverchecks.test.js	worker.js	<any>	<loaded>	corsFor	fetch	scheduled	serve
 serverchecks.test.js	worker/account.js	<any>	<loaded>	dropPrev	dropPush	dropTesterExtras	handleAccount	wipeSome
 serverchecks.test.js	worker/backup.js	<any>	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	handleSync	keepSnapshots	liteSig	lockStale	mergeLite	nextRevs	nextSaved	now	over	putParted	putStored	sampleOnly	saveLock	syncLitePost	syncLiteSave	writeBudget
@@ -17212,11 +17221,12 @@ serverchecks.test.js	worker/render.js	<any>	<loaded>	RenderHub	fetch	handleRende
 serverchecks.test.js	worker/tag-lists.js	<any>	<loaded>
 serverchecks.test.js	worker/tag.js	<any>	<loaded>	accOpts	colorText	knownOf	knowsCoat	knowsCombat	knowsSock	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	readAiBody	tagRules	tagTypes
 servercost.test.js	merge.js	<loaded>	mergeList	mergeStateBy	stamp	stateSig	tombWins
+servercost.test.js	tests/webkit.js	<any>
 servercost.test.js	worker.js	<loaded>	corsFor	fetch	serve
 servercost.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	liteSig	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	sampleOnly	saveLock	syncLitePost	syncLiteSave	writeBudget
 servercost.test.js	worker/caps.js	<loaded>	allCaps	busyBody	capOf	cleanCaps	countWrites	firstWeek	handleMe	spend	spendEach	spendUpTo	unspend	useCount	usedOf	utcDay
 servercost.test.js	worker/describe.js	<loaded>	cleanDesc	cleanDescribePattern	cleanLook	colWord	descTables	handleDescribe	num	ownLists	ownerText	patternSchema	patternSchemaOf	perCall	say
-servercost.test.js	worker/holidays.js	<loaded>	handleHolidays	parseHolidayIcs
+servercost.test.js	worker/holidays.js	<loaded>	handleHolidays	holOf	parseHolidayIcs
 servercost.test.js	worker/invites.js	<loaded>	handleInvites	invitesPost	newCode
 servercost.test.js	worker/kvstore.js	<loaded>	isParted	kvMeta	pvMeta	pvText	refsIn	refsOf	storedVersion	syncVersion
 servercost.test.js	worker/links.js	<loaded>	publicHost	readCapped	readJson
@@ -17233,6 +17243,7 @@ servercron.test.js	worker/photostore.js	<loaded>	convertSnaps	gcDue	gcKey	gcOne	
 servercron.test.js	worker/remind.js	<loaded>	b64u	dueDay	localNow	pushReady	pushTo	sendReminders	unb64u	vapidAuth
 serverrecord.test.js	tests/fixtures/server-record.json	<any>
 serverrecord.test.js	tests/serverrecord.js	<any>
+serverrecord.test.js	tests/webkit.js	<any>
 serverrecord.test.js	worker.js	<any>	<loaded>
 serverrecord.test.js	worker/account.js	<any>	<loaded>
 serverrecord.test.js	worker/backup.js	<any>	<loaded>
@@ -19098,6 +19109,7 @@ socktoe.test.js	sync.js	<loaded>	afterPull	applyMerged	clockFix	clockLearn	clock
 socktoe.test.js	tag-request.js	<loaded>	describeEstimate	readEstimate	visTok
 socktoe.test.js	tagging.js	<loaded>	tagNotes
 socktoe.test.js	tests/fixedplan.js	<any>
+socktoe.test.js	tests/webkit.js	<any>
 socktoe.test.js	tests/workersrc.js	<any>
 socktoe.test.js	theme.js	<loaded>	applyTheme
 socktoe.test.js	toast.js	<loaded>
@@ -21200,6 +21212,7 @@ tieweave.test.js	sync.js	<loaded>	afterPull	clockLearn	localState	pulledYet	sync
 tieweave.test.js	tag-request.js	<loaded>	describeEstimate	readEstimate	visTok
 tieweave.test.js	tagging.js	<loaded>
 tieweave.test.js	tests/fixedplan.js	<any>
+tieweave.test.js	tests/webkit.js	<any>
 tieweave.test.js	tests/workersrc.js	<any>
 tieweave.test.js	theme.js	<loaded>	applyTheme
 tieweave.test.js	toast.js	<loaded>
