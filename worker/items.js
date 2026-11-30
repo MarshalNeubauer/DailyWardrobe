@@ -1,7 +1,7 @@
 /* Daily Wardrobe worker: item pictures: a product photo of one accessory, made from a short description.
    (An ES module of worker.js, the entry; split out of it on 2026-11-14.) */
 import { renderId, renderTtl } from './records.js';
-import { spendEach, unspend } from './people.js';
+import { nextUtcDay, spendEach, unspend } from './caps.js';
 
 /* an item's own photo (a data URL) as a Blob for OpenAI's image edit, or null (R1-d, 2026-11-30: dataUrlToBlob and OPENAI_MS moved here from
    render.js, which imports this file; only this file used them) */
@@ -30,7 +30,6 @@ catalogue style. No hands, no person, no props, no added text or watermark.`;
    write has been refused this isolate makes no more until the reset (kvFullUntil; worker.js calls noteKvFull for any route's refused
    write too; another isolate may still try one, and an isolate lasts minutes to hours): the audit of 2026-11-14 saw a batch of 5 pictures each paid for and then thrown away */
 const kvFullUntil = new WeakMap();   // per KV binding (as records.js keeps cm:shared), so each test's mocked KV starts afresh
-const nextUtcDay = () => { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1); };
 const noteKvFull = env => { if (env && env.WARDROBE) kvFullUntil.set(env.WARDROBE, nextUtcDay()); };
 const kvIsFull = env => !!(env && env.WARDROBE) && Date.now() < (kvFullUntil.get(env.WARDROBE) || 0);
 const kvLimit = e => /limit exceeded/i.test(String(e && e.message || e));

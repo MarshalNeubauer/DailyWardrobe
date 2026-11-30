@@ -5,7 +5,7 @@
    kept from before are still read and written with GET/PUT /render (records.js). */
 import { renderItem } from './items.js';
 import { readAiBody } from './tag.js';
-import { DAY_KEY, USE_RE } from './people.js';
+import { DAY_KEY, USE_RE } from './caps.js';
 
 /* POST /render {mode:'item', item, key, ref?} -> {image: data URL, model}: a product picture of one accessory (worker/items.js).
    Anything else is an outfit photo, which is no longer made: 410 */
@@ -22,6 +22,8 @@ async function handleRender(req, env, json, who) {
    apart from the owner's own, so his "Delete everything" (which clears his hub) keeps them, as it always kept feedback:log */
 const hubOf = (env, ns = '') => env.RENDER_HUB && env.RENDER_HUB.get(env.RENDER_HUB.idFromName('renders' + (ns ? ':' + ns : '')));
 const logHub = env => hubOf(env, 'logs');
+/* a request to a RenderHub and its JSON answer (R1-e, 2026-11-30: four were written out by hand): with a body, POSTed as JSON; without, a GET */
+const hubCall = (hub, path, body) => hub.fetch('https://hub' + path, body === undefined ? undefined : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
 /* the save lock (CR-6-01): a lease, so a save that never gives it back (its request killed) blocks that person's saves for LOCK_MS at most;
    LAST_MS: how long the last committed version is handed to the next save as "KV must show at least this" (KV can show an older value
    for up to about 60 s in another location; kept in memory only: an object is evicted after over a minute idle, by then KV agrees) */
@@ -122,4 +124,4 @@ export class RenderHub {
   }
 }
 
-export { LOCK_MS, handleRender, hubOf, logHub };
+export { LOCK_MS, handleRender, hubCall, hubOf, logHub };

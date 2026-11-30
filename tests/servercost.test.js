@@ -1,6 +1,6 @@
 // What a tester's calls cost the owner today (R1-b, the 2026-11-30 server survey's S-17; SERVER-SURVEY.md S-01, S-05, S-06, S-09): Node
 // only, the worker with a counting KV, a RenderHub per name and every outside host stood in for. These checks state today's behavior;
-// the fix PRs for S-01 (paid calls stay counted), S-05 (an unchanged reminder writes nothing) and S-09 (/holidays capped) each flip theirs.
+// the fix PRs for S-01 (paid calls stay counted) and S-05 (an unchanged reminder writes nothing) would flip theirs; S-09's flipped with R1-k.
 const path=require('path'),{pathToFileURL}=require('url');
 module.exports=async({ok,ROOT})=>{
   const mod=await import(pathToFileURL(path.join(ROOT,'worker.js')).href),worker=mod.default;
@@ -62,13 +62,17 @@ module.exports=async({ok,ROOT})=>{
       const b={endpoint:'https://push.example.org/a',time:'07:00',tz:'UTC',dates:['2026-12-01']};
       const a=await w.call(w.env.APP_TOKEN,'POST','push',b),n0=w.C.put,a2=await w.call(w.env.APP_TOKEN,'POST','push',b);
       ok(a.s===200&&a2.s===200&&JSON.stringify(a.j)===JSON.stringify(a2.j)&&w.C.put-n0===1&&w.puts.filter(k=>k==='push:subs').length===2,`today: POST /push with the same subscription again answers the same and writes push:subs again (${w.C.put-n0} write)`);}
-    // ---- S-09: /holidays reads Google's whole answer, tries up to 2 calendars a call, and is not counted for a tester
-    {const w=world(),inv=(await w.call(w.env.APP_TOKEN,'POST','invites',{name:'Tess'})).j,SIZE=3e6;let asked=0,pulled=0;
-      out=url=>{if(url.hostname!=='calendar.google.com')throw new Error('stand-in: refused '+url.hostname);asked++;let sent=0;
+    // ---- S-09 (R1-k, the owner's OK, 2026-11-30): /holidays reads at most 2 MB of a calendar and keeps a country's list an hour; still uncounted
+    {const w=world(),inv=(await w.call(w.env.APP_TOKEN,'POST','invites',{name:'Tess'})).j,SIZE=3e6;let asked=0,pulled=0,fail=false;
+      out=url=>{if(url.hostname!=='calendar.google.com')throw new Error('stand-in: refused '+url.hostname);asked++;if(fail)throw new TypeError('fetch failed');let sent=0;
         return new Response(new ReadableStream({pull(c){if(sent>=SIZE){c.close();return}const n=Math.min(65536,SIZE-sent);sent+=n;pulled+=n;c.enqueue(new TextEncoder().encode('X'.repeat(n)))}}),{headers:{'content-type':'text/calendar'}})};
       const hub0=w.C.hub,r=await w.call(inv.code,'GET','holidays?country=nl');
-      ok(r.s===404&&asked===2&&pulled===2*SIZE,`today: /holidays reads each calendar's whole answer (${pulled/1e6} MB of 2 × 3 MB), asks 2 calendars when the first gives nothing, answers 404 (${r.s})`);
-      ok(w.C.hub===hub0,`today: a tester's /holidays is not counted (${w.C.hub-hub0} hub requests)`);
+      ok(r.s===404&&asked===2&&pulled<=2*(2e6+4*65536),`/holidays stops reading each calendar at about 2 MB (the stream's read-ahead aside: ${(pulled/1e6).toFixed(2)} MB of 2 × 3 MB), asks 2 calendars when the first gives nothing, answers 404 (${r.s})`);
+      ok(w.C.hub===hub0,`a tester's /holidays is not counted (${w.C.hub-hub0} hub requests)`);
+      const r2=await w.call(w.env.APP_TOKEN,'GET','holidays?country=nl');
+      ok(r2.s===404&&asked===2,`the same country again within the hour is answered from memory, no calendar asked (${r2.s}, ${asked} asked in all)`);
+      fail=true;const f1=await w.call(w.env.APP_TOKEN,'GET','holidays?country=fr'),f2=await w.call(w.env.APP_TOKEN,'GET','holidays?country=fr');
+      ok(f1.s===404&&f2.s===404&&asked===6,`a country whose calendars couldn't be reached is not kept: asked again (${asked-2} asks for 2 calls)`);
       out=null;}
   }finally{globalThis.fetch=realFetch}
 };

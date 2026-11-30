@@ -19,7 +19,7 @@ module.exports=async({ok,ROOT})=>{
   const hex=i=>i.toString(16).padStart(20,'0');
   try{
     // ---- S-02: the 23:00 photo clean-up does the owner and every tester in one invocation
-    const gc=async N=>{
+    const gc=async(N,queued)=>{
       const w=world(),saved=Date.UTC(2026,10,29),ids=Array.from({length:N},(_,i)=>'tester'+String(i).padStart(4,'0'));
       w.store.set('invites:index',JSON.stringify({list:ids.map(id=>({id,name:id,hash:'x',created:1}))}));
       for(const ns of ['',...ids.map(id=>`u:${id}:`)]){
@@ -28,12 +28,19 @@ module.exports=async({ok,ROOT})=>{
         for(let d=0;d<42;d++){const k=ns+'snap:'+(d<30?`2026-11-${String(d+1).padStart(2,'0')}`:`2025-${String(d-29).padStart(2,'0')}`);w.store.set(k,text);w.meta.set(k,{rev:5,saved,pv:1})}   // 30 daily and 12 monthly copies
         for(let i=1;i<=21;i++){w.store.set(ns+'ph:'+hex(i),'"data:image/jpeg;base64,AAAA"');w.meta.set(ns+'ph:'+hex(i),{t:1})}   // (the 21st: referred to by nothing)
       }
-      const r=await run({WARDROBE:w.KV},Date.UTC(2026,11,1,23,5));
-      return {C:w.C,out:r[1]};
+      const sent=[],env={WARDROBE:w.KV,...(queued?{RENDER_QUEUE:{send:async b=>{sent.push(b)}}}:{})};
+      const r=await run(env,Date.UTC(2026,11,1,23,5)),cron={...w.C},each=[];
+      // the queue's consumer: one message an invocation (wrangler.toml max_batch_size 1)
+      for(const b of sent){const c0=w.C.calls,acked=[];await worker.queue({messages:[{body:b,ack:()=>acked.push(1),retry:()=>{}}]},env);each.push({calls:w.C.calls-c0,acked:acked.length})}
+      return {C:w.C,out:r[1],cron,sent,each};
     };
-    const one=await gc(0),twenty=await gc(20);
+    const one=await gc(0),twenty=await gc(20),q20=await gc(20,true);
     ok(one.out&&one.out.owner&&one.out.owner.photos===21&&one.C.lists===3,`the clean-up of one person (a backup, 42 kept copies, 21 photos): ${one.C.calls} KV calls, ${one.C.lists} lists, ${one.C.puts} write`);
-    ok(Object.keys(twenty.out).length===21&&twenty.C.calls>1000&&twenty.C.lists===63,`today: the owner and 20 testers are cleaned up in one invocation: ${twenty.C.calls} KV calls (over the free plan's 1,000 a run), ${twenty.C.lists} lists (3 a person)`);
+    ok(Object.keys(twenty.out).length===21&&twenty.C.calls>1000&&twenty.C.lists===63,`without the queue binding the owner and 20 testers are still cleaned up in one invocation: ${twenty.C.calls} KV calls (over the free plan's 1,000 a run), ${twenty.C.lists} lists (3 a person)`);
+    // R1-h (the owner's OK, 2026-11-30): with the queue the cron sends one message a person, and each message's invocation cleans up one
+    const most=Math.max(...q20.each.map(e=>e.calls));
+    ok(q20.sent.length===21&&q20.sent.every(b=>typeof b.gc==='string'&&b.at===Date.UTC(2026,11,1,23,5))&&q20.cron.calls===1&&q20.cron.puts===0,`with the queue the 23:00 cron makes 1 KV call (the invitation list) and sends 21 messages, one a person, with the cron's time (${q20.cron.calls} calls, ${q20.sent.length} sent)`);
+    ok(q20.each.every(e=>e.acked===1)&&most<=60&&q20.C.calls===twenty.C.calls&&q20.C.lists===twenty.C.lists&&q20.C.puts===twenty.C.puts&&q20.C.dels===twenty.C.dels,`each message's invocation cleans up one person (at most ${most} KV calls, each acked); all together the same ${q20.C.calls} calls, ${q20.C.lists} lists and ${q20.C.puts} writes as in one invocation`);
     // ---- S-03: a reminder run sends every phone due that quarter hour in one invocation
     const push=async P=>{
       const w=world();let sent=0;
