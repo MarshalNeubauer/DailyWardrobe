@@ -29,7 +29,8 @@ import { kvLimit, noteKvFull } from './worker/items.js';
 import { getBlob, getRender, handleShared, putRender } from './worker/records.js';
 import { handleHolidays } from './worker/holidays.js';
 import { handleCalendar, handleCalFeed } from './worker/calendar.js';
-import { gcDue, handleSync, photoGc } from './worker/photostore.js';
+import { handleSync } from './worker/backup.js';
+import { gcDue, photoGc } from './worker/photostore.js';
 import { handleAccount, handleErrors, handleFeedback, handleInvites, handleMe, plainFor, resetDelay, runWipe, whoIs } from './worker/people.js';
 import { handlePush, sendReminders } from './worker/remind.js';
 export { RenderHub } from './worker/render.js';   // the Durable Object class must be exported by the entry (it counts testers' days)
