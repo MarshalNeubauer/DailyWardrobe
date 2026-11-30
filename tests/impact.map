@@ -14462,7 +14462,7 @@ retry.test.js	back.js	<any>	<loaded>	backApp	backDrop	backLand	backOn	backOver	b
 retry.test.js	backupfile.js	<any>	<loaded>
 retry.test.js	bus.js	<any>	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 retry.test.js	cal-worker.js	<any>
-retry.test.js	calendar.js	<any>	<loaded>	@addEventListenervisibilitychange	calAuto	calBanner	calHere	calLink
+retry.test.js	calendar.js	<any>	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calHere	calLink
 retry.test.js	calparse.js	<any>
 retry.test.js	care.js	<any>	<loaded>
 retry.test.js	checklist.js	<any>	<loaded>
@@ -14509,7 +14509,7 @@ retry.test.js	photos.js	<any>	<loaded>	asmLive	fixItemBackdrops
 retry.test.js	pickscore.js	<any>	<loaded>
 retry.test.js	planner.js	<any>	<loaded>	aheadShirt	aheadTie	beltFit	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clipAllowed	clothesHard	clothesScore	comboRepeat	dLin	dStretch	darkMode	dayPools	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	fam	favItemSet	favLooks	favRead	finish	isCamo	jacketGroup	leatherGroup	lookLeather	lookRepeat	metalOf	outfit	outfitNotes	outfitScore	pairRepeat	patInfo	patsHard	patsOf	patternScore	pcol	planLook	planSim	planStart	rateOutfit	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shoeFormality	shoeScore	takeOff	tieGroup	tieLook	tieRepeat	topGw	uniformSplit	wardStart	withColRun
 retry.test.js	remind.js	<any>	<loaded>	remindAny	remindCareOn	remindHidden	remindPrefs	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
-retry.test.js	safety.js	<any>	<loaded>	@addEventListenererror	errList	errMsg	errNoise	errNote	errSoon	errTell	errWhere	pruneTagImgs	safetyStart
+retry.test.js	safety.js	<any>	<loaded>	@addEventListenererror	dbWatch	errList	errMsg	errNoise	errNote	errSoon	errTell	errWhere	pruneTagImgs	safetyStart
 retry.test.js	scorecard.js	<any>	<loaded>
 retry.test.js	settings.js	<any>	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	refreshToday	setLock	setSetSeen	setWanted
 retry.test.js	setup.js	<any>	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield
@@ -14522,7 +14522,7 @@ retry.test.js	styles.css	#add #queue .qcard>.qx	#col-backdrop	#col-sheet	#item-b
 retry.test.js	sw.js	<any>
 retry.test.js	sync-photos.js	<any>	<loaded>
 retry.test.js	sync-status.js	<any>	<loaded>	@onbackupchanged	showSyncStatus
-retry.test.js	sync.js	<any>	<loaded>	afterPull	pulledYet	setSyncStatus	syncNeedsPull	syncNow	syncOnce	syncPaused	syncWaiting
+retry.test.js	sync.js	<any>	<loaded>	afterPull	pulledYet	setSyncStatus	syncNeedsPull	syncNow	syncOnce	syncPaused	syncStart	syncWaiting
 retry.test.js	tag-request.js	<any>	<loaded>
 retry.test.js	tagging.js	<any>	<loaded>
 retry.test.js	tests/fixedplan.js	<any>
@@ -14536,7 +14536,7 @@ retry.test.js	today-picture.js	<any>	<loaded>	@{constel$todayinPice}	applyZoom	s
 retry.test.js	today-plan.js	<any>	<loaded>	hasOutfit	planFor	planMonth	planSnapUse	strHash
 retry.test.js	today.js	<any>	<loaded>	@document.addEventListenervisibilitychange	renderToday	todaySay	wornPill	wxFit	wxPreload
 retry.test.js	ui.js	<any>	<loaded>	layerInert	layerUp
-retry.test.js	wardrobe.js	<any>	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
+retry.test.js	wardrobe.js	<any>	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 retry.test.js	watch/leather.jpg	<any>
 retry.test.js	watch/shirt-open.png	<any>
 retry.test.js	watch/shirt-tie.png	<any>
