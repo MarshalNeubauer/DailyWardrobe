@@ -130,7 +130,7 @@ const figKind=o=>{let k=asmCmKind(o);
   return k==='vest-open'?'vest':k};
 const FIG_NO_SHIRT={color:'#F2F0EB'};
 function figureSvg(o,prefix='fig-'){
-  const label=`Torso wearing ${[o.top&&nm(o.top)+(o.vest?' with matching vest':''),o.shirt&&nm(o.shirt)+(o.top?'':', no jacket')+(o.tie?'':', open collar'),o.tie&&nm(o.tie)].filter(Boolean).join(', ')}`;
+  const label=`Torso wearing ${[o.top&&nm(o.top)+(o.vest?(o.vestOf?' with the vest of '+nm(o.vestOf):' with matching vest'):''),o.shirt&&nm(o.shirt)+(o.top?'':', no jacket')+(o.tie?'':', open collar'),o.tie&&nm(o.tie)].filter(Boolean).join(', ')}`;
   const clip=o.clip&&!o.vest?{color:colOf(o.clip)}:null,kind=figKind(o);
   const top=o.top&&figStripeLift(o.top),bot=!o.top&&o.bot&&figStripeLift(o.bot),shirt=figFabric(o.shirt,'shirt')||FIG_NO_SHIRT;
   // a banded stripe (a pinstripe) at 1.6x figFabric's scale gives about the painter's stripe count; checks (a windowpane: about 7
@@ -138,11 +138,13 @@ function figureSvg(o,prefix='fig-'){
   const k=i=>{const s=i&&usableSett(i);return s&&s.bands&&s.bands.length>1&&STRIPE_PATS.includes(patBase(i.pattern))?1.6:1};
   // a plain or fine-weave jacket or trousers in the painter's own cloth, a dark one lifted (figCloth); null: the drawn tile as before
   const P=String(prefix).replace(/[^A-Za-z0-9_-]/g,''),tc=top&&figCloth(top,'jacket',kind,P,'T'),bc=bot&&figCloth(bot,'trousers',kind,P,'B');
+  // an odd vest (o.vestOf, 2026-12-01): the waistcoat in that suit's cloth, as the painter does
+  const ov=o.vest&&o.top&&o.vestOf?figStripeLift(o.vestOf):null,vc=ov&&figCloth(ov,'jacket',kind,P,'V');
   // the pocket square (2026-11-16): only with the jacket on, its print at about half the swatch's scale on the 5-unit strip
   const pocket=o.pocket&&o.top?{def:id=>{let p=pocketDef(id,o.pocket,'dot');const m=p.match(/ patternTransform="([^"]*)"/),tf=m?m[1]:'';if(m)p=p.replace(m[0],'');
     return p.replace('patternUnits="userSpaceOnUse"',`patternUnits="userSpaceOnUse" patternTransform="scale(.45)${tf?' '+tf:''}"`)},edge:pocketEdge(o.pocket),color:colOf(o.pocket)}:null;
   return outfitMannequinSvg({kind,pocket,suit:top?tc||figFabric(top,'top'):shirt,shirt,tie:figFabric(o.tie,'tie'),bot:bot?bc||figFabric(bot,'bot'):{color:'#4A4E55'},
-    beltColor:o.belt?colOf(o.belt):'#3A2A22',vest:!!(o.vest&&o.top),clip,shirtColor:o.shirt?colOf(o.shirt):FIG_NO_SHIRT.color,bg:figBg(),idPrefix:prefix,ariaLabel:label,fab:{suit:tc?1:k(top),shirt:1,tie:1,bot:bc?1:k(bot)}});
+    beltColor:o.belt?colOf(o.belt):'#3A2A22',vest:!!(o.vest&&o.top),clip,shirtColor:o.shirt?colOf(o.shirt):FIG_NO_SHIRT.color,bg:figBg(),idPrefix:prefix,ariaLabel:label,fab:{suit:tc?1:k(top),shirt:1,tie:1,bot:bc?1:k(bot),...(ov?{vest:vc?1:k(ov)}:{})},...(ov?{vestSuit:vc||figFabric(ov,'top')}:{})});
 }
 /* ---------- the painter's own cloth on the mannequin (2026-11-15, the owner approved the mockups in
    C:\code\audit-2026-11-13\mannequin-closeup\ and its fix-2\) ----------

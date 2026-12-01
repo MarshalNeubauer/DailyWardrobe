@@ -28,10 +28,13 @@ const LAUNDRY_OPTS=[0,1,2,3,5,7];
 const laundryDays=()=>Math.max(0,+(settings.laundryDays??1)||0);
 const careNoun=i=>i.type==='pants'?'pants':(TYPES[i.type]||'item').toLowerCase().replace('dress ','');
 const careName=i=>`${TYPES[i.type]||'Item'}: ${String(i.name||'').trim()?nameHtml(String(i.name).trim()):sentence(shortDesc(i)||careNoun(i))}`;
+/* the pieces a worn day dirtied: its pieces, plus an odd vest's suit (the owner's choice, 2026-12-01: the vest needs cleaning, so it counts
+   toward that suit's cleaning; not toward its last worn, cost per wear, Insights or rest, which read r.ids only) */
+const careIds=r=>{const s=new Set(Object.values(r.ids));if(r.vestOf)s.add(r.vestOf);return s};
 /* wears since cleaning for every item: {id: count}. Kept on the plan cache, which is dropped whenever items, days or settings change */
 function careCounts(){if(cache.careW)return cache.careW;const w={},by=Object.fromEntries(items.map(i=>[i.id,i]));
   for(const r of wornDays()){const k=isoKey(r.d);
-    for(const id of new Set(Object.values(r.ids))){const i=id&&by[id];if(!i||(i.cleaned&&k<=i.cleaned))continue;w[id]=(w[id]||0)+1}}
+    for(const id of careIds(r)){const i=id&&by[id];if(!i||(i.cleaned&&k<=i.cleaned))continue;w[id]=(w[id]||0)+1}}
   return cache.careW=w}
 /* where a piece stands: wears, its type's limit, and due (at the limit) / near (one wear short, for limits of 3 and more).
    each = washed after every wear: counted, but never flagged by itself */

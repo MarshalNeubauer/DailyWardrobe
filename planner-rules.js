@@ -1,6 +1,6 @@
 /* Daily Wardrobe: the planner's rules for each piece and pair (clothing rules, occasions, patterned socks, leather goods, pocket squares,
    favorites, the real mistakes) and the color families they read; moved from planner.js unchanged (R2d, 2026-11-30), which imports and re-exports its names */
-import {CASUAL_TOPS,COLORS,LUM,accentsOf,camoPants,clipMetal,colBase,inRotation,items,labOf,lumCol,patBase,patOf,planCol,primaryCol,pw,seasonFit,settings,shoeStyle,sockPatterned,trouserKind,watchOpts} from './core.js';
+import {CASUAL_TOPS,COLORS,LUM,accentsOf,camoPants,clipMetal,colBase,colName,colOf,dE00,hasVest,hexRgb,inRotation,itemSeason,items,labOf,lumCol,patBase,patOf,planCol,primaryCol,pw,rgbLab,seasonFit,settings,shoeStyle,sockPatterned,trouserKind,watchOpts} from './core.js';
 /* colour families for the rules: dark grey behaves like charcoal, light grey like grey, oxblood like burgundy */
 const FAM={stone:'tan',denim:'blue',mint:'green',paleyellow:'cream',ivory:'cream',beige:'tan',khaki:'tan',taupe:'tan',deeptaupe:'brown',coyote:'brown',rust:'brown',periwinkle:'blue',darkgrey:'charcoal',lightgrey:'grey',midgrey:'grey',oxblood:'burgundy',wine:'burgundy',steelblue:'blue',deepblue:'navy',darknavy:'navy',slate:'charcoal',rosegold:'gold',gunmetal:'charcoal'},fam=c=>FAM[c]||c;
 /* colRun: an item's colour family and colours, kept for one planning run (planSim's upTo, runAnalysis; withColRun): the scoring asks
@@ -312,7 +312,7 @@ function watchFit(w,shoe,belt){
 
 /* bump PLAN_RULES whenever the planning rules change: on the next start the app re-plans the days after today (the week's locks and
    the app's own recorded pieces go; the owner's swaps and picks (force, skip, the vest) and a kept trip stay: replanFuture(true) in history.js) */
-const PLAN_RULES=32;   // what each number changed: CLAUDE.md, "PLAN_RULES history" (add the next one there)
+const PLAN_RULES=33;   // what each number changed: CLAUDE.md, "PLAN_RULES history" (add the next one there)
 /* ---- favorites (2026-11-18, the owner's approved design, option B): settings.fav = {looks:[{j,sh,tie,at}], items:[id]}, marked by hand
    only (fav.js). A favorite look is the day's jacket, shirt and tie by id (j null on a day without a jacket, tie null without a tie). The
    planner brings a favorite look back on its own (favDue in planSim) and gives favorite pieces a rest target shorter by a fifth (FAV_REST_K)
@@ -478,5 +478,52 @@ const occTop=(oc,j,season)=>oc==='formal'?formalTop(j):OCC[oc].top(j,season);
 /* a piece's color in words: its own color (an owner's color by its own name), never the color it behaves like (planCol): a "Dusty pink"
    suit based on tan was a "tan jacket" in the reasons (W2-17-04). prettyCols turns the key into its name */
 const spokenCol=i=>primaryCol(i);
-globalThis.HOOK={__proto__:globalThis.HOOK||null,HARM,JKT_SAME,LOOK_K,PAIR_GAP,clothesHard,colourRepeat,darkUnderLight,enamelPref,lightTop,lookRepeat,lumOf,metalSame,patsOf,psEcho,psSameTie,psWhite,shirtRepeat,sockBright,sockPatScore,tieLum,tieRepeat,tieScore,favKey,favLookOf,formalTop,metalOf,patInfo,pcol,shirtLook,shoeScore,sockEcho,sockScore,tieLook,fam,PAIR_DAYS,PLAN_RULES,beltFit,beltWait,clothesScore,darkShirt,favLookKey,finish,jacketGroup,leatherGroup,pairScore,patternScore,shirtGroup,shirtScore,tieGroup};
-export {LOOK_K,fam,withColRun,pcol,SH,HARM,colsOf,lumOf,darkShirt,lightTop,darkMode,darkUnderLight,tieLum,shirtScore,tieScore,pairScore,patInfo,patsOf,patternScore,formalTop,clothesScore,shoeScore,sockEcho,sockScore,sockBright,sockBold,sockPatScore,leatherGroup,finish,metalOf,metalSame,enamelPref,psWhite,psSameTie,psEcho,pocketScore,beltFit,beltWait,shoeFormality,watchFit,PLAN_RULES,favKey,favLookKey,favLooks,favItemSet,isFavItem,favLookOf,QWIN,jacketGroup,JKT_SAME,colourRepeat,lockStale,idsAhead,shirtGroup,tieGroup,PAIR_GAP,PAIR_DAYS,shirtLook,tieLook,shirtRepeat,tieRepeat,lookRepeat,shoeSuits,clothesHard,accMetal,colRun,TIE_ON_SHIRT,BLAZER_TROUSERS,isCamo,camoUniform,FORMAL_SHIRT_K,formalShirt,formalTie,OCC,SHOE_FIT,shoeCtx,shoeClash,sockFormalDay,clipAllowed,PS_MIN,PS_AGAIN,SHOE_WATCH,SHOE_AGAIN,RAIN_SUEDE,FAV_REST_K,FAV_TIE,FAV_LOOK_REST,FAV_WEEK,favPair,SH_CAP,TIE_DUE,TIE_LIGHT,TIE_LIGHT_GAP,LIGHT_TIE_SHIRTS,LOOK_PAIR,LOOK_FREE,LOOK_RESTED,FORMAL_QWIN,TIE_CREEP,TIE_CREEP_MAX,JKT_AGAIN,NO_SHOES,wardStart,topGw,COMBO_CAP,comboRepeat,pairRepeat,TIE_GAP,NEXT_SHIRT,aheadTie,aheadShirt,SHOE_LINE,patsHard,shirtJacketHard,tieFlat,tieAsShirt,tieShirtHard,blackOnBlack,pantsAsJacket,oneColor,occTop,spokenCol};
+/* ---- odd vests (2026-12-01, the owner's ask): a suit worn with the vest of another of his three-piece suits, e.g. a charcoal vest
+   under the light gray suit. Today's Vest row offers them, the suit's item sheet lists them, and the plan wears one now and then
+   (planner.js simOddVest: about once a week, the pairs in turn); the matching vest stays the usual. The menswear rules the owner accepted:
+   - a clear contrast: the vest at least ODD_DL L* darker and ODD_DE dE00 away (a near miss looks like a mistake), never lighter
+   - the same color family or a classic neutral mix (ODD_MIX: charcoal, black or navy on gray; navy or charcoal on navy; brown on brown
+     and tan); black only on gray (ODD_BLACK)
+   - one pattern at most (PAT_TYPE: stripes, checks, motifs; a fine weave such as herringbone or twill reads plain)
+   - the same weight and texture (oddWeight from the material: flannel with flannel, worsted with worsted; skipped where either is
+     missing) and no warm-weather with cold-weather cloth
+   oddVestRate(suit, vest) -> {ok, score, why} (why: the reason to wear it, or why it is skipped); oddVests(list, suit) -> the good ones
+   (score >= ODD_MIN), best first, at most ODD_MAX. Pure: reads only the items given and the color tables */
+const ODD_FAM={grey:'gray',charcoal:'gray',black:'gray',silver:'gray',navy:'navy',blue:'navy',brown:'brown',tan:'brown'};
+const ODD_MIX={gray:['gray','navy'],navy:['navy','gray'],brown:['brown']};   // the vest families that go on each suit family
+const ODD_DL=12,ODD_DE=11,ODD_MIN=70,ODD_MAX=3,ODD_BLACK=20,ODD_PAT=6;
+const ODD_WEIGHT={flannel:'soft',tweed:'soft',cashmere:'soft','camel hair':'soft',moleskin:'soft',corduroy:'pile',velvet:'pile',linen:'linen','linen blend':'linen',cotton:'cotton',seersucker:'cotton','tropical wool':'light'};
+const oddWeight=i=>{const m=String(i.material||'').toLowerCase().trim();return m?ODD_WEIGHT[m]||'worsted':null};   // (wool, wool blend, mohair blend …: worsted)
+const ODD_CLOTH={soft:'flannel or tweed',pile:'corduroy or velvet',linen:'linen',cotton:'cotton',light:'tropical wool',worsted:'worsted'};
+// (an owner's color named in British spelling reads in American English in these reasons)
+const oddCol=i=>colName(primaryCol(i)).toLowerCase().replace(/\bgrey\b/g,'gray').replace(/colour/g,'color'),oddA=t=>(/^[aeiou]/.test(t)?'an ':'a ')+t;
+function oddVestRate(suit,vest){
+  if(!suit||!vest||suit===vest||suit.id===vest.id||suit.type!=='suit'||!hasVest(vest))return {ok:false,score:0,why:''};
+  const cs=fam(planCol(suit)),cv=fam(planCol(vest)),fs=ODD_FAM[cs],fv=ODD_FAM[cv],ls=rgbLab(...hexRgb(colOf(suit))),lv=rgbLab(...hexRgb(colOf(vest))),dl=ls[0]-lv[0],de=dE00(ls,lv);
+  const ps=PAT_TYPE[patOf(suit)],pv=PAT_TYPE[patOf(vest)],ws=oddWeight(suit),wv=oddWeight(vest),ss=itemSeason(suit),sv=itemSeason(vest);
+  // each rule on its own (checks: true passes), so a page can show them all; why names the first that fails
+  const checks={contrast:dl>=ODD_DL&&de>=ODD_DE,family:!!(fs&&fv&&ODD_MIX[fs].includes(fv))&&!(cv==='black'&&fs!=='gray'),pattern:!(ps&&pv),
+    weight:!(ws&&wv&&ws!==wv),season:!(ss&&sv&&ss!=='all'&&sv!=='all'&&ss!==sv)};
+  const no=why=>({ok:false,score:0,why,dl,de,checks});
+  if(!fs||!fv||!ODD_MIX[fs].includes(fv))return no(`${oddA(oddCol(vest))} vest clashes with ${oddA(oddCol(suit))} suit`);
+  if(cv==='black'&&fs!=='gray')return no(`black goes on gray, not on ${oddCol(suit)}`);
+  if(dl<=0)return no('lighter than the suit: an odd vest is darker');
+  if(dl<ODD_DL||de<ODD_DE)return no('too close to the suit’s color: it reads as a mismatch');
+  if(!checks.pattern)return no(`two patterns (${patOf(suit)} and ${patOf(vest)})`);
+  if(!checks.weight)return no(`${ODD_CLOTH[wv]} with ${ODD_CLOTH[ws]}: different cloth weights`);
+  if(!checks.season)return no('a warm-weather cloth with a cold-weather one');
+  // the score: a clear step in lightness (best around 15-35 L*), a classic mix, a plain vest
+  let score=60+Math.min(dl-ODD_DL,20)-Math.max(0,dl-35)*.5,how;
+  if(fs==='gray'&&fv==='gray'){score+=cv==='black'?10-ODD_BLACK:10;how=cv==='black'?`black on ${oddCol(suit)}, a strong contrast`:`darker ${oddCol(vest)} on ${oddCol(suit)}, the classic odd vest`}
+  else if(fs==='gray'&&fv==='navy'){score+=8;how=cv===primaryCol(vest)||oddCol(vest)==='navy'?`navy on ${oddCol(suit)}, a classic pairing`:`${oddCol(vest)} on ${oddCol(suit)}: navy on gray, a classic pairing`}
+  else if(fs==='brown'){score+=10;how=`${oddCol(vest)} on ${oddCol(suit)}: a deeper brown on a lighter one`}
+  else if(fs==='navy'&&fv==='navy'){score+=4;how=`${oddCol(vest)} on ${oddCol(suit)}: a deeper navy on a lighter one`}
+  else {score+=2;how=`${oddCol(vest)} on ${oddCol(suit)}: quiet neutrals`}
+  if(pv)score-=ODD_PAT;
+  const pat=pv?`; its ${patOf(vest)} is the only pattern`:ps?`; a plain vest under the ${patOf(suit)}`:'';
+  return {ok:true,score:Math.round(score),why:how+pat,dl,de,checks}}
+function oddVests(list,suit){if(!suit||suit.type!=='suit')return [];const out=[];
+  for(const v of list||[]){if(!v||v.type!=='suit'||v.id===suit.id)continue;const r=oddVestRate(suit,v);if(r.ok&&r.score>=ODD_MIN)out.push({vest:v,score:r.score,why:r.why})}
+  return out.sort((a,b)=>b.score-a.score||(a.vest.id<b.vest.id?-1:1)).slice(0,ODD_MAX)}
+globalThis.HOOK={__proto__:globalThis.HOOK||null,ODD_MIN,ODD_MAX,oddVestRate,oddVests,HARM,JKT_SAME,LOOK_K,PAIR_GAP,clothesHard,colourRepeat,darkUnderLight,enamelPref,lightTop,lookRepeat,lumOf,metalSame,patsOf,psEcho,psSameTie,psWhite,shirtRepeat,sockBright,sockPatScore,tieLum,tieRepeat,tieScore,favKey,favLookOf,formalTop,metalOf,patInfo,pcol,shirtLook,shoeScore,sockEcho,sockScore,tieLook,fam,PAIR_DAYS,PLAN_RULES,beltFit,beltWait,clothesScore,darkShirt,favLookKey,finish,jacketGroup,leatherGroup,pairScore,patternScore,shirtGroup,shirtScore,tieGroup};
+export {oddVestRate,oddVests,LOOK_K,fam,withColRun,pcol,SH,HARM,colsOf,lumOf,darkShirt,lightTop,darkMode,darkUnderLight,tieLum,shirtScore,tieScore,pairScore,patInfo,patsOf,patternScore,formalTop,clothesScore,shoeScore,sockEcho,sockScore,sockBright,sockBold,sockPatScore,leatherGroup,finish,metalOf,metalSame,enamelPref,psWhite,psSameTie,psEcho,pocketScore,beltFit,beltWait,shoeFormality,watchFit,PLAN_RULES,favKey,favLookKey,favLooks,favItemSet,isFavItem,favLookOf,QWIN,jacketGroup,JKT_SAME,colourRepeat,lockStale,idsAhead,shirtGroup,tieGroup,PAIR_GAP,PAIR_DAYS,shirtLook,tieLook,shirtRepeat,tieRepeat,lookRepeat,shoeSuits,clothesHard,accMetal,colRun,TIE_ON_SHIRT,BLAZER_TROUSERS,isCamo,camoUniform,FORMAL_SHIRT_K,formalShirt,formalTie,OCC,SHOE_FIT,shoeCtx,shoeClash,sockFormalDay,clipAllowed,PS_MIN,PS_AGAIN,SHOE_WATCH,SHOE_AGAIN,RAIN_SUEDE,FAV_REST_K,FAV_TIE,FAV_LOOK_REST,FAV_WEEK,favPair,SH_CAP,TIE_DUE,TIE_LIGHT,TIE_LIGHT_GAP,LIGHT_TIE_SHIRTS,LOOK_PAIR,LOOK_FREE,LOOK_RESTED,FORMAL_QWIN,TIE_CREEP,TIE_CREEP_MAX,JKT_AGAIN,NO_SHOES,wardStart,topGw,COMBO_CAP,comboRepeat,pairRepeat,TIE_GAP,NEXT_SHIRT,aheadTie,aheadShirt,SHOE_LINE,patsHard,shirtJacketHard,tieFlat,tieAsShirt,tieShirtHard,blackOnBlack,pantsAsJacket,oneColor,occTop,spokenCol};

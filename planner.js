@@ -1,6 +1,6 @@
 /* Daily Wardrobe: outfit rules, planning and scoring (no DOM access; also loaded by the analysis worker) */
-import {CASUAL_TOPS,LUM,SLOTS,arriveN,camoPants,colName,dayClimate,dayRecs,desc,di,handPickSlot,hasVest,inRotation,isHandPick,isWorkday,itemSeason,items,key,keyDate,metalWord,needsJacket,needsTie,nm,occOf,patOf,planCol,prettyCols,primaryCol,pw,seasonFit,settings,shoeStyle,todayDate,trouserKind,watchOpts,wearsJacket,wearsTie} from './core.js';
-import {LOOK_K,fam,withColRun,pcol,SH,HARM,colsOf,lumOf,darkShirt,lightTop,darkMode,darkUnderLight,tieLum,shirtScore,tieScore,pairScore,patInfo,patsOf,patternScore,formalTop,clothesScore,shoeScore,sockEcho,sockScore,sockBright,sockBold,sockPatScore,leatherGroup,finish,metalOf,metalSame,enamelPref,psWhite,psSameTie,psEcho,pocketScore,beltFit,beltWait,shoeFormality,watchFit,PLAN_RULES,favKey,favLookKey,favLooks,favItemSet,isFavItem,favLookOf,QWIN,jacketGroup,JKT_SAME,colourRepeat,lockStale,idsAhead,shirtGroup,tieGroup,PAIR_GAP,PAIR_DAYS,shirtLook,tieLook,shirtRepeat,tieRepeat,lookRepeat,shoeSuits,clothesHard,accMetal,colRun,TIE_ON_SHIRT,BLAZER_TROUSERS,camoUniform,FORMAL_SHIRT_K,formalShirt,formalTie,OCC,shoeCtx,shoeClash,sockFormalDay,clipAllowed,PS_MIN,PS_AGAIN,SHOE_WATCH,SHOE_AGAIN,RAIN_SUEDE,FAV_REST_K,FAV_TIE,FAV_LOOK_REST,FAV_WEEK,SH_CAP,TIE_DUE,TIE_LIGHT,TIE_LIGHT_GAP,LIGHT_TIE_SHIRTS,LOOK_PAIR,LOOK_FREE,LOOK_RESTED,FORMAL_QWIN,TIE_CREEP,TIE_CREEP_MAX,JKT_AGAIN,NO_SHOES,wardStart,topGw,COMBO_CAP,comboRepeat,pairRepeat,TIE_GAP,NEXT_SHIRT,aheadTie,aheadShirt,SHOE_LINE,patsHard,shirtJacketHard,tieFlat,tieAsShirt,blackOnBlack,pantsAsJacket,oneColor,occTop,spokenCol} from './planner-rules.js';
+import {CASUAL_TOPS,LUM,SLOTS,arriveN,camoPants,careLimit,colName,isoKey,dayClimate,dayRecs,desc,di,handPickSlot,hasVest,inRotation,isHandPick,isWorkday,itemSeason,items,key,keyDate,metalWord,needsJacket,needsTie,nm,occOf,patOf,planCol,prettyCols,primaryCol,pw,seasonFit,settings,shoeStyle,todayDate,trouserKind,watchOpts,wearsJacket,wearsTie} from './core.js';
+import {oddVestRate,oddVests,LOOK_K,fam,withColRun,pcol,SH,HARM,colsOf,lumOf,darkShirt,lightTop,darkMode,darkUnderLight,tieLum,shirtScore,tieScore,pairScore,patInfo,patsOf,patternScore,formalTop,clothesScore,shoeScore,sockEcho,sockScore,sockBright,sockBold,sockPatScore,leatherGroup,finish,metalOf,metalSame,enamelPref,psWhite,psSameTie,psEcho,pocketScore,beltFit,beltWait,shoeFormality,watchFit,PLAN_RULES,favKey,favLookKey,favLooks,favItemSet,isFavItem,favLookOf,QWIN,jacketGroup,JKT_SAME,colourRepeat,lockStale,idsAhead,shirtGroup,tieGroup,PAIR_GAP,PAIR_DAYS,shirtLook,tieLook,shirtRepeat,tieRepeat,lookRepeat,shoeSuits,clothesHard,accMetal,colRun,TIE_ON_SHIRT,BLAZER_TROUSERS,camoUniform,FORMAL_SHIRT_K,formalShirt,formalTie,OCC,shoeCtx,shoeClash,sockFormalDay,clipAllowed,PS_MIN,PS_AGAIN,SHOE_WATCH,SHOE_AGAIN,RAIN_SUEDE,FAV_REST_K,FAV_TIE,FAV_LOOK_REST,FAV_WEEK,SH_CAP,TIE_DUE,TIE_LIGHT,TIE_LIGHT_GAP,LIGHT_TIE_SHIRTS,LOOK_PAIR,LOOK_FREE,LOOK_RESTED,FORMAL_QWIN,TIE_CREEP,TIE_CREEP_MAX,JKT_AGAIN,NO_SHOES,wardStart,topGw,COMBO_CAP,comboRepeat,pairRepeat,TIE_GAP,NEXT_SHIRT,aheadTie,aheadShirt,SHOE_LINE,patsHard,shirtJacketHard,tieFlat,tieAsShirt,blackOnBlack,pantsAsJacket,oneColor,occTop,spokenCol} from './planner-rules.js';
 import {DIAL_KEYS,DIAL_NAMES,DIAL_OF_CHECK,DIAL_RULES,dCol,dialHarmony,dialTexture,dialOccasion,FRESH_FULL,dialFreshness,dialVariety,pairSeen,dialInterest,INT_W,dialLook} from './planner-dials.js';
 /* ---- "Another outfit" (the score card's row, 2026-11-30, the owner's placement B; history.js rerollWear) ----
    rec.reroll: the looks turned down for this day, oldest first, each {top, shirt, tie, bot} by id (top null when no jacket shows: then the
@@ -614,6 +614,8 @@ function frozenOutfit(rec,n,last){
   for(const s of SLOTS){const id=rec.ids[s],it=id&&items.find(i=>i.id===id);o[s]=it?{...it,rest:Math.min(n-(last[it.id]??-1e5),60)}:null;
     if((id&&!it)||(rec.gone&&rec.gone[s]))(o.gone||(o.gone={}))[s]=true}   // a piece deleted since: the day is rated without it (rateOutfit), not as "Incomplete" (rec.gone: a removed sample piece's slot, kit.js kitSampleDay)
   o.vest=!!(rec.vestOn&&o.suitDay&&hasVest(o.top));
+  // an odd vest worn that day (rec.vestOf: another suit's vest, Today's ⇄ or the plan's): as recorded
+  if(o.vest&&typeof rec.vestOf==='string'&&rec.vestOf!==rec.ids.top){const v=items.find(i=>i.id===rec.vestOf);if(v)o.vestOf=v}
   // a piece taken off that day (rec.off, see takeOff): the record already holds the outfit without it
   if(rec.off&&(rec.off.top||rec.off.tie||rec.off.pocket)){o.off={top:!!rec.off.top&&!o.top,tie:!!rec.off.tie&&!o.tie,...(rec.off.pocket&&!o.pocket&&o.top?{pocket:true}:{})};o.suitBot=!!(o.bot&&o.bot.type==='suit');if(o.off.top)o.offKind=o.suitBot||rec.kind==='suit'?'suit':'blazer'}   // (rec.kind: a suit taken off with other pants picked)
   if(rec.roll&&o.top&&o.top.type==='blouse')o.rolled=true;   // the uniform blouse's sleeves rolled up that day
@@ -633,7 +635,9 @@ function simStart(start){const lists={},by=t=>lists[t]||(lists[t]=items.filter(i
 const T=todayDate(),hasLinks=by('cufflinks').length>0,W0=wardStart();
 // the pool for one day: items in rotation that day (one on its way joins the day after it arrives)
 const arriving=items.some(i=>i.paused&&arriveN(i)!=null),byOn=n=>arriving?(t=>by(t).filter(i=>inRotation(i,n))):by;
-return {by,byOn,last:{},plan:{},T,hasLinks,W0,prev:[],prev3:null,pairs:[],hist:{},d:new Date(start),FL:favLooks(),favW:{},wn:0,favN:-1e9}}
+const byId=new Map(items.map(i=>[i.id,i]));
+return {by,byOn,last:{},plan:{},T,hasLinks,W0,prev:[],prev3:null,pairs:[],hist:{},d:new Date(start),FL:favLooks(),favW:{},wn:0,favN:-1e9,
+  byId,oddN:-1e9,oddW:{},oddP:new Map(),cw:oddCareSeed(byId,start,T)}}
 /* a day's lock, unless the wardrobe has outgrown it (lockStale) */
 const simLockOf=(s,r,n)=>r&&r.lock&&!lockStale(r,s.byOn(n))?r.lock:null;
 /* plans every workday up to end, from where the last call stopped */
@@ -644,13 +648,14 @@ for(const E=di(end);di(d)<=E;d.setDate(d.getDate()+1)){   // (day numbers: where
 return s.plan}
 /* one workday of the loop: a frozen day as it was, else planned (simPlanDay) */
 function simWorkday(s,d){s.wn++;const k=key(d),rec=dayRecs[k],n=di(d);
-  if(rec&&rec.ids&&(d<s.T||rec.worn===true)&&!idsAhead(rec)){const o=s.plan[k]=frozenOutfit(rec,n,s.last);o.ctx={prev:s.prev,prev3:s.prev3,n};if(rec.worn!==false)simWorn(s,o,n);return}   // (a day marked "Not worn" is not the previous workday for repeats; a day without a jacket is, see below)
+  if(rec&&rec.ids&&(d<s.T||rec.worn===true)&&!idsAhead(rec)){const o=s.plan[k]=frozenOutfit(rec,n,s.last);o.ctx={prev:s.prev,prev3:s.prev3,n};if(rec.worn!==false){simWorn(s,o,n);simOddWorn(s,o,n,d,false)}return}   // (a day marked "Not worn" is not the previous workday for repeats; a day without a jacket is, see below)
   if(s.W0&&d<s.W0&&d<s.T)return;   // before the wardrobe began (wardStart): nothing was worn then
   if(rec&&rec.noOutfit&&d<s.T)return;   // a past day dressed only from the sample wardrobe, since removed (kit.js kitSampleDay): no outfit recorded
   /* every worn workday is the previous workday for repeats, one without a jacket too (the jacket taken off, a casual day: the code review,
      CR-3-04: the next day could repeat its tie and shirt): its summary has no jacket group (colourRepeat, lookRepeat skip it), and
      simRemember keeps the jackets' own history (hist) to days with a jacket */
-  const o=simPlanDay(s,d,rec,true);s.plan[k]=o;simWorn(s,o,n)}
+  const o=simPlanDay(s,d,rec,true);s.plan[k]=o;simWorn(s,o,n);
+  simOddVest(s,d,rec,o,n);if(!(rec&&rec.worn===false))simOddWorn(s,o,n,d,true)}
 /* a day worn: it becomes the previous workday (prev, prev3), remembered (simRemember) and noted for the favorite looks (simFavNote) */
 function simWorn(s,o,n){s.prev3=s.prev[1]||null;s.prev=[simSumUp(o,n),s.prev[0]];simRemember(s,o);simFavNote(s,o,n)}
 /* a worn day as the repeats read it: jacket, shirt and tie color groups and ids, looks, shoes, day number */
@@ -698,6 +703,64 @@ function aheadOccSuit(s,r,x){const oc=occOf(r),sc=j=>occTop(oc,j,oc==='formal'?n
   return ranked.length>1&&ranked[0][0]>ranked[1][0]?ranked[0][1]:null}
 /* the blazer due on day x: the longest rested */
 function aheadBlazerDue(s,x){const pool=s.by('blazer');let due=null,dr=-1;for(const j of pool){const rr=di(x)-(s.last[j.id]??-1e5);if(rr>dr){dr=rr;due=j}}return due}
+/* ---- odd vests in the plan (2026-12-01, the owner's ask: "update my plan to incorporate" them) ----
+   On an ordinary vest day of a suit the plan may dress the day with the vest of another of his suits (planner-rules.js oddVests: only the
+   pairs it suggests among the suits in rotation that day) in place of the suit's own: o.vestOf, as Today's ⇄ pick gives it (history.js
+   setOddVest), so the picture, the cleaning count (option C, care.js careIds) and Today follow it. o.oddPlan marks it as the plan's (days.js
+   lockIds keeps it in the week's lock, history.js recordDays records it) and o.oddWhy holds the pair's reason. The outfit is chosen as
+   always and the vest put on after (simWorkday), so nothing else in the plan changes.
+   - the owner's choice wins: a day with his own vest choice (rec.vest: the vest's + / −, the ⇄ picker) wears what he chose (rec.vestOf while
+     it still goes with the day's suit); a day locked as shown keeps the vest its lock holds (none in a lock from before odd vests)
+   - only from today on, at most one in ODD_WEEK days (one already fixed in the days after counts: simOddAhead), on a day with no occasion,
+     pick, swap, "Another outfit", piece taken off, moved outfit, kept trip or favorite look, not marked not worn
+   - the vest's suit: in rotation that day (byOn: not away being cleaned, not paused), not the jacket of the workday before or after
+     (simNextJacket plans the next one ahead, nothing kept), and neither due nor one wear from due for cleaning (careLimit, counted as care.js
+     does with option C: simOddWorn), so a borrowed vest never sends a suit to the cleaner
+   - the best-scored pair first, but a pair comes back only after ODD_WEEK x (the wardrobe's pairs - 1, at most ODD_TURNS) days, so the
+     pairs take turns over the weeks */
+const ODD_WEEK=7,ODD_TURNS=3;
+const oddKey=(t,v)=>t.id+'>'+v.id;
+const oddPut=(o,v,why)=>{o.vestOf=v;o.oddPlan=true;o.oddWhy=why};
+function simOddVest(s,d,rec,o,n){
+  if(!o||o.frozen||!o.vest||!o.suitDay||!o.top||o.top.type!=='suit'||!o.tie)return;
+  // the owner's own vest choice
+  if(rec&&typeof rec.vest==='boolean'){const v=rec.vest&&typeof rec.vestOf==='string'&&s.byId.get(rec.vestOf);if(v&&v.id!==o.top.id&&oddVestRate(o.top,v).ok)o.vestOf=v;return}
+  // a day locked as shown, its jacket still the lock's: the vest it showed
+  const lk=simLockOf(s,rec,n);
+  if(lk&&lk.top===o.top.id){const v=typeof lk.vestOf==='string'&&s.byId.get(lk.vestOf),r=v&&s.byOn(n)('suit').includes(v)&&oddVestRate(o.top,v);if(r&&r.ok)oddPut(o,v,r.why);return}
+  if(+d<+s.T||(rec&&(rec.force||rec.skip||rec.reroll||rec.kind||rec.trip||rec.off||rec.own||rec.worn===false||rec.formal||rec.occasion))||o.formal||o.occasion||o.favDue||o.off)return;
+  if(n-s.oddN<ODD_WEEK||simOddAhead(s,d))return;
+  const suits=s.byOn(n)('suit'),list=oddVests(suits,o.top);if(!list.length)return;
+  const rest=ODD_WEEK*Math.min(oddPairs(s,suits)-1,ODD_TURNS),prevJ=s.prev[1]&&s.prev[1].jid,lim=careLimit('suit');let nextJ;
+  for(const x of list){const v=x.vest;
+    if(n-(s.oddW[oddKey(o.top,v)]??-1e9)<=rest||v.id===prevJ||(lim>0&&(s.cw[v.id]||0)+1>=lim))continue;
+    if(nextJ===undefined)nextJ=simNextJacket(s,d);
+    if(v.id===nextJ)continue;
+    oddPut(o,v,x.why);return}}
+/* the suggested pairs among these suits (each three-piece suit with the vests oddVests gives it), kept per simulation */
+function oddPairs(s,suits){const k=suits.map(i=>i.id).join();let p=s.oddP.get(k);
+  if(p==null){p=0;for(const t of suits)if(hasVest(t))p+=oddVests(suits,t).length;s.oddP.set(k,p)}return p}
+/* an odd vest the owner chose, or a lock holds, within ODD_WEEK days after d */
+function simOddAhead(s,d){const x=new Date(d);for(let g=1;g<ODD_WEEK;g++){x.setDate(x.getDate()+1);const r=dayRecs[key(x)];if(!r||r.worn===false||+x<+s.T)continue;
+    if((r.vest===true&&typeof r.vestOf==='string')||(r.lock&&typeof r.lock.vestOf==='string'))return true}return false}
+/* the jacket of the next workday after d: as worn, else planned ahead with nothing kept (rest counts put back), or null */
+function simNextJacket(s,d){const x=new Date(d);for(let g=0;g<10;g++){x.setDate(x.getDate()+1);if(!isWorkday(x))continue;const r=dayRecs[key(x)];
+    if(r&&r.ids&&(x<s.T||r.worn===true)&&!idsAhead(r))return r.worn===false?null:r.ids.top||null;
+    if((s.W0&&x<s.W0&&x<s.T)||(r&&r.noOutfit&&x<s.T))return null;
+    const keep={...s.last};s.wn++;try{const o=simPlanDay(s,new Date(x),r,true);return o&&o.top?o.top.id:null}finally{s.wn--;restoreLast(s.last,keep)}}
+  return null}
+/* a day worn: its odd vest is the latest (oddN) and its pair's (oddW); the suits it dirtied count toward their cleaning (cw: the day's suit,
+   and an odd vest's suit, option C). proj: a day planned, not recorded: from today on a suit reaching its limit is taken as cleaned then */
+function simOddWorn(s,o,n,d,proj){if(o.vestOf&&o.top&&o.vest){s.oddN=n;s.oddW[oddKey(o.top,o.vestOf)]=n}
+  if(proj&&+d<+s.T)return;   // (a past day the app never recorded: no wear the cleaning counts know)
+  oddCareAdd(s.cw,s.byId,isoKey(d),[o.top&&o.top.id,o.bot&&o.bot.id,o.vest&&o.vestOf?o.vestOf.id:null],proj)}
+function oddCareAdd(cw,byId,k,ids,proj){const lim=proj?careLimit('suit'):0;
+  for(const id of new Set(ids)){const i=id&&byId.get(id);if(!i||i.type!=='suit'||(i.cleaned&&k<=i.cleaned))continue;cw[id]=(cw[id]||0)+1;if(lim>0&&cw[id]>=lim)cw[id]=0}}
+/* the suits' wears since cleaning from the days recorded before the simulation starts (care.js careCounts' days, before start) */
+function oddCareSeed(byId,start,T){const cw={};
+  for(const r of Object.values(dayRecs)){if(!r||!r.ids||r.worn===false||typeof r.date!=='string')continue;const d=keyDate(r.date);if(!(+d<+start)||!(+d<+T))continue;
+    oddCareAdd(cw,byId,isoKey(d),[r.ids.top,r.ids.bot,r.vestOn&&r.suitDay&&r.vestOf!==r.ids.top?r.vestOf:null],false)}
+  return cw}
 /* ---- favorite looks (settings.fav.looks, the owner's design 2026-11-18) ----
    each comes back on its own about every three weeks. favW holds each look's last appearance (worn, picked or planned) as a workday count
    (wn), favN the day number of the last day any favorite look was. A look is due after FAV_LOOK_REST workdays, at most one in FAV_WEEK
@@ -745,4 +808,4 @@ const shoesWhyUnused=(i,ok,what,suedeKept)=>!ok?`${colName(primaryCol(i))} shoes
   :beltWait(i)?`None of your belts match them, so the planner keeps them back: add a ${beltWait(i)} and they come into your outfits.`:suedeKept?'Suede is kept for blazer days, and you have none.':'Another pair always suits the outfit better.';
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,frozenOutfit,lookLeather,planLook,outfit,rateOutfit,buildPlan,planSim,planStart,rankLooks};
-export {RR_MAX,LOOK_K,lookLeather,planLook,fam,withColRun,pcol,SH,HARM,colsOf,lumOf,darkShirt,lightTop,darkMode,darkUnderLight,tieLum,shirtScore,tieScore,pairScore,patInfo,patsOf,patternScore,formalTop,clothesScore,shoeScore,sockEcho,sockScore,sockBright,sockBold,sockPatScore,leatherGroup,finish,metalOf,metalSame,enamelPref,psWhite,psSameTie,psEcho,pocketScore,beltFit,beltWait,shoeFormality,watchFit,PLAN_RULES,favKey,favLookKey,favLooks,favItemSet,isFavItem,favLookOf,QWIN,jacketGroup,JKT_SAME,colourRepeat,lockStale,idsAhead,shirtGroup,tieGroup,PAIR_GAP,PAIR_DAYS,shirtLook,tieLook,shirtRepeat,tieRepeat,lookRepeat,shoeSuits,clothesHard,accMetal,outfit,HARD_CAP,rateOutfit,DIAL_KEYS,DIAL_NAMES,DIAL_OF_CHECK,DIAL_RULES,dCol,dialHarmony,dialTexture,dialOccasion,FRESH_FULL,dialFreshness,dialVariety,pairSeen,dialInterest,INT_W,dialLook,rankLooks,frozenOutfit,planSim,planStart,buildPlan,shoesWhyUnused};
+export {oddVestRate,oddVests,RR_MAX,LOOK_K,lookLeather,planLook,fam,withColRun,pcol,SH,HARM,colsOf,lumOf,darkShirt,lightTop,darkMode,darkUnderLight,tieLum,shirtScore,tieScore,pairScore,patInfo,patsOf,patternScore,formalTop,clothesScore,shoeScore,sockEcho,sockScore,sockBright,sockBold,sockPatScore,leatherGroup,finish,metalOf,metalSame,enamelPref,psWhite,psSameTie,psEcho,pocketScore,beltFit,beltWait,shoeFormality,watchFit,PLAN_RULES,favKey,favLookKey,favLooks,favItemSet,isFavItem,favLookOf,QWIN,jacketGroup,JKT_SAME,colourRepeat,lockStale,idsAhead,shirtGroup,tieGroup,PAIR_GAP,PAIR_DAYS,shirtLook,tieLook,shirtRepeat,tieRepeat,lookRepeat,shoeSuits,clothesHard,accMetal,outfit,HARD_CAP,rateOutfit,DIAL_KEYS,DIAL_NAMES,DIAL_OF_CHECK,DIAL_RULES,dCol,dialHarmony,dialTexture,dialOccasion,FRESH_FULL,dialFreshness,dialVariety,pairSeen,dialInterest,INT_W,dialLook,rankLooks,frozenOutfit,planSim,planStart,buildPlan,shoesWhyUnused};

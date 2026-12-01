@@ -14,7 +14,9 @@ async function saveDay(rec,quiet,auto){rec.updated=nextStamp(rec.updated);if(!au
    (fix round 3, W2-17-01); today's record is rewritten from the screen right after (recordDays) */
 function notAhead(rec,k){if(keyDate(k)>todayDate()){delete rec.ids;delete rec.suitDay;delete rec.vestOn;delete rec.auto}}
 /* (moved from locks.js with its text unchanged, the restructure S6a) */
-const lockIds=o=>{const l=idsOf(o);delete l.coat;return l};
+/* (an odd vest the plan put on the day, o.oddPlan: its suit as lock.vestOf, so the locked day keeps the vest it showed; the owner's own
+   choice is the day's rec.vestOf, never the lock's) */
+const lockIds=o=>{const l=idsOf(o);delete l.coat;if(o.vest&&o.vestOf&&o.oddPlan)l.vestOf=o.vestOf.id;return l};
 /* the one way the week's locks let go (the code review, CR-3-05/CR-3-14: five copies, and unlockClash's lacked the trip guard, so a pick
    today unlocked a kept trip): only rec.lock goes, saved as the lock's own change (lockOnly: core.js dayWins); a kept trip (pack.js
    rec.trip: its suitcase may be packed, audit 2026-11-14) and a day marked worn keep theirs. which(r): the days to release; mine: stop when
