@@ -245,6 +245,8 @@
 
 #### Stamps and records
 - `nowMs()` is the phone's time corrected by `clockSkew` (localStorage `clock_skew`); every stamp uses it; `nextStamp(prev)` always exceeds the stamp it replaces, so an edit or deletion beats its copy whatever the clocks
+- `nowMs()` never goes backwards in a page's life (D1-6-01: a clock set back stamped edits hours old, losing silently to another phone): at least the time at load (or at the last `setClockSkew`) plus `performance.now()` since (`clockSteady`, `clockBase`, `clockAnchor`); none in a vm or worker without `performance`
+- `nextStamp` is also above the last stamp this phone made (`stampTop`, localStorage `stamp_top`, across restarts); `setClockSkew` re-anchors and lowers `stampTop` to now when it was ahead
 - `takeSettings` drops settings marked removed (`kh` '-') from memory too
 - `cleanState` checks what comes in (`restoreBackup`, `syncLite`, full sync, `rollBack`) and what syncs send; per-field (`item.fs`, `day.fs`) and settings stamps pass; prose keeps quotes (`recProse`), only `< > \`` removed; a `hex` key's value must be a hex color; worker/records.js `proseOk`, `recCheck` match; `tests/records.test.js`
 
@@ -1271,6 +1273,7 @@
 - photos batch (`phBatch`, `SYNC_SEND_MAX` 16 MiB, ≤ `SYNC_BATCH_MAX` 40 rounds); 413 halves it (`syncSendMax`); still too big pauses to the next UTC day (`TOO_BIG_SYNC`); a roll-back's first batch keeps "Before the last roll-back" and ends `sync_restore`
 - sample upload filter: kit-sample.js `kitShareFilter(st, remote, join)` with `syncJoinAt()`
 - `syncNow` during a run returns one shared queued run (`syncAgain`)
+- `syncPull()` = `syncOnce(true)`: fetches and merges the backup, uploads nothing (no KV write), sets no status, fails silently; a run already going serves it; kit-import.js uses it (D1-6-02)
 
 #### Timing and limits
 - testers back up on background/close or 15 min after the first change (`TESTER_SYNC_MS`, `syncDue`); the owner 2.5 s after a change
@@ -1281,6 +1284,7 @@
 - iOS Safari tab (`safariTab`: `homeIOS`, not `homeStandalone`) adds the Download backup hint while paused (`SAFARI_KEEP`)
 - `last_sync`, pause, `syncJoinMark`, `sync_wait`, `syncDue` use `nowMs()`; `tests/syncwrite.test.js`
 - `clockLearn` takes the gap from `x-now` (under `CLOCK_MIN` 3 s = 0); `clockTell` warns once at an hour+ (`clock_told`); `clockFix` pulls stamps over `CLOCK_AHEAD` (10 min) ahead back; `tests/clock.test.js`
+- `clockText`: "Your phone’s clock is 2 hours behind. To fix it, turn on Set Automatically…" (no claim that changes are dated right: D1-6-01)
 
 #### Merging
 - a connected device saves nothing at start-up until the backup is merged (`afterPull`, `pulledYet`, `pullDone`): history, locks, arrivals, `texSwatches`, `recolourSpecSetts`, `upgradeCloseups`, `upgradePhotos`, `smallPhotos` (stale phones overwrote newer picks and revived deleted items)
@@ -1396,6 +1400,7 @@
 - Details card: Name and Brand on top (`wardFieldsTop`), Material and Notes at the end (`wardFieldsEnd`, reported unused by ESLint; left in); the name titles the grid, sheet header, Today's list and picker; a watch's Details holds `WATCH_DETAILS_MAX` (120) letters
 - the fields are ordinary item properties merged field by field; names lose bidi override and isolate characters on save (`setItemField`, fields.js `wardSaveFields`)
 - `setItemField` saves on leave and 600 ms after typing (`itemFieldSoon`) without redrawing the sheet; typing is also kept in `localStorage.ward_pending` and flushed on `pagehide` (`wardFlush`); `wardPendingRestore` (`start-safety` hook) restores a killed edit only if the field is unchanged
+- `setItemField` calls today-plan.js `planDirty()` for name and brand: Today's pieces card says them from the plan (D1-10-01)
 - `matMigrate` (`MAT_RENAME`, the owner's wording): shirts with material exactly "nylon/spandex" or "nylon" become "performance stretch" via `putRaw` and `scheduleSync`, after `whenPulled` and from dress.js `dressSynced`
 - `sockToeMigrate` (after the first pull and from dress.js `dressSynced`): sets `toeColor`, clears a plain sock's second and third colors, stamps only those fields; idempotent, the drawing byte for byte the same
 #### Delete and Duplicate
@@ -1621,6 +1626,8 @@
 ### `sync-status.js`
 
 - holds `showSyncStatus` (pinned on `backup-changed`) and `safariWord`: the Backup line keeps the last backup while the next runs
+- "Backed up … · N items" counts the pieces a backup holds (`upNow`: not sample pieces he hasn't made his, kit-sample.js `kitSends`'s rule, inlined to keep the run order; D1-1-01)
+- a "Backup failed: …" line adds "Your changes are safe on this phone." (`FAIL_SAFE`) unless the phone's storage failed (D1-7-03)
 
 ### `backupfile.js`
 
@@ -1666,6 +1673,7 @@
 #### Preview and saving
 - preview rows say what was left out and why; nothing saves until "Add N items"; "Download a template" (`KIT_TEMPLATE`, a `data:` link: a revoked blob can fail on iPhone)
 - ticks (`kitImpTick`); `kitDupMark` leaves rows matching pieces already there unticked (`kitDupKey`; 3 rows with 1 there adds 2), sample pieces not his never match
+- opening the sheet fetches the backup (`kitPullStart` → sync.js `syncPull`) and re-marks the rows when it lands (`kitRemark`: a row keeps its tick unless what it adds changed); `kitImportGo` waits for it up to `KIT_PULL_MS` (8 s) and, if rows changed, redraws instead of adding (D1-6-02: a phone not synced since another imported the same sheet doubled the wardrobe)
 - re-run (the owner's decision 5): a row of the same type and colors with other pattern/name/details (`kitDiff` over `KIT_UPD`) is offered as an update (`x.upd`, `x.diff`, li `.upd`), each piece matched once; "Add as new" (`kitAsNew`)
 - the button says "Add 3, update 7" (`kitAdds`, `kitUpds`), "Adding k of n…" over 40 rows; `kitImportGo` writes adds and updated copies (`kitApply`) in one transaction (`kitStore(list, prog, upd)`), keeping ids; `kitImpBusy` stops a double tap
 - Undo lasts `KIT_IMP_UNDO_MS` (20 s) and restores updated pieces (`kitUnsave({its, qs, olds})` → `kitDelMany(ids, olds)`); then "Take them out" (`kitUnimport`, `KIT_IMP_LAST`) for `KIT_IMP_KEEP_MS` (7 days), added pieces only, leaving pieces changed since (`kitLastImp`), syncing first when connected
@@ -1777,6 +1785,7 @@
 - the page is inert while up (`setupInert`; z-index 980, under Settings); under `navigator.webdriver` it opens only with `SETUP_AUTO` (`setupAuto`)
 - the step on screen is kept in `localStorage.setup_at` (`setupKeep`/`setupResume`: {k, again, before, vestSet}; removed by `setupClose`); a cut-off "Run setup again" reopens at start-up whatever `setupNo` says, or is dropped if it can't open then
 - a tap at the closing tap's spot within `SETUP_TAP_MS` (350) is dropped (`setupTapGuard`, a capture listener on `document`); a double tap on Get started / Next / Back steps once (`setupGoDouble`); tests wait 400 ms between taps
+- those guards and add.js `addCalm` time by `performance.now()`: by `Date.now()` a clock set back left the gear dead for hours (D1-6-03)
 - Today's checklist (`setupToday`, rows `setupNeeds`): suit or blazer, shirt, tie, pants ("If no suit"), shoes; empty Wardrobe: `setupWardEmpty()` (`#wempty`)
 - "Try a sample wardrobe" (`setupSample`) finishes the setup only once the sample is stored (kit-sample.js `kitSampleDone`); `setupOpen` closes a Home Screen sheet (kit.js `kitHomeClose`)
 - the day rows and °C/°F are named groups; a step change is announced ("Step 3 of 7: …", `announce`) and focus stays on Next / Back
@@ -2052,6 +2061,7 @@
 - `snapLabel` names day and item count ("Mon, Nov 16, start of the day · 5 items"); an empty copy's question says it empties the wardrobe
 - the list loads when Backup opens, once per page life, one request at a time; 429 `what:'list'` says `SNAP_CAP`
 - a roll-back restamps above every copy and tombstones the rest, sends `reason:'restore'` (worker keeps `snap:before-restore`), marked first in `sync_restore` (sync.js `restoreWanted`/`restoreDone`); `rollSay` toasts with Undo (`rollBack({id, label})`); `tests/rollback.test.js`
+- a roll-back whose upload failed says "Rolled back on this device (N items). The backup could not be updated yet: it gets the roll-back…"; why is the Sync line's (D1-7-02: it was said twice)
 - a pre-setup copy (`snapPreSetup`) restores no settings
 
 ### `settings.js`
@@ -2711,6 +2721,7 @@
 - `--only` W2-13- (prefix, or several comma-separated), `--jobs <n>` (script groups at once; default a quarter of threads, 2 to 8), `--app <dir>` (another copy), `--record-net`, `--no-retry`, `--list`.
 - A verifier group's scripts share a lab port (verifier N: 9610+10×(N-1)) and run sequentially; each CR script is its own group and port (`groupOf`).
 - Exits 1 on any REPRODUCED or NO VERDICT; a non-passing script reruns alone after the rest and is named flaky; logs, kv files, profiles, screenshots go to git-ignored `tests/replay/.work/`.
+- The audit of 2026-12-01's replays are `D1-<verifier>-<n>.js` (helpers `_d1v<verifier>-lib.js`), in their verifier's port group like the W scripts.
 - W2-19-09 (text-size cap at 150%) is kept on purpose by the owner: REPRODUCED expected, NOT REPRODUCED fails "kept behavior changed" (`KEPT`).
 - Old builds replayed (26cd8b1, c4a549b, 7a28f96) are made with `git archive` into `.work/builds/<sha>` (`RP.old` in `tests/replay/harness/paths.js`); a shallow clone gives NO VERDICT: `git fetch --unshallow origin`.
 - No owner photos: `tests/replay/harness/make-photos.js` draws 18 photo-sized stand-ins into `.work/photos`.
