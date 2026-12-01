@@ -57,11 +57,15 @@ function pickScores(slot,o){const k=key(sel),mk=k+'|'+slot+'|'+JSON.stringify(id
 /* Suggest another (swapSlot) never brings a real mistake while a piece not yet shown makes a clean outfit (W2-17-07, fix round 3: a black
    shirt under a navy suit, 69, with lavender not yet offered): when the planner's next choice is a hard one, the best-scoring clean piece
    not in the cycle yet is pinned instead (it joins the cycle on the next tap); nothing clean left, the planner's choice stays */
+/* nor, on the tie, a tie worn on one of the three workdays before while a tie not yet shown wasn't (the owner's rule, planner-rules.js
+   TIE_GAP: the planner keeps it, but with the rest of the outfit pinned its next choice could be the tie of two workdays ago, audit D1-5-03) */
+const tieAgain=o=>!!(o&&o.tie&&o.ctx)&&[...(o.ctx.prev||[]).slice(0,2),o.ctx.prev3].some(p=>!!p&&p.tid===o.tie.id);
 /** @param {*} k @param {*} o @param {*} slot @param {*} rec @param {*} pool */ function suggestClean(k,o,slot,rec,pool){if(window.TEST_PLAN||!rec.skip)return;
-  const sim=pickSim(),next=sim.peek(k,rec);if(!rateOutfit(next).hard.length)return;
-  let best=null;for(const c of pool){if(rec.skip[slot].includes(c.id))continue;const r=rateOutfit(sim.peek(k,{...rec,force:{...rec.force,[slot]:c.id}}));
-    if(!r.hard.length&&(!best||r.score>best.s))best={id:c.id,s:r.score}}
-  if(best)rec.force={...rec.force,[slot]:best.id}}
+  const sim=pickSim(),next=sim.peek(k,rec),hard=rateOutfit(next).hard.length>0,again=slot==='tie'&&tieAgain(next);if(!hard&&!again)return;
+  let best=null,clean=null;for(const c of pool){if(rec.skip[slot].includes(c.id))continue;const n=sim.peek(k,{...rec,force:{...rec.force,[slot]:c.id}}),r=rateOutfit(n);
+    if(r.hard.length)continue;if(!clean||r.score>clean.s)clean={id:c.id,s:r.score};
+    if(!(slot==='tie'&&tieAgain(n))&&(!best||r.score>best.s))best={id:c.id,s:r.score}}
+  const pick=best||(hard?clean:null);if(pick)rec.force={...rec.force,[slot]:pick.id}}
 /* how well a candidate suits the rest of the day's outfit (higher is better): the score it gives (pickScores), or the planner's rules
    of thumb in the tests' fixed plan */
 /** @param {*} slot @param {*} o @param {*} c */ function fitOf(slot,o,c){if(window.TEST_PLAN)return fitRule(slot,o,c);const r=pickScores(slot,o).get(c.id);return r?r.score:fitRule(slot,o,c)}

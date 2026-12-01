@@ -121,7 +121,7 @@ function openCare(){openSettings('laundry')}   // (Today's "See what is due")
 /* ---- the cleaning frame on Today's picture (the owner's design, 2026-11-14) ----
    A suit or blazer one wear short of its cleaning limit has a yellow frame round the picture and a banner along its bottom ("1 wear left ·
    Suit – wear 4 of 5", wear dots on the left), on its last wear a red one ("Last wear · Suit – to the cleaner today"), and worn past it
-   red "Overdue · Suit – worn 6 of 5". On today and coming days: the wears planned between today and the day are counted too, so a suit
+   red "Overdue · Suit – wear 6 of 5". On today and coming days: the wears planned between today and the day are counted too, so a suit
    that is yellow today is red the next time it is planned. Both stay inside the picture: the frame is drawn inside its edge and the
    banner over its bottom, cut out round the tie swatch when the swatches reach down into it; careBandFit measures the swatch, so the cut
    follows it when the swatches shrink (a swatch tapped). On today and past days the ✕/✓ row and the swatches sit above the banner. */
@@ -137,7 +137,7 @@ function careDayState(o,d){const p=careTop(o);if(!p||!CARE_FRAME.includes(p.type
     const q=+x===+day?o:planMonth(x.getFullYear(),x.getMonth())[k];if(careTop(q)&&careTop(q).id===p.id)n++}
   if(n<limit-1)return null;const what=p.type==='suit'?'Suit':'Blazer';
   return n===limit-1?{k:'near',n,limit,bold:'1 wear left',rest:`${what} – wear ${n} of ${limit}`}
-    :n===limit?{k:'last',n,limit,bold:'Last wear',rest:`${what} – to the cleaner today`}:{k:'over',n,limit,bold:'Overdue',rest:`${what} – worn ${n} of ${limit}`}}
+    :n===limit?{k:'last',n,limit,bold:'Last wear',rest:`${what} – to the cleaner today`}:{k:'over',n,limit,bold:'Overdue',rest:`${what} – wear ${n} of ${limit}`}}   // ("wear", as above: n counts this day's wear, which the item sheet's "Worn N times" doesn't yet; "worn 13 of 4" beside "Worn 12 times", audit D1-1-03)
 /* what figureStage (today.js) puts in the picture's frame: {cls, html}, or null */
 /** @param {*} o */ function careFrame(o){const s=careDayState(o,sel);if(!s)return null;
   const dots=Array.from({length:s.limit},(_,i)=>`<i${i<s.n?' class="on"':''}></i>`).join('')+(s.n>s.limit?`<em>+${s.n-s.limit}</em>`:'');

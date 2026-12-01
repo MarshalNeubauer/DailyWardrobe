@@ -34,6 +34,9 @@ const stats=async({ok,chromium,url})=>{
     ok(s.worn==='2026-11-4,2026-11-8,2026-11-9'&&s.navy===2&&s.ch===0&&s.tie===2&&s.last==='2026-11-8',`worn counts come from the days really worn: not the day marked "Not worn", not a planner warm-up day from before the items existed (${s.worn})`);
     ok(s.plan>100&&s.plan<140&&s.firstPlan==='2026-11-11'&&/^2027-5-/.test(s.lastPlan)&&s.sumTop===s.plan&&s.planNavy>10&&s.next,`planned counts cover the next six months from tomorrow (${s.plan} outfits, ${s.firstPlan} to ${s.lastPlan})`);
     ok(s.tiles.split(',')[0]==='22'&&s.tiles.split(',')[1]==='3'&&+s.tiles.split(',')[2]===s.plan,`the tiles summarise items, days worn and outfits planned (${s.tiles})`);
+    // 'Your scores' weeks are the work weeks (Sunday to Thursday here), this one last, not 7-day windows back from today (audit D1-5-04)
+    const tr=await p.evaluate(()=>HOOK.buildStats().trend.map(t=>[HOOK.key(t.from),t.from.getDay(),t.n]));
+    ok(tr.length>1&&tr.every(t=>t[1]===0)&&tr[tr.length-1][0]==='2026-11-8'&&tr[tr.length-1][2]===2&&tr[tr.length-2][0]==='2026-11-1'&&tr[tr.length-2][2]===1,`Your scores: each week starts on the work week's Sunday, this week (Nov 8, 9) last (${JSON.stringify(tr.slice(-2))})`);
     // never worn, with reasons
     const un=await p.evaluate(()=>[...document.querySelectorAll('#st-unused .st-row')].map(r=>r.querySelector('.st-nm').textContent+' → '+r.querySelector('small').textContent));
     const why=n=>(un.find(u=>u.toLowerCase().startsWith(n))||'');
