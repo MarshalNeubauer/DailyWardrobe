@@ -79,8 +79,9 @@ const weeklock=async({ok,chromium,url,WARDROBES,settle})=>{
     const lk=await p.evaluate(()=>Object.fromEntries(['2026-11-10','2026-11-11','2026-11-12','2026-11-13'].map(k=>[k,JSON.stringify(HOOK.dayRecs[k].lock)])));
     await p.evaluate(()=>{HOOK.TODAY_OVERRIDE='2026-11-16T12:00:00';HOOK.cache={};HOOK.sel=new Date(2026,10,16);HOOK.renderToday()});
     await p.waitForFunction(()=>['2026-11-10','2026-11-11','2026-11-12','2026-11-13'].every(k=>HOOK.dayRecs[k]&&HOOK.dayRecs[k].ids),null,{timeout:8000}).catch(()=>{});
-    const past=await p.evaluate(lk=>{const strip=x=>{const c={...x};delete c.coat;return JSON.stringify(c)},ks=Object.keys(lk);
-      return {ids:ks.every(k=>HOOK.dayRecs[k].ids&&strip(HOOK.dayRecs[k].ids)===lk[k]),worn:ks.every(k=>HOOK.wornDays().some(w=>w.date===k))}},lk);
+    // (a planned odd vest is the lock's vestOf, not a slot: it is recorded as the day's rec.vestOf, planner.js simOddVest)
+    const past=await p.evaluate(lk=>{const strip=x=>{const c={...x};delete c.coat;delete c.vestOf;return JSON.stringify(c)},ks=Object.keys(lk);
+      return {ids:ks.every(k=>HOOK.dayRecs[k].ids&&strip(HOOK.dayRecs[k].ids)===strip(JSON.parse(lk[k]))&&(HOOK.dayRecs[k].vestOf||null)===(JSON.parse(lk[k]).vestOf||null)),worn:ks.every(k=>HOOK.wornDays().some(w=>w.date===k))}},lk);
     ok(past.ids&&past.worn,`locked workdays that passed without the app being opened are recorded with the pieces they showed and count as worn (${JSON.stringify(past)})`);
     ok(errs.length===0,'no page errors ('+errs.join('; ')+')');
   }finally{await browser.close()}

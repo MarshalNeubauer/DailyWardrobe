@@ -229,8 +229,8 @@ function goToday(){const h=homeDay();setSel(new Date(h));setView({y:h.getFullYea
 /* ---- the day's pieces: a folded box (a strip of fabric chips, like the month box) that unfolds into the full list ---- */
 let listOpen=false;
 function piecesBox(o){
-  const pcs=[['top',o.top],['vest',o.vest?o.top:null],['bot',o.suitDay?null:o.bot],['shirt',o.shirt],['tie',o.tie],['clip',o.clip],['links',o.links],['pocket',o.pocket],['watch',o.watch],['belt',o.belt],['socks',o.socks],['shoes',o.shoes],['coat',o.coat]].filter(([,i])=>i);
-  const chips=pcs.map(([s,i])=>`<span class="pchip${s==='vest'?' vest':''}" title="${slotLabel(s,o)}: ${esc(s==='vest'?'matching vest':shortDesc(i)||nm(i))}">${swatchSVG(i,true)}</span>`).join('');
+  const pcs=[['top',o.top],['vest',o.vest?o.vestOf||o.top:null],['bot',o.suitDay?null:o.bot],['shirt',o.shirt],['tie',o.tie],['clip',o.clip],['links',o.links],['pocket',o.pocket],['watch',o.watch],['belt',o.belt],['socks',o.socks],['shoes',o.shoes],['coat',o.coat]].filter(([,i])=>i);
+  const chips=pcs.map(([s,i])=>`<span class="pchip${s==='vest'?' vest':''}" title="${slotLabel(s,o)}: ${esc(s==='vest'?(o.vestOf?(itemTitle(o.vestOf)||nm(o.vestOf))+'’s vest':'matching vest'):shortDesc(i)||nm(i))}">${swatchSVG(i,true)}</span>`).join('');
   const pp=piecesParts(o),sum=pp.map((t,k)=>nameHtml(k?t:sentence(t))).join(' · ');   // each name kept in its place in an English line (<bdi>, W2-16-10)
   const leg=canPick(o)&&!o.frozen?`<p class="plegend" aria-hidden="true"><span>⇄</span> choose another${offOn(o)&&(o.top||o.tie||o.pocket)?' · <span>−</span> take off for today':''}</p>`:'';
   const ub=leg?uniBtn(o):'';   // the Uniform button at the legend's right end (uniform.js, 2026-11-30)

@@ -312,7 +312,7 @@ function watchFit(w,shoe,belt){
 
 /* bump PLAN_RULES whenever the planning rules change: on the next start the app re-plans the days after today (the week's locks and
    the app's own recorded pieces go; the owner's swaps and picks (force, skip, the vest) and a kept trip stay: replanFuture(true) in history.js) */
-const PLAN_RULES=32;   // what each number changed: CLAUDE.md, "PLAN_RULES history" (add the next one there)
+const PLAN_RULES=33;   // what each number changed: CLAUDE.md, "PLAN_RULES history" (add the next one there)
 /* ---- favorites (2026-11-18, the owner's approved design, option B): settings.fav = {looks:[{j,sh,tie,at}], items:[id]}, marked by hand
    only (fav.js). A favorite look is the day's jacket, shirt and tie by id (j null on a day without a jacket, tie null without a tie). The
    planner brings a favorite look back on its own (favDue in planSim) and gives favorite pieces a rest target shorter by a fifth (FAV_REST_K)
@@ -479,8 +479,8 @@ const occTop=(oc,j,season)=>oc==='formal'?formalTop(j):OCC[oc].top(j,season);
    suit based on tan was a "tan jacket" in the reasons (W2-17-04). prettyCols turns the key into its name */
 const spokenCol=i=>primaryCol(i);
 /* ---- odd vests (2026-12-01, the owner's ask): a suit worn with the vest of another of his three-piece suits, e.g. a charcoal vest
-   under the light gray suit. Suggestions only: the planner never plans one (Today's Vest row offers them, the suit's item sheet lists
-   them); the matching vest stays the default. The menswear rules the owner accepted:
+   under the light gray suit. Today's Vest row offers them, the suit's item sheet lists them, and the plan wears one now and then
+   (planner.js simOddVest: about once a week, the pairs in turn); the matching vest stays the usual. The menswear rules the owner accepted:
    - a clear contrast: the vest at least ODD_DL L* darker and ODD_DE dE00 away (a near miss looks like a mistake), never lighter
    - the same color family or a classic neutral mix (ODD_MIX: charcoal, black or navy on gray; navy or charcoal on navy; brown on brown
      and tan); black only on gray (ODD_BLACK)
