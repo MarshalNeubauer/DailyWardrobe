@@ -90,11 +90,11 @@ function setupClose(){
   backDrop('setup');
 }
 /* a double tap on Skip or "Add my first item": the second tap landed on what the setup uncovered (Settings' ⚙ under Skip, the tour's Next
-   under "Add my first item"; audit 2026-11-15). A tap at the same spot within SETUP_TAP_MS of the one that closed the setup is dropped */
+   under "Add my first item"; audit 2026-11-15). A tap at the same spot within SETUP_TAP_MS of the one that closed the setup is dropped (timed by the steady\n   clock, performance.now: by Date.now a clock set back made the time since negative and the gear dead for hours, D1-6-03) */
 const SETUP_TAP_MS=350;
 let setupTap=null,setupTapOn=false;
-function setupTapGuard(e){if(!e||!e.detail)return;setupTap={x:e.clientX,y:e.clientY,t:Date.now()};if(setupTapOn)return;setupTapOn=true;
-  document.addEventListener('click',ev=>{const g=setupTap;if(!g||Date.now()-g.t>SETUP_TAP_MS)return;
+function setupTapGuard(e){if(!e||!e.detail)return;setupTap={x:e.clientX,y:e.clientY,t:performance.now()};if(setupTapOn)return;setupTapOn=true;
+  document.addEventListener('click',ev=>{const g=setupTap;if(!g||performance.now()-g.t>SETUP_TAP_MS)return;
     if(Math.abs(ev.clientX-g.x)<44&&Math.abs(ev.clientY-g.y)<44){ev.preventDefault();ev.stopImmediatePropagation()}},true)}
 /* Cancel on "Run setup again": what it changed goes back as it was */
 function setupCancel(e){setupTapGuard(e);const b=setup.before||{},changed=SETUP_UNDO.filter(k=>JSON.stringify(settings[k]===undefined?null:settings[k])!==JSON.stringify(b[k]===undefined?null:b[k]));
@@ -139,7 +139,7 @@ function setupCityOpen(){return SETUP_STEPS[setup.at]==='weather'&&!setup.cityWa
 /* (fix round 2) a double tap on Get started / Next / Back moved two steps (the button is drawn again under the finger): a tap at the spot of
    the last step's tap within SETUP_TAP_MS is dropped, as Skip's (setupTapGuard). Only real taps (e.detail); calls from code always step */
 let setupGoTap=null;
-function setupGoDouble(e){if(!e||!e.detail)return false;const g=setupGoTap,now=Date.now();
+function setupGoDouble(e){if(!e||!e.detail)return false;const g=setupGoTap,now=performance.now();
   if(g&&now-g.t<SETUP_TAP_MS&&Math.abs(e.clientX-g.x)<44&&Math.abs(e.clientY-g.y)<44)return true;
   setupGoTap={x:e.clientX,y:e.clientY,t:now};return false}
 function setupGo(n,e){if(setupGoDouble(e))return;
