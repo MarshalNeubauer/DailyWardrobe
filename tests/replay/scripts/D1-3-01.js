@@ -2,7 +2,7 @@
 // today-gestures.js) on the visit that installs the service worker is stored by sw.js's install and served for the whole version:
 // with the server healthy again, a cold start is still unstyled / has no figure / no day swipe. No card, no retry, no err_log.
 // Faults at the network level (the lib's fault server), on the first visit only; cleared before the sample is loaded.
-const L = require('./_v3d1-lib.js');
+const L = require('./_d1v3-lib.js');
 async function stuck(phones, name, faults, check) {
   L.F.clear(); for (const [f, k] of faults) L.F.set(f, k);
   const ph = await L.phone(name); phones.push(ph);

@@ -1,6 +1,6 @@
 // D1-3-08: cal-worker.js arriving empty (200) on the visit that installs the service worker: calFeed waits on calAsk({op:'meta'}),
 // which the empty worker never answers, so Settings > Calendar stays on "Reading your calendar…" (no timeout, no message).
-const L = require('./_v3d1-lib.js');
+const L = require('./_d1v3-lib.js');
 L.run('d1-3-08', async (phones, info) => {
   L.F.clear(); L.F.set('cal-worker.js', 'empty');
   const ph = await L.connected('d1-3-08', info); phones.push(ph);

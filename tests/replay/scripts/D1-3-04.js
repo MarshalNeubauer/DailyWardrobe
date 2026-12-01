@@ -1,6 +1,6 @@
 // D1-3-04: first visit (no service worker), today.js stalls (the server holds it 100 s, once): header and tab bar over an empty Today,
 // with no "Loading…" line and no card, until WebKit gives up on the request (~60 s); then the automatic retry starts the app.
-const L = require('./_v3d1-lib.js');
+const L = require('./_d1v3-lib.js');
 L.run('d1-3-04', async phones => {
   L.F.clear(); L.F.set('today.js', 'slow', 1, 100000);
   const ph = await L.phone('d1-3-04'); phones.push(ph);

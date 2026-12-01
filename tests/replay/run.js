@@ -28,12 +28,12 @@ const KEPT = { 'W2-19-09': 'the text-size cap at 150% (kept on purpose by the ow
 const DIR = RP.SCRIPTS, LOGS = path.join(RP.SCRATCH, 'logs');
 const only = (arg('only') || '').split(',').map(s => s.trim()).filter(Boolean);
 // the audit's W<n>-<verifier>-<n>.js, and the code review's fix-round replays CR-<reviewer>-<nn>.js (2026-11-17): a CR- script has a
-// port group no other script uses (its own lab port, chosen in the script), so each is a group of its own and runs beside the others;
-// the 2026-12-01 audit's D<n>-<verifier>-<n>.js: one group per verifier ("D1-3"), whose scripts share that group's own ports
-const ids = fs.readdirSync(DIR).filter(f => /^(?:W\d-\d+-\d+(-[a-z]+)?|CR-\d+-\d+[a-z]?|D\d-\d+-\d+)\.js$/.test(f)).map(f => f.slice(0, -3))
+// port group no other script uses (its own lab port, chosen in the script), so each is a group of its own and runs beside the others
+// the audit of 2026-12-01's D1-<verifier>-<n>.js join their verifier's group like the W scripts (verifier 6: port 9660)
+const ids = fs.readdirSync(DIR).filter(f => /^(?:[WD]\d-\d+-\d+(-[a-z]+)?|CR-\d+-\d+[a-z]?)\.js$/.test(f)).map(f => f.slice(0, -3))
   .filter(id => !only.length || only.some(p => id.startsWith(p)))
   .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
-const groupOf = id => /^CR-/.test(id) ? id : /^D/.test(id) ? id.match(/^D\d-\d+/)[0] : +id.match(/^W\d-(\d+)-/)[1];
+const groupOf = id => /^CR-/.test(id) ? id : +id.match(/^[WD]\d-(\d+)-/)[1];
 const groups = new Map(); for (const id of ids) { const g = groupOf(id); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(id) }
 const TIMES = path.join(LOGS, 'times.json');
 let times = {}; try { times = JSON.parse(fs.readFileSync(TIMES, 'utf8')) } catch {}

@@ -1,7 +1,7 @@
 // D1-3-05: with the start-up card showing, the header and tab bar stay live and each tap answers with the technical
 // "Something went wrong: act.js: no handler named …" toast pointing to Settings, which can't open.
 // First visit (no service worker yet), today.js routed to 404 on every request (Playwright context.route): one reload, then the card.
-const L = require('./_v3d1-lib.js');
+const L = require('./_d1v3-lib.js');
 L.run('d1-3-05', async phones => {
   const ph = await L.phone('d1-3-05'); phones.push(ph);
   await ph.ctx.route(/\/today\.js(\?.*)?$/, r => r.fulfill({ status: 404, contentType: 'text/plain', body: 'not found' }));
