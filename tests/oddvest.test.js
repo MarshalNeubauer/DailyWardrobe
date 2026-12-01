@@ -38,6 +38,8 @@ const rules=async({ok,chromium,url})=>{
     ok(!r.lightFlan.ok&&/flannel or tweed with worsted/.test(r.lightFlan.why),`flannel never goes with worsted (${r.lightFlan.why})`);
     ok(!r.navyBlack.ok&&/black goes on gray/.test(r.navyBlack.why),`black only on gray (${r.navyBlack.why})`);
     ok(r.lightBlack.ok&&r.lightBlack.score<r.lightChar.score,`black on gray ranks below charcoal (${r.lightBlack.score} < ${r.lightChar.score})`);
+    const C=x=>['contrast','family','pattern','weight'].map(k=>x.checks[k]?1:0).join('');
+    ok(C(r.lightChar)==='1111'&&C(r.lightMid)==='0111'&&C(r.tanChar)[1]==='0'&&C(r.twoPat)==='1101'&&C(r.lightFlan)==='1110',`each rule is reported on its own (contrast, family, pattern, weight: ${[r.lightChar,r.lightMid,r.tanChar,r.twoPat,r.lightFlan].map(C).join(' ')})`);
     ok(!r.lightTwo.ok&&!r.self.ok,'only another suit with a vest of its own; never the suit itself');
     ok(r.all.length<=r.max&&r.all.every((x,i,a)=>x.score>=r.min&&(!i||a[i-1].score>=x.score)),`only the good ones, best first, at most ${r.max} (${r.all.map(x=>x.vest.name+' '+x.score).join(', ')})`);
     ok(r.light[0]==='Charcoal herringbone'&&r.char.length===0,`the light gray suit's best is the charcoal herringbone vest; the charcoal suit has none (${r.light.join(', ')} | ${r.mid.join(', ')} | ${r.tan.join(', ')})`);
@@ -72,7 +74,7 @@ const today=async({ok,chromium,url,settle})=>{
     const b=await p.evaluate(()=>{const W=__W,o=HOOK.planFor()[HOOK.key(HOOK.sel)],r=HOOK.dayRecs[HOOK.key(HOOK.sel)],row=document.querySelector('#ibox .vest-row');
       const z=HOOK.asmCmItems(o,'vest'),own={...o,vestOf:undefined},sigs=[HOOK.asmCmSig(own),HOOK.asmCmSig(o)].map(s=>s.split('|'));
       const fig=HOOK.figureSvg(o,'tv-'),figOwn=HOOK.figureSvg(own,'tv0-');
-      return {rec:{vest:r.vest,vestOf:r.vestOf===W.char.id},vestOf:o.vestOf&&o.vestOf.id===W.char.id,row:row.textContent.replace(/\s+/g,' ').trim(),ids:HOOK.idsOf(o).vest===W.char.id,lock:!('vest' in HOOK.lockIds(o)),
+      return {rec:{vest:r.vest,vestOf:r.vestOf===W.char.id},vestOf:o.vestOf&&o.vestOf.id===W.char.id,row:row.textContent.replace(/\s+/g,' ').trim(),ids:!Object.values(HOOK.idsOf(o)).includes(W.char.id),lock:!Object.values(HOOK.lockIds(o)).includes(W.char.id),
         wc:z.waistcoat.id===W.char.id&&z.jacket.id===W.light.id,ownWc:HOOK.asmCmItems(own,'vest').waistcoat.id===W.light.id,
         diff:sigs[1].filter(s=>!sigs[0].includes(s)),fig:/class="fig-vest"><path d="[^"]*" fill="url\(#tv-vestB\)"/.test(fig)&&!/vestB/.test(figOwn),label:/with the vest of/.test(fig),
         sheet:document.querySelector('#pick-sheet').classList.contains('on'),reset:!!document.querySelector('#rbox')}});
@@ -80,13 +82,25 @@ const today=async({ok,chromium,url,settle})=>{
     ok(/Charcoal herringbone’s vest/.test(b.row)&&b.reset,`the Vest row names it, and Reset is offered (${b.row})`);
     ok(b.wc&&b.ownWc&&b.diff.length===1&&/^waistcoat:#/.test(b.diff[0]),`the painter paints the vest zone in that suit's cloth: only the waistcoat's line of the picture key changes (${b.diff.join()})`);
     ok(b.fig&&b.label,'the drawing fills the vest with that suit\'s cloth too, and says so');
-    ok(b.ids&&b.lock,'the day\'s pieces hold the vest (ids.vest); the week\'s lock does not');
+    ok(b.ids&&b.lock,'the day\'s pieces and the week\'s lock leave the vest\'s suit out (the day keeps it as rec.vestOf)');
     const after=await sig(),changed=Object.keys(before).filter(k=>before[k]!==after[k]);
     ok(Object.keys(before).length>20&&!changed.length,`the plan is otherwise unchanged: every day's pieces as before (${changed.join()||'none changed'})`);
-    // worn: the wear counts on the vest's suit (stats.js wornDays, care.js careCounts)
-    const w=await p.evaluate(async()=>{const W=__W;await HOOK.setWorn(true);const d=HOOK.wornDays().find(x=>x.date==='2026-11-9'),rec=HOOK.dayRecs['2026-11-9'];
-      HOOK.cache={};return {worn:!!d&&d.ids.vest===W.char.id,rec:rec.ids&&rec.ids.vest===W.char.id,care:(HOOK.careCounts()[W.char.id]||0)>=1}});
-    ok(w.worn&&w.rec&&w.care,`marked worn, the vest's wear counts on its suit (${JSON.stringify(w)})`);
+    // worn (the owner's option C, 2026-12-01): the odd vest counts toward its suit's cleaning only; never toward that suit's last worn, cost
+    // per wear, Insights or rest. The day's own suit counts as usual. Measured against the same day worn with the matching vest.
+    const count=()=>p.evaluate(()=>{const W=__W;HOOK.cache={};const d=HOOK.wornDays().find(x=>x.date==='2026-11-9'),ww=HOOK.wardWear(),cp=HOOK.cpwWears();
+      const nxt={};for(const [y,m] of [[2026,10],[2026,11]]){const P=HOOK.planMonth(y,m);for(const k of Object.keys(P))if(HOOK.keyDate(k)>new Date(2026,10,9)&&P[k])nxt[k]=JSON.stringify(HOOK.idsOf(P[k]))}
+      return {worn:!!d,vestOf:d&&d.vestOf,care:HOOK.careCounts()[W.char.id]||0,careTop:HOOK.careCounts()[W.light.id]||0,ward:ww.n[W.char.id]||0,last:ww.last[W.char.id]?HOOK.isoKey(ww.last[W.char.id]):'',wardTop:ww.n[W.light.id]||0,
+        cpw:(cp[W.char.id]||[]).length,cpwTop:(cp[W.light.id]||[]).length,insights:Object.values(d?d.ids:{}).includes(W.char.id),next:JSON.stringify(nxt)}});
+    await p.evaluate(()=>HOOK.setWorn(true));await settle(p,200);
+    const wOdd=await count();
+    await p.evaluate(async()=>{const r={...HOOK.dayRecs['2026-11-9']};delete r.vestOf;await HOOK.saveDay(r)});const wOwn=await count();
+    await p.evaluate(async()=>{await HOOK.saveDay({...HOOK.dayRecs['2026-11-9'],vestOf:__W.char.id})});
+    ok(wOdd.worn&&wOdd.vestOf===await p.evaluate(()=>__W.char.id)&&wOdd.care===wOwn.care+1,`marked worn, the odd vest counts toward its suit's cleaning (${wOwn.care} → ${wOdd.care})`);
+    ok(wOdd.ward===wOwn.ward&&wOdd.last===wOwn.last,`…but not toward that suit's wears or last worn on the Wardrobe (${wOdd.ward}, ${wOdd.last})`);
+    ok(wOdd.cpw===wOwn.cpw,`…nor its cost per wear (${wOdd.cpw} wears)`);
+    ok(!wOdd.insights,'…nor Insights (the day\'s pieces don\'t name it)');
+    ok(wOdd.next===wOwn.next,'…nor its rest: the days after are planned the same as with the matching vest');
+    ok(wOdd.careTop===wOwn.careTop&&wOdd.careTop>=1&&wOdd.wardTop===wOwn.wardTop&&wOdd.wardTop>=1&&wOdd.cpwTop===wOwn.cpwTop&&wOdd.cpwTop>=1,`the day's own suit counts as usual (care ${wOdd.careTop}, wears ${wOdd.wardTop}, cost per wear ${wOdd.cpwTop})`);
     await p.evaluate(()=>HOOK.setWorn(null));await settle(p,200);
     // the vest off drops the odd vest; Reset drops both
     const off=await p.evaluate(async()=>{await HOOK.setOddVest(__W.navy.id);const a=HOOK.dayRecs['2026-11-9'].vestOf===__W.navy.id&&HOOK.planFor()['2026-11-9'].vestOf.id===__W.navy.id;

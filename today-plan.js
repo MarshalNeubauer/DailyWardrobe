@@ -20,9 +20,9 @@ function planMonth(y,m){const k=y+'-'+m;if(cache[k])return cache[k];if(planRuns.
   return cache[k]=oddVestOn(planTrim((cache.sim||(cache.sim=planSim(start))).upTo(new Date(y,m+1,0))))}
 /* an odd vest (2026-12-01; history.js vestChoices): the planner never plans one, so it is put on the planned outfit here, on a vest day of a
    suit: o.vestOf = the suit whose vest is worn. A coming day reads the owner's pick (rec.vestOf), kept only while it still goes with the
-   day's suit (oddVestRate: a jacket swapped since drops it); a past or worn day (frozen) what was recorded (rec.ids.vest) */
+   day's suit (oddVestRate: a jacket swapped since drops it); a past or worn day (frozen) keeps what it recorded */
 function oddVestOn(plan){for(const [k,o] of Object.entries(plan)){if(!o||typeof o!=='object')continue;if('vestOf' in o)delete o.vestOf;
-    const r=dayRecs[k],id=r&&o.vest&&o.suitDay&&o.top?(o.frozen?r.ids&&r.ids.vest:r.vestOf):null,v=id&&items.find(i=>i.id===id);
+    const r=dayRecs[k],id=r&&o.vest&&o.suitDay&&o.top?r.vestOf:null,v=id&&items.find(i=>i.id===id);
     if(v&&v.id!==o.top.id&&(o.frozen||oddVestRate(o.top,v).ok))o.vestOf=v}
   return plan}
 /* no outfit is shown for a day before the wardrobe existed (the day the first item was added; items from before `added` existed set no
@@ -54,7 +54,7 @@ function snapIn(x,byId){if(!x||typeof x!=='object'||x instanceof Date)return x;
 /** @param {*} s */ function planSnapUse(s){try{if(!s||!s.plan||s.sig!==planSig()||window.TEST_PLAN)return false;const byId=new Map(items.map(i=>[i.id,i]));
     cache[s.k]=snapIn(s.plan,byId);cache.snap=s.k;planSnapUsed=s.k;return true}catch(e){console.warn('kept plan not used',e);return false}}
 let planSnapUsed=null;   // the month start-up drew from the kept plan (read by tests/speed.test.js)
-const outSig=o=>o&&JSON.stringify([idsOf(o),!!o.vest,!!o.suitDay,o.notes||[]]);   // (idsOf: an odd vest too, ids.vest)
+const outSig=o=>o&&JSON.stringify([idsOf(o),!!o.vest,!!o.suitDay,o.notes||[]].concat(o.vestOf?[o.vestOf.id]:[]));   // (an odd vest too)
 let planSnapT=0;
 function planSnapSoon(){clearTimeout(planSnapT);planSnapT=setTimeout(()=>{const T=todayDate(),k=T.getFullYear()+'-'+T.getMonth(),p=cache[k];if(!p||cache.snap||window.TEST_PLAN||!items.length)return;
   try{metaPut(PLAN_SNAP,{k,sig:planSig(),plan:snapOut(p,new Map(items.map(i=>[i.id,i]))),t:Date.now()}).catch(e=>console.warn('plan not kept',e))}catch(e){console.warn('plan not kept',e)}},1500)}

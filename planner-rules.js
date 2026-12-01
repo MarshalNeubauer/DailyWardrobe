@@ -495,21 +495,23 @@ const ODD_DL=12,ODD_DE=11,ODD_MIN=70,ODD_MAX=3,ODD_BLACK=20,ODD_PAT=6;
 const ODD_WEIGHT={flannel:'soft',tweed:'soft',cashmere:'soft','camel hair':'soft',moleskin:'soft',corduroy:'pile',velvet:'pile',linen:'linen','linen blend':'linen',cotton:'cotton',seersucker:'cotton','tropical wool':'light'};
 const oddWeight=i=>{const m=String(i.material||'').toLowerCase().trim();return m?ODD_WEIGHT[m]||'worsted':null};   // (wool, wool blend, mohair blend …: worsted)
 const ODD_CLOTH={soft:'flannel or tweed',pile:'corduroy or velvet',linen:'linen',cotton:'cotton',light:'tropical wool',worsted:'worsted'};
-const oddCol=i=>colName(primaryCol(i)).toLowerCase(),oddA=t=>(/^[aeiou]/.test(t)?'an ':'a ')+t;
+// (an owner's color named in British spelling reads in American English in these reasons)
+const oddCol=i=>colName(primaryCol(i)).toLowerCase().replace(/\bgrey\b/g,'gray').replace(/colour/g,'color'),oddA=t=>(/^[aeiou]/.test(t)?'an ':'a ')+t;
 function oddVestRate(suit,vest){
   if(!suit||!vest||suit===vest||suit.id===vest.id||suit.type!=='suit'||!hasVest(vest))return {ok:false,score:0,why:''};
   const cs=fam(planCol(suit)),cv=fam(planCol(vest)),fs=ODD_FAM[cs],fv=ODD_FAM[cv],ls=rgbLab(...hexRgb(colOf(suit))),lv=rgbLab(...hexRgb(colOf(vest))),dl=ls[0]-lv[0],de=dE00(ls,lv);
-  const no=why=>({ok:false,score:0,why,dl,de});
+  const ps=PAT_TYPE[patOf(suit)],pv=PAT_TYPE[patOf(vest)],ws=oddWeight(suit),wv=oddWeight(vest),ss=itemSeason(suit),sv=itemSeason(vest);
+  // each rule on its own (checks: true passes), so a page can show them all; why names the first that fails
+  const checks={contrast:dl>=ODD_DL&&de>=ODD_DE,family:!!(fs&&fv&&ODD_MIX[fs].includes(fv))&&!(cv==='black'&&fs!=='gray'),pattern:!(ps&&pv),
+    weight:!(ws&&wv&&ws!==wv),season:!(ss&&sv&&ss!=='all'&&sv!=='all'&&ss!==sv)};
+  const no=why=>({ok:false,score:0,why,dl,de,checks});
   if(!fs||!fv||!ODD_MIX[fs].includes(fv))return no(`${oddA(oddCol(vest))} vest clashes with ${oddA(oddCol(suit))} suit`);
   if(cv==='black'&&fs!=='gray')return no(`black goes on gray, not on ${oddCol(suit)}`);
   if(dl<=0)return no('lighter than the suit: an odd vest is darker');
   if(dl<ODD_DL||de<ODD_DE)return no('too close to the suit’s color: it reads as a mismatch');
-  const ps=PAT_TYPE[patOf(suit)],pv=PAT_TYPE[patOf(vest)];
-  if(ps&&pv)return no(`two patterns (${patOf(suit)} and ${patOf(vest)})`);
-  const ws=oddWeight(suit),wv=oddWeight(vest);
-  if(ws&&wv&&ws!==wv)return no(`${ODD_CLOTH[wv]} with ${ODD_CLOTH[ws]}: different cloth weights`);
-  const ss=itemSeason(suit),sv=itemSeason(vest);
-  if(ss&&sv&&ss!=='all'&&sv!=='all'&&ss!==sv)return no('a warm-weather cloth with a cold-weather one');
+  if(!checks.pattern)return no(`two patterns (${patOf(suit)} and ${patOf(vest)})`);
+  if(!checks.weight)return no(`${ODD_CLOTH[wv]} with ${ODD_CLOTH[ws]}: different cloth weights`);
+  if(!checks.season)return no('a warm-weather cloth with a cold-weather one');
   // the score: a clear step in lightness (best around 15-35 L*), a classic mix, a plain vest
   let score=60+Math.min(dl-ODD_DL,20)-Math.max(0,dl-35)*.5,how;
   if(fs==='gray'&&fv==='gray'){score+=cv==='black'?10-ODD_BLACK:10;how=cv==='black'?`black on ${oddCol(suit)}, a strong contrast`:`darker ${oddCol(vest)} on ${oddCol(suit)}, the classic odd vest`}
@@ -519,7 +521,7 @@ function oddVestRate(suit,vest){
   else {score+=2;how=`${oddCol(vest)} on ${oddCol(suit)}: quiet neutrals`}
   if(pv)score-=ODD_PAT;
   const pat=pv?`; its ${patOf(vest)} is the only pattern`:ps?`; a plain vest under the ${patOf(suit)}`:'';
-  return {ok:true,score:Math.round(score),why:how+pat,dl,de}}
+  return {ok:true,score:Math.round(score),why:how+pat,dl,de,checks}}
 function oddVests(list,suit){if(!suit||suit.type!=='suit')return [];const out=[];
   for(const v of list||[]){if(!v||v.type!=='suit'||v.id===suit.id)continue;const r=oddVestRate(suit,v);if(r.ok&&r.score>=ODD_MIN)out.push({vest:v,score:r.score,why:r.why})}
   return out.sort((a,b)=>b.score-a.score||(a.vest.id<b.vest.id?-1:1)).slice(0,ODD_MAX)}

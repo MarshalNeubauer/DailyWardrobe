@@ -6,9 +6,7 @@ import {ask} from './bus.js';
 import {SLOTS,dayFields,dayRecs,keyDate,nextStamp,todayDate} from './core.js';
 import {atomic,txs} from './app.js';
 import {planDirty} from './today-plan.js';
-/* (2026-12-01) an odd vest worn (o.vestOf, today-plan.js oddVestOn) is ids.vest: its suit's wears count it (stats.js wornDays); not a
-   SLOTS slot, so the planner and the locks (lockIds) never read it */
-const idsOf=o=>{const r=Object.fromEntries(SLOTS.map(s=>[s,o[s]?o[s].id:null]));if(o.vestOf&&o.vest)r.vest=o.vestOf.id;return r};
+const idsOf=o=>Object.fromEntries(SLOTS.map(s=>[s,o[s]?o[s].id:null]));
 async function saveDay(rec,quiet,auto){rec.updated=nextStamp(rec.updated);if(!auto){delete rec.lockOnly;delete rec.base}const was=dayRecs[rec.date];dayRecs[rec.date]=rec;   /* (core.js dayFields: the fields changed since the copy before get this save's stamp; the one in memory, or, changed in place, the stored one) */
   if(was!==rec){dayFields(rec,was);await txs('days','readwrite',s=>s.put(rec))}else await atomic('days',rec.date,cur=>{dayFields(rec,cur);return {put:rec}});planDirty();if(!quiet)ask('sync-soon');ask('remind-soon')}
 /* a coming day's record holds no pieces (ids): they are written when the day is shown (recordDays, today) or once it is past. A pick or
@@ -16,7 +14,7 @@ async function saveDay(rec,quiet,auto){rec.updated=nextStamp(rec.updated);if(!au
    (fix round 3, W2-17-01); today's record is rewritten from the screen right after (recordDays) */
 function notAhead(rec,k){if(keyDate(k)>todayDate()){delete rec.ids;delete rec.suitDay;delete rec.vestOn;delete rec.auto}}
 /* (moved from locks.js with its text unchanged, the restructure S6a) */
-const lockIds=o=>{const l=idsOf(o);delete l.coat;delete l.vest;return l};
+const lockIds=o=>{const l=idsOf(o);delete l.coat;return l};
 /* the one way the week's locks let go (the code review, CR-3-05/CR-3-14: five copies, and unlockClash's lacked the trip guard, so a pick
    today unlocked a kept trip): only rec.lock goes, saved as the lock's own change (lockOnly: core.js dayWins); a kept trip (pack.js
    rec.trip: its suitcase may be packed, audit 2026-11-14) and a day marked worn keep theirs. which(r): the days to release; mine: stop when

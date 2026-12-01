@@ -66,7 +66,7 @@ function rankFor(o){if(!o||!hasOutfit(o))return null;if(window.TEST_PLAN)return 
   const done=res=>{if(rankMemo!==mine||!res)return;res.wall=Math.round(performance.now()-t0);mine.v=res;rankFill()};
   const w=rankWorker();
   if(w){rankWait.set(id,{done,P,o});w.postMessage(JSON.parse(JSON.stringify({rank:{id,settings,list:[...list.values()].map(strip),pools:Object.fromEntries(Object.entries(P).map(([s,l])=>[s,l.map(i=>i.id)])),
-    ids:Object.fromEntries(SLOTS.map(s=>[s,o[s]?o[s].id:null])),day:{suitDay:!!o.suitDay,suitBot:!!o.suitBot,clim:o.clim||null,formal:!!o.formal,occasion:o.occasion||null}}})))}
+    ids:idsOf(o),day:{suitDay:!!o.suitDay,suitBot:!!o.suitBot,clim:o.clim||null,formal:!!o.formal,occasion:o.occasion||null}}})))}
   else setTimeout(()=>{try{done(rankLooks(P,o))}catch(e){console.warn(e)}},30);   // (where workers aren't available)
   return null}
 /* the rank's answer arrived: put it into the card on screen, if it is still this outfit's */

@@ -78,7 +78,7 @@ let outfitMove=null;
 /* (mvSig, a day's outfit signed for the cells, is month.js's since the restructure S3e, 2026-11-26: read here as a global) */
 const MOVE_HOLD=380,MOVE_SLOP=8;
 function moveRecs(src,dst,plan){const o=(plan||planFor())[src];if(!o)return null;const ids=idsOf(o),force={};
-  for(const [s,v] of Object.entries(ids))if(v&&s!=='coat'&&s!=='vest')force[s]=v;   // the coat is the weather's choice (an odd vest, ids.vest, moves as rec.vestOf)
+  for(const [s,v] of Object.entries(ids))if(v&&s!=='coat')force[s]=v;   // the coat is the weather's choice
   // pieces taken off (rec.off) and rolled sleeves (rec.roll) go with the outfit: the pieces that came off stay pinned (setOff pinned
   // them) and a suit with its jacket off is still a suit day; the day it left is planned afresh, and the target's own go (R4 N-2)
   const sr=dayRecs[src]||{},off=sr.off&&(sr.off.top||sr.off.tie||sr.off.pocket)?{...sr.off}:null;

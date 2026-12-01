@@ -1,6 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	86c527fcd8af7e9fe579
-# tested	618ad108f88350f76b68
+# tested	62fa76209f15d1693597
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -30,7 +29,7 @@ a11y.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	backD
 a11y.test.js	backupfile.js	<loaded>
 a11y.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 a11y.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-a11y.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careBandTap	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine	laundryDays	renderCareUI
+a11y.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careBandTap	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine	laundryDays	renderCareUI
 a11y.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 a11y.test.js	colpick-new.js	<loaded>
 a11y.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -78,7 +77,7 @@ a11y.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	jsq	loadRenders	look
 a11y.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	renderFor	renderItemPicUI	schedulePrefetch	wardPic
 a11y.test.js	pickscore.js	<loaded>	fitOf	fitRule	fitTag	handPool	pickSub	slotPool
 a11y.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-a11y.test.js	planner-rules.js	<loaded>	accFams	clothesScore	colsOf	colsOf0	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	isCamo	isFavItem	jacketGroup	lockStale	oddVestRate	oddVests	outfitScore	patInfo	patsOf	patternScore	pcol	shirtGroup	shirtScore	spokenCol	tieGroup	tieScore	uniformSplit
+a11y.test.js	planner-rules.js	<loaded>	accFams	clothesScore	colsOf	colsOf0	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	isCamo	isFavItem	jacketGroup	lockStale	oddVestRate	oddVests	oddWeight	outfitScore	patInfo	patsOf	patternScore	pcol	shirtGroup	shirtScore	spokenCol	tieGroup	tieScore	uniformSplit
 a11y.test.js	planner.js	<loaded>
 a11y.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 a11y.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
@@ -482,7 +481,7 @@ acts.test.js	bus.js	<any>	<loaded>	ask	emit	need	needFn	on	register	runHooks	ser
 acts.test.js	cal-worker.js	<any>
 acts.test.js	calendar.js	<any>	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
 acts.test.js	calparse.js	<any>
-acts.test.js	care.js	<any>	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI
+acts.test.js	care.js	<any>	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop	laundryDays	renderCareUI
 acts.test.js	checklist.js	<any>	<loaded>
 acts.test.js	colpick-new.js	<any>	<loaded>
 acts.test.js	colpick-read.js	<any>	<loaded>
@@ -596,7 +595,7 @@ actsindex.test.js	bus.js	<any>	<loaded>	ask	emit	need	needFn	on	register	runHook
 actsindex.test.js	cal-worker.js	<any>
 actsindex.test.js	calendar.js	<any>	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
 actsindex.test.js	calparse.js	<any>
-actsindex.test.js	care.js	<any>	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careLists	careName	careNote	careState	careSum	careTop	careWornLine	laundryDays	laundryPick	renderCare	renderCareUI	setLaundryDays
+actsindex.test.js	care.js	<any>	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careLists	careName	careNote	careState	careSum	careTop	careWornLine	laundryDays	laundryPick	renderCare	renderCareUI	setLaundryDays
 actsindex.test.js	checklist.js	<any>	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 actsindex.test.js	colpick-new.js	<any>	<loaded>
 actsindex.test.js	colpick-read.js	<any>	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -644,7 +643,7 @@ actsindex.test.js	photo-keys.js	<any>	<loaded>	comboKey	comboSig	fnv64	jsq	loadR
 actsindex.test.js	photos.js	<any>	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	itemPicsTap	lastWorn	missingItemPics	picCol	prefetchRenders	renderFor	renderItemPicUI	schedulePrefetch	wardPic
 actsindex.test.js	pickscore.js	<any>	<loaded>	fitOf	fitRule	fitTag	handPool	pickSub	slotPool
 actsindex.test.js	planner-dials.js	<any>	<loaded>	dCol	pairSeen
-actsindex.test.js	planner-rules.js	<any>	<loaded>	accFams	beltFit	blackOnBlack	clothesScore	colsOf	colsOf0	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	formalTie	formalTop	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	metalOf	oddVestRate	oddVests	oneColor	outfitScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtScore	shoeClash	shoeCtx	shoeScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieScore	uniformSplit
+actsindex.test.js	planner-rules.js	<any>	<loaded>	accFams	beltFit	blackOnBlack	clothesScore	colsOf	colsOf0	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	formalTie	formalTop	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	metalOf	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtScore	shoeClash	shoeCtx	shoeScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieScore	uniformSplit
 actsindex.test.js	planner.js	<any>	<loaded>	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding
 actsindex.test.js	remind.js	<any>	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 actsindex.test.js	safety.js	<any>	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
@@ -664,7 +663,6 @@ actsindex.test.js	sync.js	<any>	<loaded>	afterPull	pulledYet	scheduleSync	setSyn
 actsindex.test.js	tag-request.js	<any>	<loaded>	tagStatsCard
 actsindex.test.js	tagging.js	<any>	<loaded>	tagNotes
 actsindex.test.js	tests/fixedplan.js	<any>
-actsindex.test.js	tests/webkit.js	<any>
 actsindex.test.js	theme.js	<any>	<loaded>	applyTheme	cycleTheme	themeTap
 actsindex.test.js	toast.js	<any>	<loaded>	toast	toastDrop	toastOff	undoOff
 actsindex.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup
@@ -819,12 +817,12 @@ additemacts.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorro
 additemacts.test.js	backupfile.js	<loaded>
 additemacts.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 additemacts.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-additemacts.test.js	care.js	<loaded>	careBadge	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine
+additemacts.test.js	care.js	<loaded>	careBadge	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine
 additemacts.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpBind	cmpDiff	cmpDiffText	cmpDrawn	cmpHtml	cmpImg	cmpLab	cmpLoad	cmpMatchHtml	cmpMount	cmpPaint	cmpPaper	cmpPaperLine	cmpSize	cmpSlide	cmpSt	cmpSteps
 additemacts.test.js	colpick-new.js	<loaded>
 additemacts.test.js	colpick-read.js	<loaded>	rdAddBtn	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
 additemacts.test.js	colpick.js	<loaded>	@window.addEventListenerkeydown	EP	colBtn	colFieldLabel	colHas	colRows	colShows	colTidy	patBtn	patTitle	patVar
-additemacts.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	DIAL_OPTS	accentOf	accentsOf	acctBase	applyCustom	arriveN	askPersist	camoPat	careLimit	careTimes	careWashed	careWord	casualTop	clockAnchor	clockSteady	colBase	colName	colOf	colorDesc	colsFor	dE00	dayClimate	dayFields	desc	di	esc	fitCol	fmtDay	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	labHex	labOf	leatherWord	lum	matTypeOne	matTypeWord	matsFor	metalOptsFor	metalWord	mix	nameHtml	nameIso	nextStamp	nm	noBidi	normCol	normColFor	normPat	nowMs	occOf	offDays	offName	ownMats	paperCloth	patBase	patLabel	patName	phSigOf	phSm	planCol	primaryCol	rgbHex	rgbLab	sentence	set items	setWardrobe	settingsOpen	shadeFor	shadeHex	shadeName	shoeStyle	shortCol	shortDesc	sockPatterned	strapBand	styleWord	subHashes	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	trueToday	typeWord	watchOpts	wearsJacket	workOnDay
+additemacts.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	DIAL_OPTS	accentOf	accentsOf	acctBase	applyCustom	arriveN	askPersist	camoPat	careLimit	careTimes	careWashed	careWord	casualTop	clockAnchor	clockSteady	colBase	colName	colOf	colorDesc	colsFor	dE00	dayClimate	dayFields	desc	di	esc	fitCol	fmtDay	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemSeason	itemTitle	key	keyDate	keySettings	keySplit	labHex	labOf	leatherWord	lum	matSeason	matTypeOne	matTypeWord	matsFor	metalOptsFor	metalWord	mix	nameHtml	nameIso	nextStamp	nm	noBidi	normCol	normColFor	normPat	nowMs	occOf	offDays	offName	ownMats	paperCloth	patBase	patLabel	patName	patOf	phSigOf	phSm	planCol	primaryCol	rgbHex	rgbLab	sentence	set items	setWardrobe	settingsOpen	shadeFor	shadeHex	shadeName	shoeStyle	shortCol	shortDesc	sockPatterned	strapBand	styleWord	subHashes	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	trueToday	typeWord	watchOpts	wearsJacket	workOnDay
 additemacts.test.js	cost.js	<loaded>	cpwBlock	cpwCur	cpwCurOk	cpwFmt	cpwOf	cpwOut	cpwPriced	cpwQRow	cpwRegion	cpwSaveFields	cpwSum	cpwSym
 additemacts.test.js	days.js	<loaded>	idsOf	lockIds	releaseLocks	saveDay
 additemacts.test.js	daysoff.js	<loaded>	refreshHolidays
@@ -867,7 +865,7 @@ additemacts.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	jsq	loadRende
 additemacts.test.js	photos.js	<loaded>	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	renderFor	schedulePrefetch	wardPic
 additemacts.test.js	pickscore.js	<loaded>
 additemacts.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-additemacts.test.js	planner-rules.js	<loaded>	fam	favItemSet	favLookOf	favRead	isFavItem	jacketGroup	oddVestRate	oddVests	shirtGroup	spokenCol	tieGroup
+additemacts.test.js	planner-rules.js	<loaded>	fam	favItemSet	favLookOf	favRead	isFavItem	jacketGroup	oddVestRate	oddVests	oddWeight	shirtGroup	spokenCol	tieGroup
 additemacts.test.js	planner.js	<loaded>
 additemacts.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go
 additemacts.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
@@ -1036,7 +1034,7 @@ advicefresh.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	
 advicefresh.test.js	backupfile.js	<loaded>
 advicefresh.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 advicefresh.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-advicefresh.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine
+advicefresh.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine
 advicefresh.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	cmpMount
 advicefresh.test.js	colpick-new.js	<loaded>
 advicefresh.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -1084,7 +1082,7 @@ advicefresh.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	l
 advicefresh.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	renderFor	schedulePrefetch	wardPic
 advicefresh.test.js	pickscore.js	<loaded>
 advicefresh.test.js	planner-dials.js	<loaded>	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	pairSeen	surfOf
-advicefresh.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lightTop	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddA	oddCol	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
+advicefresh.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lightTop	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddA	oddCol	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
 advicefresh.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayLooks	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	outfit	outfitNotes	planLook	planSim	planStart	rankLooks	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	simFavNote	simFixedAhead	simLockOf	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 advicefresh.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go
 advicefresh.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -1252,7 +1250,7 @@ asmahead.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 asmahead.test.js	backupfile.js	<loaded>
 asmahead.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 asmahead.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-asmahead.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careNoun	careTop
+asmahead.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careTop
 asmahead.test.js	checklist.js	<loaded>
 asmahead.test.js	colpick-new.js	<loaded>
 asmahead.test.js	colpick-read.js	<loaded>
@@ -1373,7 +1371,7 @@ asmaheadonce.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop
 asmaheadonce.test.js	backupfile.js	<loaded>
 asmaheadonce.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 asmaheadonce.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-asmaheadonce.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI
+asmaheadonce.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop	laundryDays	renderCareUI
 asmaheadonce.test.js	checklist.js	<loaded>
 asmaheadonce.test.js	colpick-new.js	<loaded>
 asmaheadonce.test.js	colpick-read.js	<loaded>
@@ -2448,7 +2446,7 @@ asmserverpic.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 asmserverpic.test.js	backupfile.js	<loaded>
 asmserverpic.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 asmserverpic.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-asmserverpic.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+asmserverpic.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 asmserverpic.test.js	checklist.js	<loaded>
 asmserverpic.test.js	colpick-new.js	<loaded>
 asmserverpic.test.js	colpick-read.js	<loaded>
@@ -3126,7 +3124,7 @@ back.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	backD
 back.test.js	backupfile.js	<loaded>
 back.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 back.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-back.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careLists	careNote	careState	careSum	careTop	careWornLine	laundryDays	openCare	renderCare	renderCareUI
+back.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careLists	careNote	careState	careSum	careTop	careWornLine	laundryDays	openCare	renderCare	renderCareUI
 back.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	cmpMount
 back.test.js	colpick-new.js	<loaded>
 back.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -3174,7 +3172,7 @@ back.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	lookSig	
 back.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	renderFor	renderItemPicUI	schedulePrefetch	wardPic
 back.test.js	pickscore.js	<loaded>	fitOf	fitRule	fitTag	handPool	pickSub	slotPool
 back.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-back.test.js	planner-rules.js	<loaded>	accFams	beltFit	beltWait	blackOnBlack	clothesScore	colsOf	colsOf0	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	metalOf	metalSame	oddVestRate	oddVests	oneColor	outfitScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtScore	shoeClash	shoeCtx	shoeScore	sockBold	sockEcho	sockFormalDay	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieScore	uniformSplit
+back.test.js	planner-rules.js	<loaded>	accFams	beltFit	beltWait	blackOnBlack	clothesScore	colsOf	colsOf0	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	metalOf	metalSame	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtScore	shoeClash	shoeCtx	shoeScore	sockBold	sockEcho	sockFormalDay	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieScore	uniformSplit
 back.test.js	planner.js	<loaded>	metalsWhy	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding
 back.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 back.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -3194,7 +3192,6 @@ back.test.js	tag-request.js	<loaded>	tagStatsCard
 back.test.js	tagging.js	<loaded>
 back.test.js	tests/fixedplan.js	<any>
 back.test.js	tests/pace.js	<any>
-back.test.js	tests/webkit.js	<any>
 back.test.js	theme.js	<loaded>	applyTheme
 back.test.js	toast.js	<loaded>	toast	toastDrop	undoHere	undoOff
 back.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -3241,7 +3238,7 @@ backgesture-item.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	c
 backgesture-item.test.js	colpick-new.js	<loaded>	cnAskBox	cnBackTap	cnColBase	cnCost	cnDWord	cnHasClose	cnHex	cnHsv	cnOpenTap	cnPaperDefault	cnPaperLine	cnPatBase	cnRetakeHtml	cnWithPat	colNewBack	openColNew	openPatNew	pnOpenTap	renderColNew	renderPatNew
 backgesture-item.test.js	colpick-read.js	<loaded>	@backOnrd	get rd	rdAccCard	rdAccOf	rdBack	rdBar	rdClose	rdCloseTap	rdColBase	rdColCard	rdColMain	rdColOf	rdCost	rdCostLine	rdDoneHtml	rdDraw	rdEditorBtn	rdEls	rdItem	rdLightNote	rdMain	rdMatCard	rdMatOf	rdOff	rdOpen	rdPaperHtml	rdPatBase	rdPatCard	rdPatMain	rdPatOf	rdPreview	rdReadTap	rdRefresh	rdRender	rdRetakeHtml	rdRun	rdStart
 backgesture-item.test.js	colpick.js	<loaded>	@backOver	@window.addEventListenerkeydown	EP	closeColPick	colAskHtml	colBtn	colBtnTap	colChoices	colFamily	colFieldLabel	colHas	colNear	colNewFor	colPickDraw	colRows	colShows	colSwipe	colTarget	cpCloseTap	cpFig	cpSeg	cpSwipe	cpTyping	cpViews	get colPick	openColPick	patAskHtml	patBtn	patChoices	patGroupOf	patNewFor	patTitle	patVar	renderColPick	renderPatPick
-backgesture-item.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	COLOR_OPTS	accentOf	accentsOf	acctBase	applyCustom	camoField	camoImage	camoPat	careLimit	careWashed	careWord	casualTop	clockAnchor	clockSteady	colBase	colBaseFor	colName	colOf	colorDesc	colsFor	dE00	dayClimate	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isOcp	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	labHex	labOf	leatherWord	lum	matsFor	metalWord	mix	nameHtml	nextStamp	nm	noBidi	normPat	nowMs	occOf	offDays	offName	ownMats	paperCloth	patBase	patLabel	patName	patOf	phSigOf	phSm	planCol	primaryCol	rgbHex	rgbLab	sentence	set TODAY_OVERRIDE	set items	setWardrobe	settingsOpen	shadeFor	shadeName	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	trouserKind	typeWord	watchOpts	wearsJacket	workOnDay
+backgesture-item.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	COLOR_OPTS	accentOf	accentsOf	acctBase	applyCustom	camoField	camoImage	camoPat	careLimit	careWashed	careWord	casualTop	clockAnchor	clockSteady	colBase	colBaseFor	colName	colOf	colorDesc	colsFor	dE00	dayClimate	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isOcp	isWorkday	isoKey	itemFields	itemName	itemSeason	itemTitle	key	keyDate	keySettings	keySplit	labHex	labOf	leatherWord	lum	matSeason	matsFor	metalWord	mix	nameHtml	nextStamp	nm	noBidi	normPat	nowMs	occOf	offDays	offName	ownMats	paperCloth	patBase	patLabel	patName	patOf	phSigOf	phSm	planCol	primaryCol	rgbHex	rgbLab	sentence	set TODAY_OVERRIDE	set items	setWardrobe	settingsOpen	shadeFor	shadeName	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	trouserKind	typeWord	watchOpts	wearsJacket	workOnDay
 backgesture-item.test.js	cost.js	<loaded>	cpwBlock	cpwCur	cpwCurOk	cpwFmt	cpwOf	cpwOut	cpwPriced	cpwRegion	cpwSum	cpwSym
 backgesture-item.test.js	days.js	<loaded>	idsOf
 backgesture-item.test.js	daysoff.js	<loaded>	refreshHolidays
@@ -3284,7 +3281,7 @@ backgesture-item.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	listNext
 backgesture-item.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	remoteHold	remoteList	renderFor	schedulePrefetch	wardPic
 backgesture-item.test.js	pickscore.js	<loaded>
 backgesture-item.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-backgesture-item.test.js	planner-rules.js	<loaded>	fam	favItemSet	favLookOf	favRead	isFavItem	jacketGroup	oddA	oddCol	oddVestRate	oddVests	shirtGroup	spokenCol	tieGroup
+backgesture-item.test.js	planner-rules.js	<loaded>	fam	favItemSet	favLookOf	favRead	isFavItem	jacketGroup	oddA	oddCol	oddVestRate	oddVests	oddWeight	shirtGroup	spokenCol	tieGroup
 backgesture-item.test.js	planner.js	<loaded>
 backgesture-item.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindStart{}	remindStart{}>go
 backgesture-item.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -3508,7 +3505,7 @@ backgesture.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	listNextDay	l
 backgesture.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	remoteHold	remoteList	renderFor	renderItemPicUI	schedulePrefetch	wardPic
 backgesture.test.js	pickscore.js	<loaded>	fitOf	fitRule	fitTag	handPool	pickSub	slotPool
 backgesture.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-backgesture.test.js	planner-rules.js	<loaded>	accFams	beltFit	blackOnBlack	clothesScore	colsOf	colsOf0	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	isCamo	isFavItem	jacketGroup	leatherGroup	metalOf	metalSame	oddA	oddCol	oddVestRate	oddVests	oneColor	outfitScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtScore	shoeClash	shoeCtx	shoeScore	sockBold	sockEcho	sockFormalDay	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieScore	uniformSplit
+backgesture.test.js	planner-rules.js	<loaded>	accFams	beltFit	blackOnBlack	clothesScore	colsOf	colsOf0	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	isCamo	isFavItem	jacketGroup	leatherGroup	metalOf	metalSame	oddA	oddCol	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtScore	shoeClash	shoeCtx	shoeScore	sockBold	sockEcho	sockFormalDay	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieScore	uniformSplit
 backgesture.test.js	planner.js	<loaded>	metalsWhy	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding
 backgesture.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 backgesture.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
@@ -3571,7 +3568,7 @@ backup-storage.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBo
 backup-storage.test.js	backupfile.js	<loaded>
 backup-storage.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 backup-storage.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-backup-storage.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI
+backup-storage.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop	laundryDays	renderCareUI
 backup-storage.test.js	checklist.js	<loaded>
 backup-storage.test.js	colpick-new.js	<loaded>
 backup-storage.test.js	colpick-read.js	<loaded>
@@ -4779,7 +4776,7 @@ cardid.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	backI
 cardid.test.js	backupfile.js	<loaded>
 cardid.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 cardid.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-cardid.test.js	care.js	<loaded>	careBadge	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine
+cardid.test.js	care.js	<loaded>	careBadge	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine
 cardid.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 cardid.test.js	colpick-new.js	<loaded>
 cardid.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -4887,7 +4884,7 @@ care.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	backD
 care.test.js	backupfile.js	<loaded>
 care.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 care.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-care.test.js	care.js	<loaded>	careBack	careBackDate	careBackHint	careBackTap	careBackText	careBadge	careBandFit	careBandSoon	careBandTap	careCard	careCleaned	careCleanedType	careCounts	careDayState	careDoneTap	careFrame	careLimitPick	careLists	careLog	careName	careNote	careNoun	careRedraw	careRelease	careReminders	careSend	careSendTap	careSetBack	careState	careSum	careTag	careTop	careTypeDone	careUnsend	careWornLine	laundryDays	laundryPick	openCare	renderCare	renderCareUI	setCareLimit	setLaundryDays
+care.test.js	care.js	<loaded>	careBack	careBackDate	careBackHint	careBackTap	careBackText	careBadge	careBandFit	careBandSoon	careBandTap	careCard	careCleaned	careCleanedType	careCounts	careDayState	careDoneTap	careFrame	careIds	careLimitPick	careLists	careLog	careName	careNote	careNoun	careRedraw	careRelease	careReminders	careSend	careSendTap	careSetBack	careState	careSum	careTag	careTop	careTypeDone	careUnsend	careWornLine	laundryDays	laundryPick	openCare	renderCare	renderCareUI	setCareLimit	setLaundryDays
 care.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	cmpMount
 care.test.js	colpick-new.js	<loaded>
 care.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -4935,7 +4932,7 @@ care.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	get renders	listPaus
 care.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	figureLabel	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	remoteHold	remoteList	renderFor	renderItemPicUI	schedulePrefetch	shareLocalPics	wardPic
 care.test.js	pickscore.js	<loaded>	slotPool
 care.test.js	planner-dials.js	<loaded>	dCol	dJacket	dLin	dStretch	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	intChr	intHx	intLabs	pairSeen	surfOf
-care.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
+care.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
 care.test.js	planner.js	<loaded>	aheadBlazerDue	aheadClothes	buildPlan	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	leatherPick	lookLeather	outfit	outfitNotes	planLook	planSim	planStart	rerollOf	simFavNote	simFixedAhead	simLockOf	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 care.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 care.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -5234,7 +5231,7 @@ clock.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 clock.test.js	backupfile.js	<loaded>
 clock.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 clock.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-clock.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+clock.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 clock.test.js	checklist.js	<loaded>
 clock.test.js	colpick-new.js	<loaded>
 clock.test.js	colpick-read.js	<loaded>
@@ -5467,7 +5464,7 @@ closeupsheet.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMar
 closeupsheet.test.js	colpick-new.js	<loaded>	cnAskBox	cnColBase	cnCost	cnHasClose	cnHex	cnHsv	cnOpenTap	cnPaperDefault	cnPaperLine	cnRetake	cnRetakeFile	cnRetakeHtml	openColNew	renderColNew
 closeupsheet.test.js	colpick-read.js	<loaded>	rdAddBtn	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
 closeupsheet.test.js	colpick.js	<loaded>	EP	closeColPick	colAskHtml	colBtn	colChoices	colFamily	colFieldLabel	colHas	colNear	colNewFor	colPickDraw	colRows	colShows	colSwipe	colTarget	cpFig	cpSeg	cpSwipe	cpTyping	cpViews	get colPick	openColPick	patBtn	patTitle	patVar	renderColPick
-closeupsheet.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	COLOR_OPTS	accentOf	accentsOf	acctBase	applyCustom	camoPat	careLimit	careWashed	careWord	casualTop	clockAnchor	clockSteady	colBase	colBaseFor	colName	colOf	colorDesc	colsFor	dE00	dayClimate	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inviteOver	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keySettings	keySplit	labHex	labOf	lum	matTypeOne	matTypeWord	matsFor	metalWord	mix	nextStamp	normPat	nowMs	occOf	offDays	offName	ownMats	paperCloth	patBase	patLabel	patName	phSm	planCol	primaryCol	rgbHex	rgbLab	sentence	set items	setWardrobe	settingsOpen	shadeFor	shadeName	sockPatterned	subHashes	syncMark	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	watchOpts	workOnDay
+closeupsheet.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	COLOR_OPTS	accentOf	accentsOf	acctBase	applyCustom	camoPat	careLimit	careWashed	careWord	casualTop	clockAnchor	clockSteady	colBase	colBaseFor	colName	colOf	colorDesc	colsFor	dE00	dayClimate	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inviteOver	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemSeason	itemTitle	key	keySettings	keySplit	labHex	labOf	lum	matSeason	matTypeOne	matTypeWord	matsFor	metalWord	mix	nextStamp	normPat	nowMs	occOf	offDays	offName	ownMats	paperCloth	patBase	patLabel	patName	patOf	phSm	planCol	primaryCol	rgbHex	rgbLab	sentence	set items	setWardrobe	settingsOpen	shadeFor	shadeName	sockPatterned	subHashes	syncMark	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	watchOpts	workOnDay
 closeupsheet.test.js	cost.js	<loaded>	cpwBlock	cpwCur	cpwCurOk	cpwFmt	cpwOf	cpwOut	cpwPriced	cpwQRow	cpwRegion	cpwSum	cpwSym
 closeupsheet.test.js	days.js	<loaded>
 closeupsheet.test.js	daysoff.js	<loaded>	refreshHolidays
@@ -5510,7 +5507,7 @@ closeupsheet.test.js	photo-keys.js	<loaded>	jsq	loadRenders	srcOk
 closeupsheet.test.js	photos.js	<loaded>	asmLive	fixItemBackdrops	wardPic
 closeupsheet.test.js	pickscore.js	<loaded>
 closeupsheet.test.js	planner-dials.js	<loaded>
-closeupsheet.test.js	planner-rules.js	<loaded>	fam	favItemSet	favRead	isFavItem	oddVestRate	oddVests
+closeupsheet.test.js	planner-rules.js	<loaded>	fam	favItemSet	favRead	isFavItem	oddVestRate	oddVests	oddWeight
 closeupsheet.test.js	planner.js	<loaded>
 closeupsheet.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindStart{}	remindStart{}>go
 closeupsheet.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
@@ -5924,7 +5921,7 @@ colors.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	bac
 colors.test.js	backupfile.js	<loaded>
 colors.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 colors.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-colors.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine
+colors.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine
 colors.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 colors.test.js	colpick-new.js	<loaded>
 colors.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -6382,7 +6379,7 @@ combatboot.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	b
 combatboot.test.js	backupfile.js	<loaded>
 combatboot.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 combatboot.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-combatboot.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+combatboot.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 combatboot.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 combatboot.test.js	colpick-new.js	<loaded>
 combatboot.test.js	colpick-read.js	<loaded>
@@ -6707,7 +6704,7 @@ costwear.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	b
 costwear.test.js	backupfile.js	<loaded>
 costwear.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 costwear.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-costwear.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCleaned	careCounts	careDayState	careFrame	careLists	careLog	careNote	careRedraw	careState	careSum	careTop	careWornLine	laundryDays	renderCareUI
+costwear.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCleaned	careCounts	careDayState	careFrame	careIds	careLists	careLog	careNote	careRedraw	careState	careSum	careTop	careWornLine	laundryDays	renderCareUI
 costwear.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 costwear.test.js	colpick-new.js	<loaded>
 costwear.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -6829,7 +6826,7 @@ csp.test.js	bus.js	<any>	<loaded>	ask	emit	need	needFn	on	register	runHooks	serv
 csp.test.js	cal-worker.js	<any>
 csp.test.js	calendar.js	<any>	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAsk	calAuto	calBanner	calConnect	calConnectTap	calDateTxt	calDay	calFeed	calFound	calKept	calKind	calLink	calMask	calNew	calPlan	calRead	calRow	calSeen	calStatus	calSummary	calSync	calTz	calWin	calWorker	calWrite	renderCalUI
 csp.test.js	calparse.js	<any>
-csp.test.js	care.js	<any>	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careLists	careName	careNote	careState	careSum	careTop	careWornLine	laundryDays	renderCare	renderCareUI
+csp.test.js	care.js	<any>	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careLists	careName	careNote	careState	careSum	careTop	careWornLine	laundryDays	renderCare	renderCareUI
 csp.test.js	checklist.js	<any>	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 csp.test.js	colpick-new.js	<any>	<loaded>
 csp.test.js	colpick-read.js	<any>	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -6880,7 +6877,7 @@ csp.test.js	photo-keys.js	<any>	<loaded>	comboKey	comboSig	fnv64	jsq	keepRender	
 csp.test.js	photos.js	<any>	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	figureLabel	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	remoteHold	remoteList	renderFor	renderItemPicUI	schedulePrefetch	shareLocalPics	wardPic
 csp.test.js	pickscore.js	<any>	<loaded>	bootsOff	fitOf	fitTag	handPool	keepHand	keepOff	pickRec	pickScores	pickSim	pickSub	pocketOn	slotPool	suitPants
 csp.test.js	planner-dials.js	<any>	<loaded>	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	pairSeen	surfOf
-csp.test.js	planner-rules.js	<any>	<loaded>	accFams	accMetal	aheadShirt	aheadTie	beltFit	blackOnBlack	clipAllowed	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddA	oddCol	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	pocketScore	psEcho	psSameTie	psTargets	psWhite	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
+csp.test.js	planner-rules.js	<any>	<loaded>	accFams	accMetal	aheadShirt	aheadTie	beltFit	blackOnBlack	clipAllowed	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddA	oddCol	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	pocketScore	psEcho	psSameTie	psTargets	psWhite	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
 csp.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	restoreLast	simFavNote	simFixedAhead	simLockOf	simPeek	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 csp.test.js	remind.js	<any>	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	remindSub	remindSwTap	remindSwitch	renderRemindUI
 csp.test.js	safety.js	<any>	<loaded>	@addEventListenererror	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errList	errMsg	errNoise	errNote	errReport	errReporting	errSend	errSoon	errTell	errWhere	guardUnsaved	pruneTagImgs	safetyStart
@@ -6959,7 +6956,6 @@ csp.test.js	tests/fixtures/cm/vest/part-lapelR.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-sleeveL.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-sleeveR.png	<any>
 csp.test.js	tests/side.js	<any>
-csp.test.js	tests/webkit.js	<any>
 csp.test.js	theme.js	<any>	<loaded>	applyTheme
 csp.test.js	toast.js	<any>	<loaded>	toast	toastDrop	toastOff	undoOff
 csp.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayFree
@@ -7019,7 +7015,7 @@ daysoff.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	back
 daysoff.test.js	backupfile.js	<loaded>
 daysoff.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 daysoff.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-daysoff.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careNoun	careTop	laundryDays	renderCareUI
+daysoff.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careTop	laundryDays	renderCareUI
 daysoff.test.js	checklist.js	<loaded>
 daysoff.test.js	colpick-new.js	<loaded>
 daysoff.test.js	colpick-read.js	<loaded>
@@ -7416,7 +7412,7 @@ dress.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	backIt
 dress.test.js	backupfile.js	<loaded>
 dress.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 dress.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-dress.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careNoun	careState	careTop	careWornLine	laundryDays	renderCareUI
+dress.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careState	careTop	careWornLine	laundryDays	renderCareUI
 dress.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 dress.test.js	colpick-new.js	<loaded>
 dress.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -7464,7 +7460,7 @@ dress.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	jsq	listPaused	load
 dress.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	remoteHold	remoteList	renderFor	renderItemPicUI	schedulePrefetch	shareLocalPics	wardPic
 dress.test.js	pickscore.js	<loaded>
 dress.test.js	planner-dials.js	<loaded>	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	pairSeen	surfOf
-dress.test.js	planner-rules.js	<loaded>	accFams	accMetal	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	camoUniform	clipAllowed	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalShirt	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lightTop	lockStale	lookRepeat	metalOf	metalSame	nearCost	occTop	oddA	oddCol	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirt	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockBright	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tie	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	top	topGw	uniformSplit	wardStart	watchFit	withColRun
+dress.test.js	planner-rules.js	<loaded>	accFams	accMetal	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	camoUniform	clipAllowed	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalShirt	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lightTop	lockStale	lookRepeat	metalOf	metalSame	nearCost	occTop	oddA	oddCol	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirt	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockBright	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tie	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	top	topGw	uniformSplit	wardStart	watchFit	withColRun
 dress.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	aheadOccSuit	buildPlan	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayLooks	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	outfit	outfitNotes	planLook	planSim	planStart	rankLooks	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	simFavNote	simFixedAhead	simLockOf	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 dress.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 dress.test.js	safety.js	<loaded>	@addEventListenererror	@forconstkofpointerupclickaddEventListenerk	dbWatch	errList	errMsg	errNoise	errNote	errReporting	errSend	errSoon	errTell	errWhere	pruneTagImgs	safetyStart
@@ -7536,7 +7532,7 @@ editorrework.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMar
 editorrework.test.js	colpick-new.js	<loaded>	cnAskBox	cnColBase	cnCost	cnDrag	cnFigLive	cnFromHsv	cnHasClose	cnHex	cnHsv	cnLive	cnOpenTap	cnPaperDefault	cnPaperLine	cnPatBase	cnRetakeHtml	cnSetHsv	cnSqPress	cnWithPat	openColNew	openPatNew	pnOpenTap	renderColNew	renderPatNew
 editorrework.test.js	colpick-read.js	<loaded>	get rd	rdClose	rdCost	rdCostLine	rdDoneHtml	rdDraw	rdEditorBtn	rdEls	rdItem	rdOff	rdOpen	rdPaperHtml	rdRefresh	rdRender	set rd
 editorrework.test.js	colpick.js	<loaded>	@window.addEventListenerkeydown	EP	closeColPick	colAskHtml	colBtn	colBtnTap	colChoices	colFamily	colFieldLabel	colHas	colNear	colNewFor	colPickDraw	colRows	colShows	colSwipe	colTarget	cpCloseTap	cpFig	cpSeg	cpSwipe	cpTyping	cpViews	get colPick	openColPick	patAskHtml	patBtn	patChoices	patGroupOf	patNewFor	patTitle	patVar	renderColPick	renderPatPick
-editorrework.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	COLOR_OPTS	accentOf	accentsOf	acctBase	applyCustom	camoField	camoImage	camoPat	careLimit	careWashed	careWord	casualTop	clockAnchor	clockSteady	colBase	colBaseFor	colName	colOf	colorDesc	colsFor	dE00	dayClimate	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inviteOver	isCargo	isConnected	isHandPick	isOcp	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keySettings	keySplit	labHex	labOf	lum	matsFor	metalWord	mix	nextStamp	normPat	nowMs	occOf	offDays	offName	ownMats	paperCloth	patBase	patLabel	patName	phSigOf	phSm	planCol	primaryCol	rgbHex	rgbLab	sentence	set items	setWardrobe	settingsOpen	shadeFor	shadeName	sockPatterned	subHashes	syncMark	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	workOnDay
+editorrework.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	COLOR_OPTS	accentOf	accentsOf	acctBase	applyCustom	camoField	camoImage	camoPat	careLimit	careWashed	careWord	casualTop	clockAnchor	clockSteady	colBase	colBaseFor	colName	colOf	colorDesc	colsFor	dE00	dayClimate	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inviteOver	isCargo	isConnected	isHandPick	isOcp	isWorkday	isoKey	itemFields	itemName	itemSeason	itemTitle	key	keySettings	keySplit	labHex	labOf	lum	matSeason	matsFor	metalWord	mix	nextStamp	normPat	nowMs	occOf	offDays	offName	ownMats	paperCloth	patBase	patLabel	patName	patOf	phSigOf	phSm	planCol	primaryCol	rgbHex	rgbLab	sentence	set items	setWardrobe	settingsOpen	shadeFor	shadeName	sockPatterned	subHashes	syncMark	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	workOnDay
 editorrework.test.js	cost.js	<loaded>	cpwBlock	cpwCur	cpwCurOk	cpwFmt	cpwOf	cpwOut	cpwPriced	cpwRegion	cpwSum	cpwSym
 editorrework.test.js	days.js	<loaded>
 editorrework.test.js	daysoff.js	<loaded>	refreshHolidays
@@ -7579,7 +7575,7 @@ editorrework.test.js	photo-keys.js	<loaded>	loadRenders	srcOk
 editorrework.test.js	photos.js	<loaded>	asmLive	fixItemBackdrops	wardPic
 editorrework.test.js	pickscore.js	<loaded>
 editorrework.test.js	planner-dials.js	<loaded>
-editorrework.test.js	planner-rules.js	<loaded>	fam	favItemSet	favRead	isFavItem	oddA	oddCol	oddVestRate	oddVests
+editorrework.test.js	planner-rules.js	<loaded>	fam	favItemSet	favRead	isFavItem	oddA	oddCol	oddVestRate	oddVests	oddWeight
 editorrework.test.js	planner.js	<loaded>
 editorrework.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindStart{}	remindStart{}>go
 editorrework.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -7601,6 +7597,7 @@ editorrework.test.js	tests/fixedplan.js	<any>
 editorrework.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 editorrework.test.js	tests/fixtures/suit-mink.jpg	<loaded>
 editorrework.test.js	tests/side.js	<any>
+editorrework.test.js	tests/webkit.js	<any>
 editorrework.test.js	theme.js	<loaded>	applyTheme
 editorrework.test.js	toast.js	<loaded>	toast	undoFab	undoHere	undoOff
 editorrework.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -7984,7 +7981,7 @@ favorites.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	ba
 favorites.test.js	backupfile.js	<loaded>
 favorites.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 favorites.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-favorites.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine
+favorites.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine
 favorites.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	cmpMount
 favorites.test.js	colpick-new.js	<loaded>
 favorites.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -8092,7 +8089,7 @@ favplan.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 favplan.test.js	backupfile.js	<loaded>
 favplan.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 favplan.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-favplan.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+favplan.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 favplan.test.js	checklist.js	<loaded>
 favplan.test.js	colpick-new.js	<loaded>
 favplan.test.js	colpick-read.js	<loaded>
@@ -8326,7 +8323,7 @@ figure.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 figure.test.js	backupfile.js	<loaded>
 figure.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 figure.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-figure.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+figure.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 figure.test.js	checklist.js	<loaded>
 figure.test.js	colpick-new.js	<loaded>
 figure.test.js	colpick-read.js	<loaded>
@@ -8436,7 +8433,7 @@ folds.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	backIt
 folds.test.js	backupfile.js	<loaded>
 folds.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 folds.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-folds.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+folds.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 folds.test.js	checklist.js	<loaded>
 folds.test.js	colpick-new.js	<loaded>
 folds.test.js	colpick-read.js	<loaded>
@@ -9209,7 +9206,7 @@ handpick.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	bac
 handpick.test.js	backupfile.js	<loaded>
 handpick.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 handpick.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-handpick.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careState	careTop
+handpick.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop
 handpick.test.js	checklist.js	<loaded>
 handpick.test.js	colpick-new.js	<loaded>
 handpick.test.js	colpick-read.js	<loaded>
@@ -9663,7 +9660,7 @@ history.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	back
 history.test.js	backupfile.js	<loaded>
 history.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 history.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-history.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careNoun	careTop
+history.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careTop
 history.test.js	checklist.js	<loaded>
 history.test.js	colpick-new.js	<loaded>
 history.test.js	colpick-read.js	<loaded>
@@ -10170,6 +10167,7 @@ invite.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	backed
 invite.test.js	tag-request.js	<loaded>	customForTag	ownMatsForTag	tagExtras	tagFixes
 invite.test.js	tagging.js	<loaded>
 invite.test.js	tests/fixedplan.js	<any>
+invite.test.js	tests/webkit.js	<any>
 invite.test.js	theme.js	<loaded>	applyTheme
 invite.test.js	toast.js	<loaded>	toast	toastOff
 invite.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -10449,12 +10447,12 @@ itemsheet.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	ba
 itemsheet.test.js	backupfile.js	<loaded>
 itemsheet.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 itemsheet.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-itemsheet.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine
+itemsheet.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine
 itemsheet.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	cmpBind	cmpDiff	cmpDiffText	cmpDrawn	cmpHtml	cmpImg	cmpLab	cmpLoad	cmpMatchHtml	cmpMount	cmpPaint	cmpPaper	cmpPaperLine	cmpSize	cmpSlide	cmpSt	cmpSteps
 itemsheet.test.js	colpick-new.js	<loaded>	cnAddTap	cnAskBox	cnBaseLive	cnColBase	cnCost	cnDone	cnDrawn	cnFigLive	cnHasClose	cnHex	cnHexDone	cnHexIn	cnHexType	cnHsv	cnLive	cnName	cnNameType	cnOpenTap	cnPaperDefault	colNewAdd	openColNew	renderColNew
 itemsheet.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
 itemsheet.test.js	colpick.js	<loaded>	EP	closeColPick	colAskHtml	colBtn	colChoices	colFamily	colFieldLabel	colHas	colNear	colNewFor	colPickDraw	colRows	colShows	colSwipe	colTarget	colTidy	cpAskHint	cpFig	cpSeg	cpSwipe	cpTyping	cpViews	openColPick	patBtn	patTitle	patVar	renderColPick	useColPick
-itemsheet.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	COLOR_OPTS	accentOf	accentsOf	acctBase	applyCustom	askPersist	camoPat	careLimit	careTimes	careWashed	careWord	casualTop	cleanSettings	clipMetal	clockAnchor	clockSteady	colBase	colBaseFor	colLetters	colName	colNameTaken	colOf	colorDesc	colsFor	custom	dE00	dayClimate	dayFields	desc	di	esc	fitCol	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	labHex	labOf	leatherLabel	leatherWord	leathersFor	linkFace	lum	matsFor	metalWord	mix	nameHtml	nameIso	nextStamp	nm	noBidi	normCol	normColFor	normPat	nowMs	occOf	offDays	offName	ownColFind	ownColKey	ownFreeKey	ownKeyNorm	ownKeyOther	ownMats	ownNameBad	ownNameClean	ownNameShort	ownNameTidy	paperCloth	patBase	patLabel	patName	patOf	phSm	planCol	primaryCol	recClean	recFree	rgbHex	rgbLab	sentence	set items	setDays	setFields	setKey	setList	setOwn	setStr	setWardrobe	settingsOpen	shadeFor	shadeName	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	soleStyle	stampSettings	strapBand	styleWord	subHashes	subStamp	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	trouserKind	trouserKindShown	trueToday	typeWord	watchOpts	wearsJacket	workOnDay
+itemsheet.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	COLOR_OPTS	accentOf	accentsOf	acctBase	applyCustom	askPersist	camoPat	careLimit	careTimes	careWashed	careWord	casualTop	cleanSettings	clipMetal	clockAnchor	clockSteady	colBase	colBaseFor	colLetters	colName	colNameTaken	colOf	colorDesc	colsFor	custom	dE00	dayClimate	dayFields	desc	di	esc	fitCol	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemSeason	itemTitle	key	keyDate	keySettings	keySplit	labHex	labOf	leatherLabel	leatherWord	leathersFor	linkFace	lum	matSeason	matsFor	metalWord	mix	nameHtml	nameIso	nextStamp	nm	noBidi	normCol	normColFor	normPat	nowMs	occOf	offDays	offName	ownColFind	ownColKey	ownFreeKey	ownKeyNorm	ownKeyOther	ownMats	ownNameBad	ownNameClean	ownNameShort	ownNameTidy	paperCloth	patBase	patLabel	patName	patOf	phSm	planCol	primaryCol	recClean	recFree	rgbHex	rgbLab	sentence	set items	setDays	setFields	setKey	setList	setOwn	setStr	setWardrobe	settingsOpen	shadeFor	shadeName	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	soleStyle	stampSettings	strapBand	styleWord	subHashes	subStamp	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	trouserKind	trouserKindShown	trueToday	typeWord	watchOpts	wearsJacket	workOnDay
 itemsheet.test.js	cost.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwBlock	cpwCur	cpwCurOk	cpwFlush	cpwFmt	cpwOf	cpwOut	cpwPriced	cpwRegion	cpwSum	cpwSym
 itemsheet.test.js	days.js	<loaded>	idsOf	lockIds	releaseLocks	saveDay
 itemsheet.test.js	daysoff.js	<loaded>	refreshHolidays
@@ -10497,7 +10495,7 @@ itemsheet.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	loo
 itemsheet.test.js	photos.js	<loaded>	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	renderFor	schedulePrefetch	wardPic
 itemsheet.test.js	pickscore.js	<loaded>
 itemsheet.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-itemsheet.test.js	planner-rules.js	<loaded>	fam	favItemSet	favLookOf	favRead	idsAhead	isFavItem	jacketGroup	lockStale	oddVestRate	oddVests	shirtGroup	spokenCol	tieGroup
+itemsheet.test.js	planner-rules.js	<loaded>	fam	favItemSet	favLookOf	favRead	idsAhead	isFavItem	jacketGroup	lockStale	oddVestRate	oddVests	oddWeight	shirtGroup	spokenCol	tieGroup
 itemsheet.test.js	planner.js	<loaded>
 itemsheet.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
 itemsheet.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errSoon	pruneTagImgs	safetyStart
@@ -10745,7 +10743,7 @@ keptphotos.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	
 keptphotos.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 keptphotos.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 keptphotos.test.js	worker.js	<loaded>	corsFor	fetch	serve
-keptphotos.test.js	worker/backup.js	handleSync
+keptphotos.test.js	worker/backup.js	<loaded>	handleSync
 keptphotos.test.js	worker/caps.js	<loaded>	handleMe	spend	spendEach	usedOf	utcDay
 keptphotos.test.js	worker/invites.js	<loaded>	handleInvites
 keptphotos.test.js	worker/items.js	<loaded>	ITEM_BG	ITEM_REF_PROMPT	dataUrlToBlob	itemPhoto	kvIsFull	renderItem
@@ -10783,7 +10781,7 @@ kit.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	backDr
 kit.test.js	backupfile.js	<loaded>
 kit.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 kit.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-kit.test.js	care.js	<loaded>	careBadge	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine
+kit.test.js	care.js	<loaded>	careBadge	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine
 kit.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 kit.test.js	colpick-new.js	<loaded>
 kit.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -10958,7 +10956,6 @@ kitsetup-taps.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncS
 kitsetup-taps.test.js	tag-request.js	<loaded>
 kitsetup-taps.test.js	tagging.js	<loaded>
 kitsetup-taps.test.js	tests/fixedplan.js	<any>
-kitsetup-taps.test.js	tests/webkit.js	<any>
 kitsetup-taps.test.js	theme.js	<loaded>	applyTheme
 kitsetup-taps.test.js	toast.js	<loaded>	toast	toastDrop	toastOff	undoFab	undoHere	undoOff
 kitsetup-taps.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayCovered	todayFree
@@ -11061,7 +11058,7 @@ lookbeta.test.js	photo-keys.js	<loaded>	fnv64	jsq	listNextDay	listPaused	loadRen
 lookbeta.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fixItemBackdrops	itemDesc	itemKey	itemPic	missingItemPics	picCol	remoteHold	remoteList	renderItemPicUI	wardPic
 lookbeta.test.js	pickscore.js	<loaded>
 lookbeta.test.js	planner-dials.js	<loaded>	dJacket	dLin	dStretch	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	intChr	intHx	intLabs	surfOf
-lookbeta.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	blackOnBlack	clipAllowed	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	isCamo	isFavItem	jacketGroup	leatherGroup	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
+lookbeta.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	blackOnBlack	clipAllowed	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	isCamo	isFavItem	jacketGroup	leatherGroup	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
 lookbeta.test.js	planner.js	<loaded>	aheadBlazerDue	buildPlan	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	leatherPick	lookLeather	outfit	outfitNotes	planLook	planSim	planStart	rerollOf	simFavNote	simFixedAhead	simLockOf	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 lookbeta.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 lookbeta.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
@@ -11237,7 +11234,7 @@ mannequin.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 mannequin.test.js	backupfile.js	<loaded>
 mannequin.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 mannequin.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-mannequin.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+mannequin.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 mannequin.test.js	checklist.js	<loaded>
 mannequin.test.js	colpick-new.js	<loaded>
 mannequin.test.js	colpick-read.js	<loaded>
@@ -11729,7 +11726,7 @@ modload.test.js	back.js	<any>	<loaded>	@addEventListenerpopstate	backApp	backDro
 modload.test.js	backupfile.js	<any>	<loaded>
 modload.test.js	bus.js	<any>	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 modload.test.js	calendar.js	<any>	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-modload.test.js	care.js	<any>	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI
+modload.test.js	care.js	<any>	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop	laundryDays	renderCareUI
 modload.test.js	checklist.js	<any>	<loaded>
 modload.test.js	colpick-new.js	<any>	<loaded>
 modload.test.js	colpick-read.js	<any>	<loaded>
@@ -11796,7 +11793,6 @@ modload.test.js	sync.js	<any>	<loaded>	adoptBackupSettings	afterPull	applyMerged
 modload.test.js	tag-request.js	<any>	<loaded>	tagStatsCard
 modload.test.js	tagging.js	<any>	<loaded>
 modload.test.js	tests/load-contract.json	<any>
-modload.test.js	tests/webkit.js	<any>
 modload.test.js	theme.js	<any>	<loaded>	applyTheme	cycleTheme	themeTap
 modload.test.js	toast.js	<any>	<loaded>	toast	toastOff
 modload.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	todayBusy	todayCovered
@@ -12346,7 +12342,7 @@ month.test.js	back.js	<loaded>	backApp	backDrop	backItem	backKind	backLand	backO
 month.test.js	backupfile.js	<loaded>
 month.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 month.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-month.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI
+month.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop	laundryDays	renderCareUI
 month.test.js	checklist.js	<loaded>
 month.test.js	colpick-new.js	<loaded>
 month.test.js	colpick-read.js	<loaded>
@@ -12597,7 +12593,7 @@ moveoutfit.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 moveoutfit.test.js	backupfile.js	<loaded>
 moveoutfit.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 moveoutfit.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-moveoutfit.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careNoun	careTop
+moveoutfit.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careTop
 moveoutfit.test.js	checklist.js	<loaded>
 moveoutfit.test.js	colpick-new.js	<loaded>
 moveoutfit.test.js	colpick-read.js	<loaded>
@@ -12705,7 +12701,7 @@ mqcloth.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	back
 mqcloth.test.js	backupfile.js	<loaded>
 mqcloth.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 mqcloth.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-mqcloth.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI
+mqcloth.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop	laundryDays	renderCareUI
 mqcloth.test.js	checklist.js	<loaded>
 mqcloth.test.js	colpick-new.js	<loaded>
 mqcloth.test.js	colpick-read.js	<loaded>
@@ -12929,7 +12925,7 @@ navfit.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 navfit.test.js	backupfile.js	<loaded>
 navfit.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 navfit.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-navfit.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careNoun	careTop
+navfit.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careTop
 navfit.test.js	checklist.js	<loaded>
 navfit.test.js	colpick-new.js	<loaded>
 navfit.test.js	colpick-read.js	<loaded>
@@ -13039,7 +13035,7 @@ newuser.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	back
 newuser.test.js	backupfile.js	<loaded>
 newuser.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 newuser.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-newuser.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI
+newuser.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop	laundryDays	renderCareUI
 newuser.test.js	checklist.js	<loaded>	cmpMount
 newuser.test.js	colpick-new.js	<loaded>
 newuser.test.js	colpick-read.js	<loaded>
@@ -13147,7 +13143,7 @@ occasions.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	ba
 occasions.test.js	backupfile.js	<loaded>
 occasions.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 occasions.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-occasions.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careNoun	careTop	laundryDays	renderCareUI
+occasions.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careTop	laundryDays	renderCareUI
 occasions.test.js	checklist.js	<loaded>
 occasions.test.js	colpick-new.js	<loaded>
 occasions.test.js	colpick-read.js	<loaded>
@@ -13195,7 +13191,7 @@ occasions.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	listPaused	load
 occasions.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	figureLabel	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	remoteHold	remoteList	renderFor	renderItemPicUI	schedulePrefetch
 occasions.test.js	pickscore.js	<loaded>	keepOff	pickSim	suggestClean
 occasions.test.js	planner-dials.js	<loaded>	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	lowFirstD	pairSeen	surfOf
-occasions.test.js	planner-rules.js	<loaded>	accFams	accMetal	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	camoUniform	clipAllowed	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalShirt	formalTie	formalTop	groupsNear	idsAhead	isCamo	jacketGroup	leatherGroup	lightTop	lockStale	lookRepeat	metalOf	metalSame	nearCost	occTop	oddA	oddCol	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirt	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockBright	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tie	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	top	topGw	uniformSplit	wardStart	watchFit	withColRun
+occasions.test.js	planner-rules.js	<loaded>	accFams	accMetal	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	camoUniform	clipAllowed	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalShirt	formalTie	formalTop	groupsNear	idsAhead	isCamo	jacketGroup	leatherGroup	lightTop	lockStale	lookRepeat	metalOf	metalSame	nearCost	occTop	oddA	oddCol	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirt	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockBright	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tie	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	top	topGw	uniformSplit	wardStart	watchFit	withColRun
 occasions.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	aheadOccSuit	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	restoreLast	simFavNote	simFixedAhead	simLockOf	simPeek	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 occasions.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 occasions.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -13548,13 +13544,13 @@ oddvest.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	back
 oddvest.test.js	backupfile.js	<loaded>
 oddvest.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	slotsOf
 oddvest.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-oddvest.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine
+oddvest.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine
 oddvest.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec
 oddvest.test.js	colpick-new.js	<loaded>
 oddvest.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
 oddvest.test.js	colpick.js	<loaded>	EP	colBtn	colFieldLabel	colHas	colRows	colShows	patBtn	patTitle	patVar
 oddvest.test.js	core.js	$	<any>	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	LUM	accentOf	accentsOf	acctBase	applyCustom	camoPat	careLimit	careTimes	careWashed	careWord	clockAnchor	clockSteady	colBase	colName	colOf	colourNameRe	dE00	dayClimate	dayFields	di	esc	get dayRecs	get items	get settings	handPickSlot	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isOcp	isWorkday	isoKey	itemName	itemSeason	itemTitle	key	keyDate	keySettings	keySplit	leatherWord	lum	lumCol	matSeason	matsFor	metalWord	mix	nameHtml	nextStamp	nm	normPat	nowMs	occOf	offDays	offName	ownMats	paperCloth	patBase	patLabel	patName	patOf	planCol	prettyCols	primaryCol	pw	rgbHex	rgbLab	seasonFit	sentence	set TODAY_OVERRIDE	set dayRecs	set items	set weather	setWardrobe	settingsOpen	shadeName	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	watchOpts	wearsJacket	wearsTie	workOnDay
-oddvest.test.js	cost.js	<loaded>	cpwBlock	cpwCur	cpwCurOk	cpwFmt	cpwOf	cpwOut	cpwPriced	cpwRegion	cpwSum	cpwSym
+oddvest.test.js	cost.js	<loaded>	cpwBlock	cpwCur	cpwCurOk	cpwFmt	cpwOf	cpwOut	cpwPriced	cpwRegion	cpwSum	cpwSym	cpwWears
 oddvest.test.js	days.js	<loaded>	idsOf	lockIds	notAhead	releaseLocks	saveDay
 oddvest.test.js	daysoff.js	<loaded>	refreshHolidays
 oddvest.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
@@ -13635,7 +13631,7 @@ oddvest.test.js	today-plan.js	<loaded>	hasOutfit	oddVestOn	planDirty	planFor	pla
 oddvest.test.js	today.js	<loaded>	belowBox	figureStage	foldListTap	goneNote	listFoldTap	offBtn	offOn	pickTap	piecesBox	pocketRow	renderToday	restWarn	rollRow	set listOpen	slots	todaySay	vestRow	wornBar	wornPill	wxFit	wxPreload
 oddvest.test.js	ui.js	<loaded>	closeupBtn	cuTouch	layerClose	layerInert	layerOpen	layerUp	uiEsc
 oddvest.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
-oddvest.test.js	wardrobe.js	<loaded>	@afterScripts	ivOn	matMigrate	matOnItem	sockToeMigrate	start-safety	wardFieldsTop	wardPendingRestore	wardPendingSoon
+oddvest.test.js	wardrobe.js	<loaded>	@afterScripts	ivOn	matMigrate	matOnItem	sockToeMigrate	start-safety	wardFieldsTop	wardPendingRestore	wardPendingSoon	wardWear
 oddvest.test.js	weather.js	<loaded>	loadWeather
 oddvest.test.js	who.js	<loaded>	acctRole	applyRole
 onorder.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
@@ -13991,7 +13987,7 @@ ownnames.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	b
 ownnames.test.js	backupfile.js	<loaded>
 ownnames.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 ownnames.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-ownnames.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine	laundryDays	renderCareUI
+ownnames.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine	laundryDays	renderCareUI
 ownnames.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 ownnames.test.js	colpick-new.js	<loaded>	cnAskBox	cnColBase	cnCost	cnDrawn	cnHasClose	cnHex	cnHsv	cnName	cnNameType	cnOpenTap	cnPaperDefault	colNewAdd	colNewBack	openColNew	renderColNew
 ownnames.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -14102,7 +14098,7 @@ pack.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	backHol
 pack.test.js	backupfile.js	<loaded>
 pack.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 pack.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-pack.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careNoun	careTop	laundryDays	renderCareUI
+pack.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careTop	laundryDays	renderCareUI
 pack.test.js	checklist.js	<loaded>
 pack.test.js	colpick-new.js	<loaded>
 pack.test.js	colpick-read.js	<loaded>
@@ -14150,7 +14146,7 @@ pack.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	lookSig	
 pack.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	renderFor	renderItemPicUI	schedulePrefetch
 pack.test.js	pickscore.js	<loaded>
 pack.test.js	planner-dials.js	<loaded>	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	pairSeen	surfOf
-pack.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
+pack.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
 pack.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	simFavNote	simFixedAhead	simLockOf	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 pack.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 pack.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -14210,7 +14206,7 @@ packcare-taps.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBor
 packcare-taps.test.js	backupfile.js	<loaded>
 packcare-taps.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 packcare-taps.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-packcare-taps.test.js	care.js	<loaded>	careBack	careBackDate	careBackHint	careBackTap	careBadge	careBandFit	careBandKey	careBandSoon	careBandTap	careCard	careCleaned	careCleanedType	careCounts	careDayState	careDoneTap	careDueTap	careFrame	careLimitPick	careLimitsTap	careLists	careLog	careName	careNote	careNoun	careRedraw	careRelease	careSend	careSendTap	careSetBack	careState	careSum	careTag	careTop	careTypeDone	careWornLine	laundryDays	openCare	renderCare	renderCareUI	setCareLimit
+packcare-taps.test.js	care.js	<loaded>	careBack	careBackDate	careBackHint	careBackTap	careBadge	careBandFit	careBandKey	careBandSoon	careBandTap	careCard	careCleaned	careCleanedType	careCounts	careDayState	careDoneTap	careDueTap	careFrame	careIds	careLimitPick	careLimitsTap	careLists	careLog	careName	careNote	careNoun	careRedraw	careRelease	careSend	careSendTap	careSetBack	careState	careSum	careTag	careTop	careTypeDone	careWornLine	laundryDays	openCare	renderCare	renderCareUI	setCareLimit
 packcare-taps.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 packcare-taps.test.js	colpick-new.js	<loaded>
 packcare-taps.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -14654,7 +14650,7 @@ photoedit.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	c
 photoedit.test.js	colpick-new.js	<loaded>
 photoedit.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
 photoedit.test.js	colpick.js	<loaded>	EP	colBtn	colFieldLabel	colHas	colLabel	colRows	colShows	patBtn	patTitle	patVar
-photoedit.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	COLOR_OPTS	accentOf	accentsOf	acctBase	applyCustom	camoPat	careLimit	careWashed	careWord	casualTop	clockAnchor	clockSteady	colBase	colName	colOf	colorDesc	colsFor	dE00	dayClimate	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keySettings	keySplit	leatherWord	lum	matsFor	metalWord	mix	nextStamp	normPat	nowMs	occOf	offDays	offName	ownMats	paperCloth	patBase	patLabel	patName	patOf	phSigOf	phSm	planCol	primaryCol	rgbHex	rgbLab	sentence	set TODAY_OVERRIDE	set dayRecs	set items	setWardrobe	settingsOpen	shadeName	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	sockToeWord	styleWord	subHashes	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	trouserKind	workOnDay
+photoedit.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	COLOR_OPTS	accentOf	accentsOf	acctBase	applyCustom	camoPat	careLimit	careWashed	careWord	casualTop	clockAnchor	clockSteady	colBase	colName	colOf	colorDesc	colsFor	dE00	dayClimate	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemSeason	itemTitle	key	keySettings	keySplit	leatherWord	lum	matSeason	matsFor	metalWord	mix	nextStamp	normPat	nowMs	occOf	offDays	offName	ownMats	paperCloth	patBase	patLabel	patName	patOf	phSigOf	phSm	planCol	primaryCol	rgbHex	rgbLab	sentence	set TODAY_OVERRIDE	set dayRecs	set items	setWardrobe	settingsOpen	shadeName	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	sockToeWord	styleWord	subHashes	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	trouserKind	workOnDay
 photoedit.test.js	cost.js	<loaded>	cpwBlock	cpwCur	cpwCurOk	cpwFmt	cpwOf	cpwOut	cpwPriced	cpwRegion	cpwSum	cpwSym
 photoedit.test.js	days.js	<loaded>
 photoedit.test.js	daysoff.js	<loaded>	refreshHolidays
@@ -14697,7 +14693,7 @@ photoedit.test.js	photo-keys.js	<loaded>	fnv64	loadRenders	srcOk	workerBase
 photoedit.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fixItemBackdrops	itemDesc	itemKey	itemPic	picCol	wardPic
 photoedit.test.js	pickscore.js	<loaded>
 photoedit.test.js	planner-dials.js	<loaded>
-photoedit.test.js	planner-rules.js	<loaded>	fam	favItemSet	favRead	isFavItem	oddVestRate	oddVests
+photoedit.test.js	planner-rules.js	<loaded>	fam	favItemSet	favRead	isFavItem	oddVestRate	oddVests	oddWeight
 photoedit.test.js	planner.js	<loaded>
 photoedit.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindStart{}	remindStart{}>go
 photoedit.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errSoon	pruneTagImgs	safetyStart
@@ -14866,7 +14862,7 @@ picker.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	backI
 picker.test.js	backupfile.js	<loaded>
 picker.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 picker.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-picker.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+picker.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 picker.test.js	checklist.js	<loaded>
 picker.test.js	colpick-new.js	<loaded>
 picker.test.js	colpick-read.js	<loaded>
@@ -15081,7 +15077,7 @@ pieces.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	backI
 pieces.test.js	backupfile.js	<loaded>
 pieces.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 pieces.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-pieces.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careState	careTop
+pieces.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop
 pieces.test.js	checklist.js	<loaded>
 pieces.test.js	colpick-new.js	<loaded>
 pieces.test.js	colpick-read.js	<loaded>
@@ -15298,7 +15294,7 @@ planner-repeats.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOv
 planner-repeats.test.js	backupfile.js	<loaded>
 planner-repeats.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 planner-repeats.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-planner-repeats.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careState	careTop
+planner-repeats.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop
 planner-repeats.test.js	checklist.js	<loaded>	cmpMount
 planner-repeats.test.js	colpick-new.js	<loaded>
 planner-repeats.test.js	colpick-read.js	<loaded>
@@ -15346,7 +15342,7 @@ planner-repeats.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRende
 planner-repeats.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	renderFor	schedulePrefetch	setRemoteKeys	wardPic
 planner-repeats.test.js	pickscore.js	<loaded>
 planner-repeats.test.js	planner-dials.js	<loaded>	dAnd	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	pairSeen	surfOf
-planner-repeats.test.js	planner-rules.js	<loaded>	accFams	accMetal	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	clipAllowed	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalShirt	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lightTop	lockStale	lookRepeat	metalOf	metalSame	nearCost	occTop	oddA	oddCol	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockBright	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
+planner-repeats.test.js	planner-rules.js	<loaded>	accFams	accMetal	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	clipAllowed	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalShirt	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lightTop	lockStale	lookRepeat	metalOf	metalSame	nearCost	occTop	oddA	oddCol	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockBright	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
 planner-repeats.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	aheadOccSuit	buildPlan	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	simFavNote	simFixedAhead	simLockOf	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 planner-repeats.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
 planner-repeats.test.js	safety.js	<loaded>	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -15406,7 +15402,7 @@ planner-rules.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBor
 planner-rules.test.js	backupfile.js	<loaded>
 planner-rules.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 planner-rules.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-planner-rules.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careState	careTop	laundryDays	renderCareUI
+planner-rules.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	laundryDays	renderCareUI
 planner-rules.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 planner-rules.test.js	colpick-new.js	<loaded>
 planner-rules.test.js	colpick-read.js	<loaded>	rdCost	rdOff
@@ -15514,7 +15510,7 @@ planreview.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	b
 planreview.test.js	backupfile.js	<loaded>
 planreview.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 planreview.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-planreview.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+planreview.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 planreview.test.js	checklist.js	<loaded>
 planreview.test.js	colpick-new.js	<loaded>
 planreview.test.js	colpick-read.js	<loaded>
@@ -15562,7 +15558,7 @@ planreview.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	lo
 planreview.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	renderFor	schedulePrefetch
 planreview.test.js	pickscore.js	<loaded>	bootsOff	fitOf	fitTag	handPool	keepHand	keepOff	pickRec	pickScores	pickSim	pickSub	pocketOn	slotPool	suitPants
 planreview.test.js	planner-dials.js	<loaded>	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	pairSeen	surfOf	surfWord
-planreview.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lightTop	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
+planreview.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lightTop	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
 planreview.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	buildPlan	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	restoreLast	simFavNote	simFixedAhead	simLockOf	simPeek	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 planreview.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go
 planreview.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -15622,7 +15618,7 @@ pocketsquare.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop
 pocketsquare.test.js	backupfile.js	<loaded>
 pocketsquare.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 pocketsquare.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-pocketsquare.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+pocketsquare.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 pocketsquare.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 pocketsquare.test.js	colpick-new.js	<loaded>
 pocketsquare.test.js	colpick-read.js	<loaded>
@@ -15729,7 +15725,7 @@ records.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	back
 records.test.js	backupfile.js	<loaded>	restoreBackup	restoreGone
 records.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 records.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-records.test.js	care.js	<loaded>	careBadge	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine
+records.test.js	care.js	<loaded>	careBadge	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine
 records.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	cmpMount
 records.test.js	colpick-new.js	<loaded>
 records.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -15847,7 +15843,7 @@ remind.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	backI
 remind.test.js	backupfile.js	<loaded>
 remind.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 remind.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-remind.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careNoun	careReminders	careTop	laundryDays	renderCareUI
+remind.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careReminders	careTop	laundryDays	renderCareUI
 remind.test.js	checklist.js	<loaded>
 remind.test.js	colpick-new.js	<loaded>
 remind.test.js	colpick-read.js	<loaded>
@@ -15965,7 +15961,7 @@ reroll.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 reroll.test.js	backupfile.js	<loaded>
 reroll.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	slotsOf
 reroll.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-reroll.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+reroll.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 reroll.test.js	checklist.js	<loaded>
 reroll.test.js	colpick-new.js	<loaded>
 reroll.test.js	colpick-read.js	<loaded>
@@ -16075,12 +16071,12 @@ restacts.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve
 restacts.test.js	cal-worker.js	<any>
 restacts.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAsk	calAuto	calBanner	calById	calConnect	calConnectTap	calDateTxt	calDay	calDisconnect	calDismiss	calDismissTap	calFeed	calFetch	calFound	calGuide	calGuideTap	calKeep	calKeepTap	calKind	calLink	calMask	calNew	calOffTap	calPackTap	calPlan	calRead	calReadTap	calRefresh	calReviewTap	calRow	calScreen	calSeen	calSetSeen	calStatus	calSummary	calSync	calTz	calUndoSeen	calUndoTap	calWin	calWorker	calWrite	get calBusy	pic	renderCalUI
 restacts.test.js	calparse.js	<any>
-restacts.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careNoun	careReminders	careState	careTop	careWornLine	laundryDays	renderCareUI
+restacts.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careReminders	careState	careTop	careWornLine	laundryDays	renderCareUI
 restacts.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpBind	cmpDiff	cmpDiffText	cmpDrawn	cmpHtml	cmpImg	cmpLab	cmpLoad	cmpMatchHtml	cmpMount	cmpPaint	cmpPaper	cmpPaperLine	cmpSize	cmpSlide	cmpSt	cmpSteps
 restacts.test.js	colpick-new.js	<loaded>
 restacts.test.js	colpick-read.js	<loaded>	rdAddBtn	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
 restacts.test.js	colpick.js	<loaded>	@window.addEventListenerkeydown	EP	colBtn	colFieldLabel	colHas	colRows	colShows	patBtn	patTitle	patVar
-restacts.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	accentsOf	acctBase	acctCall	acctEsc	applyCustom	camoPat	careLimit	careTimes	careWashed	careWord	casualTop	cleanSettings	clockAnchor	clockSteady	colBase	colName	colOf	colorDesc	colsFor	dE00	dayClimate	dayFields	desc	di	esc	fitCol	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	isoToDate	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	labHex	labOf	leatherWord	lum	matTypeOne	matTypeWord	matsFor	metalWord	mix	myInviteLink	nameHtml	nameIso	needsJacket	needsTie	nextStamp	nm	normCol	normColFor	normPat	nowMs	occLabel	occOf	offDays	offName	ownMatName	ownMaterials	ownMats	paperCloth	patBase	patLabel	patName	phSm	planCol	primaryCol	recClean	recFree	rgbHex	rgbLab	sentence	set TODAY_OVERRIDE	set dayRecs	set items	setDays	setList	setWardrobe	settingsOpen	shadeFor	shadeName	shoeStyle	shortCol	shortDate	shortDesc	sockPatterned	stampSettings	styleWord	subHashes	subStamp	syncMark	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	trouserKind	trueToday	typeWord	wearsJacket	wearsTie	workOnDay	yearDate
+restacts.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	accentsOf	acctBase	acctCall	acctEsc	applyCustom	camoPat	careLimit	careTimes	careWashed	careWord	casualTop	cleanSettings	clockAnchor	clockSteady	colBase	colName	colOf	colorDesc	colsFor	dE00	dayClimate	dayFields	desc	di	esc	fitCol	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	isoToDate	itemFields	itemName	itemSeason	itemTitle	key	keyDate	keySettings	keySplit	labHex	labOf	leatherWord	lum	matSeason	matTypeOne	matTypeWord	matsFor	metalWord	mix	myInviteLink	nameHtml	nameIso	needsJacket	needsTie	nextStamp	nm	normCol	normColFor	normPat	nowMs	occLabel	occOf	offDays	offName	ownMatName	ownMaterials	ownMats	paperCloth	patBase	patLabel	patName	patOf	phSm	planCol	primaryCol	recClean	recFree	rgbHex	rgbLab	sentence	set TODAY_OVERRIDE	set dayRecs	set items	setDays	setList	setWardrobe	settingsOpen	shadeFor	shadeName	shoeStyle	shortCol	shortDate	shortDesc	sockPatterned	stampSettings	styleWord	subHashes	subStamp	syncMark	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	trouserKind	trueToday	typeWord	wearsJacket	wearsTie	workOnDay	yearDate
 restacts.test.js	cost.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwBlock	cpwCur	cpwCurOk	cpwFlush	cpwFmt	cpwOf	cpwOut	cpwPriced	cpwQRow	cpwRegion	cpwSettingsUI	cpwSum	cpwSym	cpwWashLine	cpwWashed
 restacts.test.js	days.js	<loaded>	clearLocks	idsOf	lockIds	releaseLocks	saveDay
 restacts.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolidays	renderDaysOffUI	renderFormalUI
@@ -16123,7 +16119,7 @@ restacts.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	jsq	listNextDay	
 restacts.test.js	photos.js	<loaded>	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	remoteHold	remoteList	renderFor	renderItemPicUI	schedulePrefetch	wardPic
 restacts.test.js	pickscore.js	<loaded>
 restacts.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-restacts.test.js	planner-rules.js	<loaded>	fam	favItemSet	favLookOf	favRead	isFavItem	jacketGroup	leatherGroup	oddVestRate	oddVests	shirtGroup	spokenCol	tieGroup
+restacts.test.js	planner-rules.js	<loaded>	fam	favItemSet	favLookOf	favRead	isFavItem	jacketGroup	leatherGroup	oddVestRate	oddVests	oddWeight	shirtGroup	spokenCol	tieGroup
 restacts.test.js	planner.js	<loaded>
 restacts.test.js	remind.js	<loaded>	careRemSwTap	careRemindOff	careRemindOn	get remindBusy	outfitLine	remindAny	remindCall	remindCan	remindCareOn	remindHidden	remindKeep	remindKey	remindLines	remindOff	remindOn	remindPost	remindPrefs	remindRefresh	remindSave	remindSig	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	remindSub	remindSwTap	remindSwitch	remindTime	remindTimePick	remindTz	renderRemindUI
 restacts.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -16426,7 +16422,7 @@ rotation-pause.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDr
 rotation-pause.test.js	backupfile.js	<loaded>
 rotation-pause.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 rotation-pause.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-rotation-pause.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careNoun	careState	careTop	careWornLine
+rotation-pause.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careState	careTop	careWornLine
 rotation-pause.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	cmpMount
 rotation-pause.test.js	colpick-new.js	<loaded>
 rotation-pause.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -16474,7 +16470,7 @@ rotation-pause.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRender
 rotation-pause.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	renderFor	schedulePrefetch	wardPic
 rotation-pause.test.js	pickscore.js	<loaded>	keepOff	slotPool	suggestClean
 rotation-pause.test.js	planner-dials.js	<loaded>	dCol	dJacket	dLin	dStretch	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	intChr	intHx	intLabs	pairSeen	surfOf
-rotation-pause.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
+rotation-pause.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
 rotation-pause.test.js	planner.js	<loaded>	aheadBlazerDue	aheadClothes	buildPlan	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	simFavNote	simFixedAhead	simLockOf	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 rotation-pause.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go
 rotation-pause.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errSoon	pruneTagImgs	safetyStart
@@ -17234,7 +17230,7 @@ run.js: renders the outfit without errors	photo-keys.js	<loaded>	comboKey	comboS
 run.js: renders the outfit without errors	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	renderFor	schedulePrefetch
 run.js: renders the outfit without errors	pickscore.js	<loaded>
 run.js: renders the outfit without errors	planner-dials.js	<loaded>	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	pairSeen	surfOf
-run.js: renders the outfit without errors	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	jacketGroup	leatherGroup	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
+run.js: renders the outfit without errors	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	jacketGroup	leatherGroup	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
 run.js: renders the outfit without errors	planner.js	<any>	<loaded>	aheadBlazerDue	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	simFavNote	simFixedAhead	simLockOf	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 run.js: renders the outfit without errors	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go
 run.js: renders the outfit without errors	safety.js	<loaded>	dbWatch	errSoon	pruneTagImgs	safetyStart
@@ -17293,7 +17289,7 @@ run.js: swipe edge cases and month crossing	back.js	<loaded>	backApp	backDrop	ba
 run.js: swipe edge cases and month crossing	backupfile.js	<loaded>
 run.js: swipe edge cases and month crossing	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 run.js: swipe edge cases and month crossing	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-run.js: swipe edge cases and month crossing	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+run.js: swipe edge cases and month crossing	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 run.js: swipe edge cases and month crossing	checklist.js	<loaded>
 run.js: swipe edge cases and month crossing	colpick-new.js	<loaded>
 run.js: swipe edge cases and month crossing	colpick-read.js	<loaded>
@@ -17855,6 +17851,7 @@ safeport.test.js	tests/replay/scripts/D1-4-01.js	<any>
 safeport.test.js	tests/replay/scripts/D1-4-02.js	<any>
 safeport.test.js	tests/replay/scripts/D1-4-03.js	<any>
 safeport.test.js	tests/replay/scripts/D1-4-04.js	<any>
+safeport.test.js	tests/replay/scripts/D1-5-07.js	<any>
 safeport.test.js	tests/replay/scripts/D1-6-01.js	<any>
 safeport.test.js	tests/replay/scripts/D1-6-02.js	<any>
 safeport.test.js	tests/replay/scripts/D1-6-03.js	<any>
@@ -18338,7 +18335,7 @@ sample.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	bac
 sample.test.js	backupfile.js	<loaded>
 sample.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 sample.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-sample.test.js	care.js	<loaded>	careBadge	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine
+sample.test.js	care.js	<loaded>	careBadge	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine
 sample.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	cmpMount
 sample.test.js	colpick-new.js	<loaded>
 sample.test.js	colpick-read.js	<loaded>
@@ -18476,7 +18473,7 @@ scoreanim.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 scoreanim.test.js	backupfile.js	<loaded>
 scoreanim.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 scoreanim.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-scoreanim.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careNoun	careTop
+scoreanim.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careTop
 scoreanim.test.js	checklist.js	<loaded>
 scoreanim.test.js	colpick-new.js	<loaded>
 scoreanim.test.js	colpick-read.js	<loaded>
@@ -18524,7 +18521,7 @@ scoreanim.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	loo
 scoreanim.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	renderFor	schedulePrefetch
 scoreanim.test.js	pickscore.js	<loaded>
 scoreanim.test.js	planner-dials.js	<loaded>	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	pairSeen	surfOf
-scoreanim.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	nearCost	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	withColRun
+scoreanim.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	nearCost	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	withColRun
 scoreanim.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	simFavNote	simFixedAhead	simLockOf	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 scoreanim.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go
 scoreanim.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errSoon	pruneTagImgs	safetyStart
@@ -18584,7 +18581,7 @@ scoredials.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 scoredials.test.js	backupfile.js	<loaded>
 scoredials.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 scoredials.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-scoredials.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+scoredials.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 scoredials.test.js	checklist.js	<loaded>
 scoredials.test.js	colpick-new.js	<loaded>
 scoredials.test.js	colpick-read.js	<loaded>
@@ -18693,7 +18690,7 @@ scorefix.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 scorefix.test.js	backupfile.js	<loaded>
 scorefix.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 scorefix.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-scorefix.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+scorefix.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 scorefix.test.js	checklist.js	<loaded>
 scorefix.test.js	colpick-new.js	<loaded>
 scorefix.test.js	colpick-read.js	<loaded>
@@ -19215,7 +19212,7 @@ settingsin.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	b
 settingsin.test.js	backupfile.js	<loaded>	backupFilePick	restoreBackup	restoreGone
 settingsin.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 settingsin.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-settingsin.test.js	care.js	<loaded>	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI
+settingsin.test.js	care.js	<loaded>	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop	laundryDays	renderCareUI
 settingsin.test.js	checklist.js	<loaded>
 settingsin.test.js	colpick-new.js	<loaded>
 settingsin.test.js	colpick-read.js	<loaded>
@@ -19548,7 +19545,7 @@ setup.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	back
 setup.test.js	backupfile.js	<loaded>
 setup.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 setup.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-setup.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careNoun	careTop	laundryDays	renderCareUI
+setup.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careTop	laundryDays	renderCareUI
 setup.test.js	checklist.js	<loaded>	cmpMount
 setup.test.js	colpick-new.js	<loaded>
 setup.test.js	colpick-read.js	<loaded>
@@ -19617,7 +19614,6 @@ setup.test.js	tag-request.js	<loaded>
 setup.test.js	tagging.js	<loaded>
 setup.test.js	tests/fixedplan.js	<any>
 setup.test.js	tests/side.js	<any>
-setup.test.js	tests/webkit.js	<any>
 setup.test.js	theme.js	<loaded>	applyTheme
 setup.test.js	toast.js	<loaded>	toast	toastDrop	toastOff	undoOff
 setup.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>cancelHold	todayBusy	todayCovered
@@ -21132,7 +21128,7 @@ speed.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 speed.test.js	backupfile.js	<loaded>
 speed.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 speed.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-speed.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careNoun	careState	careTop
+speed.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careState	careTop
 speed.test.js	checklist.js	<loaded>
 speed.test.js	colpick-new.js	<loaded>
 speed.test.js	colpick-read.js	<loaded>
@@ -21181,7 +21177,7 @@ speed.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	lookSig
 speed.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	renderFor	schedulePrefetch	wardPic
 speed.test.js	pickscore.js	<loaded>
 speed.test.js	planner-dials.js	<loaded>	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	pairSeen	surfOf
-speed.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	nearCost	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	withColRun
+speed.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	nearCost	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	withColRun
 speed.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	simFavNote	simFixedAhead	simLockOf	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 speed.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
 speed.test.js	safety.js	<loaded>	dbWatch	errSoon	pruneTagImgs	safetyStart
@@ -21358,7 +21354,7 @@ stats.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	backIt
 stats.test.js	backupfile.js	<loaded>
 stats.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 stats.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-stats.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI
+stats.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop	laundryDays	renderCareUI
 stats.test.js	checklist.js	<loaded>	cmpMount
 stats.test.js	colpick-new.js	<loaded>
 stats.test.js	colpick-read.js	<loaded>
@@ -21406,7 +21402,7 @@ stats.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	lookSig
 stats.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	renderFor	renderItemPicUI	schedulePrefetch	setRemoteKeys
 stats.test.js	pickscore.js	<loaded>
 stats.test.js	planner-dials.js	<loaded>	dAnd	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	pairSeen	surfOf
-stats.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	camoUniform	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
+stats.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	camoUniform	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
 stats.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	buildPlan	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	simFavNote	simFixedAhead	simLockOf	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 stats.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 stats.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errSoon	pruneTagImgs	safetyStart
@@ -21469,7 +21465,7 @@ stylea11y.test.js	bus.js	<any>	<loaded>	ask	emit	need	needFn	on	register	runHook
 stylea11y.test.js	cal-worker.js	<any>
 stylea11y.test.js	calendar.js	<any>	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
 stylea11y.test.js	calparse.js	<any>
-stylea11y.test.js	care.js	<any>	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine	laundryDays	renderCareUI
+stylea11y.test.js	care.js	<any>	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine	laundryDays	renderCareUI
 stylea11y.test.js	checklist.js	<any>	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 stylea11y.test.js	colpick-new.js	<any>	<loaded>
 stylea11y.test.js	colpick-read.js	<any>	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -21517,7 +21513,7 @@ stylea11y.test.js	photo-keys.js	<any>	<loaded>	comboKey	comboSig	fnv64	jsq	loadR
 stylea11y.test.js	photos.js	<any>	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	renderFor	renderItemPicUI	schedulePrefetch	wardPic
 stylea11y.test.js	pickscore.js	<any>	<loaded>
 stylea11y.test.js	planner-dials.js	<any>	<loaded>	dCol	pairSeen
-stylea11y.test.js	planner-rules.js	<any>	<loaded>	beltFit	blackOnBlack	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	isFavItem	jacketGroup	leatherGroup	lockStale	metalOf	oddVestRate	oddVests	oneColor	patInfo	patsHard	patsOf	pcol	shirtGroup	shirtJacketHard	shoeClash	shoeCtx	shoeScore	sockBold	sockEcho	sockFormalDay	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup
+stylea11y.test.js	planner-rules.js	<any>	<loaded>	beltFit	blackOnBlack	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	isFavItem	jacketGroup	leatherGroup	lockStale	metalOf	oddVestRate	oddVests	oddWeight	oneColor	patInfo	patsHard	patsOf	pcol	shirtGroup	shirtJacketHard	shoeClash	shoeCtx	shoeScore	sockBold	sockEcho	sockFormalDay	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup
 stylea11y.test.js	planner.js	<any>	<loaded>	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding
 stylea11y.test.js	remind.js	<any>	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 stylea11y.test.js	safety.js	<any>	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
@@ -21537,7 +21533,6 @@ stylea11y.test.js	sync.js	<any>	<loaded>	afterPull	pulledYet	scheduleSync	setSyn
 stylea11y.test.js	tag-request.js	<any>	<loaded>	tagStatsCard
 stylea11y.test.js	tagging.js	<any>	<loaded>	tagNotes
 stylea11y.test.js	tests/fixedplan.js	<any>
-stylea11y.test.js	tests/webkit.js	<any>
 stylea11y.test.js	theme.js	<any>	<loaded>	@apreferscolorschemedark.addEventListenerchange	applyTheme
 stylea11y.test.js	toast.js	<any>	<loaded>	toastDrop	undoOff
 stylea11y.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constroot$today}	@{constroot$today}>@root.addEventListenerclick	todayCovered
@@ -21660,7 +21655,6 @@ sw.test.js	tag-request.js	<any>	<loaded>
 sw.test.js	tagging.js	<any>	<loaded>
 sw.test.js	tests/fixedplan.js	<any>
 sw.test.js	tests/safeport.js	<any>
-sw.test.js	tests/webkit.js	<any>
 sw.test.js	theme.js	<any>	<loaded>	applyTheme
 sw.test.js	toast.js	<any>	<loaded>	toast	toastOff
 sw.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constroot$today}
@@ -21707,7 +21701,7 @@ swatchzoom.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 swatchzoom.test.js	backupfile.js	<loaded>
 swatchzoom.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 swatchzoom.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-swatchzoom.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careNoun	careTop
+swatchzoom.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careTop
 swatchzoom.test.js	checklist.js	<loaded>
 swatchzoom.test.js	colpick-new.js	<loaded>
 swatchzoom.test.js	colpick-read.js	<loaded>
@@ -22049,7 +22043,7 @@ tabload.test.js	back.js	<any>	<loaded>	backApp	backDrop	backLand	backOn	backOver
 tabload.test.js	backupfile.js	<any>	<loaded>
 tabload.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 tabload.test.js	calendar.js	<any>	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-tabload.test.js	care.js	<any>	<loaded>	careBadge	careBandSoon	careCounts	careDayState	careFrame	careNote	careState	careTop
+tabload.test.js	care.js	<any>	<loaded>	careBadge	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop
 tabload.test.js	checklist.js	<loaded>
 tabload.test.js	colpick-new.js	<any>	<loaded>
 tabload.test.js	colpick-read.js	<any>	<loaded>
@@ -22430,7 +22424,7 @@ tagging.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	jsq	listPaused	lo
 tagging.test.js	photos.js	<loaded>	asmLive	fetchRemoteRender	fixItemBackdrops	lastWorn	missingItemPics	prefetchRenders	remoteHold	remoteList	renderFor	renderItemPicUI	schedulePrefetch
 tagging.test.js	pickscore.js	<loaded>
 tagging.test.js	planner-dials.js	<loaded>	pairSeen
-tagging.test.js	planner-rules.js	<loaded>	favItemSet	favLooks	favRead
+tagging.test.js	planner-rules.js	<loaded>	favItemSet	favLooks	favRead	idsAhead
 tagging.test.js	planner.js	<loaded>
 tagging.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 tagging.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errSoon	guardUnsaved	pruneTagImgs	safetyStart
@@ -22730,7 +22724,7 @@ takeoff.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	back
 takeoff.test.js	backupfile.js	<loaded>
 takeoff.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 takeoff.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-takeoff.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careNoun	careTop
+takeoff.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careNoun	careTop
 takeoff.test.js	checklist.js	<loaded>
 takeoff.test.js	colpick-new.js	<loaded>
 takeoff.test.js	colpick-read.js	<loaded>
@@ -23407,7 +23401,7 @@ today.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 today.test.js	backupfile.js	<loaded>
 today.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 today.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-today.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+today.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 today.test.js	checklist.js	<loaded>
 today.test.js	colpick-new.js	<loaded>
 today.test.js	colpick-read.js	<loaded>
@@ -23623,7 +23617,7 @@ todayedges.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	b
 todayedges.test.js	backupfile.js	<loaded>
 todayedges.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 todayedges.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-todayedges.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careState	careTop	laundryDays	renderCareUI
+todayedges.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	laundryDays	renderCareUI
 todayedges.test.js	checklist.js	<loaded>
 todayedges.test.js	colpick-new.js	<loaded>
 todayedges.test.js	colpick-read.js	<loaded>
@@ -24060,12 +24054,12 @@ ui.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	backDro
 ui.test.js	backupfile.js	<loaded>
 ui.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 ui.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-ui.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careLists	careName	careNote	careNoun	careState	careSum	careTag	careTop	careWornLine	laundryDays	openCare	renderCare	renderCareUI
+ui.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careLists	careName	careNote	careNoun	careState	careSum	careTag	careTop	careWornLine	laundryDays	openCare	renderCare	renderCareUI
 ui.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	cmpBind	cmpDiff	cmpDrawn	cmpHtml	cmpImg	cmpLab	cmpLoad	cmpMatchHtml	cmpMount	cmpPaint	cmpPaper	cmpPaperLine	cmpSize	cmpSlide	cmpSt
 ui.test.js	colpick-new.js	<loaded>
 ui.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
 ui.test.js	colpick.js	<loaded>	@window.addEventListenerkeydown	EP	colBtn	colFieldLabel	colHas	colLabel	colRows	colShows	patBtn	patTitle	patVar
-ui.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	COLOR_OPTS	LUM	SLOT_TYPE	accentOf	accentsOf	acctBase	acctCall	acctEsc	applyCustom	avgText	camoPat	careLimit	careTimes	careWashed	careWord	casualTop	clockAnchor	clockSteady	colBase	colName	colOf	colorDesc	colourNameRe	colsFor	dE00	dayClimate	dayFields	desc	di	dressOut	esc	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemName	itemSeason	itemTitle	key	keyDate	keySettings	keySplit	leatherWord	lum	lumCol	matsFor	metalWord	mix	nameHtml	nameIso	needsJacket	needsTie	nextStamp	nm	normPat	nowMs	occOf	offDays	offName	ownMats	paperCloth	patBase	patLabel	patName	patOf	planCol	prettyCols	primaryCol	pw	rgbHex	rgbLab	seasonFit	sentence	set TODAY_OVERRIDE	set items	setWardrobe	settingsOpen	shadeName	shoeStyle	shortCol	shortDate	shortDesc	sockPatterned	sockToe	sockToeKey	sockToeWord	stampSettings	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	trouserKind	trueToday	typeWord	watchOpts	watchText	wearsJacket	wearsTie	workOnDay
+ui.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	COLOR_OPTS	LUM	SLOT_TYPE	accentOf	accentsOf	acctBase	acctCall	acctEsc	applyCustom	avgText	camoPat	careLimit	careTimes	careWashed	careWord	casualTop	clockAnchor	clockSteady	colBase	colName	colOf	colorDesc	colourNameRe	colsFor	dE00	dayClimate	dayFields	desc	di	dressOut	esc	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemName	itemSeason	itemTitle	key	keyDate	keySettings	keySplit	leatherWord	lum	lumCol	matSeason	matsFor	metalWord	mix	nameHtml	nameIso	needsJacket	needsTie	nextStamp	nm	normPat	nowMs	occOf	offDays	offName	ownMats	paperCloth	patBase	patLabel	patName	patOf	planCol	prettyCols	primaryCol	pw	rgbHex	rgbLab	seasonFit	sentence	set TODAY_OVERRIDE	set items	setWardrobe	settingsOpen	shadeName	shoeStyle	shortCol	shortDate	shortDesc	sockPatterned	sockToe	sockToeKey	sockToeWord	stampSettings	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	texSig	thirdOf	titleCls	todayDate	trouserKind	trueToday	typeWord	watchOpts	watchText	wearsJacket	wearsTie	workOnDay
 ui.test.js	cost.js	<loaded>	cpwBlock	cpwCur	cpwCurOk	cpwFmt	cpwOf	cpwOut	cpwPriced	cpwRegion	cpwSettingsUI	cpwSum	cpwSym	cpwWashLine	cpwWashed
 ui.test.js	days.js	<loaded>	idsOf	lockIds	releaseLocks	saveDay
 ui.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolidays	renderDaysOffUI	renderFormalUI
@@ -24108,7 +24102,7 @@ ui.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	listNextDay	listPaused
 ui.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	remoteHold	remoteList	renderFor	renderItemPicUI	schedulePrefetch	wardPic
 ui.test.js	pickscore.js	<loaded>
 ui.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-ui.test.js	planner-rules.js	<loaded>	fam	favItemSet	favLookOf	favRead	isFavItem	jacketGroup	leatherGroup	lockStale	oddVestRate	oddVests	shirtGroup	spokenCol	tieGroup
+ui.test.js	planner-rules.js	<loaded>	fam	favItemSet	favLookOf	favRead	isFavItem	jacketGroup	leatherGroup	lockStale	oddVestRate	oddVests	oddWeight	shirtGroup	spokenCol	tieGroup
 ui.test.js	planner.js	<loaded>
 ui.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 ui.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -24168,7 +24162,7 @@ uipages.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	ba
 uipages.test.js	backupfile.js	<loaded>
 uipages.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 uipages.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-uipages.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careLists	careName	careNote	careState	careSum	careTop	careWornLine	laundryDays	renderCare	renderCareUI
+uipages.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careLists	careName	careNote	careState	careSum	careTop	careWornLine	laundryDays	renderCare	renderCareUI
 uipages.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	ckSure	cmpMount
 uipages.test.js	colpick-new.js	<loaded>
 uipages.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -24216,7 +24210,7 @@ uipages.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	jsq	loadRenders	l
 uipages.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	renderFor	renderItemPicUI	schedulePrefetch	wardPic
 uipages.test.js	pickscore.js	<loaded>
 uipages.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-uipages.test.js	planner-rules.js	<loaded>	beltFit	blackOnBlack	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	isFavItem	jacketGroup	leatherGroup	metalOf	metalSame	oddVestRate	oddVests	oneColor	pantsAsJacket	patInfo	patsHard	patsOf	pcol	shirtGroup	shirtJacketHard	shoeClash	shoeCtx	shoeScore	sockBold	sockEcho	sockFormalDay	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup
+uipages.test.js	planner-rules.js	<loaded>	beltFit	blackOnBlack	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	isFavItem	jacketGroup	leatherGroup	metalOf	metalSame	oddVestRate	oddVests	oddWeight	oneColor	pantsAsJacket	patInfo	patsHard	patsOf	pcol	shirtGroup	shirtJacketHard	shoeClash	shoeCtx	shoeScore	sockBold	sockEcho	sockFormalDay	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup
 uipages.test.js	planner.js	<loaded>	metalsWhy	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding
 uipages.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 uipages.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errSoon	guardUnsaved	pruneTagImgs	safetyStart
@@ -24276,7 +24270,7 @@ uniform.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	ba
 uniform.test.js	backupfile.js	<loaded>
 uniform.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 uniform.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-uniform.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine
+uniform.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine
 uniform.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	cmpMount
 uniform.test.js	colpick-new.js	<loaded>
 uniform.test.js	colpick-read.js	<loaded>
@@ -24384,7 +24378,7 @@ uniformsync.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 uniformsync.test.js	backupfile.js	<loaded>
 uniformsync.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 uniformsync.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-uniformsync.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop
+uniformsync.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop
 uniformsync.test.js	checklist.js	<loaded>
 uniformsync.test.js	colpick-new.js	<loaded>
 uniformsync.test.js	colpick-read.js	<loaded>
@@ -24503,7 +24497,7 @@ vest.test.js	back.js	<loaded>	backApp	backDrop	backItem	backLand	backOn	backOver
 vest.test.js	backupfile.js	<loaded>
 vest.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 vest.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
-vest.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine
+vest.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine
 vest.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	cmpMount
 vest.test.js	colpick-new.js	<loaded>
 vest.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -24551,7 +24545,7 @@ vest.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	lookSig	
 vest.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	renderFor	schedulePrefetch	wardPic
 vest.test.js	pickscore.js	<loaded>
 vest.test.js	planner-dials.js	<loaded>	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	pairSeen	surfOf
-vest.test.js	planner-rules.js	<loaded>	accFams	accMetal	aheadShirt	aheadTie	beltFit	blackOnBlack	clipAllowed	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalShirt	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	occTop	oddVestRate	oddVests	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockBright	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
+vest.test.js	planner-rules.js	<loaded>	accFams	accMetal	aheadShirt	aheadTie	beltFit	blackOnBlack	clipAllowed	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalShirt	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	occTop	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockBright	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
 vest.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	aheadOccSuit	buildPlan	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	simFavNote	simFixedAhead	simLockOf	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 vest.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go
 vest.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errSoon	pruneTagImgs	safetyStart
@@ -24611,7 +24605,7 @@ wardfab.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	back
 wardfab.test.js	backupfile.js	<loaded>
 wardfab.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 wardfab.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-wardfab.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine	laundryDays	renderCareUI
+wardfab.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine	laundryDays	renderCareUI
 wardfab.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckIsOpen	ckMark	ckSec	cmpMount
 wardfab.test.js	colpick-new.js	<loaded>
 wardfab.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -24659,7 +24653,7 @@ wardfab.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders	lookS
 wardfab.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	renderFor	renderItemPicUI	schedulePrefetch	wardPic
 wardfab.test.js	pickscore.js	<loaded>	fitOf	fitRule	fitTag	handPool	pickSub	slotPool
 wardfab.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-wardfab.test.js	planner-rules.js	<loaded>	accFams	beltFit	blackOnBlack	clothesScore	colsOf	colsOf0	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	metalOf	metalSame	oddVestRate	oddVests	oneColor	outfitScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtScore	shoeClash	shoeCtx	shoeScore	sockBold	sockEcho	sockFormalDay	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieScore	uniformSplit
+wardfab.test.js	planner-rules.js	<loaded>	accFams	beltFit	blackOnBlack	clothesScore	colsOf	colsOf0	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	metalOf	metalSame	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtScore	shoeClash	shoeCtx	shoeScore	sockBold	sockEcho	sockFormalDay	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieScore	uniformSplit
 wardfab.test.js	planner.js	<loaded>	metalsWhy	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding
 wardfab.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 wardfab.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -24719,7 +24713,7 @@ wardrobe.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	b
 wardrobe.test.js	backupfile.js	<loaded>	restoreBackup	restoreGone
 wardrobe.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 wardrobe.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink
-wardrobe.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careNote	careState	careTop	careWornLine
+wardrobe.test.js	care.js	<loaded>	careBadge	careBandFit	careBandSoon	careCard	careCounts	careDayState	careFrame	careIds	careNote	careState	careTop	careWornLine
 wardrobe.test.js	checklist.js	<loaded>	accRow	ckChip	ckColSum	ckHeadTap	ckIsOpen	ckMark	ckSec	ckSure	ckToggle	cmpBind	cmpDiff	cmpDrawn	cmpHtml	cmpImg	cmpLab	cmpLoad	cmpMatchHtml	cmpMount	cmpPaint	cmpPaper	cmpPaperLine	cmpSize	cmpSlide	cmpSt
 wardrobe.test.js	colpick-new.js	<loaded>
 wardrobe.test.js	colpick-read.js	<loaded>	rdCost	rdCostLine	rdDoneHtml	rdEditorBtn	rdOff
@@ -24767,7 +24761,7 @@ wardrobe.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	jsq	listPaused	l
 wardrobe.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	remoteHold	remoteList	renderFor	schedulePrefetch	shareLocalPics	wardPic
 wardrobe.test.js	pickscore.js	<loaded>	fitOf	fitRule	fitTag	handPool	pickSub	slotPool
 wardrobe.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-wardrobe.test.js	planner-rules.js	<loaded>	accFams	beltFit	blackOnBlack	clothesScore	colsOf	colsOf0	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	metalOf	metalSame	oddVestRate	oddVests	oneColor	outfitScore	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtScore	shoeClash	shoeCtx	shoeScore	sockBold	sockEcho	sockFormalDay	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieScore	uniformSplit
+wardrobe.test.js	planner-rules.js	<loaded>	accFams	beltFit	blackOnBlack	clothesScore	colsOf	colsOf0	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favRead	finish	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	metalOf	metalSame	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtScore	shoeClash	shoeCtx	shoeScore	sockBold	sockEcho	sockFormalDay	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieScore	uniformSplit
 wardrobe.test.js	planner.js	<loaded>	metalsWhy	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding
 wardrobe.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
 wardrobe.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	guardUnsaved	pruneTagImgs	safetyStart
@@ -25170,7 +25164,7 @@ weather.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	back
 weather.test.js	backupfile.js	<loaded>
 weather.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 weather.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-weather.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI
+weather.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop	laundryDays	renderCareUI
 weather.test.js	checklist.js	<loaded>
 weather.test.js	colpick-new.js	<loaded>
 weather.test.js	colpick-read.js	<loaded>
@@ -25278,7 +25272,7 @@ weeklock.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backBorrow	b
 weeklock.test.js	backupfile.js	<loaded>
 weeklock.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 weeklock.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-weeklock.test.js	care.js	<loaded>	careBack	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careLists	careLog	careNote	careNoun	careRedraw	careRelease	careSend	careState	careSum	careTag	careTop	laundryDays	renderCareUI
+weeklock.test.js	care.js	<loaded>	careBack	careBadge	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careLists	careLog	careNote	careNoun	careRedraw	careRelease	careSend	careState	careSum	careTag	careTop	laundryDays	renderCareUI
 weeklock.test.js	checklist.js	<loaded>	cmpMount
 weeklock.test.js	colpick-new.js	<loaded>
 weeklock.test.js	colpick-read.js	<loaded>
@@ -25684,7 +25678,7 @@ workon.test.js	back.js	<loaded>	@addEventListenerpopstate	backApp	backDrop	backI
 workon.test.js	backupfile.js	<loaded>
 workon.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
 workon.test.js	calendar.js	<loaded>	@addEventListenervisibilitychange	@afterScripts	calAuto	calBanner	calLink	calSummary	renderCalUI
-workon.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careNote	careTop	laundryDays	renderCareUI
+workon.test.js	care.js	<loaded>	careBandFit	careBandSoon	careCounts	careDayState	careFrame	careIds	careNote	careTop	laundryDays	renderCareUI
 workon.test.js	checklist.js	<loaded>
 workon.test.js	colpick-new.js	<loaded>
 workon.test.js	colpick-read.js	<loaded>
