@@ -4,7 +4,7 @@
    It keeps the last good copy of the feed in Cache Storage 'dw-keep-cal' (one entry per link, named by a hash of the link, never the
    link; its etag, last-modified and ticket in the entry's headers): the next read asks the calendar only whether it changed, a day with
    no change downloads nothing, and offline the kept copy is read for today's window. Settings → Delete my data clears dw-keep-* caches.
-   Messages, each answered with the same id:
+   Messages, each answered with the same id ({op:'hello'}, the first, with {hello:1}):
      {op:'meta', url}                                      -> {has, etag, lm, tk}
      {op:'begin'}, {op:'part', buf}                        -> (no answer) a feed just read, as it arrives
      {op:'read', url, parts?|buf?, etag?, lm?, tk?, from, days} -> {from, to, events} (parts / buf: the feed just read, kept; none: the kept
@@ -29,6 +29,7 @@ const window_ = (text, d) => { const to = isoAdd(d.from, d.days); return { from:
 self.onmessage = async e => {
   const d = e.data || {}, id = d.id;
   try {
+    if (d.op === 'hello') { postMessage({ hello: 1 }); return; }   // calendar.js: the worker runs (an empty file never answers)
     if (d.op === 'meta') { const k = await kept(d.url); postMessage({ id, has: !!k, etag: k ? k.etag : '', lm: k ? k.lm : '', tk: k ? k.tk : '' }); return; }
     if (d.op === 'begin') { dec = new TextDecoder(); pieces = []; return; }
     if (d.op === 'part') { if (dec) pieces.push(dec.decode(new Uint8Array(d.buf), { stream: true })); return; }

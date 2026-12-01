@@ -431,7 +431,9 @@ function storeFailText(e){const x=storeErr(e),why=String(x.message||'').trim().r
   if(storeFull(e))return 'Couldn’t save: your phone’s storage is full. Free some space, then try again.';
   if(dbGone(x))return 'Couldn’t save: your phone closed the app’s storage. Close the app fully and open it again.';
   if(e&&e.dwStore==='read')return `Couldn’t read your wardrobe${why?': '+why:''}. Close the app and open it again.`;
-  return `Couldn’t save: ${why||'the browser stopped it'}. Try again.`}
+  // the browser's own words ("The operation was aborted") mean nothing to a person (D1-10-02)
+  if(!why||typeof DOMException!=='undefined'&&x instanceof DOMException)return 'Couldn’t save: your phone’s storage didn’t take the change. Try again.';
+  return `Couldn’t save: ${why}. Try again.`}
 /* (moved from item-view.js with its text unchanged, the restructure S6a) */
 let editing=null;
 /* the setter item-view.js calls to assign editing (it opens, steps and closes the sheet) */
