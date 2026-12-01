@@ -101,6 +101,7 @@
 - the card in `#today` (`#start-fail`, `role="alert"`): "The app couldn’t start. Your wardrobe is safe on this phone: nothing was deleted. Check your connection, then try again." with Try again (same refresh and reload, never automatic)
 - after the entry ran: an error heard and Today empty 4 s after `load` shows the card; never over a drawn Today or the no-storage page; a later start-up overwrites it; start.js `startFailed` handles failures inside start-up
 - a slow start isn't a failure: while `window.startBusy` it rechecks every 4 s, up to a minute
+- a stalled load is one (D1-3-04): before `DOMContentLoaded`, no new Resource Timing entry for `STALL` (12 s) while visible → the retry (or the card within its 2 minutes), noted "no answer in 12 s: <files with no entry>"; a slow connection keeps entries coming
 - late failures (the owner's O1): the painting worker, analysis-worker.js or cal-worker.js not loading (a plain `Event`), or calendar.js's `import('./calparse.js')` failing, call toast.js `loadFailed`: once per page "Something didn’t load." with Reload, files refreshed in the background (`dwLoad` refresh); Reload keeps Add's cards (`add-keep`) and runs `dwLoad` reload; each feature keeps its fallback (painting, ranking, What to buy on the page; the calendar says it couldn't read)
 - report (localStorage `err_log`): "Start-up: reloaded once: …" (retry), "Start-up: the app didn’t start: …" (card), naming the failed file; written within 3 s, the reload waits for it
 - naming: "x.js: <error>"; an unloadable module fires `error` on every tag whose graph reaches it, so failed tags are refetched and the silent one named ("not loaded: about.js (404)", "(no answer)" offline, "(loads now)" by Resource Timing mid-deploy); WebKit's link error names no file, so the importer of the missing name is found
@@ -117,7 +118,7 @@
 
 #### modules and globals
 - a page file reads another's names only by `import {…} from './x.js';` (after its bus.js import) or through bus.js
-- only start.js's `startUp` goes on `globalThis` from a module; `tests/bridge.test.js` `GLOBALS` lists the 21 page globals with reasons: `startUp`, `appReady`, `startBusy`, `dwLoad`, `outfitMannequinSvg`, `mqData`, `MQ_RAW`, `DW_MERGE`, test switches (`ASM_CM_SIZE`, `ASM_NO_WORKER`, `ASM_TEST_OFF`, `DW_ANDROID`, `DW_BROWSER`, `DW_IOS`, `DW_STANDALONE`, `SETT_DEBUG`, `SETUP_AUTO`, `SYNC_OLD`, `SYNC_SEND_TEST`, `TEST_PLAN`) and `HOOK`; fails on an unlisted or unused one; merge.js's top-level names are page globals too
+- only start.js's `startUp` goes on `globalThis` from a module; `tests/bridge.test.js` `GLOBALS` lists the 22 page globals with reasons: `startUp`, `appReady`, `startBusy`, `dwEntry`, `dwLoad`, `outfitMannequinSvg`, `mqData`, `MQ_RAW`, `DW_MERGE`, test switches (`ASM_CM_SIZE`, `ASM_NO_WORKER`, `ASM_TEST_OFF`, `DW_ANDROID`, `DW_BROWSER`, `DW_IOS`, `DW_STANDALONE`, `SETT_DEBUG`, `SETUP_AUTO`, `SYNC_OLD`, `SYNC_SEND_TEST`, `TEST_PLAN`) and `HOOK`; fails on an unlisted or unused one; merge.js's top-level names are page globals too
 - `typeof` reads only for globals that may be missing: browser features (`ResizeObserver`, `AbortController`, `OffscreenCanvas` …), `outfitMannequinSvg`, merge.js's names (core.js `setHash`) and the painter's listed functions (their text is the fingerprint)
 - tests and tools reach module names only through `HOOK`: each file's `globalThis.HOOK=` line holds test-only names (getters, setters where a test assigns); the app never reads it; `BARE_READS_CHECK` fails a bare global read; `READS_KEPT` lists test files running an older build
 - an app file never assigns another's top-level name: it calls the owner's setter (`setWardrobe`, `setSel`, `setView`, `setEditing`, `setRestoring`, `setAsmOut`, `setWeather`, `setDbConn` …); imported `let`s are read live
@@ -277,6 +278,7 @@
 - `PLAN_RULES` is 32 (here; planner.js re-exports it)
 - bump it whenever a change alters how outfits are chosen (scoring, groups, rotation); say what the new number changes in the commit message (the code comment's "PLAN_RULES history" section of CLAUDE.md is gone; `git log -L` on the line shows each bump)
 - a bump releases only the week's locks and the app's own recorded pieces after today on the next start (`checkPlanRules()` -> `replanFuture(true)`, history.js); swaps, skips, vest choices and kept trips stay, so never skip a bump; Settings' "Re-plan upcoming days" does the same on demand
+- its toast "The planner was updated…" shows only when days changed and the wardrobe can dress a day (`wardShort()` false)
 
 #### Real mistakes
 - one test each, shared by planner, score and notes: `patsHard`, `shirtJacketHard`, `tieFlat`/`tieAsShirt`/`tieShirtHard`, `blackOnBlack`, `pantsAsJacket`, `oneColor`, `shoeSuits` (`shoeScore` above `SHOE_LINE` -50)
@@ -347,6 +349,7 @@
 - Harmony: shirt vs jacket (lightness, `shirtScore`), tie vs shirt (`TIE_ON_SHIRT`), tie vs jacket (`HARM`, accents), `pairScore`, `psEcho`, `sockScore`, metals, color count; 1 for a favorite tie-shirt pair unless the tie vanishes (`favPair`); the blouse uniform counts as one
 - `dialInterest` (the owner: the #1 was "the most basic possible suit"): color echo 30 (`INT_ECHO` 12/18 dE00, `INT_ECHO_L` 20), working patterns 25, jacket with character 20, shirt beyond plain white 15, non-black shoes 10
 - Freshness: fully fresh after `FRESH_FULL` days (14, shoes 7) or the type's turn (scorecard.js `dialCycle`) if shorter
+- Freshness words: given the day (scorecard.js passes `sel`), a piece at the 60-day cap added under 60 days before is "not worn yet" (`dNew`), never "60+ days"; the number is unchanged
 - Occasion on an ordinary suit day: any suit >= .85 (dark up to 1 by `formalTop`), camouflage 0 (the owner: "A warm taupe suit isn't formal as a suit?"); boots are the uniform's shoes
 - Texture: `surfOf` (`SURF_PAT`, `SURF_MAT`, `SURF_TIE`, rougher wins) -> 42 + 40 x spread + 20 x roughest, patterns one +18, two kinds +16/+24, one kind two scales +6, one kind one scale -30, three -40; a bold sock (`sockBold`) is a pattern
 
@@ -414,6 +417,7 @@
 - `rerollTiers`: 0 clears the floor with a new shirt and tie, 1 clears the floor, 2 breaks no rule, 3 not turned down, 4 any; a turned-down look matches on every piece it names (pants only without a jacket, `has`)
 - the floor (`rrFloor`, `rrMemo`): the look at rank max(1, floor(M/2)) of the day's rule-clean outfits (`dayLooks`), so the card reads N <= M/2; tiers 0-1 must clear it with the real leather (`leatherPick`)
 - nothing above the floor: best of the rest with `rerollLow` (not enumerable) -> toast "No more strong outfits for today: this is the best one left."
+- when a tier's choice has a tie worn on the three workdays before, one not worn then is taken instead from the same tier (tier 0: then tier 1) (`clothesReroll`, `tAgain`; audit D1-5-03); only such rerolled days change, so no `PLAN_RULES` bump
 - `favFree` treats `rec.reroll` as a pin; `simPlanDay`'s `o.overrides` counts it (Reset card); `tests/reroll.test.js`
 
 #### Favorites in the plan
@@ -599,6 +603,7 @@
 - the tap guards (add.js's and setup.js's capture listeners on `document`) stop a click before act.js's bubble listener hears it
 - a throwing handler or an unregistered name is a page error (`reportError`); handlers further out still run
 - a tap before its file registered is passed over until `DOMContentLoaded` (`actsIn`); after that an unknown name is a page error
+- except when the app didn't start (no `window.dwEntry`, the start-up card): an unknown name is passed over, no "Something went wrong" (D1-3-05)
 - an element not in the document gets no `data-act` handler from `el.click()`
 - a `data-act` element that isn't a control by tag (`ACT_CONTROL`: button, link, input, select, textarea, summary) needs its own click listener (Safari on iPhone clicks only elements with their own click handler; `document`'s doesn't count): `actTaps(root)` gives each such element under root an empty one (`actNone`, once); act.js calls it for index.html, and a file writing `data-act` onto a div, span, li or the like calls `actTaps` on its container afterward
 - a file field redrawn away while its picker is open still gets its handler (`actFileGone`): the opening click (capture on `document`) gives a `data-act-change` file field its own change listener, once (`ACT_FILES`), which runs the handler only if the field has left the document
@@ -754,6 +759,7 @@
 - the owner: "only lock today through Friday": on Saturday that is next week's Friday, on Friday only today; workdays only (Sun–Thu and Mon–Fri weeks both work)
 - `lockPast(end)` drops `rec.lock` past the window (saved lock-only; picks, a kept trip, a worn day stay); `tests/weeklockdays.test.js`
 - nothing is locked while the phone's date is ahead of `trueToday()`
+- only a whole outfit is locked (`lockWhole`: shirt, pants, shoes, plus the jacket and tie the day needs); a wardrobe that can't dress a day locks nothing
 - planner.js `fixedAhead` and `unlockClash` look three workdays ahead; past Friday only a pick, moved outfit or worn day is fixed
 - a hand change drops the day's lock (`swapSlot`, `pickItem`, `setOccasion`, `resetDay`, `moveRecs`); vest and worn toggles keep it
 - a swap or pick of a piece locked on coming workdays (tie within three, shirt or jacket the next) releases every later lock (`unlockClash`)
@@ -1692,6 +1698,7 @@
 - Duplicate (`kitDuplicate`, `#iv-dup`, row `.ivdup` above Delete, which stays last): a deep copy with a new id and `added` now, without the `KIT_NO_COPY` fields (`paused`, `order`, `arrives`, `away`, `cleaned`, `cleans`, `sample`); opens the copy
 #### Tour and guides
 - the tour (`tourOpen(then, lastLabel)`, `TOUR_CARDS`): four drawn cards (score, close-up with white paper along an edge, Shade, patterns); seen on close (`localStorage.tour_seen`, core.js `tourSeen`); the score card follows the dress code (`kitWears`)
+- the score card draws Today's six dials (`KP_DIALS`, green and amber rings) and one dial's reason, and says to tap the dials; the sample banner says "tap the dials"
 - after the setup's "Add my first item" the tour comes first, says so (`kit.lead`, `.kit-lead`), and ends on "Add my first item"; ✕ or Escape go on to Add
 - Next/Back within `KIT_TAP_MS` (350) of the last is dropped (`kitGo`, real clicks, read from `window.event`)
 - offered again by "Take the 1-minute tour" (kit-sample.js `kitStartRow`) and About's "Take the tour" (`#tour-again`); `tourAgain`/`homeAgain` return to Settings → About on close
@@ -1711,6 +1718,9 @@
 - Settings → About (`#sc-about`, `renderAbout`, which also runs kit.js `homeAbout`): version, updates, feedback, deleting data, privacy note
 - `appVersion()` (served `app-version`): `CACHE` in the cached `sw.js` (`swVersionOf`, `aboutReadVersion`), the version running
 - `checkForUpdate` (start-up, after `ABOUT_FRONT_MS` in front, every `ABOUT_CHECK_MS`, the button): `aboutLatest` fetches `sw.js` no-store; a higher number is downloaded and Update offered once (`aboutToasted`, `aboutShow`); never reloads by itself
+- `updateNow()` with a worker already waiting skips `reg.update()` (offline it failed with "Couldn’t download…": D1-2-01)
+- the "new version" toast (`aboutOffer`) waits while a question (`#ask-sheet.on`, above the toast) is open, rechecking every `ABOUT_OFFER_WAIT` (2 s) (D1-2-03)
+- `aboutTidy()` at start-up asks the controlling sw.js `{type:'tidy'}` (older versions' caches left by a relaunch takeover)
 - `updateNow()` asks only while a photo on Add is being read (`busy`/`multiBusy`; add-keep.js `addKeep` keeps the other cards), sends {type:'skipWaiting'}, reloads on `controllerchange`, gives up after `ABOUT_INSTALL_MS` (45 s); `aboutAdopt()` lets a same-version waiting worker take over (`aboutAsk`)
 - feedback: `sendFeedback` (`POST /feedback`, `x-app-token`, `aboutConn`), one at a time (`fbSending`), an empty tap within `FB_AGAIN_MS` (3 s) keeps "Thank you", 429 `kv-limit` names the reset (`aboutResetAt`), off after an ended invitation (`aboutLive`: `isConnected()`); `loadFeedback` lists `#fb-list` for the owner without bidi controls, asking `/me` only if `acctRole()` doesn't know
 - refusals show the server's `message` (or older `error`), never a code like `kv-limit` (`aboutErrText`, `ABOUT_CODES`)
@@ -1763,6 +1773,9 @@
 - Nager's regional holidays count when they cover half the regions (`nagerKeep`); `HOL_EN` countries use the local name
 - Kuwait's holidays are computed on the phone when the server gives none (`HOL_FIXED`, `HOL_HIJRI`, `islamic-umalqura`); such a country isn't asked of Nager
 - a country whose list fails is kept with an empty list and `fetched` 0 (retried next start); a picked country is stored at once before its list loads
+- the server's 404 "no holiday list" is an answer (`e.none`): `fetched` is set to now, so it is asked again in a month, not at every start (audit D1-5-01)
+- a network failure says "You’re offline: the list loads when you’re back online." (or that it tries again at the next start), without the advice to add days off by hand (`e.net`); the "tries again" line under the list hides while a message shows
+- back online, a country still at `fetched` 0 is fetched (`holOnline` on `online` → `refreshHolidays`; audit D1-5-02)
 - the window is every calendar year from a month back to 13 months ahead (`holYears`); `tests/setup.test.js`
 - past holidays stay days off for good (`holPast`), also through "No public holidays" (`{country:'', list, skip, fetched:0}`); Settings lists only coming ones
 - `tidy` keeps only holidays with a `YYYY-MM-DD` date and a cleaned name (`setStr`, 120 letters)
@@ -1779,6 +1792,7 @@
 - a new person who doesn't choose gets `vestMode='never'` (`setupFinish`, self-opened setup only) when the vest has no stamp (`setupVestChosen`: `setStampOf(settings,'vestMode')`); the stored default stays `auto`
 - default workdays Sunday to Thursday (`settings.workdays` [0..4]): the owner's choice; the last step lists workdays Sunday first and asks for pants only with jackets on and no suit
 - Connection: `setupConnected`, else an invite link field (`connectFromLink`); words from sync.js `backedUpWords`; not connected, Welcome (`#su-before`) and Connection say opening the link again brings the backup back; an ended invitation says so
+- Welcome leaves `#su-before` out while a link is in the address or being checked (`setupLinkHere`); `setupConnDraw` redraws Welcome, Connection and All set when the link's check ends
 - `setupFinish` stores `setupDone` (`saveUserSettings`) and the time zone's country with an empty list (`setupHolCountry`) before `setupHolidays` (`tzCountry`, `TZ_CC`) fetches; a country with no list is fetched again (daysoff.js `refreshHolidays`)
 - "Run setup again" (`#setup-again`) → `setupOpen(true)`: Cancel instead of Skip (`setupCancel`) puts back `SETUP_UNDO` (workdays, blazer days, dress, vest, units, location) as at open (`setup.before`)
 - a self-opened setup steps aside when items arrive or another tab opens (`setupYield`, nav.js `show()` via `page-shown`, and `setupToday`), except when connected at its own Connection step (`setup.joined`, `setup.busy`): then it goes to All set with the account's answers
@@ -1823,6 +1837,9 @@
 - dress-code exclusions aren't "never worn" (`buildStats().unused`, `dressOut`); `tests/stats.test.js`
 - `whyUnused`: jacket best outfits (`allOf`: `FIT_PANTS` (3) × `FIT_SHIRTS` (8) × ties; `withOf`), memoised (`fitMemo`, `fitMemoFor`, `fitSettingsSig`) until `cache`, item count or settings change; reasons: paused, on the way, away (with date), dress code; never "later than six months" for suiting pieces
 - unfolding Wear counts fills only its rows (`statsToggle` → `statRowsHtml` from `statsLast`); `tests/planner-rules.test.js`
+- 'Your scores' weeks are the user's work weeks from `weekStartDay()` (the first workday after the weekend; Sunday for Sun–Thu), this week last; not 7-day windows back from today (audit D1-5-04); pack.js imports `weekStartDay` too
+- a Wear counts row not planned says why when it can: "at the cleaner’s" / "in the laundry" (+ "until" its date: `statAway`, audit D1-9-02), or shoes no belt matches "not planned: no belt goes with these" (`statNoBelt`; the owner, 2026-12-01: such shoes stay unplanned)
+- `statsShort` is exported for pack.js
 - data-act: `emptyAddTap`, `emptySampleTap`, `statsFold` (`data-act-toggle`), `statsDayTap` (`data-t`; month.js `openDay`)
 
 ### `fav.js`
@@ -1849,6 +1866,7 @@
 #### Unfolded
 - rank line (`#srank`, "457th best of 507 outfits today · Top 91%"; no Top % with a broken rule), rules line (`.srules`, `failText`), Why (`#swhy`, `whyText`), swaps (`#sswaps`), "Why each dial" (`.sdl`), the week's variety, the Weather line (`wxLine`), the rules list (`.srl`, `DIAL_RULES`)
 - Why: a broken rule and the swap that mends it; "Picked because the X had rested N days" when the outfit isn't the best look and Freshness ≥ 75; else the strongest dial's reason and, under 70, the weakest's
+- the rest Why of a never-worn piece reads "Picked because the X hasn’t been worn yet." (`most.new`)
 - the rank comes from analysis-worker.js (`rankFor` posts the day's pools by id, `rankWorker` keeps one worker, `rankMemo` per outfit and plan); the dials show at once and `rankFill` fills rank, Why and swaps when the answer comes (`#sbox.ranked`, `data-rk`); no Worker: a timeout
 - the rank's pools (`rankPools`): each slot's pieces of the day's kind in rotation, no hand-pick pieces; `tests/advicefresh.test.js`
 - swaps are rows "+N places · 7th best" (`.sfixbtn`, 48px) worn through `applyFix` → `pickItem`; with a broken rule "Fix it: …" (`.fix`); none on past, worn or unpickable days
@@ -1893,6 +1911,7 @@
 - pieces not back by the first day (`packLate`) are left out (`packLateRecs`), said in `#pk-late`
 - `packText(t, days, list)`; `packCopy` (clipboard, textarea fallback); `packShare` only with `navigator.share`
 - data-act: `packOpenTap`, `packBackTap`, `packDatePick`, `packCapPick` (`data-which`), `packKeepTap`, `packNoCapTap`, `packTickPick`, `packWearTap` (`data-ix` into `packLines`, `data-on`), `packWearDayTap`, `packCopyTap`, `packShareTap`, `packReleaseTap`
+- a wardrobe that can't dress a day (stats.js `statsShort`) shows `#pk-short` "Not a full outfit yet" naming what's missing, with no outfits, list or Keep (audit D1-9-01)
 - `tests/pack.test.js`; `PACK_SHOTS=<folder>` screenshots
 
 ### `calendar.js`
@@ -1962,6 +1981,7 @@
 - `wxPreload()` reads the kept forecast (`wx`, under 3 h) and climate (`wx_norm`) before the first drawing; weather.js `loadWeather` leaves the plan alone when the forecast is unchanged
 - the Worn pill sits at the right of the weather line on today and past workdays (`wornPill`/`toggleWorn`, history.js `setWorn`; the owner's design): worn unless marked, "✓ Wore" with nothing recorded; a tap records `worn:false` ("✕ Didn't"), again clears it (never `worn:true`, which would freeze today); no pill on future days; `tests/today.test.js`
 - `.wx.haspill`: a three-column grid with sides of `--wp` (68 px, 58 px under 360 px); "Set location" replaces the long text beside the pill
+- no Worn pill while the wardrobe can't dress a day (month.js `wardShort()`)
 - the pill is named "Wore this outfit" with `aria-pressed`; toasts "Marked as not worn: …" / "Marked as worn."
 - the picture's "This look last worn …" (`wornBar`) is the jacket, shirt color and tie together (photos.js `lastWorn`)
 #### The pieces list
@@ -2019,6 +2039,7 @@
 
 #### Picker and Suggest another
 - ⇄ opens the picker (`openPicker`: every item for the slot, best first by `fitOf`); "Suggest another" is the cycling `swapSlot`, never landing on a real mistake while an unshown clean piece exists (pickscore.js `suggestClean`)
+- on the tie, Suggest another also avoids a tie worn on the three workdays before while an unshown clean tie wasn't (`tieAgain`, audit D1-5-03)
 - "Casual · pick by hand" (pickscore.js `handPool`, `handGroup`, `.pick-hand`): casual tops for the shirt, cardigan and chore jacket for the jacket, cargo pants for pants; unscored, never in Suggest another; a pick is `force[slot]`; row named by type (`slotLabel`); `tests/handpick.test.js`
 - "Choose shoes" for plural words (`pluralWord`: shoes, pants, socks, cufflinks)
 - a pocket square pick puts a taken-off square back (pickscore.js `pocketOn`)
@@ -2173,6 +2194,7 @@
 
 - module worker importing merge.js, core.js, planner.js, analysis.js (`applyCustom`, `items`, `settings`, `todayDate`, `rankLooks`, `runAnalysis`), setting state via core.js setters; keeps `Object.assign(globalThis,globalThis.DW_MERGE)` (core.js reads merge.js names as globals)
 - module workers need Safari 15 / iOS 15 (the app needs iOS 16.4)
+- answers `{hello:1}` with `{hello:1}`: scorecard.js (`RANK_HELLO_MS`) and shop.js (`SHOP_HELLO_MS`), 8 s each, treat a worker that never answers (an empty file) as not loaded: noted, `loadFailed`, worked out on the page (D1-3-03); cal-worker.js likewise with `{op:'hello'}` (calendar.js `CAL_HELLO_MS`, D1-3-08)
 
 ### `asm-worker.js`
 
@@ -2188,6 +2210,8 @@
 - one version at a time: install caches every `ASSETS` file into `CACHE` (`cache:'no-cache'`, 304 for unchanged), then cache-first (network-first mixed versions after a release); add new app files to `ASSETS` and bump `CACHE`; `sw.js` is in `ASSETS`; `tests/assets.test.js`
 - a new version waits for the next start or `{type:'skipWaiting'}` (about.js `updateNow`); `{type:'version'}` answers the version
 - `cache:'no-store'` requests go to the network; a worker asked for with a query comes from the cache
+- install and refresh keep only whole files (`fetchAll`, `fileOk`): a non-200, an empty body, or an HTML page (content-type, or `<` first) for a .js, .css, picture or manifest fails the whole download, so the install fails and a refresh keeps the cache (D1-3-01)
+- `{type:'tidy'}` (about.js `aboutTidy`): deletes `dw-v<N>` and `-r` caches of older versions, and its own `-r` when no refresh runs; never a newer (waiting) version's or `dw-keep-*`
 - `{type:'refresh'}` (start-up catcher's retry; answered on the port): newer `CACHE` → `{newer:true}`; else every file again with `cache:'reload'` into `CACHE+'-r'`, copied over only when all arrived → `{ok:true}`; offline or a file missing → `{ok:false}`, cache unchanged
 - an `ASSETS` file asked for under another folder is served from cache by its path's end (mq/ files too)
 - deep links go to the root (owner's OK; index.html at a deep path ran modules twice): a page under another folder answered 404 or nothing gets a 302 to `ROOT`, keeping query and `#…` (`#invite=` survives); existing pages (lab/gl-bench.html) unaffected
@@ -2722,12 +2746,14 @@
 - A verifier group's scripts share a lab port (verifier N: 9610+10×(N-1)) and run sequentially; each CR script is its own group and port (`groupOf`).
 - Exits 1 on any REPRODUCED or NO VERDICT; a non-passing script reruns alone after the rest and is named flaky; logs, kv files, profiles, screenshots go to git-ignored `tests/replay/.work/`.
 - The audit of 2026-12-01's replays are `D1-<verifier>-<n>.js` (helpers `_d1v<verifier>-lib.js`), in their verifier's port group like the W scripts.
+- D1-3-* and D1-2-01 (lane G1) start their labs on ports of their own (D1-3-*: 10400-10403, `_d1v3-lib.js` with a fault server for empty, HTML or stalled files; D1-2-01: 10406-10407), run in groups 3 and 2
 - W2-19-09 (text-size cap at 150%) is kept on purpose by the owner: REPRODUCED expected, NOT REPRODUCED fails "kept behavior changed" (`KEPT`).
 - Old builds replayed (26cd8b1, c4a549b, 7a28f96) are made with `git archive` into `.work/builds/<sha>` (`RP.old` in `tests/replay/harness/paths.js`); a shallow clone gives NO VERDICT: `git fetch --unshallow origin`.
 - No owner photos: `tests/replay/harness/make-photos.js` draws 18 photo-sized stand-ins into `.work/photos`.
 - Nothing leaves the machine (`tests/replay/harness/net.js`): Open-Meteo and Nager.Date replayed from `tests/replay/fixtures/net`; other non-127.0.0.1 requests refused and listed; a script's Node `fetch` to another host throws.
 - Pages have two guards (a local proxy refusing all connections, an init script pointing both data services at a local replay server), since with the service worker in control WebKit sends cross-origin fetches past Playwright's routes.
 - One replay run at a time per machine: `tests/replay/run.js` takes `dw-replay-ports.lock` in the temp folder and waits (all checkouts share lab ports).
+- The 2026-12-01 audit's replays are `D1-<verifier>-<n>.js`, grouped and ported like W scripts; D1-4-01 to D1-4-04 (day one) share `_v4d1-lib.js`, port 9640, the phone and server set to Tue Dec 1 2026 09:00 Kuwait.
 
 #### On Windows
 - The suite runs on Windows too (the owner's PC, C:\code\DailyWardrobe, 16 cores / 32 threads).

@@ -3,7 +3,7 @@
 <!-- The security policy (2026-11-28): only this app's own files run, plus the four inline scripts below by their sha256 (change one and
      its hash here too: tests/csp.test.js says the new one). connect-src is any https address because the server address is typed in
      Settings > Connection > Advanced, and a photo link may be on any site; loopback http is for a server run on this computer. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-imPZ+F1nECTkTdAO411vmbsYvjCEUrBQNuney85ZRMg=' 'sha256-d4twQfS0ErxBIFkSptmQAXyV43vk7Bp9VaQ1C9dolXY=' 'sha256-DLaTRWKJ50Vqy54ObA3eSdD0q6pKmMSq/VqbxzP/Ty0=' 'sha256-/ZB/rqyuk1R53nhtZZU6aLkkKT22roQmms7nNVe7+WE='; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https: data: blob: http://localhost:* http://127.0.0.1:*; font-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-imPZ+F1nECTkTdAO411vmbsYvjCEUrBQNuney85ZRMg=' 'sha256-d4twQfS0ErxBIFkSptmQAXyV43vk7Bp9VaQ1C9dolXY=' 'sha256-Ulso43umrVpTWoOWbp7fyJY1iBjhtacMS6/pOH4qL90=' 'sha256-/ZB/rqyuk1R53nhtZZU6aLkkKT22roQmms7nNVe7+WE='; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https: data: blob: http://localhost:* http://127.0.0.1:*; font-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101820">
 <!-- The app has its own dark theme; tell dark-mode extensions not to recolor it (they invert the mannequin's colors). -->
@@ -84,7 +84,18 @@ function retry(){var now=Date.now(),url="";try{sessionStorage.setItem(K,String(n
 w.dwLoad={refresh:function(){return refresh(false)},reload:function(){go("",0)}};
 addEventListener("error",function(ev){var t=ev.target;if(t&&t!==w){if(t.tagName==="SCRIPT"&&t.src){var f=rel(t.src);if(failed.indexOf(f)<0)failed.push(f);heard("")}}else heard(ev.message||"error",ev.filename?rel(ev.filename):"")},true);
 addEventListener("unhandledrejection",function(ev){var r=ev.reason;heard(r&&r.message||r||"rejection")});
-document.addEventListener("DOMContentLoaded",function(){if(w.dwEntry)return;if(!why.length&&!failed.length)why.push(typeof w.startUp!=="function"?"no startUp":"the entry didn't run");
+/* a file that never comes (a stalled first visit, D1-3-04): the page waited for the browser's own time-out, about a minute on a phone,
+   with a blank Today. When no file has arrived for STALL ms while the page's files are still loading, it is a failure like any other:
+   the retry (or, within its 2 minutes, the card), naming the files still out. A slow connection keeps files arriving, so it isn't one. */
+var STALL=12000,parsed=false,seen=-1,since=Date.now(),stall=setInterval(function(){if(parsed||going||w.appReady){clearInterval(stall);return}
+  var R;try{R=performance.getEntriesByType("resource")}catch(e){clearInterval(stall);return}
+  if(document.hidden||R.length!==seen){seen=R.length;since=Date.now();return}
+  if(Date.now()-since<STALL)return;clearInterval(stall);
+  var have={};R.forEach(function(x){have[rel(x.name)]=1});
+  var late=[].map.call(document.querySelectorAll("script[src]"),function(s){return rel(s.src)}).filter(function(f){return !have[f]});
+  why.push("no answer in "+STALL/1000+" s: "+(late.slice(0,4).join(", ")||"the page"));
+  if(GAP>Math.abs(Date.now()-stamp()))soon(0);else retry()},1000);
+document.addEventListener("DOMContentLoaded",function(){parsed=true;if(w.dwEntry)return;if(!why.length&&!failed.length)why.push(typeof w.startUp!=="function"?"no startUp":"the entry didn't run");
   if(Math.abs(Date.now()-stamp())<GAP)soon(0);else retry()});
 addEventListener("load",function(){if(why.length||failed.length)soon(WAIT)})})()</script>
 <title>Daily Wardrobe</title>

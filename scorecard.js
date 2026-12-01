@@ -37,21 +37,26 @@ let dialMemo={c:null,k:'',v:null};
 const outfitKey=o=>key(sel)+JSON.stringify(idsOf(o))+!!o.vest+items.length;
 function dialsFor(o){const k=outfitKey(o);if(dialMemo.c===cache&&dialMemo.k===k)return dialMemo.v;let v;
   if(window.TEST_PLAN)v=TEST_PLAN.dials(o);   // (tests/fixedplan.js: fixed dials, no planner)
-  else{const rec=recentWork(sel);v={h:dialHarmony(o),t:dialTexture(o),f:dialFreshness(o,dialCycle(sel)),v:dialVariety(o,rec),o:dialOccasion(o),i:dialInterest(o),r:rateOutfit(o)}}
+  else{const rec=recentWork(sel);v={h:dialHarmony(o),t:dialTexture(o),f:dialFreshness(o,dialCycle(sel),sel),v:dialVariety(o,rec),o:dialOccasion(o),i:dialInterest(o),r:rateOutfit(o)}}
   v.bad={};for(const c of v.r.hard)v.bad[DIAL_OF_CHECK[c]||'o']=c;
   dialMemo={c:cache,k,v};return v}
 /* ---- the rank: in analysis-worker.js (planner.js rankLooks), only for the day on screen, kept per day and outfit (rankMemo, like the
    dials); the card shows the dials at once and fills the rank line, the Why and the swaps in when the answer comes (rankFill) ---- */
 let rankMemo={c:null,k:'',v:null},rankW=null,rankN=0;const rankWait=new Map();
+const RANK_HELLO_MS=8000;   // how long a new worker has to answer its first message before it counts as not loaded
 /* the outfits the day allows: each slot's pieces of the day's kind in rotation that day (not away), no hand-pick pieces */
 function rankPools(o){const n=di(sel),pool=t=>items.filter(i=>i.type===t&&!isHandPick(i)&&inRotation(i,n)).sort((a,b)=>a.id<b.id?-1:1);
   return {top:pool(o.top?o.top.type:o.suitDay?'suit':'blazer'),bot:pool('pants'),shirt:pool('shirt'),tie:pool('tie'),shoes:pool('shoes'),belt:pool('belt'),watch:pool('watch'),socks:pool('socks')}}
 function rankWorker(){if(rankW!==null)return rankW||null;
   try{rankW=new Worker('analysis-worker.js',{type:'module'})}catch(e){rankW=false;return null}
-  rankW.onmessage=e=>{const d=e.data||{},w=rankWait.get(d.rank);if(!w)return;rankWait.delete(d.rank);if(d.res)w.done(d.res);else{console.warn('rank: '+d.error);w.done(null)}};
+  const me=rankW;
   // a worker that fails: the asks still waiting are worked out here instead, and the next ones too
-  rankW.onerror=e=>{if(!(e instanceof ErrorEvent)){errNote(new Error('The background check (analysis-worker.js) didn\u2019t start: it or a file it imports didn\u2019t load'));loadFailed()}   // (a load failure is a plain Event the page's error listener never hears: noted here, as main's classic worker's was)
-  rankW=false;const left=[...rankWait.values()];rankWait.clear();for(const w of left)setTimeout(()=>{try{w.done(rankLooks(w.P,w.o))}catch(e){w.done(null)}},30)};
+  const down=e=>{clearTimeout(dead);if(rankW!==me)return;if(!(e instanceof ErrorEvent)){errNote(new Error('The background check (analysis-worker.js) didn\u2019t start: it or a file it imports didn\u2019t load'));loadFailed()}   // (a load failure is a plain Event the page's error listener never hears: noted here, as main's classic worker's was)
+    try{me.terminate()}catch{}rankW=false;const left=[...rankWait.values()];rankWait.clear();for(const w of left)setTimeout(()=>{try{w.done(rankLooks(w.P,w.o))}catch(e){w.done(null)}},30)};
+  // one that never answers its first message (its file arrived empty: it loads and does nothing) didn't load either (D1-3-03)
+  const dead=setTimeout(()=>down(null),RANK_HELLO_MS);
+  rankW.onmessage=e=>{clearTimeout(dead);const d=e.data||{},w=rankWait.get(d.rank);if(!w)return;rankWait.delete(d.rank);if(d.res)w.done(d.res);else{console.warn('rank: '+d.error);w.done(null)}};
+  rankW.onerror=down;rankW.postMessage({hello:1});
   return rankW}
 function rankFor(o){if(!o||!hasOutfit(o))return null;if(window.TEST_PLAN)return TEST_PLAN.rank(o);const k=outfitKey(o);
   if(rankMemo.c===cache&&rankMemo.k===k)return rankMemo.v;   // (null while it is worked out)
@@ -87,7 +92,7 @@ function whyText(o,D,R){const w=dayWord(),hard=D.r.checks.filter(c=>c.hard);
   const fw=favWhy(o);if(fw)return esc(fw);   // a favorite look says so (fav.js)
   const ks=['h','t','o','v','f'],best=ks.reduce((m,k)=>D[k].v>D[m].v?k:m),weak=ks.reduce((m,k)=>D[k].v<D[m].v?k:m),wk=D[weak];
   const tail=wk.v<70&&weak!==best?' '+(wk.weak?`But ${lowFirst(wk.weak)}.`:wk.why):'';
-  if(R&&R.rank>1&&D.f.v>=75&&D.f.most)return esc(`Picked because the ${D.f.most.piece} had rested ${D.f.most.rest>=60?'60+':D.f.most.rest} days.`+(weak!=='f'?tail:''));
+  if(R&&R.rank>1&&D.f.v>=75&&D.f.most)return esc((D.f.most.new?`Picked because the ${D.f.most.piece} hasn’t been worn yet.`:`Picked because the ${D.f.most.piece} had rested ${D.f.most.rest>=60?'60+':D.f.most.rest} days.`)+(weak!=='f'?tail:''));
   return esc((D[best].good?D[best].good+'.':D[best].why)+tail)}
 /* ---- "Another outfit" (2026-11-30, the owner's placement B, mockup C:\code\audit-2026-11-13\reroll): the swaps' first row, shaped like a
    swap with a dashed accent outline: "A whole new outfit" (↻ next best); after a tap "Another" ((n+1), n tried) with "Back to plan" beside

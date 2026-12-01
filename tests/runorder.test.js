@@ -58,7 +58,7 @@ module.exports=async({ok,engines,url,ROOT})=>{
       const lastSync=l=>l.length>1&&l[l.length-1]==='sync.js'&&l.indexOf('sync.js')===l.length-1;
       ok(lastSync(vc)&&vc.indexOf('wardrobe.js')>=0&&vc.indexOf('wardrobe.js')<vc.indexOf('cost.js')&&vc.includes('remind.js')&&vc.includes('account.js'),
         T+`the document's visibilitychange: wardrobe.js's flush, cost.js's, account.js's and remind.js's come before sync.js's, which is last (${vc.join(' ')})`);
-      ok(ph.join(' ')==='wardrobe.js cost.js sync.js'&&on.join(' ')==='account.js sync.js',T+`the window's pagehide (${ph.join(' ')}) and online (${on.join(' ')}): sync.js's last`);
+      ok(ph.join(' ')==='wardrobe.js cost.js sync.js'&&on.join(' ')==='account.js daysoff.js sync.js',T+`the window's pagehide (${ph.join(' ')}) and online (${on.join(' ')}): sync.js's last`);
       const ld=seq('window load');
       ok(ld.indexOf('wardrobe.js')>=0&&ld.indexOf('wardrobe.js')<ld.indexOf('calendar.js'),T+`the page's load event: wardrobe.js's after-pull fixes before calendar.js's (${ld.join(' ')})`);
       // an ended invitation: the Backup line is drawn before the account box (each prefilled, so each redraw is a change seen in order)

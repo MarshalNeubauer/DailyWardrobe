@@ -298,8 +298,13 @@ return cs=>{let qmax=-Infinity;for(const k of cs)if(k.q>qmax)qmax=k.q;
    too, as the score card ranks it; else the next best of the tier is tried) */
 function clothesReroll(c,top,cands,hardC,lookC,choose){const {day,suitDay}=c,R=c.rr,T=rerollTiers(R,top,suitDay,cands,hardC,lookC),occN=day.occ||(day.formal?'formal':null);
   const real=k=>{const b=suitDay?top:k.pt,L=leatherPick(c,top,b).pick;return dialLook({suitDay,clim:day.clim,formal:!!day.formal,occasion:occN,top,bot:b,shirt:k.sh,tie:k.x,shoes:L?L.s:null,belt:L?L.b:null,watch:L?L.w:null})};
-  for(let tier=0;tier<T.length;tier++){let set=T[tier];
-    while(set.length){const k=choose(set);if(tier>1||real(k)>=R.floor-1e-9)return {pick:k,tier};set=set.filter(x=>x!==k)}}
+  const pickIn=(tier,set)=>{while(set.length){const k=choose(set);if(tier>1||real(k)>=R.floor-1e-9)return k;set=set.filter(x=>x!==k)}return null};
+  // the choice brings back a tie worn on one of the three workdays before (the owner's rule, TIE_GAP; audit D1-5-03: the tie of three workdays
+  // ago while other ties were free): one not worn then is taken instead, from the same tier or, on the floor's first tier, its second
+  const tAgain=k=>!!k.x&&[...(day.prev||[]).slice(0,2),day.prev3].some(p=>!!p&&p.tid===k.x.id);
+  for(let tier=0;tier<T.length;tier++){const k=pickIn(tier,T[tier]);if(!k)continue;
+    if(tAgain(k))for(const t2 of tier===0?[0,1]:[tier]){const f=pickIn(t2,T[t2].filter(x=>!tAgain(x)));if(f)return {pick:f,tier:t2}}
+    return {pick:k,tier}}
   return {pick:choose(cands),tier:4}}
 /* shoes, belt and watch are chosen together so the belt always matches the shoes and the metals agree (B: the day's belts) */
 // (combat boots picked by hand, c.hpShoes: worn whatever the clothes; the clothes were chosen against the planner's own shoes, c.S)

@@ -36,7 +36,7 @@ module.exports=async({ok,chromium,url,WARDROBES,settle,ROOT})=>{
     await p.evaluate(()=>{HOOK.dayRecs['2026-11-11']={date:'2026-11-11',force:{top:'char'}}});
     {const b=await band();ok(/care-last/.test(b.cls)&&b.text==='Last wear · Suit – to the cleaner today'&&b.dots===5&&b.on===5&&!b.note,`the suit's 5th wear today: a red frame, five dots, "${b.text}" (and no grey line any more)`)}
     await p.evaluate(()=>{HOOK.dayRecs['2026-11-11']={date:'2026-11-11',force:{top:'navy'}}});
-    {const b=await band();ok(/care-over/.test(b.cls)&&b.text==='Overdue · Suit – worn 6 of 5'&&b.on===5&&b.extra==='+1',`worn past its limit: red, "${b.text}", five dots and ${b.extra}`)}
+    {const b=await band();ok(/care-over/.test(b.cls)&&b.text==='Overdue · Suit – wear 6 of 5'&&b.on===5&&b.extra==='+1',`worn past its limit: red, "${b.text}", five dots and ${b.extra}`)}
     // coming days: the blazer (3 wears, due after 6) is planned every Friday
     await p.evaluate(()=>{delete HOOK.dayRecs['2026-11-11']});
     {const f13=await band([2026,10,13]),f20=await band([2026,10,20]),f27=await band([2026,10,27]);

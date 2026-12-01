@@ -44,6 +44,9 @@ function plannedDays(){const out=[];
 /* the wardrobe can't dress a day yet (Today shows the "Get your first outfit" checklist, setup.js setupNeeds): the plan's numbers would
    score half-outfits ("121 outfits planned, 50.0 average", re-audit 2026-11-15), so Insights leaves them out and says what is missing */
 const statsShort=()=>{const n=setupNeeds();return n?n.filter(r=>!r.ok).map(r=>r.short):[]};
+/* the day the user's work week starts (0 Sunday … 6 Saturday): the first workday after the weekend, Sunday for a Sunday-Thursday week,
+   Monday for Monday-Friday; Monday when every day is a workday or none is (the Packing list's next week, Insights' weeks) */
+const weekStartDay=()=>{const W=settings.workdays||[];const f=[0,1,2,3,4,5,6].filter(d=>W.includes(d)&&!W.includes((d+6)%7));return f.length?(f.includes(1)?1:f[0]):1};
 /* why a piece is never worn, in a sentence (by the planner's own rules) */
 function whyUnused(i){
   if(i.paused&&i.away)return (i.away.why==='laundry'?'It\'s in the laundry':'It\'s at the cleaner\'s')+(i.away.back?`: it joins your outfits again after ${fmtDay(i.away.back)}.`:': it joins your outfits again once you mark it back.');
@@ -108,8 +111,11 @@ function buildStats(){
   let minRest=null,b2b=0;const lastTop={};plan.forEach(([k,o],n)=>{if(o.top){if(lastTop[o.top.id]!==undefined)minRest=Math.min(minRest??1e9,n-lastTop[o.top.id]);lastTop[o.top.id]=n}
     if(n&&o.shoes&&plan[n-1][1].shoes&&o.shoes.id===plan[n-1][1].shoes.id&&keyDate(k).getTime()-keyDate(plan[n-1][0]).getTime()<1.5*864e5)b2b++});
   const looks=new Set(plan.map(([,o])=>comboKey(o))).size;
-  // the score of what was really worn, week by week for the last TREND_WEEKS weeks (oldest first; a week with nothing worn has n 0)
-  const T=todayDate(),wk=d=>Math.floor((di(T)-di(d))/7),trend=Array.from({length:TREND_WEEKS},(_,n)=>/** @type {{from: Date, n: number, sum: number, hard: number, label?: Date}} */({from:new Date(T.getFullYear(),T.getMonth(),T.getDate()-7*(TREND_WEEKS-n)+1),n:0,sum:0,hard:0}));
+  // the score of what was really worn, week by week for the last TREND_WEEKS weeks (oldest first; a week with nothing worn has n 0). The weeks
+  // are the user's work weeks (weekStartDay: Sunday to Saturday for a Sunday-Thursday week), this one last; they were 7-day windows counted
+  // back from today, so a work week was split in two and the bars moved with the day Insights was opened (audit D1-5-04)
+  const T=todayDate(),W0=new Date(T.getFullYear(),T.getMonth(),T.getDate()-((T.getDay()-weekStartDay()+7)%7)),wk=d=>Math.floor((di(W0)+6-di(d))/7),
+    trend=Array.from({length:TREND_WEEKS},(_,n)=>/** @type {{from: Date, n: number, sum: number, hard: number, label?: Date}} */({from:new Date(W0.getFullYear(),W0.getMonth(),W0.getDate()-7*(TREND_WEEKS-1-n)),n:0,sum:0,hard:0}));
   for(const w of worn){const a=wk(w.d);if(a<0||a>=TREND_WEEKS)continue;const o=planMonth(w.d.getFullYear(),w.d.getMonth())[w.date];if(!o||!hasOutfit(o))continue;
     const r=rateOutfit(o),t=trend[TREND_WEEKS-1-a];t.n++;t.sum+=r.score;if(r.hard.length)t.hard++}
   // weeks that ended before the wardrobe existed are left out (six empty "–" weeks read as missing data, audit 2026-11-14)
@@ -136,7 +142,12 @@ const statTypeRows=(S,t)=>S.rows.filter(r=>r.i.type===t).sort((a,b)=>(b.worn+b.p
 function statRowsHtml(S,t){const rs=statTypeRows(S,t),max=Math.max(1,...rs.map(r=>Math.max(r.worn,r.planned))),bar=statBar;
   return rs.map(r=>`<div class="st-row${!r.worn&&!r.planned?' idle':''}">${statPic(r.i)}<div class="st-main"><span class="${titleCls(r.i)} st-nm">${esc(statName(r.i))}</span>
         <span class="st-bars">${bar(r.worn,max,'w')}${bar(r.planned,max,'p')}</span>
-        <small class="mut">${r.worn?`worn ${r.worn}×${r.last?' · last '+statDate(r.last):''}`:'not worn yet'} · ${r.planned?`planned ${r.planned}×${r.next?' · next '+statDate(r.next):''}`:'not planned'}</small></div></div>`).join('')}
+        <small class="mut">${r.worn?`worn ${r.worn}×${r.last?' · last '+statDate(r.last):''}`:'not worn yet'} · ${r.planned?`planned ${r.planned}×${r.next?' · next '+statDate(r.next):''}`:statAway(r.i)||'not planned'}</small></div></div>`).join('')}
+/* a piece at the cleaner's or in the laundry and not planned says where it is (with no "Back on" date it is out of the whole six months:
+   "not planned" with no reason read as a piece the planner had dropped, audit D1-9-02) */
+const statAway=i=>i.paused&&i.away?(i.away.why==='laundry'?'in the laundry':'at the cleaner’s')+(i.away.back?' until '+statDate(keyDate(i.away.back)):''):statNoBelt(i)?'not planned: no belt goes with these':'';
+/* shoes no belt of the wardrobe matches stay unplanned (the owner, 2026-12-01: no planner change), and their row says why in plain words */
+const statNoBelt=i=>{if(i.type!=='shoes')return false;const bs=items.filter(b=>b.type==='belt');return bs.length>0&&!bs.some(b=>beltFit(i,b)!==null)};
 let statsLast=null;   // the numbers the page was last drawn from, with the plan they came from (a fold fills its rows from them)
 /* Insights drawn again keeps the focus where it was (What to buy's button lost it to <body> when a redraw came after its sheet closed: CR-9-04) */
 function renderStats(){const el=$('#stats');if(!el)return;keepFocus(el,statsDraw);}
@@ -222,7 +233,7 @@ function statsShow(){const el=$('#stats');if(!el)return;
   statsPlan().then(()=>{if(!el.hidden&&el.querySelector('.st-wait'))renderStats()})}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,buildStats,get fitMemo(){return fitMemo},groupName,openStats,plannedDays,get statsOpen(){return statsOpen},statsToggle,whyUnused,renderStats,statDate,statName,wornDays};
-export {statsOpen,wornDays,plannedDays,whyUnused,fitMemo,buildStats,statName,statName1,emptyAdd,statDate,statPic,groupName,renderStats,statsToggle,openStats,statsShow};
+export {statsOpen,wornDays,plannedDays,whyUnused,fitMemo,buildStats,statName,statName1,emptyAdd,statDate,statPic,groupName,renderStats,statsToggle,openStats,statsShow,statsShort,weekStartDay};
 // a few seconds after start-up, while nothing else is going on
 afterScripts(()=>setTimeout(()=>{if(items.length&&!document.hidden)statsPlan()},4000));
 /* what the controls do (act.js): an empty page's two buttons and "Add an item" (emptyAdd: Insights, the Packing list), a Wear counts section folded

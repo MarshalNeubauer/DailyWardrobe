@@ -107,11 +107,15 @@ async function calFetch(url,fresh){const w=(localStorage.getItem('worker_url')||
    sends its etag / last-modified and an unchanged calendar answers 204 (no data); offline, or when a read fails, the kept copy is read
    for today's window. A server from before the relay (404/405) reads the calendar itself, as before (calFetch). ---- */
 let calW=null;   // {ask} once started, false when no Worker could start (then the parser runs here: calHere)
+const CAL_HELLO_MS=8000;   // how long a new worker has to answer its first message before it counts as not loaded
 function calWorker(){if(calW!==null)return calW;
   try{const w=new Worker('cal-worker.js',{type:'module'}),wait=new Map();let n=0;
     const fail=()=>{for(const f of wait.values())f({failed:true});wait.clear();calW=false;try{w.terminate()}catch{}};
-    w.onmessage=e=>{const f=wait.get(e.data&&e.data.id);if(f){wait.delete(e.data.id);f(e.data)}};
-    w.onerror=e=>{if(e&&e.preventDefault)e.preventDefault();if(!(e instanceof ErrorEvent))loadFailed();fail()};   // (a load failure is a plain Event)
+    // a worker that never answers (its file arrived empty: it loads and does nothing) is one that didn't load: read on the page (D1-3-08)
+    const dead=setTimeout(()=>{loadFailed();fail()},CAL_HELLO_MS);
+    w.onmessage=e=>{clearTimeout(dead);const f=wait.get(e.data&&e.data.id);if(f){wait.delete(e.data.id);f(e.data)}};
+    w.onerror=e=>{clearTimeout(dead);if(e&&e.preventDefault)e.preventDefault();if(!(e instanceof ErrorEvent))loadFailed();fail()};   // (a load failure is a plain Event)
+    w.postMessage({op:'hello'});   // (answered at once once it runs)
     calW={ask:(m,tr)=>new Promise(ok=>{const id=++n;wait.set(id,ok);try{w.postMessage({...m,id},tr||[])}catch{wait.delete(id);ok({failed:true})}}),
       post:(m,tr)=>{try{w.postMessage(m,tr||[])}catch{}}}}
   catch{calW=false}
