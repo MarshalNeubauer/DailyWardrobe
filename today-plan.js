@@ -16,11 +16,11 @@ const planRuns=[];   // the months worked out (not from the cache) since start-u
 function planMonth(y,m){const k=y+'-'+m;if(cache[k])return cache[k];if(planRuns.length<200)planRuns.push(k);
   if(window.TEST_PLAN)return cache[k]=oddVestOn(TEST_PLAN.plan(y,m));   // tests that don't need the planner (tests/fixedplan.js)
   const start=planStart(y,m),T=todayDate();
-  if(+start!==+planStart(T.getFullYear(),T.getMonth()))return cache[k]=oddVestOn(planTrim(buildPlan(y,m)));
-  return cache[k]=oddVestOn(planTrim((cache.sim||(cache.sim=planSim(start))).upTo(new Date(y,m+1,0))))}
-/* an odd vest (2026-12-01; history.js vestChoices): the planner never plans one, so it is put on the planned outfit here, on a vest day of a
-   suit: o.vestOf = the suit whose vest is worn. A coming day reads the owner's pick (rec.vestOf), kept only while it still goes with the
-   day's suit (oddVestRate: a jacket swapped since drops it); a past or worn day (frozen) keeps what it recorded */
+  if(+start!==+planStart(T.getFullYear(),T.getMonth()))return cache[k]=planTrim(buildPlan(y,m));
+  return cache[k]=planTrim((cache.sim||(cache.sim=planSim(start))).upTo(new Date(y,m+1,0)))}
+/* an odd vest on the tests' fixed plan (tests/fixedplan.js), which knows none: o.vestOf = the suit whose vest is worn. A coming day reads the
+   owner's pick (rec.vestOf), kept only while it still goes with the day's suit (oddVestRate: a jacket swapped since drops it); a past or worn
+   day (frozen) keeps what it recorded. The planner does the same itself and plans odd vests too (planner.js simOddVest) */
 function oddVestOn(plan){for(const [k,o] of Object.entries(plan)){if(!o||typeof o!=='object')continue;if('vestOf' in o)delete o.vestOf;
     const r=dayRecs[k],id=r&&o.vest&&o.suitDay&&o.top?r.vestOf:null,v=id&&items.find(i=>i.id===id);
     if(v&&v.id!==o.top.id&&(o.frozen||oddVestRate(o.top,v).ok))o.vestOf=v}

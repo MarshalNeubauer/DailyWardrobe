@@ -73,7 +73,10 @@ const packUses=(days,slot)=>new Set(days.filter(x=>x.o&&x.o[slot]).map(x=>x.o[sl
    need that the wardrobe lacks) */
 function packList(days,wear){const live=days.filter(x=>x.o),by=new Map(),W=new Set(wear||[]);
   for(const x of live)for(const s of SLOTS){const i=x.o[s];if(!i||s==='belt'||(s==='bot'&&x.o.suitDay))continue;   // (a suit's trousers are the suit)
-    let e=by.get(i.id);if(!e)by.set(i.id,e={key:i.id,i,type:i.type,n:0,vest:false});e.n++;if(s==='top'&&x.o.vest)e.vest=true}
+    let e=by.get(i.id);if(!e)by.set(i.id,e={key:i.id,i,type:i.type,n:0,vest:false});e.n++;if(s==='top'&&x.o.vest&&!x.o.vestOf)e.vest=true}
+  // an odd vest (another suit's, o.vestOf): that suit's vest is packed, or the whole suit with its vest when it goes too
+  const odd=new Map();for(const x of live)if(x.o.vest&&x.o.top&&x.o.vestOf){const v=x.o.vestOf,e=odd.get(v.id)||{key:'vest-'+v.id,i:v,type:v.type,n:0,vestOnly:true};e.n++;odd.set(v.id,e)}
+  for(const [id,e] of odd){const have=by.get(id);if(have)have.vest=true;else by.set(e.key,e)}
   // one belt per shoe colour worn: the belt planned most often with shoes of that colour
   const belts=new Map(),extra=[];
   for(const x of live){const o=x.o;if(!o.shoes)continue;const g=leatherGroup(planCol(o.shoes));let e=belts.get(g);if(!e)belts.set(g,e={n:0,c:new Map(),shoes:o.shoes});e.n++;if(o.belt){const c=e.c.get(o.belt.id)||{i:o.belt,n:0};c.n++;e.c.set(o.belt.id,c)}}
@@ -84,7 +87,7 @@ function packList(days,wear){const live=days.filter(x=>x.o),by=new Map(),W=new S
   if(fr)extra.push({key:'x-links',i:null,type:'cufflinks',name:'Cufflinks for the French-cuff shirt (none in your wardrobe)',n:fr});
   const cold=live.filter(x=>!x.o.coat&&x.o.clim&&(x.o.clim.cold||x.o.clim.rain)).length;
   if(cold)extra.push({key:'x-coat',i:null,type:'overcoat',name:'A coat or umbrella (cold or wet weather; no coat in your wardrobe)',n:cold});
-  const lines=[...by.values()].map(e=>({key:e.key,i:e.i,type:e.type,n:e.n,name:nameIso(packName(e.i))+(e.vest?' with its vest':'')})).concat(extra);
+  const lines=[...by.values()].map(e=>({key:e.key,i:e.i,type:e.type,n:e.n,name:e.vestOnly?nameIso(packName(e.i))+'’s vest':nameIso(packName(e.i))+(e.vest?' with its vest':'')})).concat(extra);
   const groups=[],counts={},worn=[];let total=0;
   for(const t of Object.keys(TYPES)){const ls=lines.filter(l=>l.type===t).sort((p,q)=>q.n-p.n||(p.key<q.key?-1:1));
     const pk=ls.filter(l=>!W.has(l.key));worn.push(...ls.filter(l=>W.has(l.key)));if(!pk.length)continue;

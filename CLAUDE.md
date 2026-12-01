@@ -275,7 +275,7 @@
 - per-piece and pair rules: color families (`FAM`/`fam`), `withColRun`/`pcol`, `SH`, clothing rules, occasions, socks, leather, pocket squares, favorites, real mistakes, `accMetal`, `occTop`, `spokenCol`; imports core.js only; only declares at load; in sw.js `ASSETS` (the worker runs offline); own `HOOK` line
 
 #### `PLAN_RULES`
-- `PLAN_RULES` is 32 (here; planner.js re-exports it)
+- `PLAN_RULES` is 33 (here; planner.js re-exports it)
 - bump it whenever a change alters how outfits are chosen (scoring, groups, rotation); say what the new number changes in the commit message (the code comment's "PLAN_RULES history" section of CLAUDE.md is gone; `git log -L` on the line shows each bump)
 - a bump releases only the week's locks and the app's own recorded pieces after today on the next start (`checkPlanRules()` -> `replanFuture(true)`, history.js); swaps, skips, vest choices and kept trips stay, so never skip a bump; Settings' "Re-plan upcoming days" does the same on demand
 - its toast "The planner was updated…" shows only when days changed and the wardrobe can dress a day (`wardShort()` false)
@@ -323,7 +323,7 @@
 - reasons speak a piece's own color (`spokenCol` = `primaryCol` via `prettyCols`); rules read `planCol`
 
 #### Odd vests
-- odd vests (the owner's ask, 2026-12-01): a suit worn with the vest of another three-piece suit; `oddVestRate(suit, vest)` -> {ok, score, why, dl, de, checks: {contrast, family, pattern, weight, season}}, `oddVests(list, suit)` -> at most `ODD_MAX` (3) with score >= `ODD_MIN` (70), best first; pure; the planner never plans one
+- odd vests (the owner's ask, 2026-12-01): a suit worn with the vest of another three-piece suit; `oddVestRate(suit, vest)` -> {ok, score, why, dl, de, checks: {contrast, family, pattern, weight, season}}, `oddVests(list, suit)` -> at most `ODD_MAX` (3) with score >= `ODD_MIN` (70), best first; pure; the plan wears one now and then (planner.js `simOddVest`)
 - rules: vest at least `ODD_DL` (12) L* darker and `ODD_DE` (11) dE00 away; families by `ODD_MIX` (charcoal/black/navy on gray, navy/charcoal on navy, brown on brown/tan); black only on gray (`ODD_BLACK` 20 off the score); never two `PAT_TYPE` patterns; same `oddWeight` (material; skipped when missing); no warm with cold `itemSeason`
 
 #### Camouflage and the uniform
@@ -456,6 +456,14 @@
 - a suit's jacket off: other pants are a pick (`force.bot`; the owner: "my pants are locked and I can't swap them out"), worn via `sep` with the suit untaken (`o.offSuit`); notes remade for the outfit worn (`sepNotes`); a frozen day reads "Suit" from `rec.kind`; `tests/takeoff.test.js`
 - no waistcoat without a tie (the owner: "No one should ever wear a vest and no tie"): `vest` only with a tie, whatever `vestMode`/`rec.vest`; past days keep their record
 
+#### Odd vests in the plan
+- the owner's ask (2026-12-01, "update my plan to incorporate"): `simOddVest` (after `simWorn` in `simWorkday`) may put another suit's vest on an ordinary vest day of a suit: `o.vestOf`, `o.oddPlan`, `o.oddWhy`; the outfit itself is chosen as always (same ids with or without; `tests/oddvestplan.test.js`)
+- only `oddVests` pairs among suits in rotation that day, from today on, at most one in `ODD_WEEK` (7) days (an owner's or locked odd vest ahead counts, `simOddAhead`); none on an occasion, formal day, pick, swap, reroll, piece off, kind, trip, favorite look or not-worn day
+- the vest's suit: not the jacket of the workday before or after (`simNextJacket` plans the next one with rest put back), not due or one wear from due (`careLimit`; `cw` counts recorded wears since `cleaned` plus planned ones from today, a suit at its limit taken as cleaned; `oddCareSeed`, `simOddWorn`)
+- best score first; a pair returns only after `ODD_WEEK` x min(pairs - 1, `ODD_TURNS` 3) days
+- the owner's choice wins (`rec.vest` boolean: `rec.vestOf` while `oddVestRate` passes, else the matching vest); a locked day wears its `lock.vestOf` (days.js `lockIds` adds it for `o.oddPlan`), none in an older lock; frozen days read `rec.vestOf` (`frozenOutfit`)
+- history.js `vestRec` records the plan's odd vest as `rec.vestOf` on past and today's records (not over the owner's); pack.js packs "X’s vest"
+
 #### No learning from changes
 - the planner never learns from swaps, picks or corrections (the owner: "I don't want to gum it up"); never reads `settings.learn`; don't bring it back unasked
 - old `settings.learn` is deleted once per start after the first pull (history.js `dropLearn` via `whenPulled`), stamped (`kh` '-') to win every merge; `tests/stats.test.js`
@@ -566,7 +574,7 @@
 
 ### `days.js`
 
-- an odd vest is never in a day's `ids` or lock: the day keeps it as `rec.vestOf`; stats.js `wornDays` passes it as `vestOf` (with `vestOn`), and only care.js `careIds` counts it, toward the vest's suit's cleaning (the owner's option C, 2026-12-01); last worn, cost per wear, Insights and rest read `ids` only
+- an odd vest is never in a day's `ids` or a lock's slots: the day keeps it as `rec.vestOf` (a planned one also as `lock.vestOf`, `lockIds`); stats.js `wornDays` passes it as `vestOf` (with `vestOn`), and only care.js `careIds` counts it, toward the vest's suit's cleaning (the owner's option C, 2026-12-01); last worn, cost per wear, Insights and rest read `ids` only
 - holds `idsOf`, `saveDay`, `notAhead`, `lockIds`, `clearLocks`, `releaseLocks` (`keyDate` is core.js's); only `saveDay(rec, quiet, true)` keeps the `lockOnly` mark
 - every lock release but a rules bump's goes through `releaseLocks(which, mine)`: only `rec.lock`, saved lock-only; a kept trip and a worn day keep theirs
 - `clearLocks()` (after today) is called by settings.js `setDarkShirts`, `toggleDay` and `setOccasion`; `tests/weeklock.test.js`
@@ -575,7 +583,7 @@
 ### `today-plan.js`
 
 - holds the month's plan (`cache`, `planDirty`, `planMonth`, `planFor`, `planRuns`, `hasOutfit`), the days before the wardrobe (`planStartDay`, `planTrim`) and the kept month (`PLAN_SNAP`, `planSig`, `snapOut`/`snapIn`, `planSnapUse`, `planSnapSoon`, `outSig`)
-- `oddVestOn(plan)` (in `planMonth`) sets `o.vestOf` on a vest day: a coming day's `rec.vestOf` while `oddVestRate` still passes for the day's suit, a frozen day's as recorded; plans are otherwise untouched (`tests/oddvest.test.js`)
+- `oddVestOn(plan)` runs only on the tests' fixed plan (`TEST_PLAN`): a coming day's `rec.vestOf` while `oddVestRate` still passes, a frozen day's as recorded; the real planner does this itself and plans odd vests (planner.js `simOddVest`; `tests/oddvest.test.js`)
 - `planMonth(y,m)` / `planFor()` share one `planSim` in `cache`; whatever changes wardrobe, history, settings or weather calls `planDirty()`, the only writer of `cache` (`tests/globals.test.js`)
 - no outfit before the wardrobe existed (`planTrim`: days before `planStartDay()`, the first `added`, and before today, without recorded pieces); `tests/newuser.test.js`
 - `hasOutfit(o)` is true for a no-jacket day too

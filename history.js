@@ -32,6 +32,10 @@ let swapMsg='';
 /* start-up writers wait for the first pull (sync.js afterPull; sync.js loads after this file, so through afterScripts) */
 let todayPullWait=false;
 /** @param {*} f */ const whenPulled=f=>afterScripts(()=>afterPull(f));   // (sync.js: at once when nothing is to be pulled)
+/* an odd vest the plan put on a day (planner.js simOddVest) is recorded with it as rec.vestOf, so the day keeps it once past and its suit's
+   cleaning counts it (care.js careIds). A day with the owner's own vest choice (rec.vest) keeps its record's as he set it */
+const vestRec=(n,o,r)=>{if(r&&typeof r.vest==='boolean')return n;if(o.vest&&o.vestOf)n.vestOf=o.vestOf.id;else delete n.vestOf;return n};
+const vestMoved=(r,o)=>!!r&&typeof r.vest!=='boolean'&&(r.vestOf||null)!==(o.vest&&o.vestOf?o.vestOf.id:null);
 /* remember what each day showed: past days become fixed, and today's record follows the screen until the day ends */
 async function recordDays(p){
   const T=todayDate(),tk=key(T),mine=dayRecs,out=[],first=firstReal();
@@ -47,8 +51,8 @@ async function recordDays(p){
     // recorded with what the record already has, else it never became history (no wear counts, an outfit that could still change)
     // (noOutfit: a past day dressed only from the sample wardrobe, since removed, kept with no outfit: kit.js kitSampleDay)
     // (idsAhead, planner.js: pieces an earlier version wrote ahead of the day with a pick, the outfit from before it: recorded again)
-    if(+d<P&&!(r&&((r.ids&&!idsAhead(r))||r.noOutfit))){const n={...(r||{date:k}),ids:idsOf(o),suitDay:o.suitDay,vestOn:!!o.vest,auto:true},now=+d>first;if(now)dayRecs[k]=n;out.push({n,past:true,prev:r,now})}
-    else if(k===tk&&+T===P){const ids=idsOf(o);if(!r||JSON.stringify(r.ids)!==JSON.stringify(ids)||!!r.vestOn!==!!o.vest){const n={...(r||{date:k}),ids,suitDay:o.suitDay,vestOn:!!o.vest};out.push({n,past:false,prev:r,now:false})}}   // (today's own record counts in no drawing: saved in turn)
+    if(+d<P&&!(r&&((r.ids&&!idsAhead(r))||r.noOutfit))){const n=vestRec({...(r||{date:k}),ids:idsOf(o),suitDay:o.suitDay,vestOn:!!o.vest,auto:true},o,r),now=+d>first;if(now)dayRecs[k]=n;out.push({n,past:true,prev:r,now})}
+    else if(k===tk&&+T===P){const ids=idsOf(o);if(!r||JSON.stringify(r.ids)!==JSON.stringify(ids)||!!r.vestOn!==!!o.vest||vestMoved(r,o)){const n=vestRec({...(r||{date:k}),ids,suitDay:o.suitDay,vestOn:!!o.vest},o,r);out.push({n,past:false,prev:r,now:false})}}   // (today's own record counts in no drawing: saved in turn)
   }
   if(!out.length)return;if(cache)delete cache.careW;   // the cleaning counts follow the days just recorded (care.js careCounts)
   await null;   // the saves start after the caller's drawing (saveDay puts a record in memory before it waits)
@@ -91,7 +95,7 @@ const pluralWord=w=>/^(shoes|pants|socks|cufflinks|jeans|chinos)$/.test(w);   //
 const pickPic=i=>i.photo?`<img src="${srcOk(phSm(i))}" alt="">`:itemPic(i)?`<img src="${srcOk(itemPic(i).img)}" alt="">`:itemThumb(i,true);
 /* ---- odd vests (2026-12-01, the owner's ask): on a vest day the vest of another of his suits that goes with the day's suit (planner-rules.js
    oddVests: a clearly darker vest, a classic color mix, one pattern, the same cloth weight), offered in the picker from the Vest row's ⇄.
-   Suggestions only: the planner never plans one and the matching vest stays the default. A pick is the day's rec.vestOf (with rec.vest
+   The plan wears one now and then (planner.js simOddVest), shown here as the current choice with the matching vest offered first. A pick is the day's rec.vestOf (with rec.vest
    true); today-plan.js gives the outfit o.vestOf, the painter paints the vest zone in that suit's cloth (asm-color.js asmCmItems) and the
    day's record holds it as ids.vest (days.js idsOf), so its wear counts on that suit. Only suits in rotation that day (not away being
    cleaned, not paused) are offered */
@@ -218,7 +222,7 @@ const setFormal=(v,k)=>setOccasion(v?'formal':null,k);
    released so they are planned around it (the suit that is right for the occasion may be locked on the day before) */
 async function setOccasion(occ,k){k=k||key(sel);const r={...(dayRecs[k]||{date:k})};delete r.force;delete r.off;delete r.roll;delete r.skip;delete r.uniPrev;rerollDrop(r);delete r.vest;delete r.vestOf;delete r.formal;delete r.occasion;delete r.lock;delete r.kind;if(occ==='formal')r.formal=true;else if(occ)r.occasion=occ;if(k===key(sel))swapMsg='';await clearLocks();await saveDay(r);if(settingsOpen()){todayDirty();renderFormalUI()}else renderToday()}   // (kind too: a piece taken off, a moved outfit or a favorite worn pinned the blazer, and a funeral set later stayed a blazer day, the 2026-11-24 review's R4 N-1)
 async function resetDay(){const k=key(sel),r=dayRecs[k];if(!r)return;const n={...r};delete n.off;delete n.roll;delete n.force;delete n.uniPrev;rerollDrop(n);delete n.skip;delete n.worn;delete n.vest;delete n.vestOf;delete n.lock;delete n.kind;notAhead(n,k);swapMsg='';await saveDay(n);renderToday()}   // (kind too: a piece taken off or a moved outfit pinned the suit or blazer, CR-4-07)
-async function setWorn(v){const k=key(sel),o=planFor()[k];if(!o)return;const r=dayRecs[k]||{date:k};await saveDay({...r,ids:r.ids&&o.frozen?r.ids:idsOf(o),suitDay:o.suitDay,vestOn:o.frozen?!!r.vestOn:!!o.vest,worn:v});renderToday()}
+async function setWorn(v){const k=key(sel),o=planFor()[k];if(!o)return;const r=dayRecs[k]||{date:k},n={...r,ids:r.ids&&o.frozen?r.ids:idsOf(o),suitDay:o.suitDay,vestOn:o.frozen?!!r.vestOn:!!o.vest,worn:v};await saveDay(o.frozen?n:vestRec(n,o,dayRecs[k]));renderToday()}
 /* clear what swaps and vest choices pinned on days after today, so the planner picks those days again; formal days stay.
    rules (new PLAN_RULES): only what the app chose goes, the week's locks (rec.lock) and pieces it recorded by itself (rec.auto);
    the owner's own picks (force, skip, the vest, a moved outfit's kind, a piece taken off) stay. Returns the days changed
@@ -227,7 +231,7 @@ async function setWorn(v){const k=key(sel),o=planFor()[k];if(!o)return;const r=d
    Schedule, the owner's ask 2026-11-14: "let me completely redo the plan, throwing out my locks and changes") clears today and every
    coming day not marked worn: locks, swaps, picks, the vest, pieces taken off, the suit or blazer chosen; occasions stay (and days off,
    which are settings), and the past */
-const dayChanged=(r,today)=>!!(r.force||r.skip||r.reroll||(!today&&r.ids)||typeof r.vest==='boolean'||r.vestOf||(r.off&&(r.off.top||r.off.tie))||r.kind||(!today&&r.vestOn!==undefined)||(!today&&r.auto));
+const dayChanged=(r,today)=>!!(r.force||r.skip||r.reroll||(!today&&r.ids)||typeof r.vest==='boolean'||(r.off&&(r.off.top||r.off.tie))||r.kind||(!today&&r.vestOn!==undefined)||(!today&&r.auto));
 async function replanFuture(rules){const T=todayDate();let n=0;
   for(const r of Object.values(dayRecs)){const d=keyDate(r.date);if((rules?d<=T:d<T)||r.worn===true)continue;
     if(rules){if((!r.lock||r.trip)&&!r.auto)continue;const keep={...r};if(!r.trip)delete keep.lock;if(keep.auto){delete keep.auto;delete keep.ids;delete keep.suitDay;delete keep.vestOn}await saveDay(keep,true);n++;continue}   // (a kept trip's lock stays)
