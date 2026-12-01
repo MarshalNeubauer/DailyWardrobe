@@ -6,7 +6,7 @@
 import {on,serve} from './bus.js';
 import {cache,hasOutfit,outSig,planDirty,planFor,planMonth,planSnapSoon,planStartDay,planTrim} from './today-plan.js';
 import {$,COOL,DAY_NAMES,SLOTS,TYPES,dayRecs,desc,di,hasVest,inRotation,isHandPick,isWorkday,isoKey,itemTitle,items,key,nameHtml,needsJacket,needsTie,nm,offName,sentence,setClimate,setWardrobe,setWeather,settings,settingsOpen,shortDesc,titleCls,todayDate,esc} from './core.js';
-import {canPick,closePicker,dayActions,openPicker,pastEdit,picker,recordDays,resetCard,setPastEdit,setSwapMsg,setTodayPullWait,setVest,setWorn,slotLabel,todayPullWait,whenPulled} from './history.js';
+import {canPick,closePicker,dayActions,openPicker,pastEdit,picker,recordDays,resetCard,setPastEdit,setSwapMsg,setTodayPullWait,setVest,setWorn,slotLabel,todayPullWait,vestChoices,whenPulled} from './history.js';
 import {figureSvg,itemThumb,swatchSVG} from './draw.js';
 import {srcOk} from './photo-keys.js';
 import {PIC_BG,asmLive,fetchRemoteRender,figureLabel,itemKey,itemPic,itemPicHtml,lastWorn,picBgs,renderFor,schedulePrefetch,setRemoteKeys} from './photos.js';
@@ -55,7 +55,9 @@ function wxPreload(){const L=settings.location;if(!L)return;
 /* (hasOutfit is today-plan.js's, canPick and slotLabel history.js's and homeDay month.js's since the restructure S3e, 2026-11-26: read
    here as globals) */
 // no waistcoat without a tie: the vest row (and its +) goes with the tie
-const vestRow=o=>!(o.suitDay&&hasVest(o.top)&&o.tie)?'':`<div class="row vest-row"><span class="mut">Vest</span>${o.vest?`<span class="dot">${swatchSVG(o.top,true)}</span><span class="cap">Matching vest</span>`:'<span class="mut none">Not today</span>'}${!canPick(o)?'':`<button class="swap" data-act="vestTap" data-on="${o.vest?0:1}" aria-label="${o.vest?'Leave off the vest':'Wear the vest'}" title="${o.vest?'Leave off the vest':'Wear the vest'}">${o.vest?'−':'+'}</button>`}</div>`;
+/* an odd vest (2026-12-01, the owner's ask): on a vest day ⇄ beside the vest offers the vests of his other suits that go with this one
+   (history.js vestChoices, the picker); the vest worn is named by its suit ("Grey Herringbone’s vest") */
+const vestRow=o=>!(o.suitDay&&hasVest(o.top)&&o.tie)?'':`<div class="row vest-row"><span class="mut">Vest</span>${o.vest?`<span class="dot">${swatchSVG(o.vestOf||o.top,true)}</span><span class="${o.vestOf?titleCls(o.vestOf):'cap'}">${o.vestOf?esc(itemTitle(o.vestOf)||nm(o.vestOf))+'’s vest':'Matching vest'}</span>`:'<span class="mut none">Not today</span>'}${o.vest&&!o.frozen&&canPick(o)&&vestChoices(o).length?`<button class="swap" data-act="pickTap" data-s="vest" aria-label="Change vest" title="Choose another vest">⇄</button>`:''}${!canPick(o)?'':`<button class="swap" data-act="vestTap" data-on="${o.vest?0:1}" aria-label="${o.vest?'Leave off the vest':'Wear the vest'}" title="${o.vest?'Leave off the vest':'Wear the vest'}">${o.vest?'−':'+'}</button>`}</div>`;
 /* the outfit list: tapping a piece's swatch or name unfolds its photo inside the list (the actual item, so you can see
    exactly which shirt it is); one at a time; items without a photo show their product picture or drawing */
 let openRow=null;

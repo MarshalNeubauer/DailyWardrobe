@@ -27,13 +27,14 @@ import {kitSampleLoad} from './kit.js';
 import {shopButton} from './shop.js';
 const STATS_MONTHS=6,TREND_WEEKS=8;
 let statsOpen={};   // which item-type sections are unfolded
-/* the workdays really worn so far: [{date, d, ids, suitDay, vestOn}] */
+/* the workdays really worn so far: [{date, d, ids, suitDay, vestOn, vestOf}]; vestOf: the suit whose vest was worn that day instead of the
+   suit's own (an odd vest, history.js setOddVest), counted only by the cleaning counts (care.js careIds), never as a wear of that suit */
 function wornDays(){const T=todayDate(),out=[];
   for(const r of Object.values(dayRecs)){if(!r.ids||r.worn===false)continue;const d=keyDate(r.date);if(d>T)continue;
     const pcs=Object.values(r.ids).map(id=>id&&items.find(i=>i.id===id)).filter(Boolean);
     if(!pcs.length||(!r.edited&&r.worn!==true&&pcs.some(i=>(i.added||0)>+d+864e5)))continue;   // dated before a piece was in the wardrobe: a planner warm-up day (one recorded by the app; a day corrected or marked worn by hand counts, CR-3-11)
     if(+d===+T&&r.worn!==true)continue;                            // today counts once it is marked worn
-    out.push({date:r.date,d,ids:r.ids,suitDay:!!r.suitDay,vestOn:!!r.vestOn})}
+    out.push({date:r.date,d,ids:r.ids,suitDay:!!r.suitDay,vestOn:!!r.vestOn,vestOf:r.vestOn&&r.suitDay&&typeof r.vestOf==='string'&&r.vestOf!==r.ids.top?r.vestOf:null})}
   return out.sort((a,b)=>a.d.getTime()-b.d.getTime())}
 /* the planned outfits of the next six months: [[key, outfit]]. The same workdays What to buy measures (analysis.js horizonKeys:
    SHOP_WEEKS weeks from tomorrow), so the two count the same outfits; they counted 122 and 126 (re-audit 2026-11-15) */

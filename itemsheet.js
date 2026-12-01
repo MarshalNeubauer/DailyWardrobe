@@ -9,11 +9,11 @@ import {cap1,editing,flt,keepFocus,put,refreshSwatch,setFlt} from './app.js';
 import {cropEditor,paperHint,paperLine,paperRetake,phEdit,photoTools,setPhEdit} from './item-photo.js';
 import {wardPic} from './photos.js';
 import {itemThumb} from './draw.js';
-import {$,BANDS,BEZELS,BLOUSE_TAPE_MAX,CARE_ABLE,COLORS,CUFFS,DIAL_OPTS,FABRIC,HANDPICK_TYPES,MATERIALS_BY,METAL_TYPES,OCP_RANKS,SEASONS,SEASON_TYPES,SHOE_STYLES,TROUSER_KINDS,TYPES,VESTS,WATCH_STYLES,careTimes,careWashed,careWord,dayRecs,hasPat,hasVest,isConnected,isoKey,items,keyDate,leatherLabel,leatherWord,leathersFor,metalOptsFor,normPat,paperCloth,patBase,patName,phSm,primaryCol,shadeName,shoeStyle,tapeText,todayDate,trouserKindShown,watchOpts,esc} from './core.js';
+import {itemTitle,nm,titleCls,$,BANDS,BEZELS,BLOUSE_TAPE_MAX,CARE_ABLE,COLORS,CUFFS,DIAL_OPTS,FABRIC,HANDPICK_TYPES,MATERIALS_BY,METAL_TYPES,OCP_RANKS,SEASONS,SEASON_TYPES,SHOE_STYLES,TROUSER_KINDS,TYPES,VESTS,WATCH_STYLES,careTimes,careWashed,careWord,dayRecs,hasPat,hasVest,isConnected,isoKey,items,keyDate,leatherLabel,leatherWord,leathersFor,metalOptsFor,normPat,paperCloth,patBase,patName,phSm,primaryCol,shadeName,shoeStyle,tapeText,todayDate,trouserKindShown,watchOpts,esc} from './core.js';
 import {closeupBtn,itemGoneTell,tell} from './ui.js';
 import {DETECT_PATS,detectPattern,usableSett} from './detect.js';
 import {WATCH_DETAILS_MAX,ivOn,matOnItem,wardBack,wardBar,wardCount,wardDelete,wardDuplicate,wardFieldsTop,wardFlt,wardFresh,wardGrid,wardKeep} from './wardrobe.js';
-import {isFavItem} from './planner.js';
+import {isFavItem,oddVests} from './planner.js';
 import {renderItem} from './item-view.js';
 import {planDirty} from './today-plan.js';
 import {toast} from './toast.js';
@@ -70,7 +70,7 @@ scope,'pattern',{mark:'good',title:'Pattern',sum:esc(cap1(patName(normPat(i.type
     (i.type==='shirt'?E(id,'cuff',CUFFS,i.cuff||'button'):'')+(i.type==='suit'?E(id,'vest',VESTS,hasVest(i)?'yes':'no'):'')+(SEASON_TYPES.includes(i.type)?E(id,'season',SEASONS,i.season||'all'):'')+
     (i.type==='pants'?E(id,'trouserKind',TROUSER_KINDS,trouserKindShown(i)):'')+(i.type==='shoes'?E(id,'shoeStyle',SHOE_STYLES,shoeStyle(i)):'')+(i.type==='blouse'?blouseFields(id,i):'')+(!L&&(i.type==='shoes'||i.type==='belt')?E(id,'leather',leathersFor(i).map(c=>[c,cap1(leatherWord(i,c))]),i.leather||'calf',leatherLabel(i)):'')+
     (i.type==='watch'?`<label class="wdetails">Details <input type="text" maxlength="${WATCH_DETAILS_MAX}" dir="auto" value="${esc(String(i.details||'').slice(0,WATCH_DETAILS_MAX))}" placeholder="e.g. three subdials, 12 and 6 numerals" data-act-change="itemDetails" data-id="${esc(id)}"></label>`+(L?'':E(id,'dial',DIAL_OPTS(watchOpts(i).dial),watchOpts(i).dial))+E(id,'band',BANDS,watchOpts(i).band)+E(id,'bezel',BEZELS,watchOpts(i).bezel)+E(id,'watchStyle',WATCH_STYLES,watchOpts(i).style):'');
-  const details=ckSec(scope,'details',{mark:'good',title:'Details',sum:esc(ivDetailSum(i)),body:det+(fab||L?'':gap),cls:'ivtags'});
+  const details=ckSec(scope,'details',{mark:'good',title:'Details',sum:esc(ivDetailSum(i)),body:det+oddVestList(i)+(fab||L?'':gap),cls:'ivtags'});
   const cs=CARE_ABLE.includes(i.type)&&!i.order?careState(i):null;   // (the sheet's parts: fav.js, care.js, cost.js, kit.js)
   const rotIn=`${i.paused?(i.order?`<div class="rotnote ordrow"><p class="shelp">On the way: it isn't in your outfits yet.</p><label class="ordate">Arrives (optional) <input type="date" value="${i.arrives||''}" min="${isoKey(todayDate())}" data-act-change="itemArrives" data-id="${esc(id)}"></label><small class="mut ordhint">${orderHint(i.arrives)}</small></div>`:i.away?'<p class="shelp rotnote">Away being cleaned: it is out of your outfits until it is back (see Care below).</p>':'<p class="shelp rotnote">Out of rotation: the planner won\'t pick it, and it isn\'t offered when you change a piece. Outfits you already wore keep it.</p>'):'<p class="shelp">In rotation: the planner picks it for your outfits.</p>'}
   ${favItemRow(i)??''}${i.away?'':`<div class="btns"><button class="rotbtn${i.paused?' on':''}" data-act="itemPause" data-id="${esc(id)}" data-want="${i.paused?0:1}" aria-pressed="${!!i.paused}">${i.paused?(i.order?'It arrived: put in rotation':'Put back in rotation'):'Take out of rotation'}</button></div>`}${careCard(i)??''}${cpwBlock(i)??''}`;   // (cost.js: price, day bought, cost per wear)
@@ -92,6 +92,10 @@ function ivSummary(i,pic){const s=CARE_ABLE.includes(i.type)&&!i.order?careState
   const meta=[i.material?matLabel(i.material):'',SEASON_TYPES.includes(i.type)&&i.season&&i.season!=='all'?optLab(SEASONS,i.season):''].filter(Boolean).join(' · ');
   const th=pic?`<img class="ivsumph" src="${srcOk(i.photo?phSm(i):pic)}" alt="">`:`<div class="ivsumph">${itemThumb(i)}</div>`;
   return `<div class="ivsum">${th}<div class="ivsumt"><div class="ivpills">${rot}${care}</div>${meta?`<p class="ivmeta">${esc(meta)}</p>`:''}</div></div>`}
+/* a three-piece suit's "Vests that also work" (2026-12-01, odd vests: planner-rules.js oddVests): the vests of his other suits that go with
+   this one, each with its reason; worn by choosing one on a vest day (Today's Vest row). Nothing when none does */
+function oddVestList(i){if(i.type!=='suit'||!hasVest(i))return '';const l=oddVests(items,i);if(!l.length)return '';
+  return `<div><p class="shelp"><b>Vests that also work</b></p>${l.map(x=>`<p class="shelp"><span class="${titleCls(x.vest)}">${esc(itemTitle(x.vest)||nm(x.vest))}</span>’s vest: ${esc(x.why)}.</p>`).join('')}<p class="shelp">Choose one on a vest day: ⇄ beside the vest on Today.</p></div>`}
 /* the Details section's summary: "Suit · Cold weather · matching vest" */
 function ivDetailSum(i){const t=i.type,a=[TYPES[t]||'Item'];
   if(SEASON_TYPES.includes(t))a.push(optLab(SEASONS,i.season||'all'));
