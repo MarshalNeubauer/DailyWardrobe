@@ -346,13 +346,56 @@ const snapshots=async({ok,chromium,url,ROOT})=>{
   await B.p.evaluate(()=>HOOK.syncNow());
   const follows=await sig(B.p)===good&&await B.p.evaluate(()=>HOOK.settings.workdays.length===5);
   ok(follows,'the other device follows the roll-back on its next sync'+(follows?'':await why()));
+  // and says so, once (S1, the 2026-12-01 audit's D1-6-04: nothing was said, or its changes were called deleted on another phone)
+  const told=await B.p.evaluate(()=>HOOK.$('#toast').textContent),dayWords=new Date('2026-11-09T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',...(new Date().getFullYear()!==2026?{year:'numeric'}:{})});
+  ok(told===`Your wardrobe was rolled back to the start of ${dayWords} on another phone.`,`the other device is told which copy the wardrobe was rolled back to (${told})`);
+  await B.p.evaluate(()=>{HOOK.$('#toast').textContent='';return HOOK.syncNow()});
+  ok(!/rolled back/.test(await B.p.evaluate(()=>HOOK.$('#toast').textContent)),'only once: its next sync says nothing more');
   ok(store.has('snap:before-restore')&&JSON.parse(store.get('snap:before-restore')).data.items.some(i=>i.id==='junk'),'the damaged state is kept as "before the last roll-back", so the roll-back can be undone');
   // and undo it
   await A.p.evaluate(async()=>{delete HOOK.$('#snap-list').dataset.loaded;await HOOK.loadSnapshots();HOOK.$('#snap-list').value='before-restore';const r=HOOK.rollBack();HOOK.$('#ask-ok').click();await r});
   ok((await sig(A.p)).includes('junk'),'rolling back to "before the last roll-back" undoes it');
+  await hush(A.p,B.p);await B.p.evaluate(()=>HOOK.syncNow());
+  const undone=await B.p.evaluate(()=>HOOK.$('#toast').textContent);
+  ok(undone==='The last roll-back was undone on another phone.'&&(await sig(B.p)).includes('junk'),`and the other device, that the roll-back was undone (${undone})`);
   ok(A.errs.length===0&&B.errs.length===0,'no page errors ('+[...A.errs,...B.errs].join('; ')+')');
   await browser.close();
 };
 
+/* ---- the roll-back's mark for the other phones (S1, the 2026-12-01 audit's D1-6-04) ----
+   The save that rolls back marks the backup's metadata rb {rev, to}, every later save carries it, and GET ?lite=1 hands it as rolled to a
+   phone that last synced before it. No KV write or read is added; an older app's PUT carries it too. In Node, on the real worker */
+const rollnote=async({ok,ROOT})=>{
+  const worker=(await import(pathToFileURL(path.join(ROOT,'worker.js')).href)).default;
+  const store=new Map(),meta=new Map(),writes=[];let reads=0;
+  const KV={get:async(k,t)=>{reads++;return store.has(k)?(t==='json'?JSON.parse(store.get(k)):store.get(k)):null},getWithMetadata:async k=>{reads++;return {value:store.has(k)?store.get(k):null,metadata:meta.get(k)||null}},
+    put:async(k,v,o)=>{store.set(k,v);meta.set(k,o&&o.metadata);writes.push(k)},delete:async k=>{store.delete(k);meta.delete(k)},
+    list:async({prefix})=>({keys:[...store.keys()].filter(k=>k.startsWith(prefix)).map(name=>({name,metadata:meta.get(name)})),list_complete:true})};
+  const env={APP_TOKEN:'secret',WARDROBE:KV},HOST='https://wardrobevision.test/';
+  const call=(method,q='',body)=>worker.fetch(new Request(HOST+'sync'+q,{method,headers:{'x-app-token':'secret','content-type':'application/json'},body:body&&JSON.stringify(body)}),env);
+  const T=new Date().toISOString().slice(0,10),m=()=>meta.get('wardrobe:v1')||{},v=()=>`${m().rev}:${m().saved}`;
+  const post=(items,x={})=>call('POST','',{baseRev:m().rev||0,baseSaved:m().saved||0,day:T,...x,delta:{items,days:[],tombstones:x.tomb||{}},photos:{}});
+  const it=(id,n)=>({id,type:'tie',primaryColor:'navy',pattern:'solid',added:n,updated:Date.now()+n});
+  const lite=async since=>(await call('GET','?lite=1'+(since?'&since='+since:''))).json();
+  await post([it('a',1),it('b',2)]);const v1=v();
+  ok(!('rolled' in await lite(v1))&&!m().rb,'(an ordinary save leaves no mark)');
+  let w0=writes.length,r0=reads;
+  const rb=await post([it('a',3)],{reason:'restore',rollTo:'2026-11-09',tomb:{b:Date.now()+9}});const v2=v();
+  const wr=writes.slice(w0);
+  ok(rb.status===200&&JSON.stringify(m().rb)===JSON.stringify({rev:2,to:'2026-11-09'}),`the roll-back's save marks its rev and copy in the backup's metadata (${JSON.stringify(m())})`);
+  ok(wr.filter(k=>k==='wardrobe:v1').length===1&&wr.every(k=>k==='wardrobe:v1'||k.startsWith('snap:')),`with no write of its own (${wr.join(', ')}; ${reads-r0} reads)`);
+  const g1=await lite(v1),g2=await lite(v2),g0=await lite(null),same=await (await call('GET','?lite=1&since='+v2+'&v='+v2)).json();
+  ok(JSON.stringify(g1.rolled)===JSON.stringify({rev:2,to:'2026-11-09'}),`a phone last synced before it is told (${JSON.stringify(g1.rolled)})`);
+  ok(!('rolled' in g2)&&!('rolled' in g0)&&same.same&&!('rolled' in same),'the phone that rolled back, a phone joining and an up-to-date phone are not');
+  await post([it('c',4)]);
+  ok(m().rev===3&&m().rb&&m().rb.rev===2&&(await lite(v1)).rolled.rev===2&&!('rolled' in await lite(v2)),'a later save keeps the mark: still told to a phone from before it, not to one after');
+  const put=await call('PUT','',{baseRev:3,day:T,data:{items:[it('a',5),it('c',6)],days:[],tombstones:{},settings:null}});
+  ok(put.status===200&&m().rev===4&&m().rb&&m().rb.rev===2,'an older app\'s whole-backup save keeps it too');
+  await post([it('d',7)],{reason:'restore',rollTo:'<b>x'});
+  ok(JSON.stringify(m().rb)===JSON.stringify({rev:5}),`a copy name that isn't one is left out, the roll-back still marked (${JSON.stringify(m().rb)})`);
+  await post([it('e',8)],{reason:'restore',rollTo:'before-restore'});
+  ok(JSON.stringify((await lite(v1)).rolled)===JSON.stringify({rev:6,to:'before-restore'}),'the newest roll-back is the one told');
+};
+
 // the parts run one after another; one that throws is reported and the rest still run (each was its own file)
-module.exports=async t=>{for(const [name,part] of [['rollback',rollback],['rollbackwhere',rollbackwhere],['snapshots',snapshots]]){try{await part(t)}catch(e){t.ok(false,`threw (${name}): ${e.message}`)}}};
+module.exports=async t=>{for(const [name,part] of [['rollback',rollback],['rollbackwhere',rollbackwhere],['snapshots',snapshots],['rollnote',rollnote]]){try{await part(t)}catch(e){t.ok(false,`threw (${name}): ${e.message}`)}}};

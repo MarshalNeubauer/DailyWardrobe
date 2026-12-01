@@ -1299,6 +1299,7 @@
 - locks are marked automatic (`lockOnly`, `base`): in merges (merge.js `dayWins`, worker/backup.js `mergeLite`) a newer automatic copy loses to an older changed one; `keptD` sends it up; `tests/staledevice.test.js`
 - `applyMerged` checks deletions with merge.js `tombWins` (reports lost edits; item-view.js `itemSynced`) and writes items, days (`mergeItem(cur,it)`, `mergeDay(cur,d)`), settings (`mergeSettings(cur, merged)` in `atomic('meta','settings',…)`) only when changed; `tests/syncwrite.test.js`
 - the "lacks" check ignores items outweighed by a local deletion (`dead`) and per-server omissions (`sync_off`)
+- a roll-back on another phone since this one last synced (`remote.rolled` {rev, to?}, worker `rollMeta`): toast "Your wardrobe was rolled back to the start of Mon, Dec 7 on another phone." (a month: "…of December 2026…"; `before-restore`: "The last roll-back was undone on another phone."; no copy named: "…rolled back on another phone."), once per rev and server (`roll_seen`, `rollNew`/`rollTell`/`rollWords`), in place of `applyMerged`'s "deleted on another phone" toast that sync (D1-6-04; `tests/rollback.test.js`, replay D1-6-04, D1-6-04-old)
 - `syncRedraw` waits for the item sheet or picker (`syncLater`, `syncLaterRun`) and a finger on Today (`today-busy`); `syncSettingsRedraw` redraws open Settings
 - "Delete everything" elsewhere (worker/account.js `handleAccount`, `WIPED_KEY`): `syncWiped` stops a phone synced before it (`WIPED_SYNC`) and asks "Back it up again" (`wipe_seen`) / "Not now" (`wipeLater`)
 
@@ -2085,6 +2086,7 @@
 - a roll-back restamps above every copy and tombstones the rest, sends `reason:'restore'` (worker keeps `snap:before-restore`), marked first in `sync_restore` (sync.js `restoreWanted`/`restoreDone`); `rollSay` toasts with Undo (`rollBack({id, label})`); `tests/rollback.test.js`
 - a roll-back whose upload failed says "Rolled back on this device (N items). The backup could not be updated yet: it gets the roll-back…"; why is the Sync line's (D1-7-02: it was said twice)
 - a pre-setup copy (`snapPreSetup`) restores no settings
+- `sync_restore_to` (the copy's id) is set with `sync_restore`; the restore POST sends it as `rollTo` (sync.js `restoreBody`; not the PUT: `BIG_HEAD`), so other phones say which copy (D1-6-04)
 
 ### `settings.js`
 
@@ -2458,6 +2460,7 @@
 - no sample piece the owner hasn't made his (`sampleOnly`: `sample` without `sampleMine`) is kept or served: left out of `GET ?lite` (`items`, `idx`), dropped by `mergeLite`; day records naming them stay
 - a new `saved` ≥ previous + 1 (`nextSaved`); `POST /sync` whose `baseSaved` differs from the stored `saved` at the same rev (a fork) gets 409, then the app gets everything (`syncLiteGet`'s `all`) and sends what's missing; no `baseSaved` (or 0) taken as is
 - the daily copy's day is the app's `day` unless over a day from the server's UTC date (`keepSnapshots`); multi-day tests use days around today; copies carry item count `n` in metadata, listed by `?snaps=1` (`listSnapshots`)
+- a roll-back's save (`reason:'restore'`, POST or PUT) marks the backup's metadata `rb` = {rev, to?} (`rollMeta`; `to` = the app's `rollTo` if it matches a copy id); later saves carry it; `syncLiteGet` adds `rolled` = rb when `since`'s rev is below rb.rev; no KV read or write added; older apps ignore it; daily copies don't take it (explicit metadata) (D1-6-04; `tests/rollback.test.js` rollnote, `tests/serverrecord.js`'s last step)
 
 #### Large and old backups
 - parted backups: streamed part by part (`storedResponse`, `partedStream`), copied by daily copies (`copyStored`), old parts deleted by a new version (`dropParts`), "Delete everything" takes wardrobe:v1~… too

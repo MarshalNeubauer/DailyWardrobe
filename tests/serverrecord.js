@@ -802,6 +802,28 @@ async function record(root) {
   await call('main', OWN, 'GET', 'sync?lite=1');
   await call('main', OWN, 'GET', 'invites');
   await call('main', OWN, 'GET', 'feedback');
+
+  // (S1, 2026-12-01: added last, so every request before it is recorded as before) the roll-back's mark in the backup's metadata (rb),
+  // carried by later saves, an older app's PUT too, and handed as rolled only to a phone whose since is from before it
+  step('sync: a roll-back told to the other phones');
+  {
+    const post = (base, items, extra = {}) => call('main', OWN, 'POST', 'sync', { baseRev: base.rev, baseSaved: base.saved, day: day(), delta: { items, days: [], tombstones: {} }, photos: {}, ...extra });
+    const since = b => encodeURIComponent(b.rev + ':' + b.saved), lite = q => call('main', OWN, 'GET', 'sync?lite=1&' + q);
+    let v = (await post({ rev: 0, saved: 0 }, [item(), item()])).j; const before = v;
+    v = (await post(v, [item()], { reason: 'restore', rollTo: '2026-12-10' })).j; const rolled = v;
+    await lite('since=' + since(before));
+    await lite('since=' + since(rolled));
+    await lite('v=' + since(rolled) + '&since=' + since(rolled));
+    v = (await post(v, [item()])).j;
+    await lite('since=' + since(before));
+    v = (await call('main', OWN, 'PUT', 'sync', { baseRev: v.rev, day: day(), data: { items: [item()], days: [], tombstones: {} } })).j;
+    await lite('since=' + since(before));
+    v = (await post(v, [item()], { reason: 'restore', rollTo: '../x' })).j;
+    await lite('since=' + since(before));
+    await post(v, [item()], { reason: 'restore', rollTo: 'before-restore' });
+    await lite('since=' + since(before));
+    await call('main', OWN, 'GET', 'sync?snaps=1');
+  }
   return T;
 }
 
