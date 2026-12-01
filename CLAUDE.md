@@ -1780,7 +1780,8 @@
 - holds `fetchHolidays`, `builtinHolidays`, `setHolidayCountry`, `toggleHoliday`, `refreshHolidays`, `addDayOff`, `renderDaysOffUI`, `renderFormalUI`, `addFormalDay`, `isoDate`
 - the monthly refetch (`refreshHolidays`) syncs first, refetches only if needed, never offline
 - Nager's regional holidays count when they cover half the regions (`nagerKeep`); `HOL_EN` countries use the local name
-- Kuwait's holidays are computed on the phone when the server gives none (`HOL_FIXED`, `HOL_HIJRI`, `islamic-umalqura`); such a country isn't asked of Nager
+- Kuwait's holidays come from the phone when the server gives none: `HOL_DATED` (a copy of worker/holidays.js `BUILTIN_HOLIDAYS.kw`, dates and names) for its years (2026-2028), else computed (`HOL_FIXED`, `HOL_HIJRI`, `islamic-umalqura`); such a country isn't asked of Nager
+- `HOL_DATED` is not Umm al-Qura: that calendar starts Shawwal 1448, Rajab 1449 and Shawwal 1449 a day before the crescent can be seen, so offline Eid and Isra and Mi’raj came a day early (audit D1-5-07); extend it together with the server's list; `tests/setup.test.js` checks they are equal; `tests/replay/scripts/D1-5-07.js`
 - a country whose list fails is kept with an empty list and `fetched` 0 (retried next start); a picked country is stored at once before its list loads
 - the server's 404 "no holiday list" is an answer (`e.none`): `fetched` is set to now, so it is asked again in a month, not at every start (audit D1-5-01)
 - a network failure says "You’re offline: the list loads when you’re back online." (or that it tries again at the next start), without the advice to add days off by hand (`e.net`); the "tries again" line under the list hides while a message shows
