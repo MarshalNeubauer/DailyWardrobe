@@ -1,5 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	418ba7f44c130a223a71
+# tested	f1a0d50b358f60b11c07
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -2055,7 +2055,7 @@ asmgl.test.js	asm-pocket.js	<any>	<loaded>
 asmgl.test.js	asm-today.js	<loaded>	asmBlobUp	asmLoad	asmSync	set asmAhead	set asmAheadSoon
 asmgl.test.js	asm-watch.js	<any>	<loaded>
 asmgl.test.js	asm-worker.js	<any>
-asmgl.test.js	assemble.js	<any>	<loaded>	@	ASM_OUT_RANGE	asmAreas	asmBarDraw	asmBodyFlow	asmData	asmFlowAt	asmHbCw	asmImg	asmLinen	asmLinenTile	asmMicroGrid	asmPolyAt	asmSleeveFlow	asmSleeveSegs	asmTexMm	asmTq	asmTqn	asmTqr	asmTubeAt	asmTubePart	asmTubePartQ	asmTubeRaw	asmTubeTabs	asmTweedTile	get asmData	set asmJpeg
+asmgl.test.js	assemble.js	<any>	<loaded>	@	ASM_OUT_RANGE	asmAreas	asmBarDraw	asmBodyFlow	asmC2Keep	asmData	asmFlowAt	asmHbCw	asmImg	asmLinen	asmLinenTile	asmMicroGrid	asmPolyAt	asmSleeveFlow	asmSleeveSegs	asmTexMm	asmTq	asmTqn	asmTqr	asmTubeAt	asmTubePart	asmTubePartQ	asmTubeRaw	asmTubeTabs	asmTweedTile	get asmData	set asmJpeg
 asmgl.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 asmgl.test.js	backupfile.js	<loaded>
 asmgl.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
@@ -2665,12 +2665,12 @@ asmtwill.test.js	asm-color.js	<loaded>	@{constownokObject.prototype.hasOw}	@{con
 asmtwill.test.js	asm-gl.js	<loaded>
 asmtwill.test.js	asm-keys.js	<loaded>
 asmtwill.test.js	asm-kinds.js	<loaded>
-asmtwill.test.js	asm-look.js	<loaded>	asmMicroKind	asmSuitBands	asmSuitSig	asmSuitTweed	asmSuitTwill	asmSuitWeave	asmTweedTex	asmTwillTex
+asmtwill.test.js	asm-look.js	<loaded>	asmMicroKind	asmMicroTex	asmSuitBands	asmSuitSig	asmSuitTweed	asmSuitTwill	asmSuitWeave	asmTweedTex	asmTwillTex
 asmtwill.test.js	asm-ocp.js	<loaded>
 asmtwill.test.js	asm-pocket.js	<loaded>
 asmtwill.test.js	asm-today.js	<loaded>
 asmtwill.test.js	asm-watch.js	<loaded>
-asmtwill.test.js	assemble.js	<loaded>	@	asmHbCw	asmLinen	asmTweedTile
+asmtwill.test.js	assemble.js	<loaded>	@	asmC2Keep	asmHbCw	asmLinen	asmMicroGrid	asmTweedTile
 asmtwill.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
 asmtwill.test.js	backupfile.js	<loaded>
 asmtwill.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	served	slotsOf
@@ -3946,6 +3946,7 @@ bridge.test.js	tests/replay/scripts/D1-4-04.js	<any>
 bridge.test.js	tests/replay/scripts/D1-6-01.js	<any>
 bridge.test.js	tests/replay/scripts/D1-6-02.js	<any>
 bridge.test.js	tests/replay/scripts/D1-6-03.js	<any>
+bridge.test.js	tests/replay/scripts/D1-8-02.js	<any>
 bridge.test.js	tests/replay/scripts/D1-9-01.js	<any>
 bridge.test.js	tests/replay/scripts/D1-9-02.js	<any>
 bridge.test.js	tests/replay/scripts/W1-1-01.js	<any>
@@ -7594,6 +7595,7 @@ editorrework.test.js	tests/fixedplan.js	<any>
 editorrework.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 editorrework.test.js	tests/fixtures/suit-mink.jpg	<loaded>
 editorrework.test.js	tests/side.js	<any>
+editorrework.test.js	tests/webkit.js	<any>
 editorrework.test.js	theme.js	<loaded>	applyTheme
 editorrework.test.js	toast.js	<loaded>	toast	undoFab	undoHere	undoOff
 editorrework.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -12078,6 +12080,7 @@ modtools.test.js	tests/replay/scripts/D1-4-04.js	<any>
 modtools.test.js	tests/replay/scripts/D1-6-01.js	<any>
 modtools.test.js	tests/replay/scripts/D1-6-02.js	<any>
 modtools.test.js	tests/replay/scripts/D1-6-03.js	<any>
+modtools.test.js	tests/replay/scripts/D1-8-02.js	<any>
 modtools.test.js	tests/replay/scripts/D1-9-01.js	<any>
 modtools.test.js	tests/replay/scripts/D1-9-02.js	<any>
 modtools.test.js	tests/replay/scripts/W1-1-01.js	<any>
@@ -17725,6 +17728,7 @@ safeport.test.js	tests/replay/scripts/D1-4-04.js	<any>
 safeport.test.js	tests/replay/scripts/D1-6-01.js	<any>
 safeport.test.js	tests/replay/scripts/D1-6-02.js	<any>
 safeport.test.js	tests/replay/scripts/D1-6-03.js	<any>
+safeport.test.js	tests/replay/scripts/D1-8-02.js	<any>
 safeport.test.js	tests/replay/scripts/D1-9-01.js	<any>
 safeport.test.js	tests/replay/scripts/D1-9-02.js	<any>
 safeport.test.js	tests/replay/scripts/W1-1-01.js	<any>
@@ -22252,7 +22256,7 @@ tagging.test.js	colpick-read.js	<loaded>	rdAddBtn	rdCost	rdCostLine	rdDoneHtml	r
 tagging.test.js	colpick.js	<loaded>	closeColPick	colAskHtml	colBtn	colBtnTap	colChoices	colFamily	colFieldLabel	colHas	colNear	colNewFor	colPickDraw	colRows	colShows	colSwipe	colTarget	colTidy	cpFig	cpSeg	cpSwipe	cpTyping	cpViews	get colPick	openColForm	openColPick	openPatForm	patAskHtml	patBtn	patChoices	patGroupOf	patNewFor	patTitle	patVar	renderColPick	renderPatPick	useColPick
 tagging.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	COLOR_OPTS	LUM	SLOT_TYPE	accentOf	accentsOf	acctBase	acctCall	acctEsc	applyCustom	askPersist	avgText	camoField	camoImage	camoPat	careLimit	careWashed	casualTop	cleanSettings	clockAnchor	clockSteady	colBase	colBaseFor	colLetters	colName	colNameTaken	colOf	colorDesc	colourNameRe	colsFor	custom	dE00	dayClimate	dayFields	desc	di	dressOut	esc	fitCol	get dayRecs	get items	get settings	hasInviteHash	hasPat	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isOcp	isWorkday	isoKey	itemName	itemSeason	itemTitle	key	keyDate	keySettings	keySplit	labHex	labOf	listAnd	lum	lumCol	matTypeOne	matTypeWord	matsFor	metalWord	mix	nameHtml	needsTie	nextStamp	nm	noBidi	normCol	normColFor	normPat	nowMs	occOf	offDays	offName	ownColFind	ownColKey	ownDescClean	ownFreeKey	ownKeyNorm	ownKeyOther	ownMats	ownNameBad	ownNameClean	ownNameShort	ownNameTidy	ownPatKey	paperCloth	patBase	patLabel	patLetters	patName	patNameTaken	patOf	phSigOf	phSm	planCol	prettyCols	primaryCol	recClean	recFree	rgbHex	rgbLab	seasonFit	sentence	set items	setClockSkew	setDays	setFields	setKey	setList	setOwn	setStr	setWardrobe	settingsOpen	shadeFor	shadeName	shortCol	shortDesc	sockPatterned	stampSettings	styleWord	subHashes	subStamp	syncMark	syncUrl	tagStats	tagTypesNow	takeSettings	texSig	thirdOf	titleCls	todayDate	trueToday	typeWord	watchOpts	wearsJacket	wearsTie	workOnDay
 tagging.test.js	cost.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwCur	cpwCurOk	cpwFlush	cpwFmt	cpwOf	cpwPriced	cpwQRow	cpwRegion	cpwSaveFields	cpwSettingsUI	cpwStats	cpwStatsCard	cpwSym	cpwWashLine	cpwWashed
-tagging.test.js	days.js	<loaded>	idsOf	releaseLocks	saveDay
+tagging.test.js	days.js	<loaded>	idsOf	lockIds	releaseLocks	saveDay
 tagging.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolidays	renderDaysOffUI	renderFormalUI
 tagging.test.js	detect.js	<loaded>	@	camoLook	camoTag	claudeOnly	detectQueued	lookOf	motifPat	ownSett	readable	settToTag	settable	texPat	tieWeave	usableSett
 tagging.test.js	draw-accessories.js	<loaded>

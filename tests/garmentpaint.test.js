@@ -28,7 +28,8 @@ module.exports=async({ok,chromium,url,ROOT})=>{
     // (the looks' signatures with the painter's code fingerprint set aside: C3's planned repaint, 2026-11-24, changed asmCmCodeSig on
     // purpose, and with it every key; what this test guards is that the new garments changed nothing else in an existing look's key)
     const keysOf=async(p,mf)=>p.evaluate(([src,mf])=>{const L=new Function('return ('+src+')()')();HOOK.asmCmMf={keys:mf||{}};const code=HOOK.asmCmCodeSig();
-      return {keys:L.map(o=>HOOK.asmCmSig(o).split(code).join('<code>')),jeans:L.map(o=>!!(o.bot&&o.bot.trouserKind==='jeans')),code:HOOK.asmCmCodeSig(),src:HOOK.asmCmSrcSig(),kindsJson:JSON.stringify(HOOK.ASM_CM_KINDS),btnJson:JSON.stringify(HOOK.ASM_CM_BTN)}},[String(looksFn),mf]);
+      // (and each garment's second and third colors, /2…/3…, which the key carries since the 2026-12-01 audit's D1-8-02)
+      return {keys:L.map(o=>HOOK.asmCmSig(o).split(code).join('<code>').replace(/\/2[a-z]*\/3[a-z]*/g,'')),jeans:L.map(o=>!!(o.bot&&o.bot.trouserKind==='jeans')),code:HOOK.asmCmCodeSig(),src:HOOK.asmCmSrcSig(),kindsJson:JSON.stringify(HOOK.ASM_CM_KINDS),btnJson:JSON.stringify(HOOK.ASM_CM_BTN)}},[String(looksFn),mf]);
     const origin=new URL(url).origin;
     const mctx=await browser.newContext({viewport:{width:390,height:844}});
     await mctx.route(origin+'/**',route=>{const f=decodeURIComponent(new URL(route.request().url()).pathname.slice(1))||'index.html';
