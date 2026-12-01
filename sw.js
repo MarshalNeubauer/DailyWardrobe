@@ -25,7 +25,7 @@ async function fetchAll(cache,how){
   const got=await Promise.all(ASSETS.map(async u=>{const q=new Request(u,how),r=await fetch(q);
     if(!fileOk(u,r,new Uint8Array(await r.clone().arrayBuffer())))throw new Error('sw.js: '+u+' did not arrive whole ('+r.status+')');
     return [q,r]}));
-  for(const [q,r] of got)await cache.put(q,r)}
+  await Promise.all(got.map(([q,r])=>cache.put(q,r)))}   // (all at once, as addAll stores them)
 sw.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>fetchAll(c,{cache:'no-cache'})))});
 sw.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&!k.startsWith('dw-keep-')).map(k=>caches.delete(k)))).then(()=>sw.clients.claim()))});
 sw.addEventListener('message',e=>{const d=e.data||{};
