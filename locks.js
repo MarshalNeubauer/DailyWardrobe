@@ -8,7 +8,7 @@
    an occasion, Reset, a move) drops that day's lock: the day is planned again around the change and locked as it then shows. */
 import {askFor} from './bus.js';
 import {clearLocks,lockIds,releaseLocks} from './days.js';
-import {SLOTS,dayFields,dayRecs,di,inRotation,isHandPick,isWorkday,items,key,keyDate,nextStamp,nowMs,todayDate,trueToday} from './core.js';
+import {dayFields,dayRecs,di,inRotation,isHandPick,isWorkday,items,key,keyDate,needsJacket,needsTie,nextStamp,nowMs,todayDate,trueToday} from './core.js';
 import {planFor,planMonth} from './today-plan.js';
 import {txs} from './app.js';
 import {lockStale} from './planner.js';
@@ -17,6 +17,9 @@ import {lockStale} from './planner.js';
    Sunday-Thursday week and a Monday-Friday week both get the rest of their work week; the days after are planned afresh each time */
 const LOCK_LAST=5;   // Friday (getDay)
 const lockSpan=T=>(LOCK_LAST-T.getDay()+7)%7+1;   // the days from today through the coming Friday, today counted
+/* only a whole outfit is locked: shirt, pants (a suit's own on a suit day) and shoes, plus the jacket and tie the day needs (as planner.js
+   rateComplete counts them). A wardrobe that can't dress a day yet locked a blazer-only week (audit 2026-12-01, D1-4-04) */
+const lockWhole=o=>!!(o.shirt&&o.bot&&o.shoes&&(o.top||!needsJacket(o))&&(o.tie||!needsTie(o)));
 async function lockUpcoming(){
   if(!items.length)return;const T=todayDate(),mine=dayRecs,span=lockSpan(T);let n=0;
   if(+T>+trueToday())return;   // the phone's date is ahead of the right one (core.js): no week of days that haven't come is locked and backed up
@@ -25,7 +28,7 @@ async function lockUpcoming(){
     if(dayRecs!==mine)break;   // the history was replaced meanwhile (sync, restore)
     // the plan is read afresh for each day (it is cached; a change made while an earlier lock was being saved has reset it), and the lock
     // is put on the record before the write is awaited, so a lock never comes from a plan that is no longer the one on screen
-    const k=key(d),o=planMonth(d.getFullYear(),d.getMonth())[k];if(!o||o.frozen||!SLOTS.some(s=>o[s]))continue;
+    const k=key(d),o=planMonth(d.getFullYear(),d.getMonth())[k];if(!o||o.frozen||!lockWhole(o))continue;
     const r=dayRecs[k],l=lockIds(o);if(r&&r.lock&&JSON.stringify(r.lock)===JSON.stringify(l)&&!lockStale(r,t=>items.filter(i=>i.type===t&&!isHandPick(i)&&inRotation(i,di(d)))))continue;   // (the planner's pool, planSim's byOn: a hand-pick piece added, cargo pants, re-wrote the week's locks for nothing, CR-3-14)
     // (lockAt: when it was made, so a lock made while the wardrobe had too few of a type lets go once more come in: planner.js lockStale)
     const rec={...(r||{date:k}),lock:l,lockAt:nowMs(),updated:nextStamp(r&&r.updated),lockOnly:1,base:(r&&(r.lockOnly?r.base:r.updated))||0};dayRecs[k]=rec;n++;   // the cached plan stays valid: the lock is what it shows

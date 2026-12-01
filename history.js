@@ -16,7 +16,7 @@ import {aAn,itemPic} from './photos.js';
 import {itemThumb} from './draw.js';
 import {backDrop,backOn,backPush} from './back.js';
 import {toast} from './toast.js';
-import {dayOnly,dayWord,homeDay} from './month.js';
+import {dayOnly,dayWord,homeDay,wardShort} from './month.js';
 import {acts} from './act.js';
 import {askConfirm,layerClose,layerOpen} from './ui.js';
 import {unlockClash} from './locks.js';
@@ -231,7 +231,8 @@ async function planRulesCheck(){let mine=planRulesLs();if(mine!==null&&mine>=PLA
   const had=mine!==null?mine:(settings.planRules||0);
   if(had>=PLAN_RULES||!work){await planRulesNote(Math.max(had,PLAN_RULES));return}
   const n=await replanFuture(true);await planRulesNote(PLAN_RULES);
-  if(n)setTimeout(()=>toast('The planner was updated: upcoming days were planned again. Your own picks were kept.',4500),400)}
+  // (not while the wardrobe can't dress a day yet: Today shows the first-outfit checklist, nothing was planned to speak of; audit 2026-12-01, D1-2-04)
+  if(n&&!wardShort())setTimeout(()=>toast('The planner was updated: upcoming days were planned again. Your own picks were kept.',4500),400)}
 const replanCount=()=>{const T=todayDate();return Object.values(dayRecs).filter(r=>{const d=keyDate(r.date);return d>=T&&r.worn!==true&&dayChanged(r,+d===+T)}).length};
 async function replanButton(){const T=todayDate(),n=replanCount();
   const locked=Object.values(dayRecs).some(r=>r.lock&&keyDate(r.date)>=T&&r.worn!==true);

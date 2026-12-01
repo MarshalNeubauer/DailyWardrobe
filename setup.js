@@ -30,6 +30,8 @@ const setupConnected=()=>isConnected();
 /* an invitation link from the address being checked (account.js), or one the server couldn't be reached for (it stays in the address) */
 const setupLinkChecking=()=>inviteChecking;
 const setupLinkWaiting=()=>acctWhy==='offline'&&hasInviteHash();
+/* a link being opened right now (in the address, or being checked): Welcome doesn't ask for it again (audit 2026-12-01, D1-4-01) */
+const setupLinkHere=()=>inviteChecking||hasInviteHash();
 const setupShown=()=>setup.at>=0;
 
 /* start-up, once the wardrobe, history and settings are read: a new install (nothing in the wardrobe, no day ever recorded,
@@ -159,7 +161,7 @@ function setupGo(n,e){if(setupGoDouble(e))return;
 const setupSwitch=(k,on,title,sub)=>`<button type="button" class="su-sw" id="su-sw-${k}" role="switch" aria-checked="${on}" data-act="setupSwTap" data-k="${k}"><span class="su-swt"><b>${title}</b><small>${sub}</small></span><i class="su-knob" aria-hidden="true"></i></button>`;
 const setupDays=(kind,list,shown)=>`<div class="su-days" id="su-${kind}" role="group" aria-label="${kind==='workdays'?'Workdays':'Blazer days'}">${DAY_NAMES.map((n,i)=>shown.includes(i)?`<button type="button" class="su-day${list.includes(i)?' on':''}" aria-pressed="${list.includes(i)}" data-act="setupDayTap" data-k="${kind}" data-s="${i}">${n.slice(0,3)}</button>`:'').join('')}</div>`;
 function setupStep(k){const d=setupDress();
-  if(k==='welcome')return `<p class="su-lead">Daily Wardrobe picks what you wear each workday from the clothes you own.</p><p class="su-lead">It rotates your pieces so nothing is worn out or forgotten, and keeps the colors and patterns working together.</p><p class="su-help">A few short questions first. You can change every answer later in Settings.</p>${setupConnected()?'':'<p class="su-help" id="su-before">Used the app before with an invitation link? Open that link again: your wardrobe, day history and settings come back from your backup. Do that before adding anything here.</p>'}`;   // (audit 2026-11-15, W1-11-01: after Safari cleared the site, nothing said the wardrobe was safe)
+  if(k==='welcome')return `<p class="su-lead">Daily Wardrobe picks what you wear each workday from the clothes you own.</p><p class="su-lead">It rotates your pieces so nothing is worn out or forgotten, and keeps the colors and patterns working together.</p><p class="su-help">A few short questions first. You can change every answer later in Settings.</p>${setupConnected()||setupLinkHere()?'':'<p class="su-help" id="su-before">Used the app before with an invitation link? Open that link again, or paste it at the Connection step: your wardrobe, day history and settings come back from your backup. Do that before adding anything here.</p>'}`;   // (audit 2026-11-15, W1-11-01: after Safari cleared the site, nothing said the wardrobe was safe)
   if(k==='home')return homeSteps(true);
   if(k==='week')return `<div class="su-group"><div class="su-label">Workdays</div><p class="su-help">You get an outfit on these days.</p>${setupDays('workdays',settings.workdays,[0,1,2,3,4,5,6])}</div>`+
     (d.jacket?`<div class="su-group"><div class="su-label">Blazer days</div><p class="su-help">Business-casual days get a blazer and pants; other workdays get a suit. Leave them all off for a suit every day.</p>${setupDays('blazer',settings.blazerDays,settings.workdays)}</div>`:'');
@@ -284,7 +286,7 @@ function setupAgainTap(){setupOpen(true)}
 acts({setupCancelTap,setupSkipTap,setupBackTap,setupNextTap,setupDayTap,setupSwTap,setupVestPick,setupGeoTap,setupCityType,setupCityKey,setupFindTap,
   setupCityTap,setupUnitTap,setupLinkKey,setupConnectTap,setupAddTap,wemptyImportTap,wemptySampleTap,
   setupAgainTap});
-/* the connection changed (account.js acctLinkDrawn): the Connection and All set steps are drawn again */
-function setupConnDraw(){if(setupShown()&&/^(connect|done)$/.test(SETUP_STEPS[setup.at]))setupDraw()}
+/* the connection changed (account.js acctLinkDrawn): the Welcome, Connection and All set steps are drawn again (Welcome: D1-4-01) */
+function setupConnDraw(){if(setupShown()&&/^(welcome|connect|done)$/.test(SETUP_STEPS[setup.at]))setupDraw()}
 /* the hooks (bus.js register; the notice board made clean, N2): what this feature does at the moments core runs, its file's last statement */
 register('setup',{'page-shown':()=>({setupYield})});
