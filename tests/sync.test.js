@@ -91,7 +91,9 @@ module.exports=async({ok,chromium,url,ROOT})=>{
   ok((await names(A.p)).includes('socks:brown')&&JSON.parse(store.get('wardrobe:v1')).data.items.length>0,'a device that lost its wardrobe gets it back from the backup (the backup is never overwritten with nothing)');
   await sync(B.p);
   // a backup saved by an older worker (no version kept beside it): everything still syncs, just without the shortcut
-  meta.clear();traffic.length=0;await sync(A.p);
+  // (both settled first, as before the other counted syncs: the wardrobe that came back redraws Today, which records the past days in
+  // the background, and that write landed in the count as an upload)
+  await settle(A.p,B.p);meta.clear();traffic.length=0;await sync(A.p);
   ok(traffic.length===1&&traffic[0].m==='GET'&&traffic[0].down>200&&!(await A.p.evaluate(()=>localStorage.getItem('sync_status'))),`a backup without a stored version still syncs, with a full download (${JSON.stringify(traffic)})`);
   // misconfiguration messages
   env={APP_TOKEN:'secret'};await sync(A.p);

@@ -37,7 +37,7 @@ let dialMemo={c:null,k:'',v:null};
 const outfitKey=o=>key(sel)+JSON.stringify(idsOf(o))+!!o.vest+items.length;
 function dialsFor(o){const k=outfitKey(o);if(dialMemo.c===cache&&dialMemo.k===k)return dialMemo.v;let v;
   if(window.TEST_PLAN)v=TEST_PLAN.dials(o);   // (tests/fixedplan.js: fixed dials, no planner)
-  else{const rec=recentWork(sel);v={h:dialHarmony(o),t:dialTexture(o),f:dialFreshness(o,dialCycle(sel)),v:dialVariety(o,rec),o:dialOccasion(o),i:dialInterest(o),r:rateOutfit(o)}}
+  else{const rec=recentWork(sel);v={h:dialHarmony(o),t:dialTexture(o),f:dialFreshness(o,dialCycle(sel),sel),v:dialVariety(o,rec),o:dialOccasion(o),i:dialInterest(o),r:rateOutfit(o)}}
   v.bad={};for(const c of v.r.hard)v.bad[DIAL_OF_CHECK[c]||'o']=c;
   dialMemo={c:cache,k,v};return v}
 /* ---- the rank: in analysis-worker.js (planner.js rankLooks), only for the day on screen, kept per day and outfit (rankMemo, like the
@@ -87,7 +87,7 @@ function whyText(o,D,R){const w=dayWord(),hard=D.r.checks.filter(c=>c.hard);
   const fw=favWhy(o);if(fw)return esc(fw);   // a favorite look says so (fav.js)
   const ks=['h','t','o','v','f'],best=ks.reduce((m,k)=>D[k].v>D[m].v?k:m),weak=ks.reduce((m,k)=>D[k].v<D[m].v?k:m),wk=D[weak];
   const tail=wk.v<70&&weak!==best?' '+(wk.weak?`But ${lowFirst(wk.weak)}.`:wk.why):'';
-  if(R&&R.rank>1&&D.f.v>=75&&D.f.most)return esc(`Picked because the ${D.f.most.piece} had rested ${D.f.most.rest>=60?'60+':D.f.most.rest} days.`+(weak!=='f'?tail:''));
+  if(R&&R.rank>1&&D.f.v>=75&&D.f.most)return esc((D.f.most.new?`Picked because the ${D.f.most.piece} hasn’t been worn yet.`:`Picked because the ${D.f.most.piece} had rested ${D.f.most.rest>=60?'60+':D.f.most.rest} days.`)+(weak!=='f'?tail:''));
   return esc((D[best].good?D[best].good+'.':D[best].why)+tail)}
 /* ---- "Another outfit" (2026-11-30, the owner's placement B, mockup C:\code\audit-2026-11-13\reroll): the swaps' first row, shaped like a
    swap with a dashed accent outline: "A whole new outfit" (↻ next best); after a tap "Another" ((n+1), n tried) with "Back to plan" beside
