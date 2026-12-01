@@ -353,11 +353,18 @@ const setupfix=async({ok,chromium,url,settle})=>{
         {date:'2027-03-29',name:'Easter Monday',localName:'Easter Monday',global:false,counties:['GB-ENG','GB-NIR','GB-WLS'],types:['Public']},{date:'2027-11-30',name:"Saint Andrew's Day",localName:"Saint Andrew's Day",global:false,counties:['GB-SCT'],types:['Public']},
         {date:'2026-12-26',name:"St. Stephen's Day",localName:'Boxing Day',global:true,types:['Public']}],'GB').map(h=>h.n);
       const fr=HOOK.nagerKeep([{date:'2027-01-01',name:"New Year's Day",localName:'Jour de l’an',global:true,types:['Public']}],'FR').map(h=>h.n);
-      const kw=HOOK.builtinHolidays('KW','2026-01-01','2027-12-31');return {gb,fr,kw}});
+      const kw=HOOK.builtinHolidays('KW','2026-01-01','2027-12-31'),all=HOOK.builtinHolidays('KW','2026-01-01','2028-12-31'),
+        later=HOOK.builtinHolidays('KW','2029-01-01','2029-12-31');return {gb,fr,kw,all,later}});
     ok(hol.gb.join('|')==="New Year's Day|Easter Monday|Boxing Day",`UK: a holiday of most of the nations counts, one nation's doesn't, and its own name is used (${hol.gb.join('|')})`);
     ok(hol.fr[0]==="New Year's Day",'elsewhere the English name');
     const kd=Object.fromEntries(hol.kw.map(x=>[x.d,x.n]));
-    ok(kd['2026-02-25']==='National Day'&&kd['2026-03-20']==='Eid al-Fitr'&&kd['2026-05-26']==='Arafat Day'&&kd['2026-05-27']==='Eid al-Adha'&&kd['2026-06-16']==='Islamic New Year'&&kd['2027-03-09']==='Eid al-Fitr',`Kuwait's holidays are worked out on the phone, Islamic days from the Umm al-Qura calendar (${hol.kw.length} days)`);
+    ok(kd['2026-02-25']==='National Day'&&kd['2026-03-20']==='Eid al-Fitr (expected)'&&kd['2026-05-26']==='Arafat Day (expected)'&&kd['2026-05-27']==='Eid al-Adha (expected)'&&kd['2026-06-16']==='Islamic New Year (expected)'&&kd['2027-03-10']==='Eid al-Fitr (expected)'&&!kd['2027-03-09'],`Kuwait's holidays are worked out on the phone (${hol.kw.length} days)`);
+    // (audit D1-5-07) offline and online give the same Kuwait days: the phone's list is the server's built-in one, date for date and name for name
+    const srvKw=(await import(require('url').pathToFileURL(require('path').join(__dirname,'..','worker','holidays.js')).href)).BUILTIN_HOLIDAYS.kw;
+    const ph=hol.all.map(x=>x.d+' '+x.n).join('|'),sv=srvKw.map(([d,n])=>d+' '+n).join('|');
+    ok(ph===sv,`the phone's own Kuwait list equals the server's built-in list, 2026-2028 (${hol.all.length} vs ${srvKw.length}${ph===sv?'':': phone only '+hol.all.filter(x=>!srvKw.some(([d,n])=>d===x.d&&n===x.n)).map(x=>x.d).join(',')+', server only '+srvKw.filter(([d,n])=>!hol.all.some(x=>d===x.d&&n===x.n)).map(x=>x[0]).join(',')})`);
+    const ld=Object.fromEntries(hol.later.map(x=>[x.d,x.n]));
+    ok(ld['2029-02-25']==='National Day'&&Object.values(ld).filter(n=>n==='Eid al-Fitr').length===3&&Object.values(ld).includes('Arafat Day'),`past the built-in list's years, the phone still works Kuwait's Islamic days out from the Umm al-Qura calendar (${hol.later.length} days in 2029)`);
     await u.evaluate(()=>{HOOK.TODAY_OVERRIDE='2026-11-15T12:00:00';HOOK.cache={}});
     await u.evaluate(()=>HOOK.setHolidayCountry('KW'));
     ok(await u.evaluate(()=>HOOK.settings.holidays.country==='KW'&&HOOK.settings.holidays.list.some(h=>h.n==='Liberation Day')),'not connected, picking Kuwait gives its list (none came before)');

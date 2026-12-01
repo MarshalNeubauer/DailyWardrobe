@@ -27,12 +27,33 @@ function nagerKeep(list,cc){const regs=new Set();for(const h of list)for(const c
   return list.filter(h=>(!h.types||h.types.includes('Public'))&&(h.global!==false||(regs.size&&(h.counties||[]).length*2>=regs.size)))
     .map(h=>({d:h.date,n:(HOL_EN.includes(cc)?h.localName||h.name:h.name||h.localName)}))}
 /* countries whose list the phone works out itself when the server can't give one (audit 2026-11-15: Kuwait, the app's home, had none
-   without a connection): fixed days, and Islamic days from the Umm al-Qura calendar, which can be a day off the announced date */
+   without a connection): fixed days, and Islamic days from the Umm al-Qura calendar, which can be a day off the announced date (used
+   only for years past HOL_DATED's) */
 const HOL_FIXED={KW:[['01-01','New Year’s Day'],['02-25','National Day'],['02-26','Liberation Day']]};
 const HOL_HIJRI={KW:[[7,27,'Isra and Mi’raj'],[10,1,'Eid al-Fitr'],[10,2,'Eid al-Fitr'],[10,3,'Eid al-Fitr'],[12,9,'Arafat Day'],[12,10,'Eid al-Adha'],[12,11,'Eid al-Adha'],[12,12,'Eid al-Adha'],[1,1,'Islamic New Year'],[3,12,'The Prophet’s Birthday']]};
+/* (audit D1-5-07) the years the server's built-in list covers (worker/holidays.js BUILTIN_HOLIDAYS, the same dates and names; tests/setup.test.js
+   checks they agree) come from that list, not from the rules above: Umm al-Qura starts Shawwal 1448, Rajab 1449 and Shawwal 1449 a day before the
+   crescent can be seen, so offline the phone had Eid al-Fitr and Isra and Mi’raj a day earlier than online (2027-03-09, 2027-12-25, 2028-02-26).
+   Later years fall back to the rules; extend this list with the server's each year */
+const HOL_DATED={KW:[
+  ['2026-01-01','New Year’s Day'],['2026-01-16','Isra and Mi’raj (expected)'],['2026-02-25','National Day'],['2026-02-26','Liberation Day'],
+  ['2026-03-20','Eid al-Fitr (expected)'],['2026-03-21','Eid al-Fitr (expected)'],['2026-03-22','Eid al-Fitr (expected)'],
+  ['2026-05-26','Arafat Day (expected)'],['2026-05-27','Eid al-Adha (expected)'],['2026-05-28','Eid al-Adha (expected)'],['2026-05-29','Eid al-Adha (expected)'],
+  ['2026-06-16','Islamic New Year (expected)'],['2026-08-25','Prophet’s Birthday (expected)'],
+  ['2027-01-01','New Year’s Day'],['2027-01-05','Isra and Mi’raj (expected)'],['2027-02-25','National Day'],['2027-02-26','Liberation Day'],
+  ['2027-03-10','Eid al-Fitr (expected)'],['2027-03-11','Eid al-Fitr (expected)'],['2027-03-12','Eid al-Fitr (expected)'],
+  ['2027-05-15','Arafat Day (expected)'],['2027-05-16','Eid al-Adha (expected)'],['2027-05-17','Eid al-Adha (expected)'],['2027-05-18','Eid al-Adha (expected)'],
+  ['2027-06-06','Islamic New Year (expected)'],['2027-08-14','Prophet’s Birthday (expected)'],['2027-12-26','Isra and Mi’raj (expected)'],
+  ['2028-01-01','New Year’s Day'],['2028-02-25','National Day'],['2028-02-26','Liberation Day'],
+  ['2028-02-27','Eid al-Fitr (expected)'],['2028-02-28','Eid al-Fitr (expected)'],['2028-02-29','Eid al-Fitr (expected)'],
+  ['2028-05-04','Arafat Day (expected)'],['2028-05-05','Eid al-Adha (expected)'],['2028-05-06','Eid al-Adha (expected)'],['2028-05-07','Eid al-Adha (expected)'],
+  ['2028-05-25','Islamic New Year (expected)'],['2028-08-03','Prophet’s Birthday (expected)'],['2028-12-14','Isra and Mi’raj (expected)'],
+]};
 function builtinHolidays(cc,from,to){if(!HOL_FIXED[cc]&&!HOL_HIJRI[cc])return null;let f=null;
   try{f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',timeZone:'UTC'})}catch{f=null}
+  const dated=HOL_DATED[cc]||[],years=new Set(dated.map(([k])=>k.slice(0,4)));
   const out=[];for(const d=isoToDate(from);isoKey(d)<=to;d.setDate(d.getDate()+1)){const k=isoKey(d);
+    if(years.has(k.slice(0,4))){for(const [dk,n] of dated)if(dk===k)out.push({d:k,n});continue}
     for(const [md,n] of HOL_FIXED[cc]||[])if(k.slice(5)===md)out.push({d:k,n});
     if(f&&HOL_HIJRI[cc]){const p=f.formatToParts(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12))),v=t=>+((p.find(x=>x.type===t)||{}).value);
       for(const [hm,hd,n] of HOL_HIJRI[cc])if(hm===v('month')&&hd===v('day'))out.push({d:k,n})}}
