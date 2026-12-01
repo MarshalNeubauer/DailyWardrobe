@@ -415,6 +415,8 @@ const READS_KEPT={
   'tools/fill-material.js':['itemFields'],   // S6t2: not the page's: the string handed to Function declares itemFields (core.js's text) and returns it
   /* S6t3: its old phone runs 26cd8b1, 7a28f96 and c4a549b (RP.old), which have no HOOK; today's phone reads them through HOOK */
   'tests/replay/scripts/CR-6-12.js':['items','syncNow','syncRun'],
+  /* S1 (2026-12-01): its old phone runs c7d056f (16 Nov, no HOOK) and e9d8aaf; today's phone reads them through HOOK (as CR-6-12) */
+  'tests/replay/scripts/D1-6-04-old.js':['items','syncNow','syncRun'],
   /* S6t4: phone P runs the 15 Nov c4a549b app (no HOOK) and Q today's: sync() and rules() read HOOK when the page has one, else
      these globals; P's Add steps and setLaundry run on the old app alone */
   'tests/replay/scripts/W1-4-01.js':['PLAN_RULES','items','metaGet','openSettings','queue','settings','syncNow','syncRun','syncing'],

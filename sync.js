@@ -23,7 +23,22 @@ let restoring=false,syncing=false,syncTimer=null,syncAgain=null,syncRun=null,syn
    were gone for good). Marked in localStorage (sync_restore = the code it is for) before the phone's copy is changed, so every upload until
    one goes through carries reason 'restore' and the worker keeps the copy it replaces, after a kill or reload too */
 const restoreWanted=()=>{if(restoring)return true;try{const t=localStorage.getItem('sync_restore');return !!t&&t===localStorage.getItem('app_token')}catch{return false}};
-function restoreDone(){restoring=false;try{localStorage.removeItem('sync_restore')}catch{}}
+function restoreDone(){restoring=false;try{localStorage.removeItem('sync_restore');localStorage.removeItem('sync_restore_to')}catch{}}
+/* the restore save's fields: reason 'restore', and the copy it goes to (sync_restore_to, set by snapshots.js rollBack) as rollTo, so the other
+   phones can say which (worker/backup.js rollMeta). Only the small sync's POST sends rollTo: the whole backup's PUT keeps its leading fields
+   as the worker reads them unparsed (BIG_HEAD) */
+const restoreBody=()=>{if(!restoreWanted())return {};let to=null;try{to=localStorage.getItem('sync_restore_to')}catch{}return {reason:'restore',...(to?{rollTo:to}:{})}};
+/* a roll-back made on another phone since this one last synced (the worker's rolled: {rev, to?}; S1, the 2026-12-01 audit's D1-6-04: this
+   phone's changes since went, or were called "deleted on another phone", with no word of it): said once (roll_seen: that save's rev and the
+   server), in place of the "deleted on another phone" toast for what the roll-back took away */
+function rollWords(r){const to=String(r&&r.to||''),day=/^\d{4}-\d{2}-\d{2}$/.test(to),month=/^\d{4}-\d{2}$/.test(to);
+  if(to==='before-restore')return 'The last roll-back was undone on another phone.';
+  if(!day&&!month)return 'Your wardrobe was rolled back on another phone.';
+  const d=new Date((month?to+'-02':to)+'T12:00:00'),y=d.getFullYear()!==new Date(nowMs()).getFullYear();
+  const when=month?d.toLocaleDateString(undefined,{month:'long',year:'numeric'}):d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',...(y?{year:'numeric'}:{})});
+  return `Your wardrobe was rolled back to the start of ${when} on another phone.`}
+const rollNew=(r,url)=>{if(!r||!Number.isInteger(r.rev))return null;let s=null;try{s=localStorage.getItem('roll_seen')}catch{}return s===r.rev+'@'+url?null:r};
+function rollTell(r,url){try{localStorage.setItem('roll_seen',r.rev+'@'+url)}catch{}tell(rollWords(r),9000)}
 /* the backup's own state (the restructure S3b, 2026-11-26: moved here from sync-status.js, which draws the Backup line from it and comes
    right after this file): the status kept in localStorage sync_status, the pause until the next UTC day, the words for an offline or
    unreachable server, and what Connection and the setup say about backups. A change of the status announces 'backup-changed' (bus.js) */
@@ -71,7 +86,8 @@ async function localState(){
    mergeItem / mergeDay): an edit made meanwhile is kept field by field, a deletion made meanwhile is never undone, and tombstones are
    combined, not replaced. (CR-5-01, 2026-11-17: the write was decided by stamps alone, so a day whose merge winner was the older copy, a
    change from another phone that beat this phone's own week lock, core.js dayWins, was never written and the phones disagreed for good) */
-async function applyMerged(local,incoming){const m=mergeState(local,incoming);
+/** @param {*} local @param {*} incoming @param {boolean} [rolled] a roll-back on another phone is said instead (rollTell) */
+async function applyMerged(local,incoming,rolled){const m=mergeState(local,incoming);
   const tomb=await addTombstones(m.tombstones||{});     // combined atomically with any deletion made meanwhile
   const have=Object.fromEntries(local.items.map(i=>[i.id,i]));
   for(const it of m.items){
@@ -84,7 +100,7 @@ async function applyMerged(local,incoming){const m=mergeState(local,incoming);
     // an edit made here after the piece was deleted on another phone isn't kept (core.js tombWins): said, not silently dropped (W1-5-05)
     if(tomb[it.id]&&stamp(it)>tomb[it.id])dropped.push(itemName(it)||nm(it));
     await atomic('items',it.id,cur=>cur&&stamp(cur)<=stamp(it)?{del:true}:null)}
-  if(dropped.length)tell(dropped.length===1?`“${dropped[0]}” was deleted on another phone, so your change to it wasn’t kept.`:`${dropped.length} pieces were deleted on another phone, so your changes to them weren’t kept.`);
+  if(dropped.length&&!rolled)tell(dropped.length===1?`“${dropped[0]}” was deleted on another phone, so your change to it wasn’t kept.`:`${dropped.length} pieces were deleted on another phone, so your changes to them weren’t kept.`);
   const haveDays=Object.fromEntries(local.days.map(d=>[d.date,d]));
   for(const d of m.days)if(!haveDays[d.date]||(haveDays[d.date].updated||0)!==(d.updated||0)){
     await atomic('days',d.date,cur=>{const w=cur?mergeDay(cur,d):d;return w===cur?null:{put:w}})}
@@ -216,7 +232,9 @@ async function syncLite(remote,local,url,token,inline,pull){
   const offI=new Set([...(off.i||[]),...raw.items.filter(i=>!(i&&gi.has(i.id))).map(i=>String(i&&i.id))]),offD=new Set([...(off.d||[]),...raw.days.filter(d=>!(d&&gd.has(d.date))).map(d=>String(d&&d.date))]);
   if(offI.size>(off.i||[]).length||offD.size>(off.d||[]).length)try{localStorage.setItem('sync_off',JSON.stringify({url,i:[...offI].slice(-500),d:[...offD].slice(-500)}))}catch{}
   await adoptBackupSettings(local,got);   // a device's first contact with a backup (safety.js): its settings win
-  const now=mergeState(await applyMerged(local,got),got),ix=remote.idx||{i:{},d:{},s:-1},tomb=remote.tombstones||{};
+  const rolled=rollNew(remote.rolled,url);   // rolled back on another phone since this one last synced
+  const now=mergeState(await applyMerged(local,got,!!rolled),got),ix=remote.idx||{i:{},d:{},s:-1},tomb=remote.tombstones||{};
+  if(rolled)rollTell(rolled,url);
   // everything the backup holds must be here now; when not (storage cleared, a marker from another backup), ask for all of it
   const has=Object.fromEntries(now.items.map(i=>[i.id,stamp(i)])),hasD=Object.fromEntries(now.days.map(d=>[d.date,d.updated||0]));
   // (a day the backup sent that this device kept its own, older copy of: core.js dayWins, an automatic lock that lost to a change it never
@@ -240,7 +258,7 @@ async function syncLite(remote,local,url,token,inline,pull){
   const batch=await phBatch(up,have,syncSendMax);   // (up is already cleaned: each batch is a part of it)
   if(batch.left){const n=up.items.length;setSyncStatus(`Backing up: ${n} item${n===1?'':'s'} with photos still to send…`)}
   const {recs,photos}=await phOut(batch.up,have),t0=Date.now();
-  const p=await fetch(url,{method:'POST',headers:{'content-type':'application/json','x-app-token':token},body:JSON.stringify({baseRev:remote.rev||0,baseSaved:remote.saved||0,day:isoKey(new Date(nowMs())),...(restoreWanted()?{reason:'restore'}:{}),delta:recs,photos})});
+  const p=await fetch(url,{method:'POST',headers:{'content-type':'application/json','x-app-token':token},body:JSON.stringify({baseRev:remote.rev||0,baseSaved:remote.saved||0,day:isoKey(new Date(nowMs())),...restoreBody(),delta:recs,photos})});
   clockLearn(p,t0,Date.now());const pr=await p.json().catch(()=>({})),since=`${remote.rev||0}:${remote.saved||0}`;
   if(p.status===409)return {again:{since}};                                   // another device saved first: what it saved, then again
   // too large for the server all the same (a smaller limit than ours): half the size again, down to one item; one item too large pauses

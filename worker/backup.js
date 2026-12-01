@@ -189,6 +189,16 @@ const nextSaved = m => Math.max(Date.now(), (m && +m.saved || 0) + 1);
 const isPhotoOld = s => typeof s === 'string' && s.length >= PH_OLD && s.startsWith('data:');
 const arrOf = a => Array.isArray(a) ? a : [];
 const { stamp: stampOf, mergeStateBy, stateSig } = globalThis.DW_MERGE;
+/* ---- a roll back, told to the other phones (S1, the 2026-12-01 audit's D1-6-04: they lost their changes since, or called them "deleted on
+   another phone", with no word of the roll back). The save that rolls back (reason 'restore') marks the backup's metadata rb = {rev: that
+   save's rev, to: the copy the app names (rollTo: a day, a month or before-restore), if any}; each later save carries it on. No KV write or
+   read is added: the metadata is written with the backup, and read with its version (syncVersion). GET ?lite=1 sends it as rolled to a
+   phone whose since is older than that save (it last synced before the roll back); an older app ignores it ---- */
+const ROLL_TO = /^(\d{4}-\d{2}(-\d{2})?|before-restore)$/;
+function rollMeta(m, body, rev) {
+  if (body && body.reason === 'restore') return { rb: { rev, ...(typeof body.rollTo === 'string' && ROLL_TO.test(body.rollTo) ? { to: body.rollTo } : {}) } };
+  return m && m.rb && Number.isInteger(m.rb.rev) ? { rb: m.rb } : {};
+}
 /* each record's revision in a new version: the one before for a record whose stamp is unchanged, rev for the rest */
 function nextRevs(prev, data, rev) {
   const pd = (prev && prev.data) || {}, pr = (prev && prev.revs) || {}, i = {}, d = {};
@@ -310,6 +320,8 @@ async function syncLiteGet(env, json, cors, ns, q) {
     idx: { i: Object.fromEntries(arrOf(D.items).map(i => [i.id, stampOf(i)])), d: Object.fromEntries(arrOf(D.days).map(d => [d.date, d.updated || 0])), s: D.settings ? D.settings.updated || 0 : -1 },
     ph: Object.keys(src.lite.ph || {}) };
   if (D.settings && newer(R.s)) body.settings = D.settings;
+  // rolled back since this phone last synced (rollMeta): said once there (sync.js rollTell)
+  if (m && m.rb && Number.isInteger(m.rb.rev) && sr > 0 && sr < m.rb.rev) body.rolled = m.rb;
   // the owner's data deleted with "Delete everything" (people.js handleAccount keeps when): his other phones don't put it back unasked
   // (fix round 3, W1-6-01). One read, only for the owner and only when the app isn't already up to date
   if (!ns) { const w = await env.WARDROBE.get(WIPED_KEY, 'json').catch(() => null); if (w && +w.at > 0) body.wiped = +w.at; }
@@ -385,7 +397,7 @@ async function syncLiteSave(env, json, who, body, lk, give) {
   await countWrites(env, who, await keepSnapshots(env, m, body, ns, oldPv, m ? arrOf(cur.items).length : null));
   const saved = nextSaved(m);
   if (!(await lk.hold())) return give(await leaseLost(env, json, who, m));
-  await putStored(env, KEY, { text: pvText(rev + 1, saved, nextRevs(src.lite, next, rev + 1), next), meta: pvMeta(rev + 1, saved) }, m);
+  await putStored(env, KEY, { text: pvText(rev + 1, saved, nextRevs(src.lite, next, rev + 1), next), meta: { ...pvMeta(rev + 1, saved), ...rollMeta(m, body, rev + 1) } }, m);
   lk.ver = { rev: rev + 1, saved };
   return json({ rev: rev + 1, saved });
 }
@@ -483,7 +495,7 @@ async function putWhole(env, json, cors, who, body, pre = new Map(), lk = NO_LOC
   await countWrites(env, who, await keepSnapshots(env, m, body, ns, oldPv, had && Array.isArray(had.items) ? had.items.length : null));
   const saved = nextSaved(m);
   if (!(await lk.hold())) return lost();
-  await putStored(env, KEY, { text: pvText(rev + 1, saved, nextRevs(src && src.lite, refs, rev + 1), refs), meta: pvMeta(rev + 1, saved) }, m);
+  await putStored(env, KEY, { text: pvText(rev + 1, saved, nextRevs(src && src.lite, refs, rev + 1), refs), meta: { ...pvMeta(rev + 1, saved), ...rollMeta(m, body, rev + 1) } }, m);
   lk.ver = { rev: rev + 1, saved };
   return json({ rev: rev + 1, saved });
 }
