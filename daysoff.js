@@ -52,10 +52,13 @@ async function fetchHolidays(cc){
       out.push(...nagerKeep(await r.json(),cc))}
     if(out.length)return tidy(out)}catch(e){/* unreachable or unknown country: try the worker */}
   const W=workerBase();if(!W){const l=own();if(l)return l;throw new Error(`No holiday list for ${countryName(cc)} until the app is connected: paste your invite link under Connection.`)}
-  let r;try{r=await fetch(new URL('holidays',W.url).href+'?country='+cc,{headers:{'x-app-token':W.tok},cache:'no-store'})}catch{const l=own();if(l)return l;throw new Error('Couldn’t reach the server for the holiday list.')}
+  // (audit D1-5-02) offline, the list loads once the phone is back online (holOnline): no advice to type the holidays in by hand
+  let r;try{r=await fetch(new URL('holidays',W.url).href+'?country='+cc,{headers:{'x-app-token':W.tok},cache:'no-store'})}catch{const l=own();if(l)return l;
+    throw Object.assign(new Error(navigator.onLine===false?'You’re offline: the list loads when you’re back online.':'Couldn’t reach the server for the holiday list. The app tries again at its next start.'),{net:true})}
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!(j.holidays||[]).length){const l=own();if(l)return l}
-  if(!r.ok)throw new Error(j.holidaysError||(r.status===404||r.status===405?'The server doesn’t have holiday lists yet: it needs an update.':j.error||`HTTP ${r.status}`));
+  // (audit D1-5-01) the server's answer that the country has no list (404 "no holiday list") is an answer, kept a month like a list (none)
+  if(!r.ok)throw Object.assign(new Error(j.holidaysError||(r.status===404||r.status===405?'The server doesn’t have holiday lists yet: it needs an update.':j.error||`HTTP ${r.status}`)),{none:r.status===404&&j.error==='no holiday list'});
   return tidy((j.holidays||[]).map(h=>({d:h.date,n:h.name})))}
 /* the holidays already past, kept for good (fix round 3, W1-8-01: the monthly refresh replaced the list with one starting a month back,
    and every older holiday turned into a workday "you didn't open the app", counted as worn, toward cleaning and Insights): they were days
@@ -76,11 +79,15 @@ function holPast(){const h=settings.holidays,T=isoKey(trueToday());/* (the corre
     const past=holPast(),list=[...past.list.filter(x=>!got.some(y=>y.d===x.d)),...got].sort((a,b)=>a.d<b.d?-1:1);
     settings.holidays={country:cc,list,skip:[...new Set([...past.skip,...old])].filter(d=>list.some(x=>x.d===d)).sort(),fetched:nowMs()};
     holidayMsg=list.length?'':`No public holidays found for ${countryName(cc)}.`;await saveUserSettings();todayDirty()}
-  catch(e){if(quiet)return;
+  catch(e){
+    // a country with no list is asked again in a month, not at every start with a sync first (fetched now; a list it had stays: audit D1-5-01)
+    const none=!!(e&&e.none),h0=settings.holidays&&settings.holidays.country===cc?settings.holidays:null;
+    if(quiet){if(none&&h0){settings.holidays={...h0,fetched:nowMs()};await saveUserSettings()}return}
     // (audit 2026-11-15) the country picked is the one that counts, even without a list: the old country's holidays went on counting under
     // a "that country" message; tried again at the next start (fetched 0, refreshHolidays)
-    if(!(settings.holidays&&settings.holidays.country===cc&&(settings.holidays.list||[]).length)){settings.holidays={country:cc,...holPast(),fetched:0};await saveUserSettings();todayDirty()}
-    const m=e.message||'couldn’t load the holiday list.';holidayMsg=`${countryName(cc)}: ${m}${/days off/.test(m)?'':' Add its holidays as your own days off below if you need them.'}`}
+    if(!(h0&&(h0.list||[]).length))settings.holidays={country:cc,...holPast(),fetched:none?nowMs():0};else if(none)settings.holidays={...h0,fetched:nowMs()};
+    if(none||!(h0&&(h0.list||[]).length)){await saveUserSettings();todayDirty()}
+    const m=e.message||'couldn’t load the holiday list.';holidayMsg=`${countryName(cc)}: ${m}${/days off|offline|tries again/.test(m)?'':' Add its holidays as your own days off below if you need them.'}`}
   renderDaysOffUI()}
 /* the list goes stale (new year, tentative dates confirmed): fetched again once a month, keeping the days you unticked */
 /* the monthly refetch saves the settings with a new stamp, and the newest settings win a sync: on a device that had been away
@@ -93,6 +100,9 @@ async function refreshHolidays(){const due=()=>{const h=settings.holidays,f=h&&+
     if(!await syncNow())return;
     const st=await metaGet('settings');if(st)setWardrobe({settings:takeSettings(settings,st)});if(!due())return}
   return setHolidayCountry(settings.holidays.country,true)}
+/* back online: a country still waiting for its list (picked offline, fetched 0) gets it now, not at the next start (audit D1-5-02) */
+function holOnline(){const h=settings&&settings.holidays;if(h&&h.country&&!h.fetched)refreshHolidays().catch(e=>console.warn('holiday list',e))}
+addEventListener('online',holOnline);
 async function toggleHoliday(d,on){const h=settings.holidays;if(!h)return;const skip=new Set(h.skip||[]);on?skip.delete(d):skip.add(d);
   settings.holidays={...h,skip:[...skip].sort()};await saveUserSettings();todayDirty();renderDaysOffUI()}
 /* a day off's name is at most OFF_NAME_MAX letters (W2-12-02: a pasted 57-letter link pushed its chip's × off the screen, and nothing limited it) */
@@ -122,7 +132,7 @@ function renderDaysOffUI(){const box=$('#cfg-country'),list=$('#holiday-list');i
   const tk=isoKey(todayDate()),skip=new Set(h&&h.skip||[]),up=(h&&h.list||[]).filter(x=>x.d>=tk);
   list.innerHTML=!cc||/^Loading /.test(holidayMsg)?'':up.length?up.map(x=>{const d=isoToDate(x.d),wk=!settings.workdays.includes(d.getDay());
     return `<label class="hrow${wk?' wk':''}"><input type="checkbox" ${skip.has(x.d)?'':'checked'} data-d="${esc(x.d)}"><span class="hd">${yearDate(d)}</span><span class="hn">${esc(x.n)}${wk?' <small class="mut">(not a workday anyway)</small>':''}</span></label>`}).join('')
-    :h&&!h.fetched?`<small class="mut">${workerBase()?`No public holiday list for ${esc(countryName(cc))} yet: the app tries again at its next start.`:`The public holidays of ${esc(countryName(cc))} are loaded once the app is connected.`}</small>`   // (setup.js setupHolidays)
+    :h&&!h.fetched?holidayMsg?'':`<small class="mut">${workerBase()?`No public holiday list for ${esc(countryName(cc))} yet: the app tries again at its next start.`:`The public holidays of ${esc(countryName(cc))} are loaded once the app is connected.`}</small>`   // (setup.js setupHolidays)
     :'<small class="mut">No public holidays in the next year.</small>';
   const own=(settings.daysOff||[]).filter(x=>x.d>=tk),ol=$('#off-list');
   // consecutive days with one name are shown as one range

@@ -412,6 +412,7 @@
 - `rerollTiers`: 0 clears the floor with a new shirt and tie, 1 clears the floor, 2 breaks no rule, 3 not turned down, 4 any; a turned-down look matches on every piece it names (pants only without a jacket, `has`)
 - the floor (`rrFloor`, `rrMemo`): the look at rank max(1, floor(M/2)) of the day's rule-clean outfits (`dayLooks`), so the card reads N <= M/2; tiers 0-1 must clear it with the real leather (`leatherPick`)
 - nothing above the floor: best of the rest with `rerollLow` (not enumerable) -> toast "No more strong outfits for today: this is the best one left."
+- when a tier's choice has a tie worn on the three workdays before, one not worn then is taken instead from the same tier (tier 0: then tier 1) (`clothesReroll`, `tAgain`; audit D1-5-03); only such rerolled days change, so no `PLAN_RULES` bump
 - `favFree` treats `rec.reroll` as a pin; `simPlanDay`'s `o.overrides` counts it (Reset card); `tests/reroll.test.js`
 
 #### Favorites in the plan
@@ -1754,6 +1755,9 @@
 - Nager's regional holidays count when they cover half the regions (`nagerKeep`); `HOL_EN` countries use the local name
 - Kuwait's holidays are computed on the phone when the server gives none (`HOL_FIXED`, `HOL_HIJRI`, `islamic-umalqura`); such a country isn't asked of Nager
 - a country whose list fails is kept with an empty list and `fetched` 0 (retried next start); a picked country is stored at once before its list loads
+- the server's 404 "no holiday list" is an answer (`e.none`): `fetched` is set to now, so it is asked again in a month, not at every start (audit D1-5-01)
+- a network failure says "You’re offline: the list loads when you’re back online." (or that it tries again at the next start), without the advice to add days off by hand (`e.net`); the "tries again" line under the list hides while a message shows
+- back online, a country still at `fetched` 0 is fetched (`holOnline` on `online` → `refreshHolidays`; audit D1-5-02)
 - the window is every calendar year from a month back to 13 months ahead (`holYears`); `tests/setup.test.js`
 - past holidays stay days off for good (`holPast`), also through "No public holidays" (`{country:'', list, skip, fetched:0}`); Settings lists only coming ones
 - `tidy` keeps only holidays with a `YYYY-MM-DD` date and a cleaned name (`setStr`, 120 letters)
@@ -1813,6 +1817,9 @@
 - dress-code exclusions aren't "never worn" (`buildStats().unused`, `dressOut`); `tests/stats.test.js`
 - `whyUnused`: jacket best outfits (`allOf`: `FIT_PANTS` (3) × `FIT_SHIRTS` (8) × ties; `withOf`), memoised (`fitMemo`, `fitMemoFor`, `fitSettingsSig`) until `cache`, item count or settings change; reasons: paused, on the way, away (with date), dress code; never "later than six months" for suiting pieces
 - unfolding Wear counts fills only its rows (`statsToggle` → `statRowsHtml` from `statsLast`); `tests/planner-rules.test.js`
+- 'Your scores' weeks are the user's work weeks from `weekStartDay()` (the first workday after the weekend; Sunday for Sun–Thu), this week last; not 7-day windows back from today (audit D1-5-04); pack.js imports `weekStartDay` too
+- a Wear counts row not planned says why when it can: "at the cleaner’s" / "in the laundry" (+ "until" its date: `statAway`, audit D1-9-02), or shoes no belt matches "not planned: no belt goes with these" (`statNoBelt`; the owner, 2026-12-01: such shoes stay unplanned)
+- `statsShort` is exported for pack.js
 - data-act: `emptyAddTap`, `emptySampleTap`, `statsFold` (`data-act-toggle`), `statsDayTap` (`data-t`; month.js `openDay`)
 
 ### `fav.js`
@@ -1883,6 +1890,7 @@
 - pieces not back by the first day (`packLate`) are left out (`packLateRecs`), said in `#pk-late`
 - `packText(t, days, list)`; `packCopy` (clipboard, textarea fallback); `packShare` only with `navigator.share`
 - data-act: `packOpenTap`, `packBackTap`, `packDatePick`, `packCapPick` (`data-which`), `packKeepTap`, `packNoCapTap`, `packTickPick`, `packWearTap` (`data-ix` into `packLines`, `data-on`), `packWearDayTap`, `packCopyTap`, `packShareTap`, `packReleaseTap`
+- a wardrobe that can't dress a day (stats.js `statsShort`) shows `#pk-short` "Not a full outfit yet" naming what's missing, with no outfits, list or Keep (audit D1-9-01)
 - `tests/pack.test.js`; `PACK_SHOTS=<folder>` screenshots
 
 ### `calendar.js`
@@ -2009,6 +2017,7 @@
 
 #### Picker and Suggest another
 - ⇄ opens the picker (`openPicker`: every item for the slot, best first by `fitOf`); "Suggest another" is the cycling `swapSlot`, never landing on a real mistake while an unshown clean piece exists (pickscore.js `suggestClean`)
+- on the tie, Suggest another also avoids a tie worn on the three workdays before while an unshown clean tie wasn't (`tieAgain`, audit D1-5-03)
 - "Casual · pick by hand" (pickscore.js `handPool`, `handGroup`, `.pick-hand`): casual tops for the shirt, cardigan and chore jacket for the jacket, cargo pants for pants; unscored, never in Suggest another; a pick is `force[slot]`; row named by type (`slotLabel`); `tests/handpick.test.js`
 - "Choose shoes" for plural words (`pluralWord`: shoes, pants, socks, cufflinks)
 - a pocket square pick puts a taken-off square back (pickscore.js `pocketOn`)

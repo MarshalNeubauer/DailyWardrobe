@@ -5,7 +5,7 @@
    and pairs of shoes (on a copy of the day records, like the month's drag preview), and "Keep these outfits" locks the
    trip's days with the planner's own lock (rec.lock), so the list stays true when other days change.
    The trip and its limits are kept on the device in localStorage.pack_trip, ticks and travel wear per trip in pack_marks. */
-import {$,SLOTS,TYPES,arriveN,colName,dayRecs,di,handPickSlot,inRotation,isWorkday,isoKey,items,key,keyDate,nameHtml,nameIso,needsJacket,nm,occOf,offName,planCol,primaryCol,setWardrobe,settings,todayDate,esc} from './core.js';
+import {$,SLOTS,TYPES,arriveN,colName,dayRecs,di,handPickSlot,inRotation,isWorkday,isoKey,items,key,keyDate,listAnd,nameHtml,nameIso,needsJacket,nm,occOf,offName,planCol,primaryCol,setWardrobe,todayDate,esc} from './core.js';
 import {leatherGroup,planSim,planStart,rateOutfit} from './planner.js';
 import {lockIds,saveDay} from './days.js';
 import {cache,hasOutfit,planMonth} from './today-plan.js';
@@ -13,7 +13,7 @@ import {toast} from './toast.js';
 import {shortRest,shortTop,stackSVG} from './month.js';
 import {show,subBack,subOpen} from './nav.js';
 import {closeSettings} from './settings.js';
-import {emptyAdd} from './stats.js';
+import {emptyAdd,statsShort,weekStartDay} from './stats.js';
 import {swatchSVG} from './draw.js';
 import {acts} from './act.js';
 const PACK_MAX=31;        // a trip is at most this many days
@@ -37,10 +37,8 @@ const packDate=d=>d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',
 const packRead=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const packWrite=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
-/* the next working week: the workdays of the week that starts on the user's next first workday (the day after the weekend: Sunday for a
-   Sunday-Thursday week, Monday for Monday-Friday; Monday when every day is a workday or none is) */
-const packWeekStart=()=>{const W=settings.workdays||[];const f=[0,1,2,3,4,5,6].filter(d=>W.includes(d)&&!W.includes((d+6)%7));return f.length?(f.includes(1)?1:f[0]):1};
-function packDefault(){const T=todayDate(),m=new Date(T),s=packWeekStart();do m.setDate(m.getDate()+1);while(m.getDay()!==s);
+/* the next working week: the workdays of the week that starts on the user's next first workday (stats.js weekStartDay) */
+function packDefault(){const T=todayDate(),m=new Date(T),s=weekStartDay();do m.setDate(m.getDate()+1);while(m.getDay()!==s);
   let a=null,b=null;for(let g=0;g<7;g++){const d=new Date(m.getFullYear(),m.getMonth(),m.getDate()+g);if(isWorkday(d)){a=a||d;b=d}}
   if(!a){a=m;b=new Date(m.getFullYear(),m.getMonth(),m.getDate()+4)}
   return {a:isoKey(a),b:isoKey(b),j:0,s:0}}
@@ -201,6 +199,8 @@ function renderPack(){
   const el=$('#pack');if(!el)return;
   const head=n=>`<div class="phead"><button class="pback" data-act="packBackTap" aria-label="Back">‹</button><h2>Packing list</h2>${n?`<span class="pcount">${n}</span>`:''}</div>`;
   if(!items.length){packNow=null;el.innerHTML=head('')+`<p class="mut empty">Your wardrobe is empty.</p>${emptyAdd()}`;return}
+  // a wardrobe that can't dress a day (no pants, no shoes…) gets no half-outfits to pack or keep: it says what is missing, as Insights does (audit D1-9-01)
+  const short=statsShort();if(short.length){packNow=null;el.innerHTML=head('')+`<section class="card pk-card" id="pk-short"><h3>Not a full outfit yet</h3><p class="mut pk-help">Your wardrobe still needs ${listAnd(short)} for a complete outfit. The packing list shows here once Today can dress a workday.</p><div class="btns"><button type="button" class="pri" data-act="emptyAddTap">Add an item</button></div></section>`;return}
   const t=packTrip(),late=packLate(t),base0=packDays(t),lateUsed=late.filter(i=>base0.some(x=>x.o&&SLOTS.some(s=>x.o[s]&&x.o[s].id===i.id))),
     src=lateUsed.length?packLateRecs(base0,late,dayRecs):dayRecs,base=lateUsed.length?packDays(t,packPlanOf(src,keyDate(t.b))):base0,light=packLight(t,base,src),days=light?light.days:base,mark=packMark(),list=packList(days,mark.w),live=days.filter(x=>x.o),T=new Set(mark.t),W=new Set(mark.w);
   packNow={days,list,light,text:packText(t,days,list)};packLines=[];
