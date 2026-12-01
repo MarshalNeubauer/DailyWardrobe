@@ -322,6 +322,10 @@
 - core.js `occOf(rec)`: formal in `rec.formal`, wedding/funeral/casual in `rec.occasion`; rules in `OCC`, `formalTop`, `formalShirt`, `formalTie`; `occTop` (oc, j, season) for `jscore` and `fixedAhead`
 - reasons speak a piece's own color (`spokenCol` = `primaryCol` via `prettyCols`); rules read `planCol`
 
+#### Odd vests
+- odd vests (the owner's ask, 2026-12-01): a suit worn with the vest of another three-piece suit; `oddVestRate(suit, vest)` -> {ok, score, why}, `oddVests(list, suit)` -> at most `ODD_MAX` (3) with score >= `ODD_MIN` (70), best first; pure; the planner never plans one
+- rules: vest at least `ODD_DL` (12) L* darker and `ODD_DE` (11) dE00 away; families by `ODD_MIX` (charcoal/black/navy on gray, navy/charcoal on navy, brown on brown/tan); black only on gray (`ODD_BLACK` 20 off the score); never two `PAT_TYPE` patterns; same `oddWeight` (material; skipped when missing); no warm with cold `itemSeason`
+
 #### Camouflage and the uniform
 - `PAT_TYPE` camouflage 'camo', scale 3 (bold, large); off formal days and occasions: `formalTop`, a funeral's and a wedding's jacket lose 60/60/40 on it
 - a uniform (the owner: "the military requires you to wear both together"): camo shirt and pants planned together; `patsOf` counts camouflage worn together as one pattern (no clash in `patternScore`, `clothesHard`, planner.js `rateOutfit`); same-color and contrast terms skip a camouflage pair (`camoUniform`); a camouflage shirt or pants with a plain piece, or a camouflage shirt under a non-camouflage jacket, costs `UNIFORM_SPLIT` (40) in `clothesScore`
@@ -562,6 +566,7 @@
 
 ### `days.js`
 
+- `idsOf(o)` adds `vest` (the odd vest's suit id) when `o.vestOf`, so its wears count on that suit; `lockIds` drops it; scorecard.js sends the ranking only `SLOTS`
 - holds `idsOf`, `saveDay`, `notAhead`, `lockIds`, `clearLocks`, `releaseLocks` (`keyDate` is core.js's); only `saveDay(rec, quiet, true)` keeps the `lockOnly` mark
 - every lock release but a rules bump's goes through `releaseLocks(which, mine)`: only `rec.lock`, saved lock-only; a kept trip and a worn day keep theirs
 - `clearLocks()` (after today) is called by settings.js `setDarkShirts`, `toggleDay` and `setOccasion`; `tests/weeklock.test.js`
@@ -570,6 +575,7 @@
 ### `today-plan.js`
 
 - holds the month's plan (`cache`, `planDirty`, `planMonth`, `planFor`, `planRuns`, `hasOutfit`), the days before the wardrobe (`planStartDay`, `planTrim`) and the kept month (`PLAN_SNAP`, `planSig`, `snapOut`/`snapIn`, `planSnapUse`, `planSnapSoon`, `outSig`)
+- `oddVestOn(plan)` (in `planMonth`) sets `o.vestOf` on a vest day: a coming day's `rec.vestOf` while `oddVestRate` still passes for the day's suit, a frozen day's `rec.ids.vest`; plans are otherwise untouched (`tests/oddvest.test.js`)
 - `planMonth(y,m)` / `planFor()` share one `planSim` in `cache`; whatever changes wardrobe, history, settings or weather calls `planDirty()`, the only writer of `cache` (`tests/globals.test.js`)
 - no outfit before the wardrobe existed (`planTrim`: days before `planStartDay()`, the first `added`, and before today, without recorded pieces); `tests/newuser.test.js`
 - `hasOutfit(o)` is true for a no-jacket day too
@@ -948,6 +954,8 @@
 - background: the picture darkened by the figure's shadow (`P.bgShadow`, `ASM_CM_BG_SHADOW` .22); else a flat `#E6E2DC` wall
 - `ASM_CM_RIM` (24 px at 2048): jacket pixels near the wall join the adjacent sleeve or lapel
 - one setup in memory (`asmCmMem`), others in IndexedDB packed (`asmCmPack`/`asmCmUnpack`: 145 MB → ~5 MB, 0.6 s vs 23 s); `diskCache` false skips it
+
+- `asmCmItems`: the waistcoat zone is `o.vestOf || o.top` (an odd vest paints in its suit's cloth, its own `waistcoat:` key line; the GPU refuses it, `asmGlWhy` "waistcoat cloth not the jacket's", so it paints on the CPU); draw.js/mannequin.js fill `.fig-vest` with `vestSuit`
 
 #### Cloth look and lighting (owner's choices from mockups)
 - `ASM_CM_LOOK`, `ASM_CM_LIGHT`, `asmCmLightPrep`; a striped jacket (`c.suit.k`) keeps its cloth (`e.keep`) but is lit
@@ -2029,6 +2037,8 @@
 ### `history.js`
 
 - holds recording and correcting days (`recordDays`, `togglePastEdit`/`correctPast`), Suggest another (`swapSlot`), the picker (`openPicker`/`pickItem`/`closePicker`), occasions (`setOccasion`), Reset (`resetDay`, `resetCard`), the vest, `dropLearn`, Start the plan over (`replanFuture`), the plan rules check, `dayActions`, the reroll's record side, `whenPulled`; writes `swapMsg`, `picker`, `pastEdit`
+- odd vests on Today: the Vest row's ⇄ (`pickTap` `data-s="vest"`, only on a vest day with choices) opens `vestPicker` (matching vest first, then `vestChoices(o)`: `oddVests` of suits in rotation that day); `pickItem('vest', id)` -> `setOddVest` (`rec.vest` true, `rec.vestOf`; the suit's own id clears it); `setVest(false)`, Reset and an occasion drop `rec.vestOf`; moving an outfit carries it
+- the suit's item sheet lists "Vests that also work" under Details (itemsheet.js `oddVestList`)
 - handlers: `pickItTap` (`data-slot`, `data-id`; empty `data-id` = "None: I didn't wear one"), `pickCloseTap`, `pickNextTap`, `resetTap`, `pastEditTap`
 - a top-level `let` is assigned only in its own file; others call its setter (`tests/globals.test.js`)
 - `whenPulled(f)`: `f` after the load event and first pull (sync.js `afterPull`)

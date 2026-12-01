@@ -210,7 +210,9 @@ const ASM_NO_PAINTER={jacket:['other'],trousers:['other'],tie:[]};   // "other" 
 const ASM_CM_ZONE={suit:'jacket',blazer:'jacket',pants:'trousers',shirt:'shirt',tie:'tie'};
 const ASM_LEGV=1;
 const ASM_CM_JACKET=new Set(['suit','vest','suit-open','vest-open']);
-const asmCmItems=(o,k)=>{const z={shirt:o.shirt};if(ASM_CM_JACKET.has(k)){z.jacket=o.top;if(k==='vest'||k==='vest-open')z.waistcoat=o.top}else{z.trousers=o.bot;z.belt=o.belt}if(o.tie&&ASM_CM_KINDS[k].zones.includes('tie'))z.tie=o.tie;return z};
+/* each zone's item; the waistcoat is the suit's own, or an odd vest's suit (o.vestOf, 2026-12-01: its own cloth, so its own key line in
+   asmCmSig, and a cloth unlike the jacket's paints on the CPU, asm-gl.js asmGlWhy) */
+const asmCmItems=(o,k)=>{const z={shirt:o.shirt};if(ASM_CM_JACKET.has(k)){z.jacket=o.top;if(k==='vest'||k==='vest-open')z.waistcoat=o.vestOf||o.top}else{z.trousers=o.bot;z.belt=o.belt}if(o.tie&&ASM_CM_KINDS[k].zones.includes('tie'))z.tie=o.tie;return z};
 const ASM_CM_BG_SHADOW=.22;   // the figure's soft shadow on the wall behind (moved down and right, blurred wide), at most this much darker
 const ASM_CM_MF='asm_cm_mf',ASM_CM_MF_RE=/^asm\/cm-manifest (\{.*\})$/;
 

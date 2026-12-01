@@ -76,7 +76,7 @@ function pocketSvg(pocket, kind, P) {
 }
 /** @param {Record<string, any>} [o] the outfit and the drawing's options (every one optional) */
 function outfitMannequinSvg({ kind = 'vest', suit, shirt, tie, bot = null, beltColor = null, vest = true, clip = null, shirtColor = '#EEEEEE', bg = '#F5F2EC', idPrefix = 'mq-',
-  ariaLabel = "Torso wearing today's outfit", fab = { suit: 1, shirt: 1, tie: 1 }, office = true, pocket = null } = {}) {
+  ariaLabel = "Torso wearing today's outfit", fab = { suit: 1, shirt: 1, tie: 1 }, office = true, pocket = null, vestSuit = null } = {}) {
   const G = mqData(kind); if (!G) return '';
   const P = String(idPrefix).replace(/[^A-Za-z0-9_-]/g, '');
   const u = id => `url(#${P}${id})`;
@@ -84,6 +84,7 @@ function outfitMannequinSvg({ kind = 'vest', suit, shirt, tie, bot = null, beltC
   const tieSpec = tie || shirt;   // no tie on a pose that has one (a waistcoat without a tie): its place is shirt
   const defs = [pattern(`${P}suitB`, suit, G.bodyRot || 0, fab.suit), pattern(`${P}shirt`, shirt, 0, fab.shirt), pattern(`${P}tie`, tieSpec, 0, tie ? fab.tie : fab.shirt)];
   G.parts.forEach((p, i) => defs.push(pattern(P + pid(p, i), suit, p.rot, fab.suit)));
+  if (vest && vestSuit) defs.push(pattern(`${P}vestB`, vestSuit, G.bodyRot || 0, fab.vest || 1));   // an odd vest (2026-12-01): another suit's cloth
   for (const L of ['lapL', 'lapR']) if (!G.parts.some(p => p.id === L)) defs.push(pattern(P + (L === 'lapL' ? 'suitL' : 'suitR'), suit, 0, fab.suit));   // (a pose without lapels keeps every pattern id)
   G.cuffs.forEach((c, i) => defs.push(pattern(`${P}cuff${i}`, shirt, c.rot, fab.shirt)));
   if (tie) G.tie.forEach((t, i) => defs.push(pattern(`${P}tie${i}`, tie, t.rot, fab.tie)));
@@ -107,7 +108,7 @@ ${office && G.office ? `<image class="fig-office" href="${G.office}" width="${VB
 <g clip-path="url(#${P}clipSil)">
 <rect width="${VB}" height="${VB}" fill="${u('suitB')}"/>
 ${G.parts.map((p, i) => `<use href="#${partId(p, i)}" fill="${u(pid(p, i))}"/>`).join('')}
-${vest && G.waistcoat ? `<g class="fig-vest"><path d="${G.waistcoat}" fill="${u('suitB')}"/><path d="${G.waistcoat}" fill="#000" fill-opacity=".1"/></g>` : ''}
+${vest && G.waistcoat ? `<g class="fig-vest"><path d="${G.waistcoat}" fill="${u(vestSuit ? 'vestB' : 'suitB')}"/><path d="${G.waistcoat}" fill="#000" fill-opacity=".1"/></g>` : ''}
 <path d="${G.shirt}" fill="${u('shirt')}"/>
 ${G.cuffs.map((x, i) => `<path d="${x.d}" fill="${u('cuff' + i)}"/>`).join('')}
 ${G.tie.map((t, i) => i === blade ? `<use href="#${P}bladeP" fill="${tieFill(i)}"/>` : `<path class="fig-tie-${t.id}" d="${t.d}" fill="${tieFill(i)}"/>`).join('')}

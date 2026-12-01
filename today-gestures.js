@@ -78,13 +78,13 @@ let outfitMove=null;
 /* (mvSig, a day's outfit signed for the cells, is month.js's since the restructure S3e, 2026-11-26: read here as a global) */
 const MOVE_HOLD=380,MOVE_SLOP=8;
 function moveRecs(src,dst,plan){const o=(plan||planFor())[src];if(!o)return null;const ids=idsOf(o),force={};
-  for(const [s,v] of Object.entries(ids))if(v&&s!=='coat')force[s]=v;   // the coat is the weather's choice
+  for(const [s,v] of Object.entries(ids))if(v&&s!=='coat'&&s!=='vest')force[s]=v;   // the coat is the weather's choice (an odd vest, ids.vest, moves as rec.vestOf)
   // pieces taken off (rec.off) and rolled sleeves (rec.roll) go with the outfit: the pieces that came off stay pinned (setOff pinned
   // them) and a suit with its jacket off is still a suit day; the day it left is planned afresh, and the target's own go (R4 N-2)
   const sr=dayRecs[src]||{},off=sr.off&&(sr.off.top||sr.off.tie||sr.off.pocket)?{...sr.off}:null;
   if(off){for(const s of ['top','tie','pocket'])if(off[s]&&sr.force&&sr.force[s])force[s]=sr.force[s];if(o.suitBot)delete force.bot}
-  const recs={...dayRecs},keep=r=>{const n={...(r||{})};delete n.force;delete n.skip;delete n.ids;delete n.vest;delete n.kind;delete n.auto;delete n.lock;delete n.off;delete n.roll;delete n.reroll;delete n.rerollPrev;delete n.own;return n};   // ("Another outfit"'s turned-down looks and own picks are the day's, not the outfit's)
-  recs[dst]={...keep(dayRecs[dst]),date:dst,force,vest:!!o.vest,kind:o.offKind||(o.suitDay?'suit':'blazer'),...(off?{off}:{}),...(sr.roll?{roll:true}:{})};
+  const recs={...dayRecs},keep=r=>{const n={...(r||{})};delete n.force;delete n.skip;delete n.ids;delete n.vest;delete n.vestOf;delete n.kind;delete n.auto;delete n.lock;delete n.off;delete n.roll;delete n.reroll;delete n.rerollPrev;delete n.own;return n};   // ("Another outfit"'s turned-down looks and own picks are the day's, not the outfit's)
+  recs[dst]={...keep(dayRecs[dst]),date:dst,force,vest:!!o.vest,...(o.vest&&o.vestOf?{vestOf:o.vestOf.id}:{}),kind:o.offKind||(o.suitDay?'suit':'blazer'),...(off?{off}:{}),...(sr.roll?{roll:true}:{})};
   const s=keep(dayRecs[src]);if(Object.keys(s).filter(k=>k!=='date'&&k!=='updated').length)recs[src]={...s,date:src};else delete recs[src];
   return recs}
 /* put a plan into the grid: a cell whose outfit changed gets its new stack, sliding in from the cell that showed it before */
