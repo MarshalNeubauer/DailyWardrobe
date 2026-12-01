@@ -1717,9 +1717,12 @@ header button::after{inset:-2px}
 .kit-banner button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:var(--fs-b)}
 /* ---- the tour's pictures ---- */
 .kp-card{fill:var(--card);stroke:var(--line)}
-.kp-good{fill:#2f8a57}
-.kp-num{fill:#fff;font:700 22px system-ui,sans-serif;text-anchor:middle}
-.kp-t{fill:var(--ink);font:700 15px system-ui,sans-serif}
+.kp-dt{fill:none;stroke:var(--sc-fill);stroke-width:3.5}
+.kp-da{fill:none;stroke-width:3.5;stroke-linecap:round}
+.kp-dg{stroke:var(--sc-good)}
+.kp-do{stroke:var(--sc-ok)}
+.kp-dn{fill:var(--ink);font:700 12px system-ui,sans-serif;text-anchor:middle}
+.kp-dl{fill:var(--mut);font:9px system-ui,sans-serif;text-anchor:middle}
 .kp-t2{fill:var(--ink);font:600 12.5px system-ui,sans-serif}
 .kp-s{fill:var(--mut);font:12px system-ui,sans-serif}
 .kp-sel{stroke:var(--acc);stroke-width:3}

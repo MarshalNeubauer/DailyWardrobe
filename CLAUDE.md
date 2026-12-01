@@ -277,6 +277,7 @@
 - `PLAN_RULES` is 32 (here; planner.js re-exports it)
 - bump it whenever a change alters how outfits are chosen (scoring, groups, rotation); say what the new number changes in the commit message (the code comment's "PLAN_RULES history" section of CLAUDE.md is gone; `git log -L` on the line shows each bump)
 - a bump releases only the week's locks and the app's own recorded pieces after today on the next start (`checkPlanRules()` -> `replanFuture(true)`, history.js); swaps, skips, vest choices and kept trips stay, so never skip a bump; Settings' "Re-plan upcoming days" does the same on demand
+- its toast "The planner was updated…" shows only when days changed and the wardrobe can dress a day (`wardShort()` false)
 
 #### Real mistakes
 - one test each, shared by planner, score and notes: `patsHard`, `shirtJacketHard`, `tieFlat`/`tieAsShirt`/`tieShirtHard`, `blackOnBlack`, `pantsAsJacket`, `oneColor`, `shoeSuits` (`shoeScore` above `SHOE_LINE` -50)
@@ -347,6 +348,7 @@
 - Harmony: shirt vs jacket (lightness, `shirtScore`), tie vs shirt (`TIE_ON_SHIRT`), tie vs jacket (`HARM`, accents), `pairScore`, `psEcho`, `sockScore`, metals, color count; 1 for a favorite tie-shirt pair unless the tie vanishes (`favPair`); the blouse uniform counts as one
 - `dialInterest` (the owner: the #1 was "the most basic possible suit"): color echo 30 (`INT_ECHO` 12/18 dE00, `INT_ECHO_L` 20), working patterns 25, jacket with character 20, shirt beyond plain white 15, non-black shoes 10
 - Freshness: fully fresh after `FRESH_FULL` days (14, shoes 7) or the type's turn (scorecard.js `dialCycle`) if shorter
+- Freshness words: given the day (scorecard.js passes `sel`), a piece at the 60-day cap added under 60 days before is "not worn yet" (`dNew`), never "60+ days"; the number is unchanged
 - Occasion on an ordinary suit day: any suit >= .85 (dark up to 1 by `formalTop`), camouflage 0 (the owner: "A warm taupe suit isn't formal as a suit?"); boots are the uniform's shoes
 - Texture: `surfOf` (`SURF_PAT`, `SURF_MAT`, `SURF_TIE`, rougher wins) -> 42 + 40 x spread + 20 x roughest, patterns one +18, two kinds +16/+24, one kind two scales +6, one kind one scale -30, three -40; a bold sock (`sockBold`) is a pattern
 
@@ -755,6 +757,7 @@
 - the owner: "only lock today through Friday": on Saturday that is next week's Friday, on Friday only today; workdays only (Sun–Thu and Mon–Fri weeks both work)
 - `lockPast(end)` drops `rec.lock` past the window (saved lock-only; picks, a kept trip, a worn day stay); `tests/weeklockdays.test.js`
 - nothing is locked while the phone's date is ahead of `trueToday()`
+- only a whole outfit is locked (`lockWhole`: shirt, pants, shoes, plus the jacket and tie the day needs); a wardrobe that can't dress a day locks nothing
 - planner.js `fixedAhead` and `unlockClash` look three workdays ahead; past Friday only a pick, moved outfit or worn day is fixed
 - a hand change drops the day's lock (`swapSlot`, `pickItem`, `setOccasion`, `resetDay`, `moveRecs`); vest and worn toggles keep it
 - a swap or pick of a piece locked on coming workdays (tie within three, shirt or jacket the next) releases every later lock (`unlockClash`)
@@ -1692,6 +1695,7 @@
 - Duplicate (`kitDuplicate`, `#iv-dup`, row `.ivdup` above Delete, which stays last): a deep copy with a new id and `added` now, without the `KIT_NO_COPY` fields (`paused`, `order`, `arrives`, `away`, `cleaned`, `cleans`, `sample`); opens the copy
 #### Tour and guides
 - the tour (`tourOpen(then, lastLabel)`, `TOUR_CARDS`): four drawn cards (score, close-up with white paper along an edge, Shade, patterns); seen on close (`localStorage.tour_seen`, core.js `tourSeen`); the score card follows the dress code (`kitWears`)
+- the score card draws Today's six dials (`KP_DIALS`, green and amber rings) and one dial's reason, and says to tap the dials; the sample banner says "tap the dials"
 - after the setup's "Add my first item" the tour comes first, says so (`kit.lead`, `.kit-lead`), and ends on "Add my first item"; ✕ or Escape go on to Add
 - Next/Back within `KIT_TAP_MS` (350) of the last is dropped (`kitGo`, real clicks, read from `window.event`)
 - offered again by "Take the 1-minute tour" (kit-sample.js `kitStartRow`) and About's "Take the tour" (`#tour-again`); `tourAgain`/`homeAgain` return to Settings → About on close
@@ -1782,6 +1786,7 @@
 - a new person who doesn't choose gets `vestMode='never'` (`setupFinish`, self-opened setup only) when the vest has no stamp (`setupVestChosen`: `setStampOf(settings,'vestMode')`); the stored default stays `auto`
 - default workdays Sunday to Thursday (`settings.workdays` [0..4]): the owner's choice; the last step lists workdays Sunday first and asks for pants only with jackets on and no suit
 - Connection: `setupConnected`, else an invite link field (`connectFromLink`); words from sync.js `backedUpWords`; not connected, Welcome (`#su-before`) and Connection say opening the link again brings the backup back; an ended invitation says so
+- Welcome leaves `#su-before` out while a link is in the address or being checked (`setupLinkHere`); `setupConnDraw` redraws Welcome, Connection and All set when the link's check ends
 - `setupFinish` stores `setupDone` (`saveUserSettings`) and the time zone's country with an empty list (`setupHolCountry`) before `setupHolidays` (`tzCountry`, `TZ_CC`) fetches; a country with no list is fetched again (daysoff.js `refreshHolidays`)
 - "Run setup again" (`#setup-again`) → `setupOpen(true)`: Cancel instead of Skip (`setupCancel`) puts back `SETUP_UNDO` (workdays, blazer days, dress, vest, units, location) as at open (`setup.before`)
 - a self-opened setup steps aside when items arrive or another tab opens (`setupYield`, nav.js `show()` via `page-shown`, and `setupToday`), except when connected at its own Connection step (`setup.joined`, `setup.busy`): then it goes to All set with the account's answers
@@ -1855,6 +1860,7 @@
 #### Unfolded
 - rank line (`#srank`, "457th best of 507 outfits today · Top 91%"; no Top % with a broken rule), rules line (`.srules`, `failText`), Why (`#swhy`, `whyText`), swaps (`#sswaps`), "Why each dial" (`.sdl`), the week's variety, the Weather line (`wxLine`), the rules list (`.srl`, `DIAL_RULES`)
 - Why: a broken rule and the swap that mends it; "Picked because the X had rested N days" when the outfit isn't the best look and Freshness ≥ 75; else the strongest dial's reason and, under 70, the weakest's
+- the rest Why of a never-worn piece reads "Picked because the X hasn’t been worn yet." (`most.new`)
 - the rank comes from analysis-worker.js (`rankFor` posts the day's pools by id, `rankWorker` keeps one worker, `rankMemo` per outfit and plan); the dials show at once and `rankFill` fills rank, Why and swaps when the answer comes (`#sbox.ranked`, `data-rk`); no Worker: a timeout
 - the rank's pools (`rankPools`): each slot's pieces of the day's kind in rotation, no hand-pick pieces; `tests/advicefresh.test.js`
 - swaps are rows "+N places · 7th best" (`.sfixbtn`, 48px) worn through `applyFix` → `pickItem`; with a broken rule "Fix it: …" (`.fix`); none on past, worn or unpickable days
@@ -1969,6 +1975,7 @@
 - `wxPreload()` reads the kept forecast (`wx`, under 3 h) and climate (`wx_norm`) before the first drawing; weather.js `loadWeather` leaves the plan alone when the forecast is unchanged
 - the Worn pill sits at the right of the weather line on today and past workdays (`wornPill`/`toggleWorn`, history.js `setWorn`; the owner's design): worn unless marked, "✓ Wore" with nothing recorded; a tap records `worn:false` ("✕ Didn't"), again clears it (never `worn:true`, which would freeze today); no pill on future days; `tests/today.test.js`
 - `.wx.haspill`: a three-column grid with sides of `--wp` (68 px, 58 px under 360 px); "Set location" replaces the long text beside the pill
+- no Worn pill while the wardrobe can't dress a day (month.js `wardShort()`)
 - the pill is named "Wore this outfit" with `aria-pressed`; toasts "Marked as not worn: …" / "Marked as worn."
 - the picture's "This look last worn …" (`wornBar`) is the jacket, shirt color and tie together (photos.js `lastWorn`)
 #### The pieces list
@@ -2736,6 +2743,7 @@
 - Nothing leaves the machine (`tests/replay/harness/net.js`): Open-Meteo and Nager.Date replayed from `tests/replay/fixtures/net`; other non-127.0.0.1 requests refused and listed; a script's Node `fetch` to another host throws.
 - Pages have two guards (a local proxy refusing all connections, an init script pointing both data services at a local replay server), since with the service worker in control WebKit sends cross-origin fetches past Playwright's routes.
 - One replay run at a time per machine: `tests/replay/run.js` takes `dw-replay-ports.lock` in the temp folder and waits (all checkouts share lab ports).
+- The 2026-12-01 audit's replays are `D1-<verifier>-<n>.js`, grouped and ported like W scripts; D1-4-01 to D1-4-04 (day one) share `_v4d1-lib.js`, port 9640, the phone and server set to Tue Dec 1 2026 09:00 Kuwait.
 
 #### On Windows
 - The suite runs on Windows too (the owner's PC, C:\code\DailyWardrobe, 16 cores / 32 threads).

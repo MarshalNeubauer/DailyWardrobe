@@ -97,16 +97,22 @@ const lowFirstD=t=>t?t[0].toLowerCase()+t.slice(1):t;
 /* Freshness: each piece's rest (o[slot].rest, days since it was last worn, as the planner counts it, at most 60) against how often its
    type comes round (cyc(type): the calendar days a piece of that type usually waits, from how many are in rotation) */
 const FRESH_FULL={shirt:14,tie:14,suit:14,blazer:14,pants:14,shoes:7,other:14};   // calendar days of rest that count as fully fresh
-function dialFreshness(o,cyc){const P=[[o.top,30],[o.suitDay?null:o.bot,10],[o.shirt,25],[o.tie,25],[o.shoes,10]].filter(([i])=>i&&typeof i.rest==='number');
+/* day (optional, the outfit's date): a piece at the 60-day cap that was added under 60 days before it was never worn, so its words say
+   "not worn yet" rather than claim 60+ days of rest (audit 2026-12-01, D1-4-02); the number is unchanged (full rest, by design) */
+const dNew=(i,day)=>!!day&&i.rest>=60&&!!i.added&&(+day-+new Date(i.added))<60*864e5;
+const dAnd=l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l.join('');
+function dialFreshness(o,cyc,day){const P=[[o.top,30],[o.suitDay?null:o.bot,10],[o.shirt,25],[o.tie,25],[o.shoes,10]].filter(([i])=>i&&typeof i.rest==='number');
   if(!P.length)return {v:100,why:'Every piece is fresh.'};
   // a piece that rested FRESH_FULL days is fully fresh however many of its type are owned (2026-11-17, the owner: a shirt worn 12 days ago
   // scored a quarter fresh with 35 shirts, a 49-day turn); fewer pieces than that still count against their own shorter turn
   const r=P.map(([i,w])=>{const c=Math.max(1,Math.min(cyc?cyc(i.type):7,FRESH_FULL[i.type]||FRESH_FULL.other));return {i,w,q:Math.min(1,i.rest/c),c}});
   const v=dStretch(100*r.reduce((a,x)=>a+x.w*x.q,0)/r.reduce((a,x)=>a+x.w,0),DIAL_K.f);
   const days=n=>n>=60?'60+ days':n===1?'1 day':n+' days',clothes=r.filter(x=>x.i.type!=='shoes'),sh=r.find(x=>x.i.type==='shoes');
-  const why=clothes.map((x,k)=>k?`${dPiece(x.i,o)} ${days(x.i.rest)}`:`${sentence(dPiece(x.i,o))} rested ${days(x.i.rest)}`).join(', ')+'.'+(sh?` Shoes ${days(sh.i.rest)}.`:'');
+  const worn=clothes.filter(x=>!dNew(x.i,day)),nw=r.filter(x=>dNew(x.i,day)).map(x=>x.i.type==='shoes'?'shoes':dPiece(x.i,o));
+  const why=[worn.length?worn.map((x,k)=>k?`${dPiece(x.i,o)} ${days(x.i.rest)}`:`${sentence(dPiece(x.i,o))} rested ${days(x.i.rest)}`).join(', ')+'.':'',
+    nw.length?`${sentence(dAnd(nw))} not worn yet.`:'',sh&&!dNew(sh.i,day)?`Shoes ${days(sh.i.rest)}.`:''].filter(Boolean).join(' ');
   const most=r.filter(x=>x.i.type!=='shoes').reduce((m,x)=>!m||x.i.rest/x.c>m.i.rest/m.c?x:m,null);
-  return {v,why,most:most&&{piece:`${dCol(most.i)} ${dPiece(most.i,o)}`,rest:most.i.rest}}}
+  return {v,why,most:most&&{piece:`${dCol(most.i)} ${dPiece(most.i,o)}`,rest:most.i.rest,new:dNew(most.i,day)}}}
 /* Variety: the look against the latest workdays before it (recent: [{d, o}], latest first, at most PAIR_DAYS): the same shirt color with
    the same tie (the planner's pairRepeat), the same jacket, tie or look soon after, a run of one shirt color; each costs less the further back */
 const dWhen=(d,i)=>`${i===0?'the workday before':i===1?'two workdays ago':`${i+1} workdays ago`}`+(d?` (${d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})})`:'');
