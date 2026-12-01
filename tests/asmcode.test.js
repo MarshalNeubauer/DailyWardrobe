@@ -74,7 +74,15 @@ module.exports=async({ok,chromium,url})=>{
       const keep=HOOK.asmCmHandEdge;HOOK.asmCmHandEdge=function(A,M,S,N){return keep(A,M,S,N)};   // the same painting, other source
       HOOK.asmCmCodeH=null;HOOK.asmCmSrc=null;out.k1=HOOK.asmOutKey(o);out.s1=HOOK.asmCmSrcSig();
       HOOK.asmCmHandEdge=keep;HOOK.asmCmCodeH=null;HOOK.asmCmSrc=null;out.k2=HOOK.asmOutKey(o);out.s2=HOOK.asmCmSrcSig();
-      out.sig=HOOK.asmCmSig(o);return out});
+      out.sig=HOOK.asmCmSig(o);
+      // the painters read a garment's second and third colors (asmWorstedTile, asmTwillTex, asmMicroTex, fabricDef's tiles), so the key
+      // carries them (the audit's D1-8-02: a navy twill and a navy and white twill shared one picture, whichever was painted first)
+      const tw=(x={})=>({...o,top:{...o.top,pattern:'twill',...x}}),K=HOOK.asmOutKey;
+      out.second=[K(tw()),K(tw({secondaryColor:'white'})),K(tw({secondaryColor:'grey'})),K(tw({secondaryColor:'white',tertiaryColor:'grey'})),
+        K({...o,shirt:{...o.shirt,pattern:'stripe',secondaryColor:'navy'}}),K({...o,shirt:{...o.shirt,pattern:'stripe',secondaryColor:'red'}}),
+        K({...o,tie:{...o.tie,pattern:'stripe',secondaryColor:'navy'}}),K({...o,tie:{...o.tie,pattern:'stripe',secondaryColor:'navy',tertiaryColor:'gold'}})];
+      out.secondAgain=K(tw({secondaryColor:'white'}));return out});
+    ok(new Set(r.second).size===r.second.length&&r.secondAgain===r.second[1],`a garment's second and third colors are in the look's key (${new Set(r.second).size} of ${r.second.length} keys differ; the same item gives the same key: ${r.secondAgain===r.second[1]})`);
     ok(r.use==='suit'&&r.k0===r.again&&new RegExp('^suit\\|p'+'\\d+\\.'+r.c0).test(r.sig),`the look's key carries the painter's code hash and is stable (${r.sig.slice(0,24)}…)`);
     ok(r.k1!==r.k0&&r.s1!==r.s0&&r.k2===r.k0&&r.s2===r.s0,'a changed painter function (asmCmHandEdge) changes the look\'s key and the setup\'s key; put back, both are as before');
     ok(!errs.length,'no page errors ('+errs.join('; ')+')')}

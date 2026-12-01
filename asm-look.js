@@ -7,7 +7,7 @@ import {COLORS,colOf,patBase} from './core.js';
 import {CHECK_PATS,STRIPE_PATS,settSig,texPat,usableSett} from './detect.js';
 import {comboKey,comboSig,fnv64,keepRender,listAt,picsDrawn,renders,workerBase,workerList} from './photo-keys.js';
 import {ASM_CMV,ASM_CM_KINDS} from './asm-keys.js';
-import {ASM_BARV,ASM_CLOSEUP_MM,ASM_HB_AMP,ASM_HB_BREAK,ASM_HB_FLECK,ASM_HB_FLOAT,ASM_HB_FLOATL,ASM_HB_GRAIN,ASM_HB_MM,ASM_HB_MOTTLE,ASM_HB_PBRK,ASM_HB_RIB,ASM_HB_SNAP,ASM_HB_SOFT,ASM_HB_THIN,ASM_HB_TR,ASM_HB_YARN,ASM_LIN,ASM_LINE_PX,ASM_METAL,ASM_MICRO,ASM_MICRO_KINDS,ASM_ON,ASM_PX_MM,ASM_RETRY_MS,ASM_SHIRT_MM,ASM_STRIPE,ASM_STRIPE_PX,ASM_SUITV,ASM_TEX_MIN_MM,ASM_TIEV,ASM_TIE_FIG_MAX,ASM_TIE_TEX_MAX,ASM_TR_CAP,ASM_TWEED,ASM_TWILL,ASM_VER,asmData,asmGetting,asmHbCw,asmImg,asmImgOf,asmLinen,asmMicroGrid,asmRetryAt,asmRun,asmStripeCount,asmSuitTexMemo,asmTieMemo,asmTried} from './assemble.js';
+import {ASM_C2_DL,asmC2Keep,ASM_BARV,ASM_CLOSEUP_MM,ASM_HB_AMP,ASM_HB_BREAK,ASM_HB_FLECK,ASM_HB_FLOAT,ASM_HB_FLOATL,ASM_HB_GRAIN,ASM_HB_MM,ASM_HB_MOTTLE,ASM_HB_PBRK,ASM_HB_RIB,ASM_HB_SNAP,ASM_HB_SOFT,ASM_HB_THIN,ASM_HB_TR,ASM_HB_YARN,ASM_LIN,ASM_LINE_PX,ASM_METAL,ASM_MICRO,ASM_MICRO_KINDS,ASM_ON,ASM_PX_MM,ASM_RETRY_MS,ASM_SHIRT_MM,ASM_STRIPE,ASM_STRIPE_PX,ASM_SUITV,ASM_TEX_MIN_MM,ASM_TIEV,ASM_TIE_FIG_MAX,ASM_TIE_TEX_MAX,ASM_TR_CAP,ASM_TWEED,ASM_TWILL,ASM_VER,asmData,asmGetting,asmHbCw,asmImg,asmImgOf,asmLinen,asmMicroGrid,asmRetryAt,asmRun,asmStripeCount,asmSuitTexMemo,asmTieMemo,asmTried} from './assemble.js';
 import {TIE_DARK_L,TIE_DARK_X,TIE_TEX_K,fabricDef} from './draw.js';
 import {asmNkBaseOf} from './asm-color.js';
 import {asmCmOutKey,asmCmStamp,asmJob,asmKindOf} from './asm-cm-job.js';
@@ -59,16 +59,19 @@ function asmWeave(i){if(i&&i.type==='shirt'&&asmMotif(i)){const s=usableSett(i);
 const asmSuitTwill=i=>!!i&&(i.type==='suit'||i.type==='blazer')&&!!asmSuitWeave(i)&&!asmSuitBands(i);
 function asmTwillTex(i){const L=ASM_LIN,lin=h=>{h=String(h).replace('#','');return [0,2,4].map(k=>L[parseInt(h.slice(k,k+2),16)||0])},c2=COLORS[i.secondaryColor]?lin(COLORS[i.secondaryColor]):null;
   const hb=asmSuitWeave(i)==='herringbone';
-  return {c:new Float32Array(lin(colOf(i))),TW:1,TH:1,mm:10,linen:asmLinen(i),cloth:{kind:hb?'herringbone':'twill',...(hb?{cw:asmHbCw()*ASM_PX_MM,off:0,pitch:ASM_HB_RIB*ASM_PX_MM,yarn:ASM_HB_YARN,brk:ASM_HB_BREAK,thin:ASM_HB_THIN,mottle:ASM_HB_MOTTLE,float:ASM_HB_FLOAT,floatL:ASM_HB_FLOATL,soft:ASM_HB_SOFT,grain:ASM_HB_GRAIN,pbrk:ASM_HB_PBRK}:{}),amp:hb?ASM_HB_AMP:ASM_TWILL.amp,c2,mix:c2?ASM_TWILL.mix:0,fleck:hb?ASM_HB_FLECK:ASM_TWILL.fleck,ss:true}}}
+  return {c:new Float32Array(lin(colOf(i))),TW:1,TH:1,mm:10,linen:asmLinen(i),cloth:{kind:hb?'herringbone':'twill',...(hb?{cw:asmHbCw()*ASM_PX_MM,off:0,pitch:ASM_HB_RIB*ASM_PX_MM,yarn:ASM_HB_YARN,brk:ASM_HB_BREAK,thin:ASM_HB_THIN,mottle:ASM_HB_MOTTLE,float:ASM_HB_FLOAT,floatL:ASM_HB_FLOATL,soft:ASM_HB_SOFT,grain:ASM_HB_GRAIN,pbrk:ASM_HB_PBRK}:{}),amp:hb?ASM_HB_AMP:ASM_TWILL.amp,c2,mix:c2?ASM_TWILL.mix*asmC2Keep(lin(colOf(i)),c2,ASM_TWILL.mix/2):0,fleck:hb?ASM_HB_FLECK:ASM_TWILL.fleck,ss:true}}}
 /* the weave a jacket or trousers is painted with when it is none of the band, twill or tweed painters': from its pattern, or an own
    pattern's name (a "micro houndstooth" drawn like solid) */
 const asmMicroKind=i=>{if(!i)return '';const b=patBase(i.pattern);if(ASM_MICRO[b])return b;if(b!=='solid'&&!/^own/.test(i.pattern||''))return '';
   const t=(i.pattern||'')+' '+((i.patternSpec&&i.patternSpec.description)||i.patternText||'');return ASM_MICRO_KINDS.find(k=>new RegExp(k.replace('eye','[ -]?eye').replace('head','[ -]?head').replace('tooth','[ -]?tooth').replace('skin','[ -]?skin'),'i').test(t))||''};
 function asmMicroTex(i,kind){const L=ASM_LIN,lin=h=>{h=String(h).replace('#','');return [0,2,4].map(k=>L[parseInt(h.slice(k,k+2),16)||0])},C=ASM_MICRO[kind],c=lin(colOf(i));
-  let c2=COLORS[i.secondaryColor]?lin(COLORS[i.secondaryColor]):null;
+  let c2=COLORS[i.secondaryColor]?lin(COLORS[i.secondaryColor]):null,keep=1;
+  // the main color dominates (asmC2Keep): share = the figure's mean amount of the second color, (1 - v) / 2 over its thread grid; the
+  // less of it is mixed in, the more of the figure's own shading (amp) shows, up to a one-color figure's, so the weave stays visible
+  if(c2){const g=asmMicroGrid(kind);let s=0;for(let q=0;q<g.length;q++)s+=(1-g[q])/2;keep=asmC2Keep(c,c2,C.mix*s/g.length)}
   // a houndstooth with no second colour is tonal: its teeth a darker shade of the cloth (a dark cloth's lighter)
   if(!c2&&kind==='houndstooth'){const y=.2126*c[0]+.7152*c[1]+.0722*c[2],k=y>.05?.35:2.6;c2=c.map(v=>Math.min(1,v*k))}
-  return {c:new Float32Array(c),TW:1,TH:1,mm:10,linen:false,cloth:null,wv:{kind,N:C.N,thr:C.thr,amp:c2&&kind!=='houndstooth'?C.amp*.5:C.amp,mix:c2?C.mix:0,c2:c2?new Float32Array(c2):null,g:asmMicroGrid(kind)}}}
+  return {c:new Float32Array(c),TW:1,TH:1,mm:10,linen:false,cloth:null,wv:{kind,N:C.N,thr:C.thr,amp:c2&&kind!=='houndstooth'?C.amp*(1-.5*keep):C.amp,mix:c2?C.mix*keep:0,c2:c2?new Float32Array(c2):null,g:asmMicroGrid(kind)}}}
 /* a tweed jacket with no band reading (tagged tweed, or the owner's own pattern drawn like tweed) is painted too (2026-11-13, his slate
    blue-grey tweed blazer): its colour with the tweed texture in the shading (asmTweedTile, like the linen's), its flecks in the second
    colour when it has one (a Donegal). A tweed read as a check (CHECK_PATS) stays with the band painter. */
@@ -177,5 +180,5 @@ async function asmGetOnce(key,force){if(renders[key])return true;const W=workerB
 /* the setters other files call to assign these lets (restructure S1a, 2026-11-25): once files import each other an imported binding is read-only */
 function setAsmOut(v){asmOut=v}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
-globalThis.HOOK={__proto__:globalThis.HOOK||null,asmCmHeld,asmStale,asmWants,get asmOut(){return asmOut},set asmOut(v){asmOut=v},get asmPhoto(){return asmPhoto},set asmPhoto(v){asmPhoto=v},get asmList(){return asmList},set asmList(v){asmList=v},asmBarRgb,asmBarSig,asmCmKey,asmCmUse,asmGet,asmKey,asmListGet,asmLookId,asmMotif,asmOutKey,asmStamp,asmSuitBands,asmSuitSig,asmSuitTex,asmSuitTweed,asmSuitTwill,asmSuitWeave,asmTieFor,asmTieSig,asmTweedTex,asmTwillTex,asmWeave};
+globalThis.HOOK={__proto__:globalThis.HOOK||null,asmMicroTex,asmCmHeld,asmStale,asmWants,get asmOut(){return asmOut},set asmOut(v){asmOut=v},get asmPhoto(){return asmPhoto},set asmPhoto(v){asmPhoto=v},get asmList(){return asmList},set asmList(v){asmList=v},asmBarRgb,asmBarSig,asmCmKey,asmCmUse,asmGet,asmKey,asmListGet,asmLookId,asmMotif,asmOutKey,asmStamp,asmSuitBands,asmSuitSig,asmSuitTex,asmSuitTweed,asmSuitTwill,asmSuitWeave,asmTieFor,asmTieSig,asmTweedTex,asmTwillTex,asmWeave};
 export {asmCmKey,asmDrawn,asmBarRgb,asmBarSig,asmKey,asmCmHeld,asmCmUse,asmListGet,asmMotif,asmWeave,asmSuitWeave,asmSuitTwill,asmTwillTex,asmMicroKind,asmMicroTex,asmSuitTweed,asmTweedTex,asmSuitSig,asmSuitBands,asmClothOf,asmSuitTex,asmTieTile,asmTieFor,asmTieSig,asmOutKey,asmStamp,asmWants,asmFullWins,asmLookId,asmGet,asmListAt,asmList,asmOut,asmPhoto,setAsmOut,asmFresh,asmStale,asmPreSigOk,asmCmAny};
