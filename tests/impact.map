@@ -1,7 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	5c97571cef246f2dabb9
-a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
-# tested	b765f57ef16fab59b811
+# tested	418ba7f44c130a223a71
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -7596,7 +7594,6 @@ editorrework.test.js	tests/fixedplan.js	<any>
 editorrework.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 editorrework.test.js	tests/fixtures/suit-mink.jpg	<loaded>
 editorrework.test.js	tests/side.js	<any>
-editorrework.test.js	tests/webkit.js	<any>
 editorrework.test.js	theme.js	<loaded>	applyTheme
 editorrework.test.js	toast.js	<loaded>	toast	undoFab	undoHere	undoOff
 editorrework.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
