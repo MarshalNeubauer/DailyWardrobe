@@ -1021,6 +1021,7 @@
 - linen (`asmLinen`, `asmLinenTile`): two-pixel threads with slubs, 5.5% spread
 - plain twill (asm-look.js `asmSuitTwill`, `asmTwillTex`; `ASM_TWILL` amp .06, fleck .025, mix .22)
 - the main color dominates (owner, 2026-12-01, audit D1-8-02): a second color lighter than the cloth is mixed in only until the cloth's mean rises `ASM_C2_DL` (6) L* (`asmC2Keep`), in `asmWorstedTile`, `asmTwillTex` and `asmMicroTex`; a small figure's own shading grows back as its mix shrinks; a darker second color keeps the full mix; `tests/asmtwill.test.js`
+- a houndstooth's teeth are its pattern (owner, 2026-12-01: at 6 L* it went nearly solid): its own cap `ASM_C2_DL_HT` (22 L*) in `asmMicroTex`
 - herringbone without bands (`asmSuitWeave`): `ASM_HB_MM` 5.4, `ASM_HB_RIB` 3.6, `ASM_HB_AMP` .28, `ASM_HB_FLECK` .16, `ASM_HB_YARN` .5, `ASM_HB_MOTTLE` .13, `ASM_HB_GRAIN` .1, `ASM_HB_FLOAT` .7/1.1, `ASM_HB_PBRK` .25, `ASM_HB_THIN`/`ASM_HB_BREAK`/`ASM_HB_SOFT` 0 (breaks read as stripes, soft edges as seams)
 - `asmHbCw` snaps columns to whole half rib-spacings so Vs meet (5.4 = 3 x 1.8; owner saw stair-steps)
 - tweed (asm-look.js `asmSuitTweed`, `asmTweedTex`, `asmTweedTile()` 512 px; checks keep the band painter): 2 px threads changing yarn every 1-3 px (`ASM_TWEED`), nubs, flecks in 1.8% (second color: Donegal); upright
@@ -1142,7 +1143,7 @@
 
 #### Keys and fingerprint
 - `asmCmSig`: kind, `'p'` + `ASM_CM_PAINTV` + `asmCmCodeSig`, each garment's color, second and third colors, reading, spec, background and manifest dates, feature tags; `asmCmOutKey` hashes it
-- `asmCmCodeSig` hashes everything in `asmCmCode` (closure of `asmCmJob`, `asmCmPrep`, `asmCmBuild` over asm-keys.js, assemble.js, asm-color.js, asm-look.js, asm-cm-job.js): any change repaints every look; now 1kcsue4 (setups 14g16pr), computed
+- `asmCmCodeSig` hashes everything in `asmCmCode` (closure of `asmCmJob`, `asmCmPrep`, `asmCmBuild` over asm-keys.js, assemble.js, asm-color.js, asm-look.js, asm-cm-job.js): any change repaints every look; now g8x03t (setups 14g16pr), computed
 - `tests/asmcode.test.js` fails when a reached name is missing from `asmCmCode`/`asmCmPrepCode` (memo state on `SKIP`): add new helpers there
 - `asmData` is in `asmCmCode`, not `asmCmPrepCode` (the worker swaps its decoder)
 - srgb.js is in neither: the test pins it (`SRGB_PIN`); change only with a planned repaint (bump `ASM_CM_PAINTV`, update pin)
