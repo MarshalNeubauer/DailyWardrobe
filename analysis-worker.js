@@ -17,6 +17,7 @@ import {runAnalysis} from './analysis.js';
 Object.assign(globalThis,globalThis.DW_MERGE);
 onmessage=e=>{
   const d=e.data;
+  if(d.hello){postMessage({hello:1});return}   // the page's first message: the worker runs (an empty file never answers; scorecard.js, shop.js)
   if(d.rank){const q=d.rank;try{setWardrobe({settings:{...settings,...q.settings}});applyCustom(settings.custom);setWardrobe({items:q.list});const by=id=>id&&items.find(i=>i.id===id)||null;
       const pools={};for(const [s,ids] of Object.entries(q.pools))pools[s]=ids.map(by).filter(Boolean);
       const cur={...q.day};for(const [s,id] of Object.entries(q.ids))cur[s]=by(id);

@@ -64,10 +64,16 @@ function checkForUpdate(manual){
     else if(aboutVer==null)msg='';
     else if(latest>aboutVer){aboutNew=latest;
       aboutReg().then(g=>g&&g.update()).catch(()=>{});   // start the download, so Update is quick
-      if(aboutToasted!==latest){aboutToasted=latest;toast('A new version is ready',20000,{label:'Update',fn:updateNow})}}
+      if(aboutToasted!==latest){aboutToasted=latest;aboutOffer(latest)}}
     else{msg='You have the latest version.';aboutAdopt()}
     aboutMsg=manual?msg:'';aboutShow();return latest})().finally(()=>{aboutChecking=null});
   return aboutChecking}
+/* the "new version" toast, once per version; while a question is open (its sheet sits above the toast) it waits for the answer, so it
+   isn't shown and gone unseen under it (D1-2-03) */
+const ABOUT_OFFER_WAIT=2000;
+function aboutOffer(v){if(aboutNew!==v||aboutUpdating)return;
+  if(document.querySelector('#ask-sheet.on')){setTimeout(()=>aboutOffer(v),ABOUT_OFFER_WAIT);return}
+  toast('A new version is ready',20000,{label:'Update',fn:updateNow})}
 /* Update: the browser takes the new service worker (it downloaded every file of the new version into its own cache), and the
    page reloads once that worker controls it, so the reload gets one whole version. */
 async function updateNow(){
@@ -81,7 +87,8 @@ async function updateNow(){
   let done=false;const reload=()=>{if(done)return;done=true;location.reload()};
   const fail=t=>{if(done)return;done=true;aboutUpdating=false;aboutMsg=t;aboutShow();toast(t,5000)};
   const reg=await aboutReg();if(!reg){reload();return}   // no service worker (first visit): a plain reload fetches the files
-  try{await reg.update()}catch{fail('Couldn’t download the new version. Try again when you are online.');return}
+  // a new version already downloaded and waiting needs nothing more (offline, the check below failed and said it couldn't download: D1-2-01)
+  if(!reg.waiting)try{await reg.update()}catch{fail('Couldn’t download the new version. Try again when you are online.');return}
   const w=reg.waiting||reg.installing;if(!w){reload();return}   // the newest service worker is already in charge
   navigator.serviceWorker.addEventListener('controllerchange',reload,{once:true});
   const step=()=>{if(w.state==='installed')w.postMessage({type:'skipWaiting'});
@@ -269,12 +276,14 @@ function renderAbout(){aboutShow();homeAbout();   // "Add to Home Screen", on an
   if($('#fb-send'))$('#fb-send').disabled=!aboutLive();   // no connection: the button is off, with the reason under it
   if(!aboutLive()&&$('#fb-status')&&!$('#fb-status').textContent)aboutSay('#fb-status',aboutConn()?'Feedback needs a connection: your invitation has ended. Paste a new invite link under Connection, above.':'Feedback needs a connection: paste your invite link under Connection, above.');
   loadFeedback()}
+/* start-up: the service worker in charge removes older versions' caches left on the phone (sw.js tidy; an older sw.js ignores it) */
+function aboutTidy(){try{const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(c)c.postMessage({type:'tidy'})}catch{}}
 let aboutStarted=false;
 function aboutStart(){
   if(aboutStarted)return;aboutStarted=true;
   try{const n=sessionStorage.getItem(ABOUT_NOTE);if(n){sessionStorage.removeItem(ABOUT_NOTE);toast(n,8000)}}catch{}
   try{if(localStorage.getItem('del_pending'))connRestored.then(aboutResumeDelete)}catch{}
-  aboutReadVersion().then(()=>checkForUpdate());
+  aboutReadVersion().then(()=>{checkForUpdate();aboutTidy()});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-aboutLast>ABOUT_FRONT_MS)checkForUpdate()});
   setInterval(()=>{if(document.visibilityState==='visible')checkForUpdate()},ABOUT_CHECK_MS)}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
