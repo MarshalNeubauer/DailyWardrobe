@@ -99,6 +99,7 @@ function shopSwipe(){if(shopSwipeOn)return;const v=$('#shop-sheet'),bd=$('#shop-
 
 /* the sheet drawn again as the check goes on, the focus kept where it was inside it (it fell to <body>: CR-9-04) */
 const shopKeep=()=>keepFocus($('#shop-sheet'),renderShop);
+const SHOP_HELLO_MS=8000;   // how long a new worker has to answer its first message before it counts as not loaded
 /* run the analysis in the background; the sheet fills in section by section */
 function analyzeWardrobe(){
   if(shopWorker){shopWorker.terminate();shopWorker=null}
@@ -111,9 +112,13 @@ function analyzeWardrobe(){
   const part=cat=>{shopPart=shopPart||{cats:[],top:[],partial:true};shopPart.cats.push(cat);if(shopOpen)shopKeep()};
   shopBusy={i:-1,n:1,label:'',t0:Date.now()};shopPart=null;redraw();
   let w=null;try{w=new Worker('analysis-worker.js',{type:'module'})}catch(e){}
-  if(w){shopWorker=w;w.onmessage=e=>{const d=e.data;if(w!==shopWorker)return;if(d.progress)progress(...d.progress);else if(d.cat)part(d.cat);else{w.terminate();if(d.error)fail(d.error);else finish(d.done)}};
-    w.onerror=e=>{if(!(e instanceof ErrorEvent)){errNote(new Error('The background check (analysis-worker.js) didn\u2019t start: it or a file it imports didn\u2019t load'));loadFailed()}   // (as scorecard.js rankWorker: a load failure the page doesn't hear)
-      w.terminate();if(w===shopWorker){shopWorker=null;onMain()}};w.postMessage(JSON.parse(JSON.stringify(payload)))}
+  if(w){shopWorker=w;
+    // a worker that never answers its first message (its file arrived empty: it loads and does nothing) didn't load either (D1-3-03)
+    const down=e=>{clearTimeout(dead);if(!(e instanceof ErrorEvent)){errNote(new Error('The background check (analysis-worker.js) didn\u2019t start: it or a file it imports didn\u2019t load'));loadFailed()}   // (as scorecard.js rankWorker: a load failure the page doesn't hear)
+      w.terminate();if(w===shopWorker){shopWorker=null;onMain()}};
+    const dead=setTimeout(()=>{if(w===shopWorker)down(null)},SHOP_HELLO_MS);
+    w.onmessage=e=>{clearTimeout(dead);const d=e.data;if(w!==shopWorker||d.hello)return;if(d.progress)progress(...d.progress);else if(d.cat)part(d.cat);else{w.terminate();if(d.error)fail(d.error);else finish(d.done)}};
+    w.onerror=down;w.postMessage({hello:1});w.postMessage(JSON.parse(JSON.stringify(payload)))}
   else onMain();
   function onMain(){setTimeout(()=>{try{finish(runAnalysis(items,todayDate(),SHOP_WEEKS,progress))}catch(e){fail(String(e&&e.message||e))}},30)}   // where workers aren't available
 }

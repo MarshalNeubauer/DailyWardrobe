@@ -52,6 +52,7 @@ function actFire(ev,attr,first,own){if(ev.cancelBubble)return;
     if(!own&&ACT_FIRST.has(name)!==first)continue;
     if(el.matches(':disabled'))continue;
     if(!ACTS[name]&&!actsIn)continue;   // its file hasn't run yet: the tap is dropped, not a page error
+    if(!ACTS[name]&&!window.dwEntry)continue;   // the app didn't start (all or nothing: the start-up card): its file never will, so neither is it one (D1-3-05)
     try{const f=ACTS[name];if(!f)throw new Error(`act.js: no handler named "${name}" (${attr})`);f(el,ev)}catch(e){actErr(e)}
     // stopped by the handler: nothing further out runs, nor document's and window's later listeners (the event never reached them before)
     if(ev.cancelBubble){if(!first)ev.stopImmediatePropagation();return}}}

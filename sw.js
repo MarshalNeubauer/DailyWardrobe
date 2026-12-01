@@ -15,12 +15,31 @@ const ASSETS=['./','index.html','styles.css','merge.js','bus.js','core.js','plan
 // (self, typed as what it is: a service worker's global scope, for the type check; the same object)
 const sw=/** @type {ServiceWorkerGlobalScope} */(/** @type {unknown} */(self));
 const ROOT=new URL('./',location.href),SCOPE=ROOT.pathname;   // the app's root, sw.js's folder (start.js registers it with that scope): '/DailyWardrobe/' on GitHub Pages, '/' in the tests
-sw.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'no-cache'})))))});
+/* only a whole file is kept (audit 2026-12-01, D1-3-01): an answer that is not a 200, is empty, or is an HTML page where a script, a
+   stylesheet, a picture or the manifest belongs (a filter's block page or a host's error page sent as 200) fails the whole download, as
+   cache.addAll's refusal of a 404 did; the install then fails (the next start tries again) and a refresh keeps the cache as it was */
+const fileOk=(u,r,b)=>{if(!r.ok||!b.length)return false;if(u==='./'||u==='index.html')return true;
+  let i=0;while(i<b.length&&b[i]<=32)i++;
+  return !/html/i.test(r.headers.get('content-type')||'')&&!(/\.(js|css|webmanifest)$/.test(u)&&b[i]===60)};   // (60: '<')
+async function fetchAll(cache,how){
+  const got=await Promise.all(ASSETS.map(async u=>{const q=new Request(u,how),r=await fetch(q);
+    if(!fileOk(u,r,new Uint8Array(await r.clone().arrayBuffer())))throw new Error('sw.js: '+u+' did not arrive whole ('+r.status+')');
+    return [q,r]}));
+  await Promise.all(got.map(([q,r])=>cache.put(q,r)))}   // (all at once, as addAll stores them)
+sw.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>fetchAll(c,{cache:'no-cache'})))});
 sw.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&!k.startsWith('dw-keep-')).map(k=>caches.delete(k)))).then(()=>sw.clients.claim()))});
 sw.addEventListener('message',e=>{const d=e.data||{};
   if(d.type==='skipWaiting')sw.skipWaiting();
   else if(d.type==='version'&&e.ports&&e.ports[0])e.ports[0].postMessage({version:+CACHE.replace(/\D+/g,'')||null});
-  else if(d.type==='refresh'&&e.ports&&e.ports[0]){const port=e.ports[0];e.waitUntil(refresh().then(r=>port.postMessage(r),()=>port.postMessage({ok:false})))}});
+  else if(d.type==='refresh'&&e.ports&&e.ports[0]){const port=e.ports[0];e.waitUntil(refresh().then(r=>port.postMessage(r),()=>port.postMessage({ok:false})))}
+  else if(d.type==='tidy')e.waitUntil(tidy())});
+/* {type:'tidy'} (about.js, at start-up): an older version's cache left behind (activate deletes them, but a version taken over at a
+   relaunch left the one before on the phone, audit 2026-12-01) goes, and so does an interrupted refresh's copy; never a newer version's
+   (one installed and waiting) nor the app's own data (dw-keep-*) */
+let refreshing=0;
+async function tidy(){const v=verOf(CACHE);
+  for(const k of await caches.keys()){const m=/^dw-v(\d+)(-r)?$/.exec(k);
+    if(m&&k!==CACHE&&(+m[1]<v||k===CACHE+'-r'&&!refreshing))await caches.delete(k)}}
 /* {type:'refresh'} (index.html's start-up catcher, after a page file failed: all or nothing, A1, 2026-11-28): is a newer version
    published? -> {newer:true}, and the page takes it (registration.update, skipWaiting). Else this version's files again, past every
    cache (cache:'reload'), into CACHE+'-r'; only when every one arrived are they copied over this version's cache, so a cache stored
@@ -30,11 +49,12 @@ const verOf=s=>+String(s).replace(/\D+/g,'')||0;
 async function refresh(){
   let latest=null;try{const r=await fetch('sw.js?check='+Date.now(),{cache:'no-store'});const m=r.ok&&/const CACHE='([^']+)'/.exec(await r.text());if(m)latest=m[1]}catch{}
   if(latest&&verOf(latest)>verOf(CACHE))return {newer:true};
-  const tmp=CACHE+'-r';
-  try{const c=await caches.open(tmp);await c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})));
+  const tmp=CACHE+'-r';refreshing++;
+  try{const c=await caches.open(tmp);await fetchAll(c,{cache:'reload'});
     const main=await caches.open(CACHE);for(const q of await c.keys()){const r=await c.match(q);if(r)await main.put(q,r)}
     await caches.delete(tmp);return {ok:true}}
-  catch{await caches.delete(tmp).catch(()=>{});return {ok:false}}}
+  catch{await caches.delete(tmp).catch(()=>{});return {ok:false}}
+  finally{refreshing--}}
 sw.addEventListener('fetch',e=>{
   const req=e.request,url=new URL(req.url);
   if(req.method!=='GET'||url.origin!==location.origin||req.cache==='no-store')return;   // let the browser handle it

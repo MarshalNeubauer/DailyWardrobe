@@ -207,7 +207,7 @@ const reviewfixes=async({ok,chromium,url,settle:settleFor})=>{
     ok(lw.real==='2026-9-3'&&lw.warm===null,`"Last worn" ignores days from before the pieces were in the wardrobe (${lw.real}, ${lw.warm})`);
     // the what-to-buy analysis gets the tags, not the pictures
     const pay=await p.evaluate(()=>{HOOK.items[0].photo='data:image/jpeg;base64,AAAA';HOOK.items[0].swatch='data:image/png;base64,BBBB';let sent=null;const W=window.Worker;
-      window.Worker=function(){this.postMessage=d=>{sent=d};this.terminate=()=>{}};HOOK.analyzeWardrobe();window.Worker=W;HOOK.shopBusy=null;
+      window.Worker=function(){this.postMessage=d=>{sent=d};this.terminate=()=>{}};HOOK.analyzeWardrobe();window.Worker=W;HOOK.shopBusy=null;HOOK.shopWorker=null;
       return {n:sent.list.length,pics:sent.list.some(i=>i.photo||i.swatch),kept:!!HOOK.items[0].photo,tags:sent.list.every(i=>i.type&&i.primaryColor)}});
     ok(pay.n>0&&!pay.pics&&pay.kept&&pay.tags,'the what-to-buy analysis is sent the tags only, no pictures');
     ok(errs.length===0,'no page errors ('+errs.join('; ')+')');

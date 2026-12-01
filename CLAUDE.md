@@ -101,6 +101,7 @@
 - the card in `#today` (`#start-fail`, `role="alert"`): "The app couldn’t start. Your wardrobe is safe on this phone: nothing was deleted. Check your connection, then try again." with Try again (same refresh and reload, never automatic)
 - after the entry ran: an error heard and Today empty 4 s after `load` shows the card; never over a drawn Today or the no-storage page; a later start-up overwrites it; start.js `startFailed` handles failures inside start-up
 - a slow start isn't a failure: while `window.startBusy` it rechecks every 4 s, up to a minute
+- a stalled load is one (D1-3-04): before `DOMContentLoaded`, no new Resource Timing entry for `STALL` (12 s) while visible → the retry (or the card within its 2 minutes), noted "no answer in 12 s: <files with no entry>"; a slow connection keeps entries coming
 - late failures (the owner's O1): the painting worker, analysis-worker.js or cal-worker.js not loading (a plain `Event`), or calendar.js's `import('./calparse.js')` failing, call toast.js `loadFailed`: once per page "Something didn’t load." with Reload, files refreshed in the background (`dwLoad` refresh); Reload keeps Add's cards (`add-keep`) and runs `dwLoad` reload; each feature keeps its fallback (painting, ranking, What to buy on the page; the calendar says it couldn't read)
 - report (localStorage `err_log`): "Start-up: reloaded once: …" (retry), "Start-up: the app didn’t start: …" (card), naming the failed file; written within 3 s, the reload waits for it
 - naming: "x.js: <error>"; an unloadable module fires `error` on every tag whose graph reaches it, so failed tags are refetched and the silent one named ("not loaded: about.js (404)", "(no answer)" offline, "(loads now)" by Resource Timing mid-deploy); WebKit's link error names no file, so the importer of the missing name is found
@@ -117,7 +118,7 @@
 
 #### modules and globals
 - a page file reads another's names only by `import {…} from './x.js';` (after its bus.js import) or through bus.js
-- only start.js's `startUp` goes on `globalThis` from a module; `tests/bridge.test.js` `GLOBALS` lists the 21 page globals with reasons: `startUp`, `appReady`, `startBusy`, `dwLoad`, `outfitMannequinSvg`, `mqData`, `MQ_RAW`, `DW_MERGE`, test switches (`ASM_CM_SIZE`, `ASM_NO_WORKER`, `ASM_TEST_OFF`, `DW_ANDROID`, `DW_BROWSER`, `DW_IOS`, `DW_STANDALONE`, `SETT_DEBUG`, `SETUP_AUTO`, `SYNC_OLD`, `SYNC_SEND_TEST`, `TEST_PLAN`) and `HOOK`; fails on an unlisted or unused one; merge.js's top-level names are page globals too
+- only start.js's `startUp` goes on `globalThis` from a module; `tests/bridge.test.js` `GLOBALS` lists the 22 page globals with reasons: `startUp`, `appReady`, `startBusy`, `dwEntry`, `dwLoad`, `outfitMannequinSvg`, `mqData`, `MQ_RAW`, `DW_MERGE`, test switches (`ASM_CM_SIZE`, `ASM_NO_WORKER`, `ASM_TEST_OFF`, `DW_ANDROID`, `DW_BROWSER`, `DW_IOS`, `DW_STANDALONE`, `SETT_DEBUG`, `SETUP_AUTO`, `SYNC_OLD`, `SYNC_SEND_TEST`, `TEST_PLAN`) and `HOOK`; fails on an unlisted or unused one; merge.js's top-level names are page globals too
 - `typeof` reads only for globals that may be missing: browser features (`ResizeObserver`, `AbortController`, `OffscreenCanvas` …), `outfitMannequinSvg`, merge.js's names (core.js `setHash`) and the painter's listed functions (their text is the fingerprint)
 - tests and tools reach module names only through `HOOK`: each file's `globalThis.HOOK=` line holds test-only names (getters, setters where a test assigns); the app never reads it; `BARE_READS_CHECK` fails a bare global read; `READS_KEPT` lists test files running an older build
 - an app file never assigns another's top-level name: it calls the owner's setter (`setWardrobe`, `setSel`, `setView`, `setEditing`, `setRestoring`, `setAsmOut`, `setWeather`, `setDbConn` …); imported `let`s are read live
@@ -602,6 +603,7 @@
 - the tap guards (add.js's and setup.js's capture listeners on `document`) stop a click before act.js's bubble listener hears it
 - a throwing handler or an unregistered name is a page error (`reportError`); handlers further out still run
 - a tap before its file registered is passed over until `DOMContentLoaded` (`actsIn`); after that an unknown name is a page error
+- except when the app didn't start (no `window.dwEntry`, the start-up card): an unknown name is passed over, no "Something went wrong" (D1-3-05)
 - an element not in the document gets no `data-act` handler from `el.click()`
 - a `data-act` element that isn't a control by tag (`ACT_CONTROL`: button, link, input, select, textarea, summary) needs its own click listener (Safari on iPhone clicks only elements with their own click handler; `document`'s doesn't count): `actTaps(root)` gives each such element under root an empty one (`actNone`, once); act.js calls it for index.html, and a file writing `data-act` onto a div, span, li or the like calls `actTaps` on its container afterward
 - a file field redrawn away while its picker is open still gets its handler (`actFileGone`): the opening click (capture on `document`) gives a `data-act-change` file field its own change listener, once (`ACT_FILES`), which runs the handler only if the field has left the document
@@ -1715,6 +1717,9 @@
 - Settings → About (`#sc-about`, `renderAbout`, which also runs kit.js `homeAbout`): version, updates, feedback, deleting data, privacy note
 - `appVersion()` (served `app-version`): `CACHE` in the cached `sw.js` (`swVersionOf`, `aboutReadVersion`), the version running
 - `checkForUpdate` (start-up, after `ABOUT_FRONT_MS` in front, every `ABOUT_CHECK_MS`, the button): `aboutLatest` fetches `sw.js` no-store; a higher number is downloaded and Update offered once (`aboutToasted`, `aboutShow`); never reloads by itself
+- `updateNow()` with a worker already waiting skips `reg.update()` (offline it failed with "Couldn’t download…": D1-2-01)
+- the "new version" toast (`aboutOffer`) waits while a question (`#ask-sheet.on`, above the toast) is open, rechecking every `ABOUT_OFFER_WAIT` (2 s) (D1-2-03)
+- `aboutTidy()` at start-up asks the controlling sw.js `{type:'tidy'}` (older versions' caches left by a relaunch takeover)
 - `updateNow()` asks only while a photo on Add is being read (`busy`/`multiBusy`; add-keep.js `addKeep` keeps the other cards), sends {type:'skipWaiting'}, reloads on `controllerchange`, gives up after `ABOUT_INSTALL_MS` (45 s); `aboutAdopt()` lets a same-version waiting worker take over (`aboutAsk`)
 - feedback: `sendFeedback` (`POST /feedback`, `x-app-token`, `aboutConn`), one at a time (`fbSending`), an empty tap within `FB_AGAIN_MS` (3 s) keeps "Thank you", 429 `kv-limit` names the reset (`aboutResetAt`), off after an ended invitation (`aboutLive`: `isConnected()`); `loadFeedback` lists `#fb-list` for the owner without bidi controls, asking `/me` only if `acctRole()` doesn't know
 - refusals show the server's `message` (or older `error`), never a code like `kv-limit` (`aboutErrText`, `ABOUT_CODES`)
@@ -2188,6 +2193,7 @@
 
 - module worker importing merge.js, core.js, planner.js, analysis.js (`applyCustom`, `items`, `settings`, `todayDate`, `rankLooks`, `runAnalysis`), setting state via core.js setters; keeps `Object.assign(globalThis,globalThis.DW_MERGE)` (core.js reads merge.js names as globals)
 - module workers need Safari 15 / iOS 15 (the app needs iOS 16.4)
+- answers `{hello:1}` with `{hello:1}`: scorecard.js (`RANK_HELLO_MS`) and shop.js (`SHOP_HELLO_MS`), 8 s each, treat a worker that never answers (an empty file) as not loaded: noted, `loadFailed`, worked out on the page (D1-3-03); cal-worker.js likewise with `{op:'hello'}` (calendar.js `CAL_HELLO_MS`, D1-3-08)
 
 ### `asm-worker.js`
 
@@ -2203,6 +2209,8 @@
 - one version at a time: install caches every `ASSETS` file into `CACHE` (`cache:'no-cache'`, 304 for unchanged), then cache-first (network-first mixed versions after a release); add new app files to `ASSETS` and bump `CACHE`; `sw.js` is in `ASSETS`; `tests/assets.test.js`
 - a new version waits for the next start or `{type:'skipWaiting'}` (about.js `updateNow`); `{type:'version'}` answers the version
 - `cache:'no-store'` requests go to the network; a worker asked for with a query comes from the cache
+- install and refresh keep only whole files (`fetchAll`, `fileOk`): a non-200, an empty body, or an HTML page (content-type, or `<` first) for a .js, .css, picture or manifest fails the whole download, so the install fails and a refresh keeps the cache (D1-3-01)
+- `{type:'tidy'}` (about.js `aboutTidy`): deletes `dw-v<N>` and `-r` caches of older versions, and its own `-r` when no refresh runs; never a newer (waiting) version's or `dw-keep-*`
 - `{type:'refresh'}` (start-up catcher's retry; answered on the port): newer `CACHE` → `{newer:true}`; else every file again with `cache:'reload'` into `CACHE+'-r'`, copied over only when all arrived → `{ok:true}`; offline or a file missing → `{ok:false}`, cache unchanged
 - an `ASSETS` file asked for under another folder is served from cache by its path's end (mq/ files too)
 - deep links go to the root (owner's OK; index.html at a deep path ran modules twice): a page under another folder answered 404 or nothing gets a 302 to `ROOT`, keeping query and `#…` (`#invite=` survives); existing pages (lab/gl-bench.html) unaffected
@@ -2737,6 +2745,7 @@
 - A verifier group's scripts share a lab port (verifier N: 9610+10×(N-1)) and run sequentially; each CR script is its own group and port (`groupOf`).
 - Exits 1 on any REPRODUCED or NO VERDICT; a non-passing script reruns alone after the rest and is named flaky; logs, kv files, profiles, screenshots go to git-ignored `tests/replay/.work/`.
 - The audit of 2026-12-01's replays are `D1-<verifier>-<n>.js` (helpers `_d1v<verifier>-lib.js`), in their verifier's port group like the W scripts.
+- D1-3-* and D1-2-01 (lane G1) start their labs on ports of their own (D1-3-*: 10400-10403, `_d1v3-lib.js` with a fault server for empty, HTML or stalled files; D1-2-01: 10406-10407), run in groups 3 and 2
 - W2-19-09 (text-size cap at 150%) is kept on purpose by the owner: REPRODUCED expected, NOT REPRODUCED fails "kept behavior changed" (`KEPT`).
 - Old builds replayed (26cd8b1, c4a549b, 7a28f96) are made with `git archive` into `.work/builds/<sha>` (`RP.old` in `tests/replay/harness/paths.js`); a shallow clone gives NO VERDICT: `git fetch --unshallow origin`.
 - No owner photos: `tests/replay/harness/make-photos.js` draws 18 photo-sized stand-ins into `.work/photos`.

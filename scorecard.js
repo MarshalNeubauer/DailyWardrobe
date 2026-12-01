@@ -43,15 +43,20 @@ function dialsFor(o){const k=outfitKey(o);if(dialMemo.c===cache&&dialMemo.k===k)
 /* ---- the rank: in analysis-worker.js (planner.js rankLooks), only for the day on screen, kept per day and outfit (rankMemo, like the
    dials); the card shows the dials at once and fills the rank line, the Why and the swaps in when the answer comes (rankFill) ---- */
 let rankMemo={c:null,k:'',v:null},rankW=null,rankN=0;const rankWait=new Map();
+const RANK_HELLO_MS=8000;   // how long a new worker has to answer its first message before it counts as not loaded
 /* the outfits the day allows: each slot's pieces of the day's kind in rotation that day (not away), no hand-pick pieces */
 function rankPools(o){const n=di(sel),pool=t=>items.filter(i=>i.type===t&&!isHandPick(i)&&inRotation(i,n)).sort((a,b)=>a.id<b.id?-1:1);
   return {top:pool(o.top?o.top.type:o.suitDay?'suit':'blazer'),bot:pool('pants'),shirt:pool('shirt'),tie:pool('tie'),shoes:pool('shoes'),belt:pool('belt'),watch:pool('watch'),socks:pool('socks')}}
 function rankWorker(){if(rankW!==null)return rankW||null;
   try{rankW=new Worker('analysis-worker.js',{type:'module'})}catch(e){rankW=false;return null}
-  rankW.onmessage=e=>{const d=e.data||{},w=rankWait.get(d.rank);if(!w)return;rankWait.delete(d.rank);if(d.res)w.done(d.res);else{console.warn('rank: '+d.error);w.done(null)}};
+  const me=rankW;
   // a worker that fails: the asks still waiting are worked out here instead, and the next ones too
-  rankW.onerror=e=>{if(!(e instanceof ErrorEvent)){errNote(new Error('The background check (analysis-worker.js) didn\u2019t start: it or a file it imports didn\u2019t load'));loadFailed()}   // (a load failure is a plain Event the page's error listener never hears: noted here, as main's classic worker's was)
-  rankW=false;const left=[...rankWait.values()];rankWait.clear();for(const w of left)setTimeout(()=>{try{w.done(rankLooks(w.P,w.o))}catch(e){w.done(null)}},30)};
+  const down=e=>{clearTimeout(dead);if(rankW!==me)return;if(!(e instanceof ErrorEvent)){errNote(new Error('The background check (analysis-worker.js) didn\u2019t start: it or a file it imports didn\u2019t load'));loadFailed()}   // (a load failure is a plain Event the page's error listener never hears: noted here, as main's classic worker's was)
+    try{me.terminate()}catch{}rankW=false;const left=[...rankWait.values()];rankWait.clear();for(const w of left)setTimeout(()=>{try{w.done(rankLooks(w.P,w.o))}catch(e){w.done(null)}},30)};
+  // one that never answers its first message (its file arrived empty: it loads and does nothing) didn't load either (D1-3-03)
+  const dead=setTimeout(()=>down(null),RANK_HELLO_MS);
+  rankW.onmessage=e=>{clearTimeout(dead);const d=e.data||{},w=rankWait.get(d.rank);if(!w)return;rankWait.delete(d.rank);if(d.res)w.done(d.res);else{console.warn('rank: '+d.error);w.done(null)}};
+  rankW.onerror=down;rankW.postMessage({hello:1});
   return rankW}
 function rankFor(o){if(!o||!hasOutfit(o))return null;if(window.TEST_PLAN)return TEST_PLAN.rank(o);const k=outfitKey(o);
   if(rankMemo.c===cache&&rankMemo.k===k)return rankMemo.v;   // (null while it is worked out)

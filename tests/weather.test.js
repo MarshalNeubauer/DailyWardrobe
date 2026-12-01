@@ -140,7 +140,7 @@ const climate=async({ok,chromium,url})=>{
     await p.waitForFunction(()=>Array.isArray(HOOK.climate)&&HOOK.climate.length===12,null,{timeout:5000}).catch(()=>{});   // the request is made before its answer fills the climate in
     ok(calls===2,'changing the location fetches that place\'s climate');
     // the what-to-buy analysis plans with it too
-    const pay=await p.evaluate(()=>{let sent=null;const W=window.Worker;window.Worker=function(){this.postMessage=d=>{sent=d};this.terminate=()=>{}};HOOK.analyzeWardrobe();window.Worker=W;HOOK.shopBusy=null;return Array.isArray(sent.climate)&&sent.climate.length});
+    const pay=await p.evaluate(()=>{let sent=null;const W=window.Worker;window.Worker=function(){this.postMessage=d=>{sent=d};this.terminate=()=>{}};HOOK.analyzeWardrobe();window.Worker=W;HOOK.shopBusy=null;HOOK.shopWorker=null;return Array.isArray(sent.climate)&&sent.climate.length});
     ok(pay===12,'the what-to-buy analysis is given the climate too');
     ok(errs.length===0,'no page errors ('+errs.join('; ')+')');
   }finally{await browser.close()}
