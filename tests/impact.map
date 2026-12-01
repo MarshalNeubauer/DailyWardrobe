@@ -1,5 +1,4 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	49f26edc69d7b23c2eb4
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -2741,6 +2740,7 @@ asmtwill.test.js	sync.js	<loaded>	afterPull	pulledYet	syncNeedsPull	syncNow	sync
 asmtwill.test.js	tag-request.js	<loaded>
 asmtwill.test.js	tagging.js	<loaded>
 asmtwill.test.js	tests/fixedplan.js	<any>
+asmtwill.test.js	tests/webkit.js	<any>
 asmtwill.test.js	theme.js	<loaded>	applyTheme
 asmtwill.test.js	toast.js	<loaded>
 asmtwill.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}

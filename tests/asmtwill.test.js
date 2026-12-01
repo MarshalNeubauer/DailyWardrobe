@@ -41,10 +41,11 @@ module.exports=async({ok,chromium,url})=>{
     const d=await p.evaluate(()=>{const S=(c,c2,pattern)=>({id:'d'+c+c2+pattern,type:'suit',primaryColor:c,secondaryColor:c2,pattern});
       const tw=i=>HOOK.asmTwillTex(i).cloth.mix,mi=(i,k)=>{const w=HOOK.asmMicroTex(i,k).wv;return {mix:w.mix,amp:w.amp}};
       return {navyHb:tw(S('navy','white','herringbone')),greyBrown:tw(S('midgrey','brown','twill')),
-        navySk:mi(S('navy','white','sharkskin'),'sharkskin'),greySk:mi(S('grey','charcoal','sharkskin'),'sharkskin'),plainSk:mi(S('navy','','sharkskin'),'sharkskin'),
+        navySk:mi(S('navy','white','sharkskin'),'sharkskin'),greySk:mi(S('grey','charcoal','sharkskin'),'sharkskin'),plainSk:mi(S('navy','','sharkskin'),'sharkskin'),navyHt:mi(S('navy','white','houndstooth'),'houndstooth'),
         keep:[HOOK.asmC2Keep([.01,.02,.07],[.9,.9,.9],.11),HOOK.asmC2Keep([.3,.3,.3],[.05,.05,.05],.11),HOOK.asmC2Keep([.6,.6,.6],[.62,.62,.62],.11)]}});
     ok(d.navyHb>0&&d.navyHb<.05&&Math.abs(d.greyBrown-.22)<1e-9,`a navy herringbone's white is mixed in lightly (${d.navyHb.toFixed(4)} of .22), a mid grey twill's darker brown fully (${d.greyBrown})`);
     ok(d.navySk.mix<.1&&d.navySk.amp>.06&&Math.abs(d.greySk.mix-.45)<1e-9&&Math.abs(d.greySk.amp-.06)<1e-9&&d.plainSk.mix===0&&d.plainSk.amp===.12,`a navy sharkskin's white is faint and its own shading comes back (${JSON.stringify(d.navySk)}); a darker second color and a one-color sharkskin are as before`);
+    ok(d.navyHt.mix>.15&&d.navyHt.mix<.6&&d.navyHt.amp===.03,`a navy houndstooth's white teeth keep a visible check (its own cap, ASM_C2_DL_HT: mix ${d.navyHt.mix.toFixed(3)} of .9)`);
     ok(d.keep[0]>0&&d.keep[0]<.2&&d.keep[1]===1&&d.keep[2]===1,`asmC2Keep: navy with white ${d.keep[0].toFixed(3)}, a darker second color 1, a pale cloth a near color 1`);
     ok(!errs.length,'no page errors: '+errs.join('; '));
   }finally{await browser.close()}

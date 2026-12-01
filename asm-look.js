@@ -7,7 +7,7 @@ import {COLORS,colOf,patBase} from './core.js';
 import {CHECK_PATS,STRIPE_PATS,settSig,texPat,usableSett} from './detect.js';
 import {comboKey,comboSig,fnv64,keepRender,listAt,picsDrawn,renders,workerBase,workerList} from './photo-keys.js';
 import {ASM_CMV,ASM_CM_KINDS} from './asm-keys.js';
-import {ASM_C2_DL,asmC2Keep,ASM_BARV,ASM_CLOSEUP_MM,ASM_HB_AMP,ASM_HB_BREAK,ASM_HB_FLECK,ASM_HB_FLOAT,ASM_HB_FLOATL,ASM_HB_GRAIN,ASM_HB_MM,ASM_HB_MOTTLE,ASM_HB_PBRK,ASM_HB_RIB,ASM_HB_SNAP,ASM_HB_SOFT,ASM_HB_THIN,ASM_HB_TR,ASM_HB_YARN,ASM_LIN,ASM_LINE_PX,ASM_METAL,ASM_MICRO,ASM_MICRO_KINDS,ASM_ON,ASM_PX_MM,ASM_RETRY_MS,ASM_SHIRT_MM,ASM_STRIPE,ASM_STRIPE_PX,ASM_SUITV,ASM_TEX_MIN_MM,ASM_TIEV,ASM_TIE_FIG_MAX,ASM_TIE_TEX_MAX,ASM_TR_CAP,ASM_TWEED,ASM_TWILL,ASM_VER,asmData,asmGetting,asmHbCw,asmImg,asmImgOf,asmLinen,asmMicroGrid,asmRetryAt,asmRun,asmStripeCount,asmSuitTexMemo,asmTieMemo,asmTried} from './assemble.js';
+import {ASM_C2_DL,ASM_C2_DL_HT,asmC2Keep,ASM_BARV,ASM_CLOSEUP_MM,ASM_HB_AMP,ASM_HB_BREAK,ASM_HB_FLECK,ASM_HB_FLOAT,ASM_HB_FLOATL,ASM_HB_GRAIN,ASM_HB_MM,ASM_HB_MOTTLE,ASM_HB_PBRK,ASM_HB_RIB,ASM_HB_SNAP,ASM_HB_SOFT,ASM_HB_THIN,ASM_HB_TR,ASM_HB_YARN,ASM_LIN,ASM_LINE_PX,ASM_METAL,ASM_MICRO,ASM_MICRO_KINDS,ASM_ON,ASM_PX_MM,ASM_RETRY_MS,ASM_SHIRT_MM,ASM_STRIPE,ASM_STRIPE_PX,ASM_SUITV,ASM_TEX_MIN_MM,ASM_TIEV,ASM_TIE_FIG_MAX,ASM_TIE_TEX_MAX,ASM_TR_CAP,ASM_TWEED,ASM_TWILL,ASM_VER,asmData,asmGetting,asmHbCw,asmImg,asmImgOf,asmLinen,asmMicroGrid,asmRetryAt,asmRun,asmStripeCount,asmSuitTexMemo,asmTieMemo,asmTried} from './assemble.js';
 import {TIE_DARK_L,TIE_DARK_X,TIE_TEX_K,fabricDef} from './draw.js';
 import {asmNkBaseOf} from './asm-color.js';
 import {asmCmOutKey,asmCmStamp,asmJob,asmKindOf} from './asm-cm-job.js';
@@ -68,7 +68,7 @@ function asmMicroTex(i,kind){const L=ASM_LIN,lin=h=>{h=String(h).replace('#','')
   let c2=COLORS[i.secondaryColor]?lin(COLORS[i.secondaryColor]):null,keep=1;
   // the main color dominates (asmC2Keep): share = the figure's mean amount of the second color, (1 - v) / 2 over its thread grid; the
   // less of it is mixed in, the more of the figure's own shading (amp) shows, up to a one-color figure's, so the weave stays visible
-  if(c2){const g=asmMicroGrid(kind);let s=0;for(let q=0;q<g.length;q++)s+=(1-g[q])/2;keep=asmC2Keep(c,c2,C.mix*s/g.length)}
+  if(c2){const g=asmMicroGrid(kind);let s=0;for(let q=0;q<g.length;q++)s+=(1-g[q])/2;keep=asmC2Keep(c,c2,C.mix*s/g.length,kind==='houndstooth'?ASM_C2_DL_HT:ASM_C2_DL)}
   // a houndstooth with no second colour is tonal: its teeth a darker shade of the cloth (a dark cloth's lighter)
   if(!c2&&kind==='houndstooth'){const y=.2126*c[0]+.7152*c[1]+.0722*c[2],k=y>.05?.35:2.6;c2=c.map(v=>Math.min(1,v*k))}
   return {c:new Float32Array(c),TW:1,TH:1,mm:10,linen:false,cloth:null,wv:{kind,N:C.N,thr:C.thr,amp:c2&&kind!=='houndstooth'?C.amp*(1-.5*keep):C.amp,mix:c2?C.mix*keep:0,c2:c2?new Float32Array(c2):null,g:asmMicroGrid(kind)}}}
