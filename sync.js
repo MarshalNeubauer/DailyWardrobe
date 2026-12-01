@@ -152,6 +152,12 @@ function syncNow(){
   if(!syncRun){const run=syncOnce().finally(()=>{if(syncRun===run)syncRun=null});syncRun=run;return run}
   if(!syncAgain){const run=syncRun;syncAgain=run.catch(()=>{}).then(()=>{syncAgain=null;return syncNow()})}
   return syncAgain}
+/* what the backup holds, fetched and merged with nothing sent (D1-6-02: a phone not synced since another imported the same sheet
+   checked its duplicates against its own copy and doubled the wardrobe). No upload, so no server write: a tester's changes still go up
+   at the usual time. A sync already running fetches it anyway. -> true when this phone now holds the backup's copy */
+function syncPull(){if(!syncNeedsPull())return Promise.resolve(false);
+  if(syncRun)return syncRun.then(r=>!!r,()=>false);
+  const run=syncOnce(true).finally(()=>{if(syncRun===run)syncRun=null});syncRun=run;return run}
 const setSyncMark=(rev,saved,sig)=>{try{localStorage.setItem('sync_mark',JSON.stringify({url:syncUrl(),v:rev+':'+saved,sig}))}catch{}};
 /* last_sync by the corrected time (core.js nowMs), as the server's times it is compared with (CR-5-06: syncWiped held the backups of a phone
    whose clock was behind, its last_sync read as before the server's wipe) */
@@ -169,7 +175,7 @@ function clockTell(){if(Math.abs(clockSkew)<CLOCK_TELL)return;let told=null;try{
   toast(clockText(clockSkew),12000)}
 function clockText(s){const a=Math.abs(s),h=a/3600e3,d=h/24,y=d/365.25,n=(v,w)=>`${v} ${w}${v===1?'':'s'}`;
   const by=y>=.9?n(Math.round(y),'year'):d>=1.5?n(Math.round(d),'day'):n(Math.max(1,Math.round(h)),'hour');
-  return `Your phone’s clock is ${by} ${s>0?'behind':'ahead'}. Your changes are dated by the right time anyway. To fix the clock, turn on Set Automatically in Settings → General → Date & Time.`}
+  return `Your phone’s clock is ${by} ${s>0?'behind':'ahead'}. To fix it, turn on Set Automatically in Settings → General → Date & Time.`}
 /* stamps on this phone over CLOCK_AHEAD past the corrected time (saved while the clock was ahead, before a server had answered, or the
    server's marks from before it checked them) are put back to now, once the gap is known: what was edited then is kept, and wins a merge
    as an ordinary change made now. A holiday list fetched "in the future" is fetched again (fetched 0). -> whether anything changed */
@@ -202,7 +208,7 @@ function syncJoinAt(){try{const j=JSON.parse(localStorage.getItem('sync_join')||
 /* (by the corrected clock, core.js nowMs: kit.js compares it with days' stamps, which use it; CR-5-15) */
 function syncJoinMark(token){try{if(!syncJoinAt()&&token)localStorage.setItem('sync_join',JSON.stringify({k:token.slice(-6),at:syncMark()?1:nowMs()}))}catch{}}   // (a phone that synced with this server before this version: in the account all along)
 /* one round of the small sync, after GET ?lite=1 answered remote: true/false as syncOnce, or {again:{since, all, legacy}} */
-async function syncLite(remote,local,url,token,inline){
+async function syncLite(remote,local,url,token,inline,pull){
   const raw=await phIn({items:remote.items||[],days:remote.days||[],tombstones:remote.tombstones||{},settings:remote.settings||null},local,url,token),got=cleanState(raw);   // (core.js cleanState: records from outside)
   // records the check left out are not "lacking" here (else every sync asked for everything again): kept per backup in sync_off
   const gi=new Set(got.items.map(i=>i.id)),gd=new Set(got.days.map(d=>d.date));let off={};try{off=JSON.parse(localStorage.getItem('sync_off')||'{}')||{}}catch{}
@@ -221,6 +227,7 @@ async function syncLite(remote,local,url,token,inline){
   const lacks=Object.entries(ix.i).some(([id,s])=>!offI.has(id)&&!(id in has?has[id]>=s:(now.tombstones[id]||0)>=s||dead.has(id)))||Object.entries(ix.d).some(([d,u])=>!offD.has(d)&&!(d in hasD)||(hasD[d]<u&&!gotD.has(d)))||(ix.s>0&&!(now.settings&&(now.settings.updated||0)>=ix.s));
   if(lacks&&!remote.all)return {again:{all:true}};
   pullDone();   // this device now holds everything the backup does: start-up writers may run (before the upload: they save on a current copy)
+  if(pull)return true;   // only fetching (syncPull): the upload waits for the next ordinary sync
   // what the backup lacks: records newer than its own, tombstones it doesn't have
   const K=slotsOf('sync-send'),share=K.kitShareFilter?.(now,null,syncJoinAt());   // (not the sample wardrobe: kit.js)
   const up={items:share.items.filter(i=>!(i.id in ix.i)||stamp(i)>ix.i[i.id]),days:share.days.filter(d=>!(d.date in ix.d)||K.kitSentStamp?.(d)>ix.d[d.date]||keptD(d)),
@@ -255,12 +262,13 @@ async function syncSaved(p,pr,token,now){
   setSyncMark(pr.rev,pr.saved,stateSig(now));slotsOf('sync-send').kitShareDone?.();synced();restoreDone();
   if(stateSig(await localState())!==stateSig(mergeState(now,{})))scheduleSync();   // something changed while uploading
   return true}
-async function syncOnce(){
+/** @param {boolean} [pull] only fetch and merge what the backup holds, upload nothing (syncPull) */
+async function syncOnce(pull){
   const url=syncUrl(),token=localStorage.getItem('app_token')||'';
   if(!url){setSyncStatus('Not connected.');return false}
   if(!token){setSyncStatus('Not connected: paste your invite link under Connection.');return false}
   if(localStorage.getItem('invite_ended')===token){setSyncStatus(ENDED);return false}
-  syncing=true;setSyncStatus('Syncing…');syncJoinMark(token);
+  syncing=true;if(!pull)setSyncStatus('Syncing…');syncJoinMark(token);
   try{
     let lite=SYNC_LITE&&!!(self.crypto&&crypto.subtle),since=null,all=false,full=0;const inline=new Set();
     syncSendMax=SYNC_SEND_MAX;let extra=0;   // (extra: rounds for photo batches, which don't count as retries)
@@ -277,13 +285,14 @@ async function syncOnce(){
       if(!r.ok)throw new Error(remote.message||remote.error||'HTTP '+r.status);
       if(quick&&remote.same){synced();pullDone();return true}
       if(remote.wiped&&syncWiped(remote.wiped)){pullDone();return false}   // deleted on another phone: asked first (nothing merged or sent)
-      if(remote.lite===1){const res=await syncLite(remote,local,url,token,inline);if(!res||res===true)return res;
+      if(remote.lite===1){const res=await syncLite(remote,local,url,token,inline,pull);if(!res||res===true)return res;
         const a=res.again;if(a.all)all=true;if(a.since){since=a.since;all=false}if(a.legacy)lite=false;if(a.batch&&extra<SYNC_BATCH_MAX)extra++;continue}
       if(++full>3)break;
       if(remote.data)remote.data=cleanState(remote.data);   // records from outside (core.js)
       await adoptBackupSettings(local,remote.data);   // a device's first contact with a backup: the backup's settings win (safety.js)
       // upload what is actually stored now (it may include edits made during this sync)
       const now=mergeState(await applyMerged(local,remote.data||{}),remote.data||{}),out=cleanState(slotsOf('sync-send').kitShareFilter?.(now,remote.data,syncJoinAt()));pullDone();   // (out: what is sent, without the sample wardrobe)
+      if(pull)return true;
       if(remote.data&&stateSig(out)===stateSig(remote.data)){setSyncMark(remote.rev,remote.saved,stateSig(now));synced();restoreDone();return true}
       if(syncPaused()){setSyncStatus(localStorage.getItem('sync_pause_msg')||'Today’s backups are used up.');return false}
       const p=await fetch(url,{method:'PUT',headers:{'content-type':'application/json','x-app-token':token},body:JSON.stringify({baseRev:remote.rev||0,day:isoKey(new Date(nowMs())),...(restoreWanted()?{reason:'restore'}:{}),data:out})});   // data last: the server reads a large backup's few leading fields without parsing the whole
@@ -294,6 +303,7 @@ async function syncOnce(){
     }
     throw new Error('another device kept saving at the same time; try again');
   }catch(e){
+    if(pull)return false;   // (only fetching: the next ordinary sync says what failed)
     // this phone's own storage refused (full, closed): said where it is seen, in the app's words (W1-11-05: a phone joining with full storage
     // showed an empty Welcome, and only Settings said "Backup failed: IDBTransaction will abort…")
     // (always toasted, not through saveFailed's 1.5 s once-only: on joining, a start-up write had failed a moment before and its toast was
@@ -327,7 +337,7 @@ async function adoptBackupSettings(local,data){
 serve('backed-up-words',backedUpWords);
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,TESTER_SYNC_MS,backupFullMsg,get syncDue(){return syncDue},set syncDue(v){syncDue=v},syncJoinAt,syncJoinMark,get syncLater(){return syncLater},syncTap,get syncing(){return syncing},set syncing(v){syncing=v},applyMerged,backedUpWords,localState,pulledYet,scheduleSync,syncNow,syncPaused,syncRedraw,get syncRun(){return syncRun},get syncTimer(){return syncTimer}};
-export {setSyncStatus,syncNetText,syncWaiting,pauseTillTomorrow,syncPaused,backupFullMsg,backedUpWords,tabBrowser,safariTab,restoring,syncing,syncTimer,syncRun,syncDue,localState,applyMerged,syncLater,syncRedraw,syncLaterRun,syncNeedsPull,pulledYet,afterPull,syncTap,WIPED_SYNC,syncNow,syncJoinAt,syncJoinMark,TESTER_SYNC_MS,scheduleSync,setRestoring,adoptBackupSettings,SYNC_SEND_MAX,syncStart};
+export {setSyncStatus,syncNetText,syncWaiting,pauseTillTomorrow,syncPaused,backupFullMsg,backedUpWords,tabBrowser,safariTab,restoring,syncing,syncTimer,syncRun,syncDue,localState,applyMerged,syncLater,syncRedraw,syncLaterRun,syncNeedsPull,pulledYet,afterPull,syncTap,WIPED_SYNC,syncNow,syncPull,syncJoinAt,syncJoinMark,TESTER_SYNC_MS,scheduleSync,setRestoring,adoptBackupSettings,SYNC_SEND_MAX,syncStart};
 /* start-up's step (A9): what ran as this file loaded, read app.js's connRestored and start.js's onSyncedData. start.js startUp calls it
    first, so its listeners still come after every other file's (wardrobe.js's and cost.js's flush when the app is hidden come before a sync
    then, and account.js's 'online' before this one), and the first sync waits on connRestored after account.js and before start-up's own

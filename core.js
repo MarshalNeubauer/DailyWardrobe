@@ -618,8 +618,18 @@ const METAL_TONES={gold:['#fbefc4','#d4b04a','#8a6d12'],silver:['#f7f8f9','#c4c8
    clocks say. In background workers (no localStorage) nowMs() is Date.now() */
 const CLOCK_MIN=3000,CLOCK_AHEAD=10*6e4;   // a gap under CLOCK_MIN is noise; a stamp over CLOCK_AHEAD past the corrected time is from a wrong clock
 let clockSkew=0;try{clockSkew=+localStorage.getItem('clock_skew')||0}catch{}
-const nowMs=()=>Date.now()+clockSkew;
-const nextStamp=prev=>Math.max(nowMs(),(+prev||0)+1);
+/* never backwards (the audit's D1-6-01): a clock set back by hand, or a fast clock put right, dated the next edit hours too old, and it lost
+   silently to another phone's earlier edit. Time since the page opened (or since the last sync put the clock right) is counted by the
+   browser's steady clock (performance.now, which a clock change leaves alone), so nowMs() is never below that; and every record's new
+   stamp is above the last one this phone made (localStorage stamp_top), across restarts too. A clock moved ahead still reads ahead until a
+   sync learns the gap (clockFix then puts such stamps back) */
+const clockSteady=typeof performance==='object'&&performance&&typeof performance.now==='function'?()=>performance.now():null;
+let clockBase=0,clockAt=0;
+const clockAnchor=()=>{if(clockSteady){clockBase=Date.now()+clockSkew;clockAt=clockSteady()}};
+clockAnchor();
+const nowMs=()=>{const t=Date.now()+clockSkew;return clockSteady?Math.max(t,Math.round(clockBase+clockSteady()-clockAt)):t};
+let stampTop=0;try{stampTop=+localStorage.getItem('stamp_top')||0}catch{}
+const nextStamp=prev=>{const t=Math.max(nowMs(),(+prev||0)+1,stampTop+1);stampTop=t;try{localStorage.setItem('stamp_top',String(t))}catch{}return t};
 // the corrected date (local midnight): todayDate() itself while no gap is known (or a test sets the day, TODAY_OVERRIDE)
 const trueToday=()=>{if(!clockSkew||TODAY_OVERRIDE)return todayDate();const d=new Date(nowMs());return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 /* ---- items field by field (merge.js mergeItem): the field stamps fs = {u, b, s} of an item saved by put() (app.js) */
@@ -796,7 +806,8 @@ const MONTH_EASE='cubic-bezier(.2,.8,.2,1)';
 /* the setters other files call to assign these lets (restructure S1a, 2026-11-25): once files import each other an imported binding is read-only */
 function setWeather(v){weather=v}
 function setClimate(v){climate=v}
-function setClockSkew(v){clockSkew=v}
+function setClockSkew(v){clockSkew=v;clockAnchor();   // (the server's time is the truth: counted on from it)
+  if(stampTop>nowMs()){stampTop=nowMs();try{localStorage.setItem('stamp_top',String(stampTop))}catch{}}}   // (made while the clock was ahead: clockFix puts those back)
 function setTodayOverride(v){TODAY_OVERRIDE=v}   // (analysis-worker.js holds the day it was asked about: the restructure S6f)
 /* (moved from add-more.js with its text unchanged, the restructure S6a) */
 const fmtDay=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric'})};

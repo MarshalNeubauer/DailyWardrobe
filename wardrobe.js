@@ -151,6 +151,7 @@ async function setItemField(id,k,v){
   const it=items.find(x=>x.id===id);if((!it)&&itemGoneTell(id))return;if(!it||!WARD_FIELDS.includes(k))return;v=noBidi(v).trim().slice(0,WARD_MAX[k]);if((it[k]||'')===v)return;   // (noBidi: no right-to-left overrides, W2-12-06, core.js)
   if(v)it[k]=v;else delete it[k];if(it.sample)it.sampleMine=1;   // his edit (also when typed text is saved after the sheet closed: kit.js kitEdited)
   await put(it);
+  if(k==='name'||k==='brand')planDirty();   // Today's pieces card and picker say the name and brand from the plan (D1-10-01: the old name stayed until a reload)
   if(k==='material'){runHooks('wardrobe-changed');return}   // Other shows or hides its field
   wardRefresh();const h=$('#iv-title');if(h&&editing===id){h.textContent=itemTitle(it)||TYPES[it.type]||'Item';h.className=titleCls(it)}}
 /* (the Add card's name, brand, notes and Material are kept on the card by add-card.js setQField) */

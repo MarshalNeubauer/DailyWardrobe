@@ -11,7 +11,7 @@ import {acts} from './act.js';
 import {runHooks} from './bus.js';
 import {renderAdd} from './add.js';
 import {WARD_MAX} from './fields.js';
-import {syncNow} from './sync.js';
+import {syncNow,syncPull} from './sync.js';
 import {kit,kitClose,kitEl,setKit,kitInert,kitHist,kitItem,kitStore,kitUnsave,kitDelMany,kitFail} from './kit.js';
 import {KIT_EDIT_MS,kitEdited} from './kit-sample.js';
 let kitImpBusy=false;   // an import being written (kitImportGo)
@@ -262,7 +262,16 @@ function kitBsAway(e){const b=$('#kit-backdrop');if(b)b.classList.remove('on');e
   kitBsT=setTimeout(()=>{if(e.classList.contains('on'))return;e.classList.remove('going','kbs');e.inert=false;e.innerHTML=''},noMotion()?0:320)}
 function kitImportSwipe(){if(kitSwipeOn)return;kitSwipeOn=true;const e=kitEl();
   sheetSwipe(e,{head:'.kit-head',body:()=>e.querySelector('.kit-body'),backdrop:()=>$('#kit-backdrop'),live:()=>!!kit&&e.classList.contains('kbs')&&!kitImpBusy,close:()=>kitClose()})}
-function kitImportOpen(){kitImp=null;const e=kitEl(),prev=kit?kit.hist:undefined;setKit({cards:[],at:0,then:null,from:document.activeElement});if(prev!==undefined)kit.hist=prev;kitBs(true);kitImportSwipe();
+/* the backup's copy fetched as the sheet opens (D1-6-02: a phone not synced since another phone imported the same sheet doubled the
+   wardrobe, its duplicate check seeing only its own pieces); the preview is checked again once it is in. kitImportGo waits for it */
+let kitPulling=null;
+const KIT_PULL_MS=8000;   // (no longer than this: a stalled connection doesn't hold the import)
+function kitPullStart(){const p=syncPull().catch(()=>false);kitPulling=p;
+  p.then(()=>{if(kitPulling===p)kitPulling=null;if(kitImp&&!kitImpBusy&&kitRemark(kitImp.rows))kitPrevDraw()})}
+/* the rows marked against the wardrobe as it is now -> whether what they add or update changed (the person's own ticks stay otherwise) */
+function kitRemark(rows){const sig=x=>[x.have,x.upd,x.dup,x.add].join('|'),was=rows.map(sig),on=rows.map(x=>x.on);kitDupMark(rows);
+  let ch=false;rows.forEach((x,k)=>{if(sig(x)===was[k])x.on=on[k];else ch=true});return ch}
+function kitImportOpen(){kitImp=null;kitPullStart();const e=kitEl(),prev=kit?kit.hist:undefined;setKit({cards:[],at:0,then:null,from:document.activeElement});if(prev!==undefined)kit.hist=prev;kitBs(true);kitImportSwipe();
   e.innerHTML=`<div class="kit-head"><span class="kit-grab" aria-hidden="true"></span><div class="kit-ht">${KIT_TABLE}<h2 id="kit-title">Import from a spreadsheet</h2></div><button type="button" class="kit-x" data-act="kitShut" aria-label="Close">✕</button></div>
 <div class="kit-body" data-card="import"><p>One row per piece. The first row names the columns; only <b>Type</b> and <b>Color</b> are needed (a Description column is read for patterns and styles, a Qty column for how many; a list with one piece per line, like “Navy suit”, works too). Importing the sheet again updates the pieces it changed. From Numbers, Excel or Google Sheets, export the sheet as CSV, or copy the rows and paste them below.</p>
 ${kitLastRow()}<div class="btns"><button type="button" data-act="kitTemplateTap">Download a template</button><label class="btn">Choose a CSV file<input type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" class="vfile" data-act-change="kitFilePick"></label></div>
@@ -349,7 +358,11 @@ function kitApply(it,x){const c=x.card;for(const k of x.diff){
   else if(k==='season'){if(c.season==='all')delete it.season;else it.season=c.season}
   else it[k]=c[k]}return it}
 /* Add N items: written in one go (a second tap does nothing, a kill stores all or nothing), then one Undo; Cancel and ✕ wait for it */
-async function kitImportGo(){if(!kitImp||kitImpBusy)return;const rows=kitImp.rows.filter(x=>x.ok&&x.on&&!items.some(i=>i.id===x.card.id));
+async function kitImportGo(){if(!kitImp||kitImpBusy)return;
+  if(kitPulling){const p=kitPulling,b=$('#kit-imp');kitImpBusy=true;if(b)b.disabled=true;
+    try{await Promise.race([p,new Promise(r=>setTimeout(r,KIT_PULL_MS))])}finally{kitImpBusy=false}
+    if(!kitImp)return;if(kitRemark(kitImp.rows)){kitPrevDraw();return}kitImpBtn()}   // pieces that came in meanwhile: shown, nothing added yet
+  const rows=kitImp.rows.filter(x=>x.ok&&x.on&&!items.some(i=>i.id===x.card.id));
   const cards=[],olds=[],news=[];
   for(const x of rows){const n=kitAdds(x);for(let k=0;k<n;k++)cards.push(k?{...x.card,id:crypto.randomUUID()}:x.card);
     const it=kitUpds(x)&&items.find(i=>i.id===x.upd);if(it){olds.push(JSON.parse(JSON.stringify(it)));news.push(kitApply(JSON.parse(JSON.stringify(it)),x))}}
