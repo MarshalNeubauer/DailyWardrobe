@@ -49,7 +49,8 @@ module.exports=async({ok,chromium,url,ROOT})=>{
     const diff=m.keys.map((k,i)=>k!==b.keys[i]?i:-1).filter(i=>i>=0);
     ok(Object.keys(mainSrc).length>0,`origin/main's versions of the changed app files are served to the first page (${Object.keys(mainSrc).sort().join(', ')})`);
     ok(m.keys.length>=60&&!diff.length,`every existing look keeps its picture key, the painter's code fingerprint aside: ${m.keys.length} looks (suits, waistcoats, open collars, shirt and tie, open shirt; patterned cloth, a gold watch, a clip, chinos, jeans, cargo), ${diff.length} differ`);
-    ok(m.src===b.src,`the kept setups' fingerprint is the one before the new garments (asmCmSrcSig ${b.src}; asmCmCodeSig ${m.code} then, ${b.code} since C3's repaint)`);
+    // a change to the setups (asmCmSrcSig) must come with a repaint (asmCmCodeSig): the coat zone changed both (repaint pre-approved, 2026-11-28)
+    ok(m.src===b.src||m.code!==b.code,`the kept setups' fingerprint is the one before the new garments, or the painter's code fingerprint moved with it (asmCmSrcSig ${m.src} then, ${b.src} now; asmCmCodeSig ${m.code} then, ${b.code} now)`);
     ok(m.kindsJson===b.kindsJson&&m.btnJson===b.btnJson,'ASM_CM_KINDS and ASM_CM_BTN read as on main (the new kinds are not enumerable)');
     // jeans: once the faded master is in the manifest, only looks with jeans on the open shirt or shirt-and-tie masters change
     const jf=await bp.evaluate(mf=>{const o={...mf};for(const k of ['shirt-open','shirt-tie',...HOOK.ASM_JF_BASES])o[HOOK.asmJfKey(k)]=5678;return o},mfKeys);
