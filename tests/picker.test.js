@@ -121,9 +121,10 @@ const beltswap=async({ok,chromium,url,settle})=>{
     // after `e` was read, so "nothing is saved" failed 4 runs in 20: the day is let come to rest first, and "saved" compares the
     // record without its stamps, so a rewrite of the same pieces is not a change)
     await setup(['black']);await settle(p,200);
-    // (at rest = the day recorded with its pieces, not only locked (the recording waits for the first pull, late on a loaded machine),
-    // and the same over 8 looks, each after an idle moment)
-    {let last=null,n=0;for(let i=0;i<150&&n<8;i++){const s=await p.evaluate(async()=>{await new Promise(r=>(self.requestIdleCallback||setTimeout)(()=>r(0),{timeout:700}));await HOOK.recordRun;const r=HOOK.dayRecs[HOOK.key(HOOK.sel)]||{};return r.ids&&r.updated||0});n=s&&s===last?n+1:0;last=s;await settle(p,100)}}
+    // (at rest = the day recorded with its pieces, not only locked, and the same over 8 looks, each after an idle moment; the recording
+    // waits for the first pull and then for a drawing of Today, which on a loaded machine was the swap's own: so Today is drawn again
+    // until it is recorded)
+    {let last=null,n=0;for(const end=Date.now()+30000;Date.now()<end&&n<8;){const s=await p.evaluate(async()=>{await new Promise(r=>(self.requestIdleCallback||setTimeout)(()=>r(0),{timeout:700}));await HOOK.recordRun;const r=HOOK.dayRecs[HOOK.key(HOOK.sel)]||{};if(!r.ids)HOOK.renderToday();return r.ids?JSON.stringify(r):''});n=s&&s===last?n+1:0;last=s;await settle(p,100)}}
     const e=await st();
     await p.evaluate(()=>HOOK.swapSlot('belt'));await settle(p,300);
     const f=await st();

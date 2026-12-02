@@ -2659,7 +2659,7 @@
 - A test's "kill" (reload) first stops the page keeping anything (`addRestoreState='killed'`, `addcards`'s kill checks, `nu2fix2`'s `restart`): a reload lets the dying page's handler save, a kill never does.
 - Toasts: uniform reads the words the moment it shows and focuses Undo, which keeps a toast up (`toastOff` in toast.js) as a finger would.
 - A check after a tap waits for the stored change and its redraw together (`kitsetup-taps`: the item sheet redrew late on a loaded machine); pickerfocus waits for the old control to leave the page before its 500 ms; both give actions 20 s and loads 60 s (8 s ran out).
-- picker.test lets Today's background recording come to rest (`recordRun`, idle moments) before a "nothing is saved" check, and compares the day record without its stamps; its past-day check waits for Nov 9's record, not 400 ms.
+- picker.test draws Today until the day is recorded with its pieces and at rest (`recordRun`, idle moments; the recording waits for the first pull and a drawing) before a "nothing is saved" check, and compares the day record without its stamps; its past-day check waits for Nov 9's record, not 400 ms.
 - `actsindex`'s `tap` and uniform's `press` give targets 20 s to be visible and still; errreport waits ≤5 s for the error to be marked sent; `sw.test.js`'s same-version takeover gives the earlier worker 20 s.
 - `addsheet`'s `rise` reads the sheet's position the moment the page changes (MutationObserver, before any frame): busy WebKit draws a slide's first frame late.
 - `retry.test.js`'s "no service worker" case has its own server (`swServer`) so earlier service workers can't take the broken copy; it counts core.js requests (`st.served`).
