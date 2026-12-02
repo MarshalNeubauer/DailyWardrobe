@@ -148,6 +148,8 @@ async function kitUnsave(b){if(!b)return;
   if(kitBatch===b)kitBatch=null;planDirty();todayDirty();if(b.qs.length)multiMsg('');   // ("Saved 5 items to your wardrobe." stayed over the cards Undo brought back)
   if(b.qs.length&&$('#add')&&!$('#add').hidden)renderAdd();else if($('#wardrobe')&&!$('#wardrobe').hidden)runHooks('wardrobe-changed');
   const ol=(b.olds||[]).length;   // (b.olds: pieces an import updated, put back as they were)
+  // (b.kept: an import's pieces changed since, on this phone or another, which its Undo left: kit-import.js kitImpUndo, D1-6-05)
+  if(b.kept){const n=b.its.length,k=b.kept;toast(`Undone: ${[n?`${n} item${n===1?'':'s'} taken out`:'',ol?`${ol} piece${ol===1?'':'s'} as ${ol===1?'it was':'they were'}`:''].filter(Boolean).join(', ')}. ${k===1?'The one changed since stays.':`The ${k} changed since stay.`}`,4000);return}
   toast(ol?`Undone: ${b.its.length?`${b.its.length} item${b.its.length===1?'':'s'} taken out, `:''}${ol} piece${ol===1?'':'s'} as ${ol===1?'it was':'they were'}.`:b.its.length===1?'Undone: the item is back on Add.':`Undone: ${b.its.length} items taken out.`,3000)}
 
 /* ---- many items at once (the import, the sample, their Undo and removal), each in ONE transaction (2026-11-15, the new-user audit:

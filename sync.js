@@ -108,11 +108,26 @@ async function applyMerged(local,incoming,rolled){const m=mergeState(local,incom
   // decided by stamps alone, a setting changed here during the sync kept the stored copy whole and the other phone's setting was not written)
   if(m.settings)await atomic('meta','settings',r=>{const cur=r&&r.v,w=cur?mergeSettings(cur,m.settings):m.settings;return w===cur?null:{put:{k:'settings',v:w}}});
   const now=await localState();
-  if(stateSig(now)!==stateSig(local)){const open=editing&&items.find(i=>i.id===editing);
-    setWardrobe({items:now.items});planDirty();onSyncedData(now);syncRedraw(['today','wardrobe','add','stats'].find(t=>!$('#'+t).hidden));syncSettingsRedraw();
-    if(open)slotsOf('synced').itemSynced?.(open)}   // the item sheet follows the new copy (item-view.js)
+  if(stateSig(now)!==stateSig(local)){syncShow(now);tabTell()}
   return now;
 }
+/* the stored copy (now) brought on screen, after a sync merged changes in or another tab saved some (tabRefresh) */
+function syncShow(now){const open=editing&&items.find(i=>i.id===editing);
+  setWardrobe({items:now.items});planDirty();onSyncedData(now);syncRedraw(['today','wardrobe','add','stats'].find(t=>!$('#'+t).hidden));syncSettingsRedraw();
+  if(open)slotsOf('synced').itemSynced?.(open)}   // the item sheet follows the new copy (item-view.js)
+/* ---- another tab of the app (D1-2-02): tabs share one database and one sync mark, so what one tab saved or synced in was never read by
+   the other until it restarted (its own sync found nothing new: the mark already said so), and its next change started from its old copy.
+   Each change here, and each sync that brought changes, sets localStorage tab_saved; the other tabs hear it (a storage event, which a tab
+   never gets for its own writes) and read the database again, shown as after a sync (syncShow). An older app's tab sets no tab_saved, but
+   its backups set sync_mark, which counts too. No server call; a hidden tab reads it when it comes back. ---- */
+const TAB_MS=150;
+let tabT=0,tabWait=false,tabSig='',tabSay=0;
+function tabTell(){clearTimeout(tabSay);tabSay=setTimeout(()=>{try{localStorage.setItem('tab_saved',String(Date.now()))}catch{}},TAB_MS)}
+function tabHeard(){tabWait=true;clearTimeout(tabT);if(document.visibilityState!=='hidden')tabT=setTimeout(tabRefresh,TAB_MS)}
+async function tabRefresh(){if(!tabWait)return;
+  if(syncRun){syncRun.finally(()=>{clearTimeout(tabT);tabT=setTimeout(tabRefresh,TAB_MS)});return}   // (a sync of this tab's own first: it shows what it merges)
+  tabWait=false;let now;try{now=await localState()}catch(e){console.warn('another tab’s changes not read',e);return}
+  const sig=stateSig(now);if(sig===tabSig)return;tabSig=sig;syncShow(now)}
 /* Settings open while a sync brought changes: its controls are drawn again from the merged settings (2026-11-15, the audit: the Suit vest
    and Dark shirts dropdowns kept the old value until Settings was closed and opened again, and a user could "fix" it back). Not while a
    field in it is being typed in: then once the field is left */
@@ -207,7 +222,7 @@ async function clockFix(){const t=nowMs(),lim=t+CLOCK_AHEAD,st=await localState(
     if(c.holidays&&(+c.holidays.fetched||0)>lim){c.holidays.fetched=0;if(c.kh)c.kh.holidays=setHash(c.holidays);if(c.ks)c.ks.holidays=t;ch=true}
     if((+c.updated||0)>lim||ch){c.updated=t;await metaPut('settings',c);n++}}
   if(!n)return false;
-  const now=await localState();setWardrobe({items:now.items});planDirty();onSyncedData(now);return true}
+  const now=await localState();setWardrobe({items:now.items});planDirty();onSyncedData(now);tabTell();return true}
 /* ---- the small sync (worker.js syncLiteGet / syncLitePost). A newer worker answers GET /sync?lite=1&since=<the version last agreed
    on> with only the records changed since, with photos as references (dwph:<hash>), every tombstone, and what it holds of each record
    (idx: its stamp); this device fetches only the photos it lacks (?ph=), merges, and POSTs only the records newer than the backup's,
@@ -335,7 +350,7 @@ async function syncOnce(pull){
 const TESTER_SYNC_MS=15*60000;
 /* sync_wait: a change made here that no backup has taken yet (cleared by synced); the Backup summary says so (settings.js backupSummary) */
 /* sync_wait and syncDue by the corrected clock (core.js nowMs), as last_sync and the pause (CR-5-15) */
-function scheduleSync(){clearTimeout(syncTimer);try{if(!localStorage.getItem('sync_wait'))localStorage.setItem('sync_wait',String(nowMs()))}catch{}
+function scheduleSync(){clearTimeout(syncTimer);tabTell();try{if(!localStorage.getItem('sync_wait'))localStorage.setItem('sync_wait',String(nowMs()))}catch{}
   if(acctRole()==='tester'){if(!syncDue)syncDue=nowMs();syncTimer=setTimeout(syncNow,Math.max(1000,syncDue+TESTER_SYNC_MS-nowMs()));return}
   syncTimer=setTimeout(syncNow,2500)}
 /* the setters other files call to assign these lets (restructure S1a, 2026-11-25): once files import each other an imported binding is read-only */
@@ -365,7 +380,9 @@ export {setSyncStatus,syncNetText,syncWaiting,pauseTillTomorrow,syncPaused,backu
 /** @param {(m:any)=>void} onSynced */ function syncStart(onSynced){onSyncedData=onSynced;
   document.addEventListener('visibilitychange',()=>{
     if(document.visibilityState==='hidden'&&syncDue)syncNow();   // a tester's waiting changes, as the app closes
-    else if(document.visibilityState==='visible'&&nowMs()-(+localStorage.getItem('last_sync')||0)>60000)syncNow()});
+    else if(document.visibilityState==='visible'&&nowMs()-(+localStorage.getItem('last_sync')||0)>60000)syncNow();
+    if(document.visibilityState==='visible'&&tabWait)tabHeard()});   // another tab saved while this one was hidden
+  addEventListener('storage',e=>{if(e.key==='tab_saved'||e.key==='sync_mark')tabHeard()});   // (another tab saved or backed up: tabRefresh)
   addEventListener('pagehide',()=>{if(syncDue)syncNow()});
   // back online after a backup that couldn't reach the server: try again at once
   addEventListener('online',()=>{if(syncWaiting(localStorage.getItem('sync_status')))syncNow()});
