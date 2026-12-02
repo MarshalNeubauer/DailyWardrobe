@@ -371,10 +371,20 @@ async function kitImportGo(){if(!kitImp||kitImpBusy)return;
   const prog=(k,n)=>{if(b&&(k%20===0||k===n))b.textContent=`Adding ${k} of ${n}…`};   // (all of it is kept only once the last is written)
   let ok=false,list=[];try{list=cards.map(kitItem);ok=await kitStore(list,cards.length>40?prog:null,news)}finally{kitImpBusy=false;for(const x of cx)if(x)x.disabled=false}
   if(!ok){kitImpBtn();return}
+  const at=new Map([...list,...news].map(i=>[i.id,i.updated||0]));   // (each piece's stamp as the import left it: the Undo's "changed since")
   const ids=list.map(i=>i.id);kitImp=null;if(ids.length)try{localStorage.setItem(KIT_IMP_LAST,JSON.stringify({ids,at:Date.now()}))}catch{}
   kitClose();if($('#add')&&!$('#add').hidden)renderAdd();else if($('#wardrobe')&&!$('#wardrobe').hidden)runHooks('wardrobe-changed');
   const said=[ids.length?`Imported ${ids.length} item${ids.length===1?'':'s'}`:'',news.length?`${ids.length?'updated':'Updated'} ${news.length} piece${news.length===1?'':'s'}`:''].filter(Boolean).join(' and ');
-  toast(`${said}.`,KIT_IMP_UNDO_MS,{label:'Undo',fn:()=>kitUnsave({its:ids,qs:[],olds})})}
+  toast(`${said}.`,KIT_IMP_UNDO_MS,{label:'Undo',fn:()=>kitImpUndo(ids,olds,at)})}
+/* the import's Undo (D1-6-05: a piece renamed on another phone within its 20 s went too, on every phone, with no word): it takes out
+   the pieces this import added and puts back the ones it updated, matched by id, and only while each is as the import left it (at: its
+   stamp then). A connected phone first fetches the backup (syncPull: no upload, so no server write), so a change made on another phone
+   counts; offline it goes on with what it has. A piece changed since stays, and the toast says so */
+async function kitImpUndo(ids,olds,at){try{await Promise.race([syncPull(),new Promise(r=>setTimeout(r,KIT_PULL_MS))])}catch{}
+  const same=id=>{const c=items.find(i=>i.id===id);return !c?null:(c.updated||0)<=(at.get(id)||0)};
+  const its=ids.filter(id=>same(id)),back=olds.filter(o=>same(o.id)),kept=[...ids,...olds.map(o=>o.id)].filter(id=>same(id)===false).length;
+  if(!its.length&&!back.length){if(kept)toast(kept===1?'Not undone: the piece was changed since.':`Not undone: the ${kept} pieces were changed since.`,4000);return}
+  return kitUnsave({its,qs:[],olds:back,kept})}
 /* imports made on the 14 Nov version saved a row naming an own colour as its place in settings.custom.colors ("0", "1"), shown as "None",
    drawn grey and planned as no colour (W1-2-01): such a colour becomes the one its own colour's name means today (kitColour: "Gray" and
    "Navy" the app's gray and navy, W1-2-02; "Mocha" the own Mocha), fitted to the type. Run once the first sync is merged (start.js
