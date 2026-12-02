@@ -8,8 +8,10 @@ V.run(async () => {
   await V.openItem(B, 'Brown belt'); await V.rot(B); await V.closeItem(B);
   const B1 = await V.item(B, id);
   await V.bgfg(B);
+  for (let i = 0; i < 40; i++) { const d = await V.kvData().catch(() => null), it = d && (d.items || []).find(x => x.id === id); if (it && it.paused) break; await V.sleep(500) }   // (B's backup on the server)
   await A.background(); await V.sleep(800); await A.advance(61000); await A.foreground();
-  await V.sleep(1000); await A.page.waitForFunction(() => !HOOK.syncing, null, { timeout: 20000 }); await V.sleep(800);
+  // B's change arrived (the foreground sync can start late on a loaded machine: read before it, the check proved nothing)
+  await A.page.waitForFunction(id => !HOOK.syncing && !!(HOOK.items.find(i => i.id === id) || {}).paused, id, { timeout: 30000 }).catch(() => {}); await V.sleep(800);
   const pulled = { item: await V.item(A, id), label: await A.page.locator('#item-view .rotbtn').innerText(), sheetOpen: await A.page.evaluate(() => !!HOOK.editing) };
   await A.shot('w04-stale');
   await V.rot(A);

@@ -5,7 +5,7 @@ const RP = require('../harness/paths.js');
 const fs = require('fs'), { spawn } = require('child_process');
 const H = RP.H;
 const P = require(H + 'phone.js');
-const PORT = 9770, WURL = `http://127.0.0.1:${PORT + 1}/`;
+const PORT = RP.port(9770), WURL = `http://127.0.0.1:${PORT + 1}/`;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let lab = null, L = null; const phones = [];
 async function startLab(tag) {
@@ -39,7 +39,7 @@ async function phone(tag, iso) {
   const ph = await P.openPhone({ profile: `verify17-${tag}`, fresh: true, time: iso }); phones.push(ph); await seedIds(ph);
   await mock('clock', { at: new Date(iso).toISOString() });
   await ph.page.goto(L.appUrl); await ph.ready(); await sleep(1500); await checkUrl(ph);
-  await tapText(ph, /^Skip$/); await sleep(800);
+  if (await ph.skipSetup()) await sleep(800);   // (phone.js: waits for the page's load, when the setup opens)
   if (!(await tapText(ph, /Try a sample wardrobe/))) throw new Error('no sample button');
   await sleep(4000);
   for (let i = 0; i < 3; i++) await tapText(ph, /^(Keep it|OK|Got it|Close)$/);
@@ -111,12 +111,13 @@ async function wardrobePhone(tag, iso) {
   const ph = await P.openPhone({ profile: `verify17-${tag}`, fresh: true, time: iso }); phones.push(ph); await seedIds(ph);
   await mock('clock', { at: new Date(iso).toISOString() });
   await ph.page.goto(L.appUrl); await ph.ready(); await sleep(1500); await checkUrl(ph);
-  await tapText(ph, /^Skip$/); await sleep(800);
+  if (await ph.skipSetup()) await sleep(800);   // (phone.js: waits for the page's load, when the setup opens)
   await ph.page.evaluate(async () => { await HOOK.addCustomColor({ name: 'Dusty pink', hex: '#D8A1A8', base: 'tan', types: ['suit'] }); HOOK.settings.vestMode = 'always'; await HOOK.saveUserSettings() });
   await ph.tap('#fr-add'); await sleep(800); await ph.tap('#add-import'); await sleep(800);
   await ph.page.fill('#kit-paste', ''); await ph.tap('#kit-paste'); await ph.page.keyboard.insertText(WARDROBE); await sleep(1200);
   const bad = await ph.page.evaluate(() => HOOK.kitImp ? HOOK.kitImp.rows.filter(r => !r.ok || (r.probs && r.probs.length)).map(r => r.line + ':' + (r.why || r.probs.join('; '))) : ['no import']);
   await ph.tap('#kit-imp'); await sleep(3000);
+  await ph.page.waitForFunction(() => HOOK.items.length >= 35 && HOOK.items.some(i => i.type === 'watch'), null, { timeout: 30000 }).catch(() => {});
   for (let i = 0; i < 3; i++) await tapText(ph, /^(Keep it|OK|Got it|Close|Done)$/);
   await ph.page.evaluate(async () => { const w = HOOK.items.find(i => i.type === 'watch'); w.band = 'leather'; w.primaryColor = 'brown'; w.metal = 'gold'; w.updated = Date.now(); await HOOK.txs('items', 'readwrite', s => s.put(w)); HOOK.cache = {} });
   await ph.page.locator('#n-today').click(); await sleep(1500);

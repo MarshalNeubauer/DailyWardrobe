@@ -4,7 +4,7 @@ const RP = require('../harness/paths.js');
 const fs=require('fs'),{spawn}=require('child_process');
 const ROOT=RP.SCRATCH;
 const P=require(RP.H+'phone.js');
-const PORT=9660,W=`http://127.0.0.1:${PORT+1}/`,APP=`http://127.0.0.1:${PORT}/index.html`;
+const PORT=RP.port(9660),W=`http://127.0.0.1:${PORT+1}/`,APP=`http://127.0.0.1:${PORT}/index.html`;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const log=(...a)=>console.log(...a.map(x=>typeof x==='string'?x:JSON.stringify(x)));
 let lab=null,off=0;const phones=[];
@@ -28,7 +28,9 @@ async function newInvite(name){const r=await fetch(W+'invites',{method:'POST',he
 async function checkWorker(ph){const w=await ph.page.evaluate(()=>localStorage.worker_url||null);if(w&&w!==W)throw new Error('WORKER URL WRONG: '+w)}
 async function open(profile,url){const ph=await P.openPhone({profile:'verify6-'+profile,fresh:true,time:worldNow()});phones.push(ph);
   await ph.page.goto(url||APP);await ph.ready();await sleep(1500);await checkWorker(ph);await skipSetup(ph);return ph}
-async function skipSetup(ph){for(let i=0;i<3;i++){const s=await ph.page.$('#setup:not([hidden]) button:has-text("Skip")');if(s&&await s.isVisible()){await s.click();await sleep(500)}else break}}
+// (phone.js skipSetup waits for the page's load first: on a loaded machine the setup opened after the one look this took, then covered the
+// page and took the script's next tap; W1-6-02, W1-6-06)
+async function skipSetup(ph){if(await ph.skipSetup())await sleep(500)}
 async function tapText(ph,txt,scope=''){const l=ph.page.locator(`${scope} button:visible`,{hasText:txt}).first();await l.scrollIntoViewIfNeeded({timeout:8000});const b=await l.boundingBox();await ph.tapAt(b.x+b.width/2,b.y+b.height/2);await sleep(500)}
 async function confirmDialog(ph,txt){await ph.page.locator('button:visible',{hasText:txt}).last().click();await sleep(800)}
 const CSV=`Type,Colour,Pattern,Name
@@ -48,9 +50,12 @@ Belt,Black,,Black belt
 `;
 async function openImport(ph){await ph.tap('#n-wardrobe');await sleep(600);await ph.tap('#ward-add');await sleep(700);await ph.tap('#add-import');await sleep(700)}
 async function importRows(ph){await openImport(ph);await ph.page.fill('#kit-paste',CSV);await sleep(600);await ph.tap('#kit-imp');await sleep(1500);
+  await ph.page.waitForFunction(()=>HOOK.items.length>=13,null,{timeout:30000}).catch(()=>{});
   const n=await ph.page.evaluate(()=>HOOK.items.length);if(n<13)throw new Error('import gave '+n)}
 // a tester's phone backs up when it goes to the background
-async function backup(ph){await ph.background();await sleep(2500);await ph.foreground();await sleep(1500)}
+// (then waits for that backup, and the pull on coming back, to end: 2.5 s and 1.5 s weren't always enough on a loaded machine)
+const idle=ph=>ph.page.waitForFunction(()=>!HOOK.syncing&&!HOOK.syncDue,null,{timeout:30000}).catch(()=>{});
+async function backup(ph){await ph.background();await sleep(2500);await idle(ph);await ph.foreground();await sleep(1500);await idle(ph)}
 // "a minute later": the phone's clock moves past the 60 s foreground-sync gap, then background and back
 async function later(ph){await ph.advance(70000);await backup(ph)}
 const names=ph=>ph.page.evaluate(()=>HOOK.items.map(i=>i.name||i.type));

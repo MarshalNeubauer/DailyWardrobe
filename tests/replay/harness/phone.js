@@ -81,6 +81,18 @@ async function openPhone({profile='phone',fresh=false,timezoneId='Asia/Kuwait',l
       for(const s of db.objectStoreNames){o[s]=await new Promise(rr=>{try{const c=db.transaction(s).objectStore(s).count();c.onsuccess=()=>rr(c.result);c.onerror=()=>rr('?')}catch{rr('?')}})}db.close();r(o)}})}return out});
   ph.shot=async(name,full=false)=>{const f=path.join(ROOT,'shots',`${profile}-${name}.png`);await ph.page.screenshot({path:f,fullPage:full}).catch(e=>ph.errors.push('shot failed '+e.message));return f};
   ph.ready=()=>ph.page.waitForFunction(()=>window.appReady,null,{timeout:30000});
+  /* ph.started(): appReady and the page's load event both passed, so the setup has made up its mind (start.js startJobs runs setup.js
+     setupStart before appReady, but only once the page has loaded: appReady alone can come first, and on a loaded machine the setup
+     then opened seconds after a script had looked for it and moved on, covering the page and taking its next taps) */
+  ph.started=()=>ph.page.waitForFunction(()=>window.appReady&&document.readyState==='complete',null,{timeout:60000});
+  /* ph.skipSetup(): once started, Skip on a setup that opened by itself, waiting until it has closed; false when none opened. A setup on
+     an invited phone closes by itself when the account's wardrobe arrives (setup.js setupYield), so Skip is clicked in the page in one step
+     (a touch at its place after a look could land on Settings' gear under it, or wait on a button that had gone: W1-6-02, W2-12-01) */
+  ph.skipSetup=async()=>{await ph.started();let tapped=false;
+    for(let i=0;i<6;i++){
+      if(!(await ph.page.evaluate(()=>{const s=document.querySelector('#setup.on #su-skip');if(!s)return false;s.click();return true})))return tapped;
+      tapped=true;await ph.page.waitForFunction(()=>!document.querySelector('#setup.on #su-skip'),null,{timeout:8000}).catch(()=>{})}
+    throw new Error('the setup did not close on Skip')};
   return ph;
 }
 const mock=async(port,what,body)=>{const r=await fetch(`http://127.0.0.1:${port+1}/__mock/${what}`,{method:body===undefined?'GET':'POST',headers:{'content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});return r.json()};
