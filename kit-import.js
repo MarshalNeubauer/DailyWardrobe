@@ -14,6 +14,7 @@ import {WARD_MAX} from './fields.js';
 import {syncNow,syncPull} from './sync.js';
 import {kit,kitClose,kitEl,setKit,kitInert,kitHist,kitItem,kitStore,kitUnsave,kitDelMany,kitFail} from './kit.js';
 import {KIT_EDIT_MS,kitEdited} from './kit-sample.js';
+import {LOOK_COATS,lookHasPat} from './look-base.js';
 let kitImpBusy=false;   // an import being written (kitImportGo)
 
 /* ---- import from a spreadsheet ----
@@ -176,7 +177,12 @@ function kitRow(c,line){const probs=[],given=new Set();
   const srcs=[c.desc,c.notes,c.name,c.type].filter(Boolean),txt=srcs.map(kitNorm).join(' | '),dws=kitWords(c.desc),dpat=kitPatWords(dws,type);
   let pattern='solid';if(hasPat(type)){if(c.pattern){const p=kitPattern(c.pattern,type);if(p===undefined)probs.push(`pattern “${c.pattern}” read as plain`);else{pattern=p;given.add('pattern')}}
     else{const f=dpat||[c.notes,c.name,c.type].filter(Boolean).map(s=>kitPatWords(kitWords(s),type)).find(Boolean);if(f){pattern=f.p;given.add('pattern')}}}
-  const card={id:crypto.randomUUID(),manual:true,type,primaryColor:col,secondaryColor:c2||null,tertiaryColor:c3||null,pattern,metal:mtl?mtl.k:'silver',leather:'calf'};
+  // a coat outside the Look beta (audit D1-8-05): drawn plain, its sheet showing no pattern and no way to change a second color, so a
+  // pattern or other colors the row gives are left out, and said
+  const plain=kitPlainCoat(type);let k2=c2,k3=c3;
+  if(plain){if(c.pattern&&kitPattern(c.pattern,type)!=='solid')probs.push(`pattern “${c.pattern}” left out (coats show no pattern)`);
+    if(k2||k3){probs.push(`${k2&&k3?'second and third colors':k2?'second color':'third color'} left out (coats show one color)`);k2=k3=null;given.delete('tertiaryColor')}}
+  const card={id:crypto.randomUUID(),manual:true,type,primaryColor:col,secondaryColor:k2||null,tertiaryColor:k3||null,pattern,metal:mtl?mtl.k:'silver',leather:'calf'};
   if(type==='socks'){const plain=pattern==='solid';card.toeColor=plain&&c2?c2:null;if(plain){card.secondaryColor=null;card.tertiaryColor=null}}   // a plain sock's second colour is its toe cap (2026-11-17: its own field)
   // an "Also has" column (accents, 2026-11-16): its colours in one cell ("red, gold"), the item's own three left out, at most 4 (a new
   // piece only: a re-import's update of a piece he has leaves its accents, KIT_UPD)
@@ -297,7 +303,9 @@ function kitPasteShow(t){setTimeout(()=>{if(!t.isConnected)return;const b=t.clos
 async function kitImportFile(f){if(!f)return;let t='';
   try{t=kitDecode(await f.arrayBuffer())}catch{try{t=await f.text()}catch(e){console.warn('file not read',e);kitImp=null;const el=$('#kit-prev');if(el)el.innerHTML='<p class="kit-err">This file couldn’t be read. Try again, or open it and paste the rows.</p>';kitImpBtn();return}}
   const ta=$('#kit-paste');if(ta)ta.value='';kitImportText(t,true)}
-const kitDupKey=i=>[i.type,i.primaryColor,i.secondaryColor||'',hasPat(i.type)?i.pattern||'solid':'solid',kitNorm(i.name||'')].join('|');
+/* a coat with the Look beta off: plain, one color (kitRow); a piece he has matches by its main color alone (its second color isn't shown) */
+const kitPlainCoat=t=>LOOK_COATS.includes(t)&&!lookHasPat(t);
+const kitDupKey=i=>[i.type,i.primaryColor,kitPlainCoat(i.type)?'':i.secondaryColor||'',hasPat(i.type)?i.pattern||'solid':'solid',kitNorm(i.name||'')].join('|');
 /* what a row would change on a piece he has (the fields the row says, kitRow's given), in KIT_UPD's order */
 const KIT_UPD=[['pattern','solid'],['name',''],['brand',''],['material',''],['notes',''],['vest','no'],['cuff','button'],['trouserKind','dress'],['shoeStyle','oxford'],['leather','calf'],['season','all'],['metal','silver'],['tertiaryColor','']];
 const KIT_TEXT=['name','brand','material','notes'];

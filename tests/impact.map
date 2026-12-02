@@ -1,5 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	9348dd6b754a052ae11f
+# tested	8c7da1bcfa3aff2a6f44
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -268,7 +268,7 @@ accents.test.js	index.html	<loaded>
 accents.test.js	item-photo.js	<loaded>	paperHint	photoTools	ptIcon	setPhEdit	smallPhotos
 accents.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 accents.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	E	itemBody	ivCareSum	ivDetailSum	ivSummary	oddVestList	page-shown	renderWardrobe	sete
-accents.test.js	kit-import.js	<loaded>	kitColour	kitCols	kitFixOldImports	kitHead	kitLeft	kitNear	kitNorm	kitPatWords	kitPattern	kitQtyIn	kitRead	kitRow	kitSplit	kitType	kitTypeOne	kitWords
+accents.test.js	kit-import.js	<loaded>	kitColour	kitCols	kitFixOldImports	kitHead	kitLeft	kitNear	kitNorm	kitPatWords	kitPattern	kitPlainCoat	kitQtyIn	kitRead	kitRow	kitSplit	kitType	kitTypeOne	kitWords
 accents.test.js	kit-sample.js	<loaded>	kitHasSample	kitSampleBanner	kitSampleMigrate	kitSampleNote	kitStartRow	kitUserEdit
 accents.test.js	kit.js	<loaded>	@servekitquiet	homeAbout	homeLabel	kitItem	kitSaved	start-safety
 accents.test.js	locale.js	<loaded>	appLocale
@@ -801,7 +801,7 @@ additemacts.test.js	add-sheet.js	<loaded>	@servenpsid	addManual	addManualTap	nps
 additemacts.test.js	add.js	<loaded>	@document.addEventListenerclick	addNoteText	cardByHand	cardSkip	cardStop	dropTexture	errToHand	measureGuess	multiMsg	multiNote	renderAdd	saveAllTap	skipCard	stopRead	wbNote
 additemacts.test.js	analysis.js	<loaded>
 additemacts.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	S	addEventListener.once	addTombstones	afterDom	afterScripts	aiLabel	announce	atomic	busyLabelFor	cap1	cardAt	cardIx	cardOf	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	deadCanvas	deadPic	del	fitNav	fitNavSoon	focusActs	focusAt	focusFind	focusKey	focusOpens	focusSafe	focusWatch	generateSwatch	get flt	get queue	imgOf	keepFocus	loadImg	metaGet	metaPut	put	qAt	refreshSwatch	setEditing	setFlt	setSel	setView	shrink	texSwatches	tx	txFail	txs	window.fetch
-additemacts.test.js	asm-cm-job.js	<loaded>	asmCmRoute	asmGapNote	asmWtWants
+additemacts.test.js	asm-cm-job.js	<loaded>	asmCmRoute	asmCuDark	asmCuTile	asmCuTile1	asmCuWants	asmGapNote	asmWtWants
 additemacts.test.js	asm-cm-page.js	<loaded>
 additemacts.test.js	asm-color.js	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmKind	asmCmPref	asmCuPatch	asmCuWrap	asmPileKind
 additemacts.test.js	asm-gl.js	<loaded>
@@ -947,7 +947,7 @@ addsheet.test.js	index.html	<loaded>
 addsheet.test.js	item-photo.js	<loaded>
 addsheet.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
 addsheet.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	page-shown	renderWardrobe
-addsheet.test.js	kit-import.js	<loaded>	importOpenTap	kitAdds	kitBd	kitBs	kitBsAway	kitColour	kitCols	kitDiff	kitDupKey	kitDupMark	kitHead	kitImpBtn	kitImpTap	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitLastImp	kitLastRow	kitLeft	kitNorm	kitPasteFocus	kitPasteShow	kitPasteType	kitPatWords	kitPattern	kitPrevDraw	kitPullStart	kitQtyIn	kitQtyOut	kitRead	kitRow	kitSplit	kitType	kitTypeOne	kitUpds	kitWords
+addsheet.test.js	kit-import.js	<loaded>	importOpenTap	kitAdds	kitBd	kitBs	kitBsAway	kitColour	kitCols	kitDiff	kitDupKey	kitDupMark	kitHead	kitImpBtn	kitImpTap	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitLastImp	kitLastRow	kitLeft	kitNorm	kitPasteFocus	kitPasteShow	kitPasteType	kitPatWords	kitPattern	kitPlainCoat	kitPrevDraw	kitPullStart	kitQtyIn	kitQtyOut	kitRead	kitRow	kitSplit	kitType	kitTypeOne	kitUpds	kitWords
 addsheet.test.js	kit-sample.js	<loaded>	kitHasSample	kitSampleBanner	kitStartRow
 addsheet.test.js	kit.js	<loaded>	@backOnkit	@servekitquiet	get kit	homeAbout	homeLabel	kitClose	kitDelMany	kitEl	kitHist	kitInert	kitItem	kitSaved	kitShut	kitStore	kitTombs	kitTx	kitUnsave	setKit	start-safety
 addsheet.test.js	locale.js	<loaded>	appLocale
@@ -3416,6 +3416,7 @@ backgesture-over.test.js	tests/backgesture-parts.js	<any>
 backgesture-over.test.js	tests/fixedplan.js	<any>
 backgesture-over.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 backgesture-over.test.js	tests/fixtures/suit-mink.jpg	<loaded>
+backgesture-over.test.js	tests/webkit.js	<any>
 backgesture-over.test.js	theme.js	<loaded>	applyTheme
 backgesture-over.test.js	toast.js	<loaded>	toastDrop	undoOff
 backgesture-over.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -3952,6 +3953,8 @@ bridge.test.js	tests/replay/scripts/D1-6-03.js	<any>
 bridge.test.js	tests/replay/scripts/D1-6-04-old.js	<any>
 bridge.test.js	tests/replay/scripts/D1-6-04.js	<any>
 bridge.test.js	tests/replay/scripts/D1-8-02.js	<any>
+bridge.test.js	tests/replay/scripts/D1-8-05.js	<any>
+bridge.test.js	tests/replay/scripts/D1-8-06.js	<any>
 bridge.test.js	tests/replay/scripts/D1-9-01.js	<any>
 bridge.test.js	tests/replay/scripts/D1-9-02.js	<any>
 bridge.test.js	tests/replay/scripts/W1-1-01.js	<any>
@@ -7600,6 +7603,7 @@ editorrework.test.js	tests/fixedplan.js	<any>
 editorrework.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 editorrework.test.js	tests/fixtures/suit-mink.jpg	<loaded>
 editorrework.test.js	tests/side.js	<any>
+editorrework.test.js	tests/webkit.js	<any>
 editorrework.test.js	theme.js	<loaded>	applyTheme
 editorrework.test.js	toast.js	<loaded>	toast	undoFab	undoHere	undoOff
 editorrework.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -7947,7 +7951,7 @@ errreport.test.js	worker/people.js	<loaded>	handleErrors	hubLog	logAdd	logItems	
 errreport.test.js	worker/render.js	<loaded>	RenderHub	fetch	hubCall	hubOf	logHub	logOp	sdel	serial	sget	sput
 fabricdef.test.js	core.js	<loaded>	acctBase	labHex	rgbHex	rgbLab	shadeHex
 fabricdef.test.js	detect.js	<loaded>	camoTag	settToTag
-fabricdef.test.js	draw-tex.js	<any>	<loaded>	bandRects	casualTile	fabricDef	settReadTile	texTileUrl	texTones	tieMotifTile	weaveReadTile	weaveTile
+fabricdef.test.js	draw-tex.js	<any>	<loaded>	bandRects	camoTileUrl	casualTile	fabricDef	ocpTileUrl	settReadTile	texTileUrl	texTones	tieMotifTile	weaveReadTile	weaveTile
 fabricdef.test.js	index.html	<loaded>
 fabricdef.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh
 fabricdef.test.js	safety.js	<loaded>	errReporting	errSend
@@ -10169,7 +10173,6 @@ invite.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	backed
 invite.test.js	tag-request.js	<loaded>	customForTag	ownMatsForTag	tagExtras	tagFixes
 invite.test.js	tagging.js	<loaded>
 invite.test.js	tests/fixedplan.js	<any>
-invite.test.js	tests/webkit.js	<any>
 invite.test.js	theme.js	<loaded>	applyTheme
 invite.test.js	toast.js	<loaded>	toast	toastOff
 invite.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -10805,7 +10808,7 @@ kit.test.js	index.html	<loaded>
 kit.test.js	item-photo.js	<loaded>	paperHint	paperTip	paperTipTap	photoTools	ptIcon	setPhEdit	smallPhotos
 kit.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	@{constb$ivbody}>@document.addEventListenerkeydown	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 kit.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	@{constel$wardrobe}>@document.addEventListenerkeydown	E	itemBody	itemDup	ivCareSum	ivDetailSum	ivSummary	oddVestList	page-shown	patSummary	renderWardrobe
-kit.test.js	kit-import.js	<loaded>	get kitImp	get kitImpBusy	importOpenTap	kitAdds	kitApply	kitAsNew	kitAsNewTap	kitBd	kitBs	kitBsAway	kitColList	kitColour	kitCols	kitDecode	kitDiff	kitDiffText	kitDupKey	kitDupMark	kitFixOldImports	kitFree	kitHead	kitImpBtn	kitImpTap	kitImpTick	kitImportFile	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitLastImp	kitLastRow	kitLeather	kitLeft	kitMaterial	kitMetal	kitNear	kitNorm	kitPasteFocus	kitPasteShow	kitPasteType	kitPatWords	kitPattern	kitPrevDraw	kitPullStart	kitQtyIn	kitQtyOut	kitRead	kitReadList	kitRemark	kitRow	kitSplit	kitTemplate	kitTickPick	kitType	kitTypeNear	kitTypeOne	kitUnimport	kitUnimportTap	kitUpds	kitWords
+kit.test.js	kit-import.js	<loaded>	get kitImp	get kitImpBusy	importOpenTap	kitAdds	kitApply	kitAsNew	kitAsNewTap	kitBd	kitBs	kitBsAway	kitColList	kitColour	kitCols	kitDecode	kitDiff	kitDiffText	kitDupKey	kitDupMark	kitFixOldImports	kitFree	kitHead	kitImpBtn	kitImpTap	kitImpTick	kitImportFile	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitLastImp	kitLastRow	kitLeather	kitLeft	kitMaterial	kitMetal	kitNear	kitNorm	kitPasteFocus	kitPasteShow	kitPasteType	kitPatWords	kitPattern	kitPlainCoat	kitPrevDraw	kitPullStart	kitQtyIn	kitQtyOut	kitRead	kitReadList	kitRemark	kitRow	kitSplit	kitTemplate	kitTickPick	kitType	kitTypeNear	kitTypeOne	kitUnimport	kitUnimportTap	kitUpds	kitWords
 kit.test.js	kit-sample.js	<loaded>	get kitSampling	kitAdopt	kitDayOwn	kitEdited	kitHasSample	kitKeepSample	kitKeepTap	kitSampleBanner	kitSampleBusy	kitSampleCards	kitSampleDay	kitSampleDone	kitSampleLoad	kitSampleMigrate	kitSampleNote	kitSampleRemove	kitSampleRemoveTap	kitSampleSig	kitSampleTag	kitSampleTap	kitSetupSampleTap	kitStartRow	kitUserEdit
 kit.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekitquiet	get body	homeAbout	homeLabel	kitBackTap	kitClose	kitCloseupGuide	kitClothPic	kitDelMany	kitDraw	kitDuplicate	kitEl	kitFail	kitGo	kitGuideTap	kitHist	kitHomeClose	kitInert	kitItem	kitNextTap	kitOpen	kitPatternPic	kitSaved	kitScorePic	kitShadePic	kitStore	kitTombs	kitTx	kitUnsave	kitWears	pic	setKit	start-safety	tourOpen
 kit.test.js	locale.js	<loaded>	appLocale
@@ -10913,7 +10916,7 @@ kitsetup-taps.test.js	index.html	<loaded>
 kitsetup-taps.test.js	item-photo.js	<loaded>	paperHint	paperLine	paperRetake	photoTools	ptIcon	setPhEdit	smallPhotos
 kitsetup-taps.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	@{constb$ivbody}>@b.addEventListenertouchstart	@{constb$ivbody}>@document.addEventListenerkeydown	@{constb$ivbody}>end	@{constb$ivbody}>inn	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 kitsetup-taps.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	@{constel$wardrobe}>@document.addEventListenerkeydown	@{constel$wardrobe}>@el.addEventListenertouchstart	@{constel$wardrobe}>end	@{constel$wardrobe}>slide	E	itemBody	ivCareSum	ivDetailSum	ivSummary	oddVestList	page-shown	patSummary	renderWardrobe
-kitsetup-taps.test.js	kit-import.js	<loaded>	kitAdds	kitAsNew	kitAsNewTap	kitBd	kitBs	kitBsAway	kitColList	kitColour	kitCols	kitDecode	kitDiff	kitDiffText	kitDupKey	kitDupMark	kitFilePick	kitFixOldImports	kitFree	kitHead	kitImpBtn	kitImpTap	kitImpTick	kitImportFile	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitLastImp	kitLastRow	kitLeft	kitNear	kitNorm	kitPasteFocus	kitPasteShow	kitPasteType	kitPatWords	kitPattern	kitPrevDraw	kitPullStart	kitQtyIn	kitQtyOut	kitRead	kitReadList	kitRow	kitSplit	kitTemplate	kitTemplateTap	kitTickPick	kitType	kitTypeNear	kitTypeOne	kitUnimport	kitUnimportTap	kitUpds	kitWords
+kitsetup-taps.test.js	kit-import.js	<loaded>	kitAdds	kitAsNew	kitAsNewTap	kitBd	kitBs	kitBsAway	kitColList	kitColour	kitCols	kitDecode	kitDiff	kitDiffText	kitDupKey	kitDupMark	kitFilePick	kitFixOldImports	kitFree	kitHead	kitImpBtn	kitImpTap	kitImpTick	kitImportFile	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitLastImp	kitLastRow	kitLeft	kitNear	kitNorm	kitPasteFocus	kitPasteShow	kitPasteType	kitPatWords	kitPattern	kitPlainCoat	kitPrevDraw	kitPullStart	kitQtyIn	kitQtyOut	kitRead	kitReadList	kitRow	kitSplit	kitTemplate	kitTemplateTap	kitTickPick	kitType	kitTypeNear	kitTypeOne	kitUnimport	kitUnimportTap	kitUpds	kitWords
 kitsetup-taps.test.js	kit-sample.js	<loaded>	kitAddOwnTap	kitAdopt	kitDayOwn	kitEdited	kitHasSample	kitKeepSample	kitKeepTap	kitSampleBanner	kitSampleBusy	kitSampleCards	kitSampleDay	kitSampleDone	kitSampleLoad	kitSampleMigrate	kitSampleNote	kitSampleRemove	kitSampleRemoveTap	kitSampleSig	kitSampleTap	kitSetupSampleTap	kitStartRow	kitTourTap	kitUserEdit
 kitsetup-taps.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekitquiet	get body	get kit	homeAbout	homeLabel	kitBackTap	kitClose	kitCloseupGuide	kitClothPic	kitDelMany	kitDraw	kitEl	kitGo	kitGuideTap	kitHist	kitHomeClose	kitInert	kitItem	kitNextTap	kitOpen	kitScorePic	kitShut	kitStore	kitTombs	kitTx	kitWears	pic	setKit	start-safety	tourOpen
 kitsetup-taps.test.js	locale.js	<loaded>	appLocale
@@ -11495,7 +11498,7 @@ materials.test.js	index.html	<loaded>
 materials.test.js	item-photo.js	<loaded>	paperHint	photoTools	ptIcon	setPhEdit	smallPhotos
 materials.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	wardList
 materials.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	E	itemBody	ivCareSum	ivDetailSum	ivSummary	oddVestList	page-shown	renderWardrobe	sete
-materials.test.js	kit-import.js	<loaded>	kitColour	kitCols	kitFixOldImports	kitHead	kitLeather	kitLeft	kitMaterial	kitNorm	kitPatWords	kitPattern	kitQtyIn	kitRead	kitRow	kitSplit	kitType	kitTypeOne	kitWords
+materials.test.js	kit-import.js	<loaded>	kitColour	kitCols	kitFixOldImports	kitHead	kitLeather	kitLeft	kitMaterial	kitNorm	kitPatWords	kitPattern	kitPlainCoat	kitQtyIn	kitRead	kitRow	kitSplit	kitType	kitTypeOne	kitWords
 materials.test.js	kit-sample.js	<loaded>	kitHasSample	kitSampleBanner	kitSampleMigrate	kitSampleNote	kitStartRow	kitUserEdit
 materials.test.js	kit.js	<loaded>	@servekitquiet	homeAbout	homeLabel	start-safety
 materials.test.js	locale.js	<loaded>	appLocale
@@ -12091,6 +12094,8 @@ modtools.test.js	tests/replay/scripts/D1-6-03.js	<any>
 modtools.test.js	tests/replay/scripts/D1-6-04-old.js	<any>
 modtools.test.js	tests/replay/scripts/D1-6-04.js	<any>
 modtools.test.js	tests/replay/scripts/D1-8-02.js	<any>
+modtools.test.js	tests/replay/scripts/D1-8-05.js	<any>
+modtools.test.js	tests/replay/scripts/D1-8-06.js	<any>
 modtools.test.js	tests/replay/scripts/D1-9-01.js	<any>
 modtools.test.js	tests/replay/scripts/D1-9-02.js	<any>
 modtools.test.js	tests/replay/scripts/W1-1-01.js	<any>
@@ -15753,7 +15758,7 @@ pocketsquare.test.js	index.html	<loaded>
 pocketsquare.test.js	item-photo.js	<loaded>	smallPhotos
 pocketsquare.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
 pocketsquare.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	page-shown
-pocketsquare.test.js	kit-import.js	<loaded>	kitColour	kitCols	kitFixOldImports	kitHead	kitLeft	kitNorm	kitPatWords	kitPattern	kitQtyIn	kitRead	kitRow	kitSplit	kitType	kitTypeOne	kitWords
+pocketsquare.test.js	kit-import.js	<loaded>	kitColour	kitCols	kitFixOldImports	kitHead	kitLeft	kitNorm	kitPatWords	kitPattern	kitPlainCoat	kitQtyIn	kitRead	kitRow	kitSplit	kitType	kitTypeOne	kitWords
 pocketsquare.test.js	kit-sample.js	<loaded>	kitHasSample	kitSampleBanner	kitSampleMigrate	kitStartRow
 pocketsquare.test.js	kit.js	<loaded>	@servekitquiet	homeAbout	homeLabel	start-safety
 pocketsquare.test.js	locale.js	<loaded>	appLocale
@@ -17972,6 +17977,8 @@ safeport.test.js	tests/replay/scripts/D1-6-03.js	<any>
 safeport.test.js	tests/replay/scripts/D1-6-04-old.js	<any>
 safeport.test.js	tests/replay/scripts/D1-6-04.js	<any>
 safeport.test.js	tests/replay/scripts/D1-8-02.js	<any>
+safeport.test.js	tests/replay/scripts/D1-8-05.js	<any>
+safeport.test.js	tests/replay/scripts/D1-8-06.js	<any>
 safeport.test.js	tests/replay/scripts/D1-9-01.js	<any>
 safeport.test.js	tests/replay/scripts/D1-9-02.js	<any>
 safeport.test.js	tests/replay/scripts/W1-1-01.js	<any>
@@ -18473,7 +18480,7 @@ sample.test.js	index.html	<loaded>
 sample.test.js	item-photo.js	<loaded>	photoTools	ptIcon	setPhEdit	smallPhotos
 sample.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	@{constb$ivbody}>@document.addEventListenerkeydown	closeItem	itemFocusBack	itemShown	ivSwipe	openItem	page-shown	renderItem	sheetSlides	synced	wardList
 sample.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	@{constel$wardrobe}>@document.addEventListenerkeydown	E	itemBody	ivCareSum	ivDetailSum	ivSummary	oddVestList	page-shown	renderWardrobe	sete	togglePause
-sample.test.js	kit-import.js	<loaded>	get kitImp	kitAdds	kitBd	kitBs	kitBsAway	kitColour	kitCols	kitDupKey	kitDupMark	kitFixOldImports	kitHead	kitImpBtn	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitLastImp	kitLastRow	kitLeft	kitMetal	kitNorm	kitPasteFocus	kitPasteShow	kitPatWords	kitPattern	kitPrevDraw	kitPullStart	kitQtyIn	kitQtyOut	kitRead	kitRemark	kitRow	kitSplit	kitType	kitTypeOne	kitUpds	kitWords
+sample.test.js	kit-import.js	<loaded>	get kitImp	kitAdds	kitBd	kitBs	kitBsAway	kitColour	kitCols	kitDupKey	kitDupMark	kitFixOldImports	kitHead	kitImpBtn	kitImportGo	kitImportOpen	kitImportSwipe	kitImportText	kitLastImp	kitLastRow	kitLeft	kitMetal	kitNorm	kitPasteFocus	kitPasteShow	kitPatWords	kitPattern	kitPlainCoat	kitPrevDraw	kitPullStart	kitQtyIn	kitQtyOut	kitRead	kitRemark	kitRow	kitSplit	kitType	kitTypeOne	kitUpds	kitWords
 sample.test.js	kit-sample.js	<loaded>	get kitSampling	kitAdopt	kitDayOwn	kitEdited	kitHasSample	kitOldMine	kitSampleBanner	kitSampleBusy	kitSampleCards	kitSampleDay	kitSampleDone	kitSampleLoad	kitSampleMigrate	kitSampleNote	kitSampleRemove	kitSampleSig	kitSampleTag	kitSampleUndo	kitSdGet	kitSdSig	kitSends	kitSentStamp	kitSetupSampleTap	kitShareDone	kitShareFilter	kitStartRow	kitUserEdit	set kitSdNew	setKitNoMine
 sample.test.js	kit.js	<loaded>	@addEventListenerkeydown	@servekitquiet	homeAbout	homeLabel	kitClose	kitDelMany	kitEl	kitHist	kitHomeClose	kitInert	kitItem	kitStore	kitTombs	kitTx	setKit	start-safety	sync-send
 sample.test.js	locale.js	<loaded>	appLocale
@@ -24499,7 +24506,7 @@ uniformsync.test.js	checklist.js	<loaded>
 uniformsync.test.js	colpick-new.js	<loaded>
 uniformsync.test.js	colpick-read.js	<loaded>
 uniformsync.test.js	colpick.js	<loaded>
-uniformsync.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	acctCall	acctEsc	applyCustom	camoPants	camoPat	careLimit	casualTop	cleanDay	cleanRecord	cleanState	clockAnchor	clockSteady	colBase	colName	colOf	dayClimate	dayFields	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isOcp	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	leatherWord	lum	mergeState	metalWord	mix	nameHtml	needsJacket	needsTie	nextStamp	nm	normCol	now	nowMs	occOf	ocpImage	offDays	offName	patBase	patLabel	patName	patOf	planCol	primaryCol	recClean	recCol	recFree	rgbHex	sentence	set TODAY_OVERRIDE	set weather	setClockSkew	setWardrobe	settingsOpen	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trouserKind	trueToday	typeWord	watchOpts	wearsJacket	wearsTie	workOnDay
+uniformsync.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	acctCall	acctEsc	applyCustom	camoPants	camoPat	careLimit	casualTop	cleanDay	cleanRecord	cleanState	clockAnchor	clockSteady	colBase	colName	colOf	dayClimate	dayFields	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	isCargo	isConnected	isHandPick	isOcp	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	leatherWord	lum	mergeState	metalWord	mix	nameHtml	needsJacket	needsTie	nextStamp	nm	normCol	now	nowMs	occOf	ocpImage	offDays	offName	patBase	patLabel	patName	patOf	planCol	primaryCol	recClean	recCol	recFree	rgbHex	sentence	set TODAY_OVERRIDE	set weather	setClockSkew	setWardrobe	settingsOpen	shoeStyle	shortCol	shortDate	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trouserKind	trueToday	typeWord	watchOpts	wearsJacket	wearsTie	workOnDay
 uniformsync.test.js	cost.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwFlush
 uniformsync.test.js	days.js	<loaded>	idsOf	lockIds	notAhead	releaseLocks	saveDay
 uniformsync.test.js	daysoff.js	<loaded>	refreshHolidays
@@ -24527,7 +24534,7 @@ uniformsync.test.js	mannequin.js	<loaded>	@{}	@{}>btnCol	@{}>esc	@{}>hex	@{}>mqD
 uniformsync.test.js	measure.js	<loaded>
 uniformsync.test.js	merge.js	<loaded>	dayFlat	dayStamp	dayUnflat	dayWins	fieldStamp	fsOk	fsPack	mergeDay	mergeItem	mergeList	mergeStateBy	sameVal	setEntries	setHash	setKeys	setStampOf	stamp	stateSig	subOk	tombWins
 uniformsync.test.js	migrate.js	<loaded>	fixBlackBackdrops	recolourSpecSetts	remakeAfterPull	upgradeCloseups	upgradePhotos
-uniformsync.test.js	missed.js	<loaded>	firstReal	missedCard	missedNote	missedOpen	missedTell
+uniformsync.test.js	missed.js	<loaded>	firstReal	missedCard	missedNote	missedOpen	missedPut	missedSpan	missedTell
 uniformsync.test.js	month.js	<loaded>	dayMarks	dayOnly	dayWord	homeDay	monthFill	monthFillSoon	monthGridHtml	monthLink	monthPlan	mvSig	piecesLine	piecesParts	planOn	recentWork	shirtWords	shortRest	shortTop	stackSVG	tieWord	wardShort
 uniformsync.test.js	mq/shirt-open.js	<loaded>
 uniformsync.test.js	mq/shirt-tie.js	<loaded>
