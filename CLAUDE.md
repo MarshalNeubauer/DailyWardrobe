@@ -882,6 +882,7 @@
 - from the master's light: case in its metal (`ASM_WATCH_TONES`), dial in its color, leather strap (scanned grain, edges, sheen, stitches) or bracelet in the case metal; rubber and NATO straps (`ASM_WATCH_STRAPS`) without the scan
 - parts: `watch/<kind>.png` (R dial, G case, B strap; `ASM_WATCH_GEO`, open masters `ASM_WATCH_MASTER`), `watch/leather.jpg` (ambientCG Leather038, CC0)
 - the worker half (`asmWatchPaint`, `asmWatchDo`, `asmWatchImg`, `asmWatchBlur`) names nothing of core.js; `tests/asmwatch.test.js`
+- `asmWatchDo` steps: `asmWatchBox` (the square at the picture's size), `asmWatchRead` (linear pixels, masks), `asmWatchStrap`, `asmWatchMetalDo` (case, bracelet), `asmWatchDial`; `asmWatchHex`
 - `tests/workersweep.test.js` paints 72 looks through the real worker on five masters: the only test of worker-only code
 
 ### `asm-pocket.js`
@@ -889,6 +890,7 @@
 - pocket square painted on the finished picture (`asmPocketPaint`, `job.pocket`), outside the hashed lists: bump `ASM_POCKETV` when it changes
 - `ASM_POCKETV` 2 (owner: "add more of a fold, it looks too cartoony"): folded strip, uneven top (`dv`), lit crease, layers, tucks, silk or matte (`J.silk`/`J.linen`); `pocketSvg` and `pocketMarks` match
 - `ASM_POCKET_GEO`: welt top per master (open masters `ASM_POCKET_MASTER`); `ASM_POCKET_SHAPE` 27 px, lit by `ASM_POCKET_LIT`
+- `asmPocketDo` steps: `asmPocketFrame` (corners, lines, fold line `topAt`), `asmPocketLight` (`kl`/`kr`), per pixel `asmPocketWelt` (shadow), `asmPocketFold` (shade, weave, sheen; `ASM_POCKET_CREASES`), `asmPocketCloth` (prints)
 
 ### `asm-gl.js`
 
@@ -905,6 +907,7 @@
 #### Coverage
 - `asmGlWhy(job, P)` ('' = covered, `asmGlCovers`): masters in `ASM_GL_KINDS`, every cloth but a tile jacket (cardigan); CPU when switch off, `job.look === false`, over `ASM_GL_MAX` (2880), no background
 - bad input: missing pieces, tiles over `ASM_GL_TILE` (4096), grid over 8x8, soft herringbone, over `ASM_GL_CUFFS` (15) cuffs, long polylines, folds over a byte (`asmGlLegsOk`), waistcoat cloth unlike the jacket's (`asmGlSame`), patterned belt
+- checks in order, first reason wins: the job's in `asmGlWhy`, then `asmGlWhyCloth` (`asmGlWhyTieShirt`, `asmGlWhyOuter`, `asmGlWhySuit`; `asmGlTileOk`), then `asmGlWhySetup(P, jk)`
 
 #### CPU and GL agreement
 - GL and CPU pictures share a key and asm-gl.js isn't hashed: keep them within 2 levels (`tests/asmgl.test.js`)
@@ -920,6 +923,8 @@
 
 #### Textures
 - master via `asmGlPack`/`asmGlUpload`, positions RG16UI (`asmGlUploadGeo`)
+- `asmGlPack` steps: `asmGlPackChans`, `asmGlPackTab`, `asmGlButtons`, `asmGlPackKeep`, `asmGlPackGeo`
+- `asmGlPaint` steps: `asmGlBg`, `asmGlOuter` (`asmGlCloth`), `asmGlColors`, `asmGlTileUniforms`, then `asmGlAtlas` and the draw; `asmGlHexLin`, `asmGlLum`, `asmGlLookOf`
 - 16 units: tiles stacked (`asmGlAtlas`), linen and tweed share 14 (`G.clothK`), figure grid `uWg`, a tables texture for legs, `ASM_LIN`, polylines
 - ~197-199 MB at 2048, ~230 MB with a waistcoat (`asmGlBytes`); SwiftShader 0.6-1.8 s a look
 

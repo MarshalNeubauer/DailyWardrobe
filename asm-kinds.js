@@ -71,5 +71,5 @@ const asmNkStitchMm=i=>{const K=ASM_NK_KNIT,m=String(i&&i.material||'').toLowerC
 function asmNkLeg(u,v){let h=0;for(const dv of [-1,0,1])for(const s of [-1,1]){const cx=.5+s*.24,cy=.5,dx=u-cx,dy=v+dv-cy,a=s*.38,
     x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a),r=(x/.19)**2+(y/.7)**2;if(r<1)h=Math.max(h,Math.pow(1-r,.6))}return h}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
-globalThis.HOOK={__proto__:globalThis.HOOK||null,ASM_JF_BASES,ASM_NK_KNIT,asmNkLin,ASM_NK,asmNkBase,ASM_COAT};
+globalThis.HOOK={__proto__:globalThis.HOOK||null,ASM_JF_BASES,ASM_NK_KNIT,asmNkLin,ASM_NK,asmNkBase};
 export {ASM_COAT,ASM_NK,ASM_NK_KNIT,asmNkBase,ASM_JF_BASES,asmNkLin,asmNkRnd,asmNkStitchMm,asmNkLeg,ASM_NK_HEATHER,ASM_NK_STRIPE,ASM_NK_MAT,ASM_NKV};
