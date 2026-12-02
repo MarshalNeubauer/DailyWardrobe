@@ -283,7 +283,7 @@
 #### Real mistakes
 - one test each, shared by planner, score and notes: `patsHard`, `shirtJacketHard`, `tieFlat`/`tieAsShirt`/`tieShirtHard`, `blackOnBlack`, `pantsAsJacket`, `oneColor`, `shoeSuits` (`shoeScore` above `SHOE_LINE` -50)
 - `clothesHard`: those decided by jacket, pants, shirt and tie, plus pants with no suiting shoes (`shoeOk`)
-- `idsAhead(r)` flags an older record with pieces written ahead (`ids` with `force`/`skip`, not `edited`, `auto` or `worn:true`, `updated` before the day): `planSim` and `fixedAhead` don't freeze it; `recordDays` re-records it with `auto`
+- `idsAhead(r)` flags an older record with pieces written ahead (`ids` with `force`/`skip`, not `edited`, `auto` or `worn:true`, `updated` before the day): `planSim` and `simFixedAhead` don't freeze it; `recordDays` re-records it with `auto`
 
 #### Shoes and leather
 - `SHOE_FIT` in `shoeScore` by `shoeCtx`: oxford anything; derby -4, loafer -8 with a suit; boots -60 suit, -20 dress pants; sneakers -60 either
@@ -319,7 +319,7 @@
 - `BLAZER_TROUSERS`: mid blue under tan, brown, gray; black pants -20 only where the jacket's list lacks them
 - `settings.darkShirts` (`darkMode()`: 'some' default, 'often', 'never'; settings.js `setDarkShirts`): often = dark shirt under a light jacket like white, plus a mid-tone jacket (L >= 80) 40+ lighter; never = only when nothing else
 - formal days take the white shirt: `formalShirt` counts color and pattern `FORMAL_SHIRT_K` (3) times (French cuffs once)
-- core.js `occOf(rec)`: formal in `rec.formal`, wedding/funeral/casual in `rec.occasion`; rules in `OCC`, `formalTop`, `formalShirt`, `formalTie`; `occTop` (oc, j, season) for `jscore` and `fixedAhead`
+- core.js `occOf(rec)`: formal in `rec.formal`, wedding/funeral/casual in `rec.occasion`; rules in `OCC`, `formalTop`, `formalShirt`, `formalTie`; `occTop` (oc, j, season) for `jscore` and `aheadOccSuit`
 - reasons speak a piece's own color (`spokenCol` = `primaryCol` via `prettyCols`); rules read `planCol`
 
 #### Odd vests
@@ -776,7 +776,7 @@
 - `lockPast(end)` drops `rec.lock` past the window (saved lock-only; picks, a kept trip, a worn day stay); `tests/weeklockdays.test.js`
 - nothing is locked while the phone's date is ahead of `trueToday()`
 - only a whole outfit is locked (`lockWhole`: shirt, pants, shoes, plus the jacket and tie the day needs); a wardrobe that can't dress a day locks nothing
-- planner.js `fixedAhead` and `unlockClash` look three workdays ahead; past Friday only a pick, moved outfit or worn day is fixed
+- planner.js `simFixedAhead` and `unlockClash` look three workdays ahead; past Friday only a pick, moved outfit or worn day is fixed
 - a hand change drops the day's lock (`swapSlot`, `pickItem`, `setOccasion`, `resetDay`, `moveRecs`); vest and worn toggles keep it
 - a swap or pick of a piece locked on coming workdays (tie within three, shirt or jacket the next) releases every later lock (`unlockClash`)
 - the stale-lock check uses the planner's pool (no hand-pick pieces, in rotation that day), as `planSim` does
@@ -1753,6 +1753,9 @@
 - `updateNow()` asks only while a photo on Add is being read (`busy`/`multiBusy`; add-keep.js `addKeep` keeps the other cards), sends {type:'skipWaiting'}, reloads on `controllerchange`, gives up after `ABOUT_INSTALL_MS` (45 s); `aboutAdopt()` lets a same-version waiting worker take over (`aboutAsk`)
 - feedback: `sendFeedback` (`POST /feedback`, `x-app-token`, `aboutConn`), one at a time (`fbSending`), an empty tap within `FB_AGAIN_MS` (3 s) keeps "Thank you", 429 `kv-limit` names the reset (`aboutResetAt`), off after an ended invitation (`aboutLive`: `isConnected()`); `loadFeedback` lists `#fb-list` for the owner without bidi controls, asking `/me` only if `acctRole()` doesn't know
 - refusals show the server's `message` (or older `error`), never a code like `kv-limit` (`aboutErrText`, `ABOUT_CODES`)
+- a broken service worker (D1-3-07: an empty sw.js from the browser's update check installs, waits and takes over at the next start, with no fetch handler offline): `aboutSwGuard` (start-up, on `updatefound`, back in front) asks the waiting and active workers `{type:'version'}` (`aboutSwOk`: twice, `ABOUT_SW_ASK_MS` 4 s each); one that doesn't answer is broken, and `reg.update()` runs once `aboutLatest` reads a whole sw.js, every `ABOUT_SW_FIX_MS` (15 s), at most `ABOUT_SW_FIX_N` (40) a page
+- the whole copy replaces a broken waiting worker, or waits behind a broken one in charge for the next start (`skipWaiting` mid-session didn't last past a WebKit restart); a server still sending the broken file can't be helped
+- `aboutAdopt` and the guard ask a waiting worker for `ABOUT_SW_ASK_MS`: `aboutAsk`'s 1.5 s default could miss one still starting up
 - the privacy note (`.about-fold`) names the server's owner, "a cloud hosting company" (never named), GitHub Pages, Anthropic, OpenAI, Open-Meteo, Nager.Date / Google
 - the after-restart message: `sessionStorage.about_note` (`ABOUT_NOTE`), shown by `aboutStart()`
 #### Deleting data
@@ -1931,7 +1934,7 @@
 ### `pack.js`
 
 - the packing list (`#pack-btn` in Settings, `packOpenTap`; the owner took the month's link out): `#pack`, shown via `packShow(t)` (`page-shown`), `openPack`/`renderPack`
-- the trip (`packTrip()`, `localStorage.pack_trip` {a, b, j, s}: dates YYYY-MM-DD, max jackets and shoes, 0 = none) defaults to the next work week (`packDefault`, `packWeekStart`); a past trip yields to the default; at most `PACK_MAX` (31) days (`packSetDate`)
+- the trip (`packTrip()`, `localStorage.pack_trip` {a, b, j, s}: dates YYYY-MM-DD, max jackets and shoes, 0 = none) defaults to the next work week (`packDefault`, stats.js `weekStartDay`); a past trip yields to the default; at most `PACK_MAX` (31) days (`packSetDate`)
 - `packDays(t, plan)`: each day's outfit from `planMonth` (`o` null on days off), drawn with `stackSVG`, `shortTop`/`shortRest`
 - `packList(days, wear)` → {groups, worn, counts, total}: distinct pieces with days (`n`) in `TYPES` order (`PACK_TITLE`); a suit counts once; one belt per shoe color (`leatherGroup`); missing items are lines `x-belt-<group>`, `x-links`, `x-coat`
 - `packCount` (`PACK_COUNTED`, `PACK_NOUN`); ticks and wear per trip in `localStorage.pack_marks` (newest `PACK_TRIPS` 8; `packMark`/`packSetMark`, `packTick`, `packWear`); `packWearDay` marks the first day's outfit (`packWornIds`)
@@ -2249,6 +2252,7 @@
 - `{type:'refresh'}` (start-up catcher's retry; answered on the port): newer `CACHE` → `{newer:true}`; else every file again with `cache:'reload'` into `CACHE+'-r'`, copied over only when all arrived → `{ok:true}`; offline or a file missing → `{ok:false}`, cache unchanged
 - an `ASSETS` file asked for under another folder is served from cache by its path's end (mq/ files too)
 - deep links go to the root (owner's OK; index.html at a deep path ran modules twice): a page under another folder answered 404 or nothing gets a 302 to `ROOT`, keeping query and `#…` (`#invite=` survives); existing pages (lab/gl-bench.html) unaffected
+- `tests/sw.test.js` also: an empty sw.js from the browser's update check is replaced by a whole one and the next start offline is the app (`emptySw`); the earlier network-first worker's takeover checked part by part
 - `tests/sw.test.js`: deep links online and offline (`__runs`: every script ran once), reload, bump, Update, waiting versions, takeover
 - icons are 256-color palette PNGs; manifest `id` "./", separate `any`/`maskable`, theme_color #101820
 - write `sw.` (typed `ServiceWorkerGlobalScope`), not `self.`: the type check's `self` lacks `clients`, `skipWaiting`, `registration`, `waitUntil`/`respondWith`
@@ -2655,7 +2659,7 @@
 - Fixed sleeps only as part of a gesture (long press, touch-move pace, double tap gap) or to see that something does not happen.
 - Speed budgets scale: `pace(page)` (`tests/pace.js`) times fixed page work (median of 7) against the owner's PC (`PACE_REF` 38 ms) giving a factor ≥1; allowed = budget × factor, both printed; used by mannequin (150 ms), scoredials (rank at 4x CPU, 900 ms), mqcloth (50 ms), ocpblouse (4000 ms), colnew, back.
 - `holds(page, fn, arg, ms)` (`tests/pace.js`): true once the condition holds within ms (4 s), for layouts settling after a timer.
-- Sync-request counting tests quiet the devices first (`tests/sync.test.js`: `quiet` = no sync running and `stateSig` unchanged over three checks 120 ms apart; `settle` syncs both until they match; `hush` cancels a scheduled backup) and count one device's requests: a sync bringing changes redraws Today, which records the day (`recordRun` in today.js) and schedules a backup.
+- Sync-request counting tests quiet the devices first (`tests/sync.test.js`: `quiet` = no sync running and `stateSig` unchanged over eight checks 120 ms apart, each after an idle moment (deferred writers wait for one, up to 600 ms); `settle` syncs both until they match; `hush` cancels a scheduled backup) and count one device's requests: a sync bringing changes redraws Today, which records the day (`recordRun` in today.js) and schedules a backup.
 - `backup-storage`'s `quiet` also cancels a scheduled sync each look; daysoff's `__syncAs` waits for quiet and clears the timer; connrole's `idle` wants four looks 150 ms apart without sync (start-up's sync is 300 ms after `connRestored`), then cancels the scheduled one.
 - Setting `items` or `dayRecs` in memory with a mock that can sync (`env` has `WARDROBE`): make the mock refuse `/sync` (503, as `itempics`, `queue`) unless testing sync, since the start-up sync (300 ms after the database opens) merges in what's saved.
 - Set a page's worker with `addInitScript` before the one load, not on a first page then reload (its delayed start-up can run first).
@@ -2666,6 +2670,8 @@
 - Gestures take speed from `e.timeStamp`, not `Date.now()`; `tests/shopswipe.test.js` gives every CDP touch its own `timestamp`, so speed is load-independent.
 - A test's "kill" (reload) first stops the page keeping anything (`addRestoreState='killed'`, `addcards`'s kill checks, `nu2fix2`'s `restart`): a reload lets the dying page's handler save, a kill never does.
 - Toasts: uniform reads the words the moment it shows and focuses Undo, which keeps a toast up (`toastOff` in toast.js) as a finger would.
+- A check after a tap waits for the stored change and its redraw together (`kitsetup-taps`: the item sheet redrew late on a loaded machine); pickerfocus waits for the old control to leave the page before its 500 ms; both give actions 20 s and loads 60 s (8 s ran out).
+- picker.test draws Today until the day is recorded with its pieces and at rest (`recordRun`, idle moments; the recording waits for the first pull and a drawing) before a "nothing is saved" check, and compares the day record without its stamps; its past-day check waits for Nov 9's record, not 400 ms.
 - `actsindex`'s `tap` and uniform's `press` give targets 20 s to be visible and still; errreport waits ≤5 s for the error to be marked sent; `sw.test.js`'s same-version takeover gives the earlier worker 20 s.
 - `addsheet`'s `rise` reads the sheet's position the moment the page changes (MutationObserver, before any frame): busy WebKit draws a slide's first frame late.
 - `retry.test.js`'s "no service worker" case has its own server (`swServer`) so earlier service workers can't take the broken copy; it counts core.js requests (`st.served`).
@@ -2780,7 +2786,8 @@
 - `--only` W2-13- (prefix, or several comma-separated), `--jobs <n>` (script groups at once; default a quarter of threads, 2 to 8), `--app <dir>` (another copy), `--record-net`, `--no-retry`, `--list`.
 - A verifier group's scripts share a lab port (verifier N: 9610+10×(N-1)) and run sequentially; each CR script is its own group and port (`groupOf`).
 - Exits 1 on any REPRODUCED or NO VERDICT; a non-passing script reruns alone after the rest and is named flaky; logs, kv files, profiles, screenshots go to git-ignored `tests/replay/.work/`.
-- The audit of 2026-12-01's replays are `D1-<verifier>-<n>.js` (helpers `_d1v<verifier>-lib.js`), in their verifier's port group like the W scripts.
+- The audit of 2026-12-01's replays are `D1-<verifier>-<n>.js` (helpers such as `_d1v3-lib.js`), in their verifier's port group like the W scripts.
+- `D1-3-07.js`: sw.js empty on the update checks, healthy again while the phone stays open, then an offline cold start (about.js `aboutSwGuard`)
 - D1-3-* and D1-2-01 (lane G1) start their labs on ports of their own (D1-3-*: 10400-10403, `_d1v3-lib.js` with a fault server for empty, HTML or stalled files; D1-2-01: 10406-10407), run in groups 3 and 2
 - W2-19-09 (text-size cap at 150%) is kept on purpose by the owner: REPRODUCED expected, NOT REPRODUCED fails "kept behavior changed" (`KEPT`).
 - Old builds replayed (26cd8b1, c4a549b, 7a28f96) are made with `git archive` into `.work/builds/<sha>` (`RP.old` in `tests/replay/harness/paths.js`); a shallow clone gives NO VERDICT: `git fetch --unshallow origin`.

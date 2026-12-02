@@ -67,6 +67,7 @@ jobs:
       - id: plan
         name: This shard's tests
         run: |
+          echo "processor: $(nproc) x$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2)"   # (runners differ: asmgl alone took 70, 110 or 165 s)
           echo "webkit=$(node tests/shard.js --needs-webkit ${{ matrix.shard }}/$SHARDS)" >> "$GITHUB_OUTPUT"
           echo "pw=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
       - id: pw
