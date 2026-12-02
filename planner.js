@@ -1,5 +1,5 @@
 /* Daily Wardrobe: outfit rules, planning and scoring (no DOM access; also loaded by the analysis worker) */
-import {CASUAL_TOPS,LUM,SLOTS,arriveN,camoPants,careLimit,colName,isoKey,dayClimate,dayRecs,desc,di,handPickSlot,hasVest,inRotation,isHandPick,isWorkday,itemSeason,items,key,keyDate,metalWord,needsJacket,needsTie,nm,occOf,patOf,planCol,prettyCols,primaryCol,pw,seasonFit,settings,shoeStyle,todayDate,trouserKind,watchOpts,wearsJacket,wearsTie} from './core.js';
+import {CASUAL_TOPS,LUM,SLOTS,arriveN,camoPants,uniWorn,careLimit,colName,isoKey,dayClimate,dayRecs,desc,di,handPickSlot,hasVest,inRotation,isHandPick,isWorkday,itemSeason,items,key,keyDate,metalWord,needsJacket,needsTie,nm,occOf,patOf,planCol,prettyCols,primaryCol,pw,seasonFit,settings,shoeStyle,todayDate,trouserKind,watchOpts,wearsJacket,wearsTie} from './core.js';
 import {oddVestRate,oddVests,LOOK_K,fam,withColRun,pcol,SH,HARM,colsOf,lumOf,darkShirt,lightTop,darkMode,darkUnderLight,tieLum,shirtScore,tieScore,pairScore,patInfo,patsOf,patternScore,formalTop,clothesScore,shoeScore,sockEcho,sockScore,sockBright,sockBold,sockPatScore,leatherGroup,finish,metalOf,metalSame,enamelPref,psWhite,psSameTie,psEcho,pocketScore,beltFit,beltWait,shoeFormality,watchFit,PLAN_RULES,favKey,favLookKey,favLooks,favItemSet,isFavItem,favLookOf,QWIN,jacketGroup,JKT_SAME,colourRepeat,lockStale,idsAhead,shirtGroup,tieGroup,PAIR_GAP,PAIR_DAYS,shirtLook,tieLook,shirtRepeat,tieRepeat,lookRepeat,shoeSuits,clothesHard,accMetal,colRun,TIE_ON_SHIRT,BLAZER_TROUSERS,camoUniform,FORMAL_SHIRT_K,formalShirt,formalTie,OCC,shoeCtx,shoeClash,sockFormalDay,clipAllowed,PS_MIN,PS_AGAIN,SHOE_WATCH,SHOE_AGAIN,RAIN_SUEDE,FAV_REST_K,FAV_TIE,FAV_LOOK_REST,FAV_WEEK,SH_CAP,TIE_DUE,TIE_LIGHT,TIE_LIGHT_GAP,LIGHT_TIE_SHIRTS,LOOK_PAIR,LOOK_FREE,LOOK_RESTED,FORMAL_QWIN,TIE_CREEP,TIE_CREEP_MAX,JKT_AGAIN,NO_SHOES,wardStart,topGw,COMBO_CAP,comboRepeat,pairRepeat,TIE_GAP,NEXT_SHIRT,aheadTie,aheadShirt,SHOE_LINE,patsHard,shirtJacketHard,tieFlat,tieAsShirt,blackOnBlack,pantsAsJacket,oneColor,occTop,spokenCol} from './planner-rules.js';
 import {DIAL_KEYS,DIAL_NAMES,DIAL_OF_CHECK,DIAL_RULES,dCol,dialHarmony,dialTexture,dialOccasion,FRESH_FULL,dialFreshness,dialVariety,pairSeen,dialInterest,INT_W,dialLook} from './planner-dials.js';
 /* ---- "Another outfit" (the score card's row, 2026-11-30, the owner's placement B; history.js rerollWear) ----
@@ -57,7 +57,9 @@ const vm=settings.vestMode||'auto',vov=rec&&typeof rec.vest==='boolean'?rec.vest
 const vest=!!(suitDay&&hasVest(top)&&(vov!==null?vov:vm==='always'||(vm==='auto'&&(day.formal||day.occ==='wedding'||day.clim.season!=='warm'))));
 const {bot,shirt,tie}=rr?takeClothes(c,top,rr.pick):chooseClothes(c,top);
 const {shoes,belt,watch,B}=chooseLeather(c,top,bot);
-const {socks,clip,links,pocket,coat,french,needCoat}=chooseAccessories(c,{top,bot,shirt,tie,shoes,belt,watch,vest});
+// the uniform worn (core.js uniWorn, the blouse not taken off): no coat, picked, locked or not, and no coat note (the owner, 2026-12-02)
+const uni=uniWorn({top,bot})&&!(rec&&rec.off&&rec.off.top);
+const {socks,clip,links,pocket,coat,french,needCoat}=chooseAccessories(c,{top,bot,shirt,tie,shoes,belt,watch,vest,uni});
 const {notes,jn}=outfitNotes(c,{top,bot,shirt,tie,shoes,belt,watch,links,coat,french,needCoat,B});
 const clim=day.clim,force=c.force;
 // no waistcoat without a tie (the owner, 2026-11-13: "No one should ever wear a vest and no tie"): a day planned without a tie (the dress
@@ -328,7 +330,7 @@ for(const s of S.length?S:[null])for(const b of [...B,null])for(const w of W.len
 }
 return {pick,B}}
 /* socks, tie clip, cufflinks, pocket square and coat */
-function chooseAccessories(c,{top,bot,shirt,tie,shoes,belt,watch,vest}){const {day,force,lock,hpTop,rest,pool,best}=c;
+function chooseAccessories(c,{top,bot,shirt,tie,shoes,belt,watch,vest,uni}){const {day,force,lock,hpTop,rest,pool,best}=c;
 const sctx={top,bot,shirt,tie,formal:!!day.formal,occasion:day.occ||(day.formal?'formal':null),season:day.clim&&day.clim.season};   // (a patterned sock's outfit: sockPatScore)
 const socks=best(pool('socks','socks'),s=>sockScore(bot,shoes,s,sockEcho(shirt,tie),sctx));
 const metalPref=c=>accMetal(c,tie,watch,belt);
@@ -342,7 +344,8 @@ psPinned=p=>force.pocket===p.id||!!(lock&&lock.pocket===p.id);
 const psOk=PQ.filter(p=>psPinned(p)||pocketScore(p,top,shirt,tie,day)>=PS_MIN);
 const pocket=psOk.length?best(psOk,p=>pocketScore(p,top,shirt,tie,day)-(rest(p)<=1?PS_AGAIN:0)):null;
 // coat when the forecast (or the season) calls for one: raincoat for rain unless it's very cold, otherwise an overcoat
-const clim=day.clim,needCoat=clim.cold||clim.rain,prefer=clim.rain&&!clim.veryCold?'raincoat':'overcoat';
+// (none with the uniform: uni)
+const clim=day.clim,needCoat=!uni&&(clim.cold||clim.rain),prefer=clim.rain&&!clim.veryCold?'raincoat':'overcoat';
 const coat=needCoat?best([...pool('overcoat','coat'),...pool('raincoat','coat')],c=>(c.type===prefer?10:0)+seasonFit(c,clim.season)+(['navy','charcoal','tan','grey','black'].includes(pcol(c))?3:0)+(shoes&&pcol(c)==='black'&&leatherGroup(planCol(shoes))!=='black'?-4:0)):null;
 return {socks,clip,links,pocket,coat,french,needCoat}}
 /* say so when the wardrobe can't make a correct combination, instead of silently mismatching: the day's notes, and jn, those about the
@@ -542,7 +545,7 @@ function rateWeather(o,{top,shirt,tie,shoes},add){if(!o.clim)return;
   const off=worn.filter(i=>seasonFit(i,s)<-10),mild=worn.filter(i=>{const f=seasonFit(i,s);return f<0&&f>=-10});
   if(off.length){v=0;why.push(`${off.map(nm).join(', ')}: ${off.map(itemSeason).filter((x,n,a)=>a.indexOf(x)===n).join(' and ')}-weather on a ${s} day`)}
   if(mild.length){v-=1;why.push(`${mild.map(nm).join(', ')} ${mild.length>1?'are':'is'} made for ${mild.map(itemSeason).filter((x,n,a)=>a.indexOf(x)===n).join(' and ')} weather`)}
-  if((c.cold||c.rain)&&!o.coat&&items.some(i=>(i.type==='overcoat'||i.type==='raincoat')&&inRotation(i))){v-=2;why.push('no coat for the weather')}
+  if((c.cold||c.rain)&&!o.coat&&!uniWorn(o)&&items.some(i=>(i.type==='overcoat'||i.type==='raincoat')&&inRotation(i))){v-=2;why.push('no coat for the weather')}
   if(c.rain&&shoes&&finish(shoes.leather)==='suede'){v-=2;why.push('suede shoes in the rain')}
   if(c.wx||c.norm||off.length||mild.length)add('Weather',v,5,why.join('; '),off.length>0)}
 // variety: against the last two workdays (and yesterday's shoes)
@@ -619,6 +622,7 @@ function frozenOutfit(rec,n,last){
   // a piece taken off that day (rec.off, see takeOff): the record already holds the outfit without it
   if(rec.off&&(rec.off.top||rec.off.tie||rec.off.pocket)){o.off={top:!!rec.off.top&&!o.top,tie:!!rec.off.tie&&!o.tie,...(rec.off.pocket&&!o.pocket&&o.top?{pocket:true}:{})};o.suitBot=!!(o.bot&&o.bot.type==='suit');if(o.off.top)o.offKind=o.suitBot||rec.kind==='suit'?'suit':'blazer'}   // (rec.kind: a suit taken off with other pants picked)
   if(rec.roll&&o.top&&o.top.type==='blouse')o.rolled=true;   // the uniform blouse's sleeves rolled up that day
+  if(uniWorn(o))o.coat=null;   // a coat recorded with the uniform (before 2026-12-02) is not shown or counted; the record keeps its id
   if(rec.worn!==false)for(const s of SLOTS)if(o[s])last[o[s].id]=n;
   return o;
 }
