@@ -27,8 +27,10 @@ module.exports=async({ok,chromium,url,ROOT})=>{
   // (the flaky failures of 2026-11-14: "nothing new is one small request", "a change on the other device is picked up", "quick again")
   // quiet = no recording or sync running, and the stored wardrobe (stateSig) the same over three checks 120 ms apart (any background
   // writer, not only recordRun: arrivals, migrations, a redraw the sync scheduled), for at most 6 s
-  const quiet=p=>p.evaluate(async()=>{let last='',same=0;const end=Date.now()+6000;
-    while(Date.now()<end){await HOOK.recordRun;const sig=stateSig(await HOOK.localState());same=!HOOK.syncing&&sig===last?same+1:0;last=sig;if(same>=3)return true;await new Promise(r=>setTimeout(r,120))}return false});
+  // (H3, 2026-12-02: still for 1 s, not 360 ms, each look after an idle moment: the app's deferred writers wait for one, up to 600 ms
+  // (today.js planSnapCheck's requestIdleCallback), so on a loaded machine a write could come after three quick looks)
+  const quiet=p=>p.evaluate(async()=>{let last='',same=0;const end=Date.now()+10000;const idle=()=>new Promise(r=>(self.requestIdleCallback||setTimeout)(()=>r(0),{timeout:700}));
+    while(Date.now()<end){await idle();await HOOK.recordRun;const sig=stateSig(await HOOK.localState());same=!HOOK.syncing&&sig===last?same+1:0;last=sig;if(same>=8)return true;await new Promise(r=>setTimeout(r,120))}return false});
   const syncQ=async p=>{await quiet(p);return p.evaluate(()=>{clearTimeout(HOOK.syncTimer);return HOOK.syncNow()})};
   // before a counted sync the OTHER device must be still too: a late lock it writes after its own sync goes up with its scheduled backup,
   // and landing during the count that changed the server under the counted device (the last flaky failure: 2.9 KB down, then an upload).

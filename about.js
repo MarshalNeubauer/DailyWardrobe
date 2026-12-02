@@ -36,7 +36,7 @@ async function aboutLatest(){
   try{const r=await fetch('sw.js?check='+Date.now(),{cache:'no-store'});return r.ok?swVersionOf(await r.text()):null}catch{return null}}
 const aboutReg=async()=>{try{return navigator.serviceWorker&&navigator.serviceWorker.getRegistration?await navigator.serviceWorker.getRegistration()||null:null}catch{return null}};
 /* ask a service worker which version it is (null from one that doesn't answer: an older sw.js) */
-const aboutAsk=w=>new Promise(res=>{try{const ch=new MessageChannel();const t=setTimeout(()=>res(null),1500);
+const aboutAsk=(w,ms=1500)=>new Promise(res=>{try{const ch=new MessageChannel();const t=setTimeout(()=>res(null),ms);
   ch.port1.onmessage=e=>{clearTimeout(t);res(e.data&&e.data.version||null)};w.postMessage({type:'version'},[ch.port2])}catch{res(null)}});
 /* a downloaded copy of the very version this page already runs (the first start after the service worker changed how it
    updates) takes over quietly: the files are the same, so nothing reloads */
@@ -45,7 +45,33 @@ async function aboutAdopt(){const reg=await aboutReg(),w=reg&&(reg.waiting||reg.
   if(reg&&!w&&!aboutWatch){aboutWatch=true;reg.addEventListener('updatefound',()=>{aboutWatch=false;aboutAdopt()},{once:true})}   // the browser's own check comes a moment after the page loads
   if(!w||aboutVer==null||aboutUpdating)return;
   if(w.state==='installing'){w.addEventListener('statechange',()=>{if(w.state==='installed')aboutAdopt()},{once:true});return}
-  if(w.state==='installed'&&await aboutAsk(w)===aboutVer&&!aboutUpdating)w.postMessage({type:'skipWaiting'})}
+  // (a waiting worker starts up to answer: 1.5 s could miss it on a busy phone, and the copy then waited for the next start)
+  if(w.state==='installed'&&await aboutAsk(w,ABOUT_SW_ASK_MS)===aboutVer&&!aboutUpdating)w.postMessage({type:'skipWaiting'})}
+/* a broken service worker (audit D1-3-07): an empty sw.js from the server (any script without handlers) installs like a new version,
+   waits, and takes over at the next start; with no fetch handler the app then can't open offline. The page can't refuse what the
+   browser installed, so it checks: a worker (waiting or in charge) that doesn't answer {type:'version'} is broken, and sw.js is
+   fetched again until a whole one (its CACHE line read, aboutLatest) installs: it replaces a broken one waiting, or waits behind a
+   broken one in charge (the page came from the network then), and the next start, offline too, takes it. (Taking over at once with
+   skipWaiting didn't last in WebKit: the next start was the broken one's again.) While the server still sends a broken sw.js nothing
+   can replace it: the tries go on, then the next start's. */
+const ABOUT_SW_ASK_MS=4000;   // a worker that hasn't answered in this long, twice, is broken (a waiting worker starts up first)
+const ABOUT_SW_FIX_MS=15000;  // how often sw.js is fetched again while a worker is broken
+const ABOUT_SW_FIX_N=40;      // at most this many tries a page (10 minutes)
+let aboutSwTimer=0,aboutSwTries=0,aboutSwBusy=false,aboutSwWatch=false;
+async function aboutSwOk(w){for(let i=0;i<2;i++){if(!w||w.state==='redundant'||await aboutAsk(w,ABOUT_SW_ASK_MS)!=null)return true}return w.state==='redundant'}
+const aboutSwSettled=w=>new Promise(r=>{if(!w||w.state!=='installing')return r(0);const f=()=>{if(w.state!=='installing'){w.removeEventListener('statechange',f);r(0)}};w.addEventListener('statechange',f)});
+async function aboutSwGuard(){if(aboutSwBusy||aboutSwTimer)return;aboutSwBusy=true;
+  try{const reg=await aboutReg();if(!reg)return;
+    if(!aboutSwWatch){aboutSwWatch=true;reg.addEventListener('updatefound',()=>{aboutSwSettled(reg.installing).then(aboutSwGuard)})}
+    for(let pass=0;;pass++){await aboutSwSettled(reg.installing);
+      const waitOk=await aboutSwOk(reg.waiting),activeOk=await aboutSwOk(reg.active);
+      if(waitOk&&activeOk)return;
+      if(reg.waiting&&waitOk)return;   // a whole one waits behind a broken one in charge: the next start takes it
+      if(pass===2)break;
+      if(await aboutLatest()!=null)await reg.update().catch(()=>{});   // only a whole sw.js is worth installing
+      else break}
+    if(++aboutSwTries<ABOUT_SW_FIX_N)aboutSwTimer=setTimeout(()=>{aboutSwTimer=0;aboutSwGuard()},ABOUT_SW_FIX_MS)}
+  finally{aboutSwBusy=false}}
 function aboutShow(){
   const v=$('#about-ver'),s=$('#sum-about'),u=$('#about-update'),st=$('#about-status'),ready=aboutNew&&aboutVer&&aboutNew>aboutVer;
   if(v)v.textContent=aboutVer?'Version '+aboutVer:'Version';
@@ -283,8 +309,8 @@ function aboutStart(){
   if(aboutStarted)return;aboutStarted=true;
   try{const n=sessionStorage.getItem(ABOUT_NOTE);if(n){sessionStorage.removeItem(ABOUT_NOTE);toast(n,8000)}}catch{}
   try{if(localStorage.getItem('del_pending'))connRestored.then(aboutResumeDelete)}catch{}
-  aboutReadVersion().then(()=>{checkForUpdate();aboutTidy()});
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-aboutLast>ABOUT_FRONT_MS)checkForUpdate()});
+  aboutReadVersion().then(()=>{checkForUpdate();aboutTidy();aboutSwGuard()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-aboutLast>ABOUT_FRONT_MS){checkForUpdate();aboutSwGuard()}});
   setInterval(()=>{if(document.visibilityState==='visible')checkForUpdate()},ABOUT_CHECK_MS)}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,ABOUT_KEYS,aboutAsk,aboutDeleteAccount,get aboutNew(){return aboutNew},aboutResetAt,get aboutUpdating(){return aboutUpdating},set aboutUpdating(v){aboutUpdating=v},askDelete,checkForUpdate,fbWithErrs,sendFeedback,updateNow,renderAbout,appVersion};
