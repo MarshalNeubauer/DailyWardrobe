@@ -79,6 +79,9 @@ const asmGlTileOk=(t,c)=>!!(t&&c&&t.TW>=1&&t.TH>=1&&c.length>=3*t.TW*t.TH&&t.TW<
 /* the look's garments: each zone the master paints has its cloth; then the tie and shirt, then the outer garment */
 function asmGlWhyCloth(Z,jk,cl){const oz=jk?'jacket':'trousers';
   for(const z of [oz,'shirt',...['tie','waistcoat','belt'].filter(z=>Z.includes(z))])if(!cl[z])return 'no '+z;
+  // (2026-12-02) a coat (the coat kinds, asm-kinds.js ASM_COAT): its own flat cloth (and the melton surface); a coat painted from a
+  // close-up or a tile is painted on the CPU
+  if(Z.includes('coat')){const co=cl.coat;if(!co)return 'no coat';if(co.suit||co.tile||co.tie)return 'patterned coat'}
   return asmGlWhyTieShirt(cl.tie||{},cl.shirt)||asmGlWhyOuter(cl,oz,jk)}
 /* (stage 4) a tie read from a tile (asmTieFor: bands, motifs, weaves; knit, paisley) and a shirt drawn from one (asmCmTile: stripes,
    checks, motifs, woven and herringbone shirts) are covered; a tie or shirt painted any other way (no route gives one today) is not */
@@ -92,9 +95,6 @@ function asmGlWhyOuter(cl,oz,jk){const ti=cl.tie||{},sh=cl.shirt,j=cl[oz];if(j.t
   if(j.tile&&(!asmGlTileOk(j.tile,j.tile.t||j.tile.c)||!(j.tile.mm>0)||j.suit))return 'trousers tile missing, too large or without its size';
   if(cl.belt&&(cl.belt.suit||cl.belt.tile||cl.belt.tie))return 'patterned belt';
   if(cl.waistcoat&&!(cl.waistcoat.hex===j.hex&&asmGlSame(cl.waistcoat.suit,j.suit)&&!cl.waistcoat.tile&&!cl.waistcoat.tie))return 'waistcoat cloth not the jacket\'s';
-  // (2026-12-02) a coat (the coat kinds, asm-kinds.js ASM_COAT): its own flat cloth (and the melton surface); a coat painted from a
-  // close-up or a tile is painted on the CPU
-  if(Z.includes('coat')){const co=cl.coat;if(!co)return 'no coat';if(co.suit||co.tile||co.tie)return 'patterned coat'}
   // the outer garment's, tie's and shirt's tiles share one texture, stacked (asmGlAtlas)
   if((j.suit&&(j.suit.TH||0)>1?j.suit.TH:j.tile?j.tile.TH:0)+(ti.tie?ti.tie.TH:0)+(sh.tile?sh.tile.TH:0)>ASM_GL_TILE)return 'tiles too large together';
   return j.suit?asmGlWhySuit(j.suit,oz):''}
