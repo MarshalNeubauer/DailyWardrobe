@@ -19,7 +19,7 @@ async function run(eng,browser,{ok,url,settle}){
   await ctx.route('https://date.nager.at/**',r=>r.fulfill({contentType:'application/json',body:'[]'}));
   // the Home Screen step is left out (the app "opened from the Home Screen"), so the steps are the same on both engines
   await ctx.addInitScript(()=>{localStorage.setItem('tour_seen','1');window.DW_STANDALONE=true});
-  const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.setDefaultTimeout(8000);
+  const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.setDefaultTimeout(20000);p.setDefaultNavigationTimeout(60000);   // (8 s ran out on a loaded machine: scrollIntoViewIfNeeded and the catch-all waits, WebKit)
   await p.goto(url);await p.waitForFunction(()=>window.appReady);
   await p.evaluate(()=>{HOOK.TODAY_OVERRIDE='2026-11-16T12:00:00';HOOK.settings.workdays=[0,1,2,3,4];HOOK.settings.blazerDays=[4];HOOK.settings.location=null;delete HOOK.settings.setupDone;delete HOOK.settings.dress;HOOK.cache={};HOOK.show('today')});
   await settle(p,300);
@@ -206,18 +206,18 @@ async function run(eng,browser,{ok,url,settle}){
   ok(await stays('#item-view .cks[data-ck="color"] .ckh'),T+'the focus stays on the Color section’s header when the sheet is drawn again');
   ok(await stays('#item-view .accchip[data-c="green"] .accx'),T+'and on "Also has" green’s ×, not red’s');
   ok(await stays('#item-view .accadd'),T+'and on "+ Add a color"');
-  await tap('#item-view .accchip[data-c="red"] .accx');await p.waitForFunction(id=>!(HOOK.items.find(i=>i.id===id).accents||[]).includes('red'),id).catch(()=>{});await settle(p,300);
+  await tap('#item-view .accchip[data-c="red"] .accx');await p.waitForFunction(id=>!(HOOK.items.find(i=>i.id===id).accents||[]).includes('red')&&!document.querySelector('#item-view .accchip[data-c="red"]'),id).catch(()=>{});   // (stored and drawn: the sheet's redraw came late on a loaded machine)await settle(p,300);
   ok(await p.evaluate(id=>JSON.stringify(HOOK.items.find(i=>i.id===id).accents)==='["green"]'&&!document.querySelector('#item-view .accchip[data-c="red"]'),id),T+'× on "Also has" red takes that color off, green stays');
   await tap('#item-view .accadd');await settle(p,400);
   ok(await p.evaluate(()=>!!document.querySelector('#col-sheet.on')&&!!HOOK.colPick&&HOOK.colPick.k==='accents'),T+'"+ Add a color" opens the color sheet for the accents');
   await p.evaluate(()=>HOOK.closeColPick());await settle(p,300);
   if(!(await sec('look')).open){await tap('#item-view .cks[data-ck="look"] .ckh');await settle(p,300)}
   const s0=await p.evaluate(id=>HOOK.items.find(i=>i.id===id).shade||0,id);
-  await tap('#item-view .cmpgo');await p.waitForFunction(id=>(HOOK.items.find(i=>i.id===id).shade||0)!==0,id).catch(()=>{});await settle(p,400);
+  await tap('#item-view .cmpgo');await p.waitForFunction(id=>(HOOK.items.find(i=>i.id===id).shade||0)!==0&&!!document.querySelector('#item-view .cmpundo'),id).catch(()=>{});   // (stored and drawn)await settle(p,400);
   const s1=await p.evaluate(id=>({sh:HOOK.items.find(i=>i.id===id).shade||0,undo:!!document.querySelector('#item-view .cmpundo')}),id);
   ok(s0===0&&s1.sh!==0&&s1.undo,T+`Match close-up sets the shade from the close-up (${s1.sh} steps) and offers Undo`);
   ok(await stays('#item-view .cmpundo')&&await stays('#item-view .cmpgo'),T+'the focus stays on Undo, and on Match close-up, when the sheet is drawn again');
-  await tap('#item-view .cmpundo');await p.waitForFunction(id=>!(HOOK.items.find(i=>i.id===id).shade),id).catch(()=>{});await settle(p,400);
+  await tap('#item-view .cmpundo');await p.waitForFunction(id=>!(HOOK.items.find(i=>i.id===id).shade)&&!document.querySelector('#item-view .cmpundo'),id).catch(()=>{});   // (stored and drawn)await settle(p,400);
   ok(await p.evaluate(id=>!(HOOK.items.find(i=>i.id===id).shade)&&!document.querySelector('#item-view .cmpundo'),id),T+'Undo puts the shade back');
 
   ok(!errs.length,T+'no page errors'+(errs.length?': '+errs.join(' | '):''));

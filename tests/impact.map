@@ -1,5 +1,4 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	9348dd6b754a052ae11f
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -21662,7 +21661,7 @@ stylea11y.test.js	wardrobe.js	<any>	<loaded>	@afterScripts	giNote	giTag	ivOn	mat
 stylea11y.test.js	weather.js	<any>	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 stylea11y.test.js	who.js	<any>	<loaded>	acctRole	applyRole	isTester	setAcct
 stylea11y.test.js	worker.js	<any>	<loaded>
-sw.test.js	about.js	<any>	<loaded>	aboutAdopt	aboutAsk	aboutLatest	aboutOffer	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	appVersion	checkForUpdate	swVersionOf
+sw.test.js	about.js	<any>	<loaded>	aboutAdopt	aboutAsk	aboutLatest	aboutOffer	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutSwOk	aboutSwSettled	aboutTidy	appVersion	checkForUpdate	swVersionOf
 sw.test.js	account.js	<any>	<loaded>	acctStart
 sw.test.js	act.js	<any>	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
 sw.test.js	add-card.js	<any>	<loaded>
@@ -21771,6 +21770,7 @@ sw.test.js	tag-request.js	<any>	<loaded>
 sw.test.js	tagging.js	<any>	<loaded>
 sw.test.js	tests/fixedplan.js	<any>
 sw.test.js	tests/safeport.js	<any>
+sw.test.js	tests/webkit.js	<any>
 sw.test.js	theme.js	<any>	<loaded>	applyTheme
 sw.test.js	toast.js	<any>	<loaded>	toast	toastOff
 sw.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constroot$today}

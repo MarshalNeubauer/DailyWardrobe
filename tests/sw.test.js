@@ -2,7 +2,7 @@
 // is downloaded whole in the background and waits; the page says so, and Update switches to it and reloads (about.js).
 const http=require('http'),fs=require('fs'),path=require('path');
 module.exports=async({ok,chromium,ROOT})=>{
-  let marker='',bump=0,slow=null,legacy=false;
+  let marker='',bump=0,slow=null,legacy=false,emptySw=0;
   const LEGACY=`const CACHE='dw-v1';self.addEventListener('install',e=>{e.waitUntil(self.skipWaiting())});self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
     self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;e.respondWith(fetch(q,{cache:'no-cache'}))});`;
 const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png'};
@@ -12,6 +12,7 @@ const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmani
       if(u==='/core.js'&&marker)d=Buffer.from(String(d)+`\n;window.__core='${marker}';`);   // a second file of the same release
       if(/\.js$/.test(u)&&u!=='/sw.js')d=Buffer.from(String(d)+`\n;(globalThis.__runs=globalThis.__runs||{})[${JSON.stringify(u)}]=(globalThis.__runs[${JSON.stringify(u)}]||0)+1;`);   // each script counts its runs (a deep link ran a module twice)
       if(u==='/sw.js'&&legacy)d=Buffer.from(LEGACY);
+      if(u==='/sw.js'&&emptySw&&q.headers['service-worker']){emptySw--;d=Buffer.alloc(0)}   // the browser's own fetch of the script gets an empty 200
       if(u==='/sw.js'&&bump)d=Buffer.from(String(d).replace(/dw-v(\d+)/,(m,n)=>'dw-v'+(+n+bump)));
       if(slow&&slow.test(u)){setTimeout(()=>{r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});r.end(d)},6000);return}
       r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream','cache-control':'max-age=600'});r.end(d)})});
@@ -90,15 +91,36 @@ const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmani
   // coming from the earlier service worker (network-first, took over by itself): the page already runs the new files, so the
   // new worker of that same version takes over quietly, with no prompt and no reload
   {legacy=true;marker='';bump=0;const c2=await browser.newContext(),p2=await c2.newPage();
-    // (the earlier worker gets 20 s to take the page, and the failure says which part didn't hold: it failed once on a busy cloud
-    // shard with nothing to go on, R4)
-    await p2.goto(url);const had=await p2.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000}).then(()=>true,()=>false);
+    // each part is its own check: the earlier worker in charge, the new one in charge, no reload, no prompt (it failed once on a busy
+    // cloud shard: about.js asked the waiting worker its version for 1.5 s, too short for one still starting up)
+    await p2.goto(url);const had=await p2.waitForFunction(()=>{const c=navigator.serviceWorker.controller;return !!c&&/sw\.js$/.test(c.scriptURL)},null,{timeout:20000}).then(()=>true,()=>false);
+    ok(had,'the earlier service worker controls the page');
     legacy=false;await p2.reload();await p2.waitForFunction(()=>window.appReady&&HOOK.appVersion()!=null);
     await p2.evaluate(()=>{window.__same=1});
-    const took=await p2.evaluate(async()=>{const t0=Date.now();while(Date.now()-t0<30000){const c=navigator.serviceWorker.controller;if(c&&await HOOK.aboutAsk(c)===HOOK.appVersion())return true;await new Promise(r=>setTimeout(r,200))}return false});
+    const took=await p2.evaluate(async()=>{const t0=Date.now();while(Date.now()-t0<30000){const c=navigator.serviceWorker.controller;if(c&&await HOOK.aboutAsk(c,4000)===HOOK.appVersion())return true;await new Promise(r=>setTimeout(r,200))}return false});
     const after=await p2.evaluate(()=>({same:window.__same===1,toast:document.querySelector('#toast').textContent})).catch(e=>({gone:e.message.split('\n')[0]}));
-    ok(took&&after.same&&!/new version/.test(after.toast),`after the earlier service worker, the new one of the same version takes over without a prompt or a reload (${JSON.stringify({had,took,...after})})`);
+    ok(took,'after the earlier service worker, the new one of the same version takes over by itself');
+    ok(after.same,`... without reloading the page (${JSON.stringify(after)})`);
+    ok(!after.gone&&!/new version/.test(after.toast),`... and without "A new version is ready" (${JSON.stringify(after)})`);
     await c2.close()}
+  // an empty sw.js from the browser's own update check (audit D1-3-07) installs and waits; the page sees it doesn't answer and fetches
+  // sw.js again, so a whole copy replaces it, and the next start (offline here) is the app, not the browser's error page
+  {const c3=await browser.newContext(),p3=await c3.newPage();await p3.goto(url);
+    await p3.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000}).catch(()=>{});
+    await p3.waitForFunction(()=>window.appReady&&HOOK.appVersion()!=null);
+    const ask=()=>p3.evaluate(async()=>{const g=await navigator.serviceWorker.getRegistration();return {active:g.active&&await HOOK.aboutAsk(g.active,3000),waiting:g.waiting?await HOOK.aboutAsk(g.waiting,3000)||'no answer':null,installing:!!g.installing}});
+    emptySw=1;await p3.evaluate(async()=>{await (await navigator.serviceWorker.getRegistration()).update()});
+    const broken=await ask();
+    let fixed=broken;for(let i=0;i<40&&fixed.waiting!==fixed.active;i++){await new Promise(r=>setTimeout(r,1000));fixed=await ask()}
+    ok(broken.waiting==='no answer'||broken.waiting===broken.active,`an empty sw.js from the browser's update check installs and waits (${JSON.stringify(broken)})`);
+    ok(fixed.waiting===fixed.active&&fixed.active>0,`the page fetches sw.js again and a whole copy replaces the empty one (${JSON.stringify(fixed)})`);
+    // (the browser activates the waiting worker shortly after the last page went: until no worker waits, start again)
+    await p3.close();await c3.setOffline(true);const p4=await c3.newPage();let up=null;
+    for(let i=0;i<20;i++){await p4.goto(url).catch(()=>{});
+      up=await p4.waitForFunction(()=>window.appReady,null,{timeout:15000}).then(()=>p4.evaluate(async()=>{if((await navigator.serviceWorker.getRegistration()).waiting)return false;const c=navigator.serviceWorker.controller;return c&&await HOOK.aboutAsk(c,3000)>0||'its service worker doesn\'t answer'}),()=>'not the app');
+      if(up!==false)break;await p4.goto('about:blank');await new Promise(r=>setTimeout(r,500))}
+    ok(up===true,`the next start, offline, is the app with a whole service worker in charge (${up})`);
+    emptySw=0;await c3.close()}
   await browser.close();srv.close();
 };
 module.exports.serviceWorkers=true;   // (its own server: the runner's contexts block service workers otherwise, tests/run.js)
