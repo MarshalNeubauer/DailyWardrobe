@@ -1,5 +1,4 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	8c7da1bcfa3aff2a6f44
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -5998,6 +5997,232 @@ coatpaint.test.js	uniform.js	<loaded>
 coatpaint.test.js	wardrobe.js	<loaded>	@afterScripts	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 coatpaint.test.js	weather.js	<loaded>	loadWeather
 coatpaint.test.js	who.js	<loaded>	acctRole	applyRole
+coatroute.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
+coatroute.test.js	account.js	<loaded>	acctStart
+coatroute.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
+coatroute.test.js	add-card.js	<loaded>
+coatroute.test.js	add-ids.js	<loaded>
+coatroute.test.js	add-keep.js	<loaded>	addKeep	addRestore	start-safety
+coatroute.test.js	add-more.js	<loaded>	checkArrivals
+coatroute.test.js	add-paste.js	<loaded>
+coatroute.test.js	add-save.js	<loaded>
+coatroute.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
+coatroute.test.js	add.js	<loaded>
+coatroute.test.js	analysis.js	<loaded>
+coatroute.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	addTombstones	afterDom	afterScripts	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
+coatroute.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatCloth	asmCoatKind	asmCoatSig	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkCode	asmNkJob	asmNkSig	asmOcpJob	asmOcpSig	asmPocketSig	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants	set asmCmMf	setAsmCmMf
+coatroute.test.js	asm-cm-page.js	<loaded>	asmCmGet	asmCmMfApply	asmCmMfGet	asmCmMfGet1	asmNkGet
+coatroute.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmCodeText	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmNkBaseOf	asmPileKind	asmTieSheenK
+coatroute.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus
+coatroute.test.js	asm-keys.js	<any>	<loaded>
+coatroute.test.js	asm-kinds.js	<any>	<loaded>	asmNkBase
+coatroute.test.js	asm-look.js	<loaded>	asmCmHeld	asmCmKey	asmCmUse	asmDrawn	asmGet	asmGetOnce	asmKey	asmListGet	asmMicroKind	asmSuitBands	asmSuitTwill	asmSuitWeave	set asmList	setAsmOut
+coatroute.test.js	asm-ocp.js	<any>	<loaded>	asmOcpBase
+coatroute.test.js	asm-pocket.js	<any>	<loaded>	asmPocketQuad
+coatroute.test.js	asm-today.js	<loaded>	asmBlobUp	asmCmLook	asmLoad	asmSync	set asmAhead	set asmAheadSoon
+coatroute.test.js	asm-watch.js	<any>	<loaded>
+coatroute.test.js	asm-worker.js	<any>
+coatroute.test.js	assemble.js	<any>	<loaded>	@	ASM_OUT_RANGE	asmData	asmIdleArm	asmImg	asmOffPage	asmPost	asmPump	asmRun	asmWorker	get asmData
+coatroute.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
+coatroute.test.js	backupfile.js	<loaded>
+coatroute.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	slotsOf
+coatroute.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
+coatroute.test.js	care.js	<loaded>
+coatroute.test.js	checklist.js	<loaded>
+coatroute.test.js	colpick-new.js	<loaded>
+coatroute.test.js	colpick-read.js	<loaded>
+coatroute.test.js	colpick.js	<loaded>
+coatroute.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	acctBase	applyCustom	camoPat	casualTop	cleanState	clockAnchor	clockSteady	colOf	dayClimate	di	esc	get dayRecs	get items	get settings	hasInviteHash	homeAndroid	homeIOS	homeNeeded	inviteOver	isConnected	isWorkday	isoKey	key	keySettings	keySplit	mergeState	metalWord	now	nowMs	occOf	offDays	offName	patBase	patLabel	patName	primaryCol	setWardrobe	settingsOpen	subHashes	syncMark	syncUrl	takeSettings	todayDate	watchOpts	workOnDay
+coatroute.test.js	cost.js	<loaded>
+coatroute.test.js	days.js	<loaded>
+coatroute.test.js	daysoff.js	<loaded>	refreshHolidays
+coatroute.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
+coatroute.test.js	draw-accessories.js	<loaded>
+coatroute.test.js	draw-clothes.js	<loaded>
+coatroute.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap
+coatroute.test.js	draw.js	<loaded>
+coatroute.test.js	dress.js	<loaded>	migrateVests
+coatroute.test.js	fav.js	<loaded>
+coatroute.test.js	fields.js	<loaded>
+coatroute.test.js	history.js	<loaded>	checkPlanRules	dropLearn	whenPulled
+coatroute.test.js	index.html	<loaded>
+coatroute.test.js	item-photo.js	<loaded>	smallPhotos
+coatroute.test.js	item-view.js	<loaded>	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
+coatroute.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	page-shown
+coatroute.test.js	kit-import.js	<loaded>	kitFixOldImports
+coatroute.test.js	kit-sample.js	<loaded>	kitHasSample	kitSampleBanner	kitSampleMigrate	kitShareDone	kitShareFilter	kitStartRow
+coatroute.test.js	kit.js	<loaded>	@servekitquiet	homeAbout	homeLabel	start-safety	sync-send
+coatroute.test.js	locale.js	<loaded>	appLocale
+coatroute.test.js	locks.js	<loaded>
+coatroute.test.js	look-base.js	<loaded>
+coatroute.test.js	look.js	<loaded>
+coatroute.test.js	mannequin.js	<loaded>	@{}
+coatroute.test.js	measure.js	<loaded>
+coatroute.test.js	merge.js	<loaded>	mergeList	mergeStateBy	setEntries	setHash	setKeys	setStampOf	stateSig	subOk
+coatroute.test.js	migrate.js	<loaded>	fixBlackBackdrops	recolourSpecSetts	remakeAfterPull	upgradeCloseups	upgradePhotos
+coatroute.test.js	missed.js	<loaded>
+coatroute.test.js	month.js	<loaded>	dayOnly	homeDay
+coatroute.test.js	mq/shirt-open.js	<loaded>
+coatroute.test.js	mq/shirt-tie.js	<loaded>
+coatroute.test.js	mq/suit-open.js	<loaded>
+coatroute.test.js	mq/suit.js	<loaded>
+coatroute.test.js	mq/vest.js	<loaded>
+coatroute.test.js	nav.js	<loaded>	pageIn	setPagesOn	settingsClosed	show	showWanted
+coatroute.test.js	own-lists.js	<loaded>
+coatroute.test.js	pack.js	<loaded>	packShow	page-shown
+coatroute.test.js	pattern-read.js	<loaded>
+coatroute.test.js	photo-keys.js	<loaded>	fnv64	get renders	keepRender	listPaused	loadRenders	picsDrawn	workerBase	workerList
+coatroute.test.js	photos.js	<loaded>	asmLive	fixItemBackdrops
+coatroute.test.js	pickscore.js	<loaded>
+coatroute.test.js	planner-dials.js	<loaded>
+coatroute.test.js	planner-rules.js	<loaded>
+coatroute.test.js	planner.js	<loaded>
+coatroute.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindStart{}	remindStart{}>go
+coatroute.test.js	safety.js	<loaded>	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
+coatroute.test.js	scorecard.js	<loaded>
+coatroute.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	refreshToday	setLock	setSetSeen	setWanted
+coatroute.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield
+coatroute.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	page-shown
+coatroute.test.js	snapshots.js	<loaded>
+coatroute.test.js	srgb.js	<any>	<loaded>	srgbLin	srgbLin8
+coatroute.test.js	start.js	<loaded>	applyStored	loadStored	retryDone	startChecks	startJobs	startUp
+coatroute.test.js	stats.js	<loaded>	@afterScripts	page-shown
+coatroute.test.js	styles.css	#col-backdrop	#col-sheet	#item-backdrop	#item-view	#modal-backdrop	#modal-backdrop,#settings-modal	#nps-backdrop,#shop-backdrop	#nps-sheet,#shop-sheet	#pick-backdrop	#pick-backdrop,#ask-backdrop,#col-backdrop,#cu-backdrop,#rd-backdrop,#kit-backdrop,#item-backdrop,#modal-backdrop,#nps-backdrop,#shop-backdrop	#pick-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet	#settings-modal	#settings-modal,#setup,#kitsheet	#shop-sheet	#toast	#toast,body.iv-on #toast	#toast:not(.on)	#today	#undo-fab	#ward-add	#wardrobe	#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal	*	.day h2	.day h2 .dshort	.day h2 .wx	.day h2 .wx .wxc	.day h2 .wx a	.firstrun	.firstrun h3	.fr-add	.fr-it	.fr-it:first-child	.fr-list	.fr-st	.fr-sub	.fr-t	.fr-t small	.fr-tick	.hbtns	.hgear	.kit-start	.linkbtn	.linkbtn,.day h2 .wx a,.sicw	.linkbtn::after	.mut,small	.nav	.nav.day	.nav.day>button	.nav.day>button,.row .swap,#wardrobe .chip	.nav.day>button::after	.pri	.slide	.stage	.stage .firstrun	.vh	.wxc.wxlk	.wxl	:root	<loaded>	[hidden]	body	button	button,.btn,select,input	h1	h1,h2	h2	header	header button	header button,.linkbtn,#toast button,#settings-modal .dtog	header button::after	header button::after,.linkbtn::after,#toast button::after,#settings-modal .dtog::after	header h1	html	html,body	main	nav	nav button	nav button.on	nav::before
+coatroute.test.js	sync-photos.js	<loaded>
+coatroute.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
+coatroute.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	clockLearn	localState	pullDone	pulledYet	restoreDone	restoreWanted	setSyncMark	setSyncStatus	syncJoinAt	syncJoinMark	syncNeedsPull	syncNow	syncOnce	syncPaused	syncSaved	syncStart	syncWaiting	synced
+coatroute.test.js	tag-request.js	<loaded>
+coatroute.test.js	tagging.js	<loaded>
+coatroute.test.js	tests/fixedplan.js	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-coat.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-tie.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-coat.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-coat.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-coat.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-tie.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-tie.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/suit/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-coat.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-tie.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-waistcoat.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-coat.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-tie.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-waistcoat.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-tie.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-waistcoat.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/vest/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/part-sleeveR.png	<any>
+coatroute.test.js	tests/webkit.js	<any>
+coatroute.test.js	theme.js	<loaded>	applyTheme
+coatroute.test.js	toast.js	<loaded>
+coatroute.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
+coatroute.test.js	today-photofold.js	<loaded>
+coatroute.test.js	today-picture.js	<loaded>	@{constel$todayinPice}	applyZoom	swApply	zoomTarget
+coatroute.test.js	today-plan.js	<loaded>	hasOutfit	oddVestOn	planFor	planMonth	planSnapUse
+coatroute.test.js	today.js	<loaded>	renderToday	todaySay	wornPill	wxFit	wxPreload
+coatroute.test.js	tools/asm-cm-upload.js	<any>
+coatroute.test.js	tools/upload-budget.js	<any>
+coatroute.test.js	ui.js	<loaded>	layerInert	layerUp
+coatroute.test.js	uniform.js	<loaded>
+coatroute.test.js	wardrobe.js	<loaded>	@afterScripts	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
+coatroute.test.js	weather.js	<loaded>	loadWeather
+coatroute.test.js	who.js	<loaded>	acctRole	applyRole
 colnew.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
 colnew.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 colnew.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
