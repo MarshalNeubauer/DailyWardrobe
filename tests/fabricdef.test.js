@@ -71,8 +71,13 @@ module.exports=async({ok,chromium,url,ROOT})=>{
     // 1. the branch's alone under V8's block coverage: every block of fabricDef and the helpers it calls ran (from 'Pattern tile per
     // garment role' to the tests' access point)
     let t0=Date.now();
-    await p.evaluate(async()=>{const NEW=await import(new URL('./draw-tex.js',location.href).href);window.__fab.clear=()=>NEW.TEX_TILES.clear();window.__fab.each((it,role,ctx)=>NEW.fabricDef('fx',it,role,ctx),true)});
+    // (flat, the pattern sheet's plain tiles: audit D1-8-06; main has no such argument, so it is checked here, not compared)
+    const flat=await p.evaluate(async()=>{const NEW=await import(new URL('./draw-tex.js',location.href).href);window.__fab.clear=()=>NEW.TEX_TILES.clear();window.__fab.each((it,role,ctx)=>NEW.fabricDef('fx',it,role,ctx),true);
+      const plain={id:'fl',type:'suit',pattern:'solid',primaryColor:'navy'},pin={...plain,pattern:'pinstripe'};
+      const f=[undefined,'dot','fig'].map(ctx=>NEW.fabricDef('fx',plain,'top',ctx,true)),g=[undefined,'dot','fig'].map(ctx=>NEW.fabricDef('fx',plain,'top',ctx));
+      return {noGrain:f.every(d=>!/<path|<line/.test(d)),hadGrain:g.every(d=>/<path/.test(d)),pinSame:NEW.fabricDef('fx',pin,'top','dot',true)===NEW.fabricDef('fx',pin,'top','dot')}});
     const cov=await p.coverage.stopJSCoverage(),covMs=Date.now()-t0;
+    ok(flat.noGrain&&flat.hadGrain&&flat.pinSame,`flat draws a plain wool with no grain (without it, as before, the grain), and a pattern the same (${JSON.stringify(flat)})`);
     // 2. main's and the branch's tiles, compared
     t0=Date.now();
     const r=await p.evaluate(async old=>{

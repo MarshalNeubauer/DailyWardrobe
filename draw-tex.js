@@ -66,7 +66,7 @@ function ocpTileUrl(se){if(typeof document==='undefined'||!se||!se.camo)return n
    The first family that applies draws the tile: a reading of the item's own cloth first (OCP, camouflage, Claude's woven or
    figured weave, a motif, a sett), then Claude's stripes and checks, the casual garments' cloth, the pattern's generic tile; else plain cloth.
    Each family has its own helper, handed the setup every family shares (fabCtx). */
-function fabricDef(id,item,role,ctx){const F=fabCtx(id,item,role,ctx),{se,st,p}=F;
+function fabricDef(id,item,role,ctx,flat){const F=fabCtx(id,item,role,ctx),{se,st,p}=F;
   if(se&&se.ocp)return ocpTile(F);
   if(se&&se.camo)return camoTile(F);
   if(se&&se.tex&&p!=='solid')return se.tex.kind==='herringbone'||se.tex.kind==='twill'?wovenReadTile(F):weaveReadTile(F);
@@ -76,7 +76,7 @@ function fabricDef(id,item,role,ctx){const F=fabCtx(id,item,role,ctx),{se,st,p}=
   if(st&&st.kind==='check'&&CHECK_PATS.includes(p))return checkReadTile(F);
   if(HANDPICK_TYPES.includes(item.type))return casualTile(F.tile,item,p,ctx,F.b);   // the casual garments' own cloth (2026-11-16)
   const generic=GENERIC_FAMILY.get(p);
-  return generic?generic(F):plainTile(F)}
+  return generic?generic(F):plainTile(F,flat)}
 /* what every family draws with: the item's colors (b main, a accent, c third else accent), its pattern, the role's flags, the generic twill
    grain, the tile wrapper and the item's readings (se: detect.js usableSett, asked once; st: Claude's stripes) */
 function fabCtx(id,item,role,ctx){
@@ -300,8 +300,10 @@ const GENERIC_FAMILY=new Map(/** @type {Array<[string[],function(*):string]>} */
   [['herringbone','birdseye','nailhead','sharkskin','twill','texture','oxford','knit','tweed'],weaveTile],
   [['houndstooth','glen-check','windowpane','gingham','tattersall','tonal-check','check'],checkTile],
   [['polka-dot','foulard','paisley'],tieMotifTile]]).flatMap(([ps,draw])=>ps.map(p=>[p,draw])));
-/* no pattern drawn: a plain wool's twill grain (faint and fine on the figure and in the small swatches), else plain cloth */
-function plainTile(F){const {wool,fineCtx,ctx,ink,tile}=F;
+/* no pattern drawn: a plain wool's twill grain (faint and fine on the figure and in the small swatches), else plain cloth.
+   flat: no grain at all (the pattern sheet's large tiles and preview, where even the fine grain read as diagonal lines: audit D1-8-06) */
+function plainTile(F,flat){const {wool,fineCtx,ctx,ink,tile}=F;
+  if(flat)return tile(4,4,'');
   if(wool&&fineCtx){const [s,o]=FINE_TWILL[ctx],w=(s*.3).toFixed(3);
     return tile(s,s,`<path d="M0,${s} L${s},0 M${-s/2},${s/2} L${s/2},${-s/2} M${s/2},${s*1.5} L${s*1.5},${s/2}" stroke="${ink}" stroke-opacity="${o}" stroke-width="${w}"/>`)}
   return wool?tile(4,4,F.twill):tile(4,4,'')}

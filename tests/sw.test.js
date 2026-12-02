@@ -92,7 +92,7 @@ const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmani
   // new worker of that same version takes over quietly, with no prompt and no reload
   {legacy=true;marker='';bump=0;const c2=await browser.newContext(),p2=await c2.newPage();
     // each part is its own check: the earlier worker in charge, the new one in charge, no reload, no prompt (it failed once on a busy
-    // cloud shard: about.js asked the waiting worker its version for 1.5 s, too short for one still starting up)
+    // cloud shard; the likely cause: about.js asked the waiting worker its version for 1.5 s, short for one still starting up, now 4 s)
     await p2.goto(url);const had=await p2.waitForFunction(()=>{const c=navigator.serviceWorker.controller;return !!c&&/sw\.js$/.test(c.scriptURL)},null,{timeout:20000}).then(()=>true,()=>false);
     ok(had,'the earlier service worker controls the page');
     legacy=false;await p2.reload();await p2.waitForFunction(()=>window.appReady&&HOOK.appVersion()!=null);

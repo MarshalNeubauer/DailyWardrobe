@@ -354,6 +354,8 @@
 - `dialInterest` (the owner: the #1 was "the most basic possible suit"): color echo 30 (`INT_ECHO` 12/18 dE00, `INT_ECHO_L` 20), working patterns 25, jacket with character 20, shirt beyond plain white 15, non-black shoes 10
 - Freshness: fully fresh after `FRESH_FULL` days (14, shoes 7) or the type's turn (scorecard.js `dialCycle`) if shorter
 - Freshness words: given the day (scorecard.js passes `sel`), a piece at the 60-day cap added under 60 days before is "not worn yet" (`dNew`), never "60+ days"; the number is unchanged
+- a piece named by "the …" in the reasons goes through `dWho(i, o, word)`: "navy suit", or, when another piece of its type has the same color, what differs from all of them: pattern ("navy pinstripe suit", "plain navy suit"), shade (`item.shade`: "darker navy suit"), brand, name ("white shirt “White shirt 2”"); nothing differs: the short form (D1-5-05; replay D1-5-05)
+- generic color statements ("navy is not a classic partner for a gray jacket", Variety's "A white shirt two workdays ago too") keep `dCol`
 - Occasion on an ordinary suit day: any suit >= .85 (dark up to 1 by `formalTop`), camouflage 0 (the owner: "A warm taupe suit isn't formal as a suit?"); boots are the uniform's shoes
 - Texture: `surfOf` (`SURF_PAT`, `SURF_MAT`, `SURF_TIE`, rougher wins) -> 42 + 40 x spread + 20 x roughest, patterns one +18, two kinds +16/+24, one kind two scales +6, one kind one scale -30, three -40; a bold sock (`sockBold`) is a pattern
 
@@ -882,6 +884,7 @@
 - from the master's light: case in its metal (`ASM_WATCH_TONES`), dial in its color, leather strap (scanned grain, edges, sheen, stitches) or bracelet in the case metal; rubber and NATO straps (`ASM_WATCH_STRAPS`) without the scan
 - parts: `watch/<kind>.png` (R dial, G case, B strap; `ASM_WATCH_GEO`, open masters `ASM_WATCH_MASTER`), `watch/leather.jpg` (ambientCG Leather038, CC0)
 - the worker half (`asmWatchPaint`, `asmWatchDo`, `asmWatchImg`, `asmWatchBlur`) names nothing of core.js; `tests/asmwatch.test.js`
+- `asmWatchDo` steps: `asmWatchBox` (the square at the picture's size), `asmWatchRead` (linear pixels, masks), `asmWatchStrap`, `asmWatchMetalDo` (case, bracelet), `asmWatchDial`; `asmWatchHex`
 - `tests/workersweep.test.js` paints 72 looks through the real worker on five masters: the only test of worker-only code
 
 ### `asm-pocket.js`
@@ -889,6 +892,7 @@
 - pocket square painted on the finished picture (`asmPocketPaint`, `job.pocket`), outside the hashed lists: bump `ASM_POCKETV` when it changes
 - `ASM_POCKETV` 2 (owner: "add more of a fold, it looks too cartoony"): folded strip, uneven top (`dv`), lit crease, layers, tucks, silk or matte (`J.silk`/`J.linen`); `pocketSvg` and `pocketMarks` match
 - `ASM_POCKET_GEO`: welt top per master (open masters `ASM_POCKET_MASTER`); `ASM_POCKET_SHAPE` 27 px, lit by `ASM_POCKET_LIT`
+- `asmPocketDo` steps: `asmPocketFrame` (corners, lines, fold line `topAt`), `asmPocketLight` (`kl`/`kr`), per pixel `asmPocketWelt` (shadow), `asmPocketFold` (shade, weave, sheen; `ASM_POCKET_CREASES`), `asmPocketCloth` (prints)
 
 ### `asm-gl.js`
 
@@ -905,6 +909,7 @@
 #### Coverage
 - `asmGlWhy(job, P)` ('' = covered, `asmGlCovers`): masters in `ASM_GL_KINDS`, every cloth but a tile jacket (cardigan); CPU when switch off, `job.look === false`, over `ASM_GL_MAX` (2880), no background
 - bad input: missing pieces, tiles over `ASM_GL_TILE` (4096), grid over 8x8, soft herringbone, over `ASM_GL_CUFFS` (15) cuffs, long polylines, folds over a byte (`asmGlLegsOk`), waistcoat cloth unlike the jacket's (`asmGlSame`), patterned belt
+- checks in order, first reason wins: the job's in `asmGlWhy`, then `asmGlWhyCloth` (`asmGlWhyTieShirt`, `asmGlWhyOuter`, `asmGlWhySuit`; `asmGlTileOk`), then `asmGlWhySetup(P, jk)`
 
 #### CPU and GL agreement
 - GL and CPU pictures share a key and asm-gl.js isn't hashed: keep them within 2 levels (`tests/asmgl.test.js`)
@@ -920,6 +925,8 @@
 
 #### Textures
 - master via `asmGlPack`/`asmGlUpload`, positions RG16UI (`asmGlUploadGeo`)
+- `asmGlPack` steps: `asmGlPackChans`, `asmGlPackTab`, `asmGlButtons`, `asmGlPackKeep`, `asmGlPackGeo`
+- `asmGlPaint` steps: `asmGlBg`, `asmGlOuter` (`asmGlCloth`), `asmGlColors`, `asmGlTileUniforms`, then `asmGlAtlas` and the draw; `asmGlHexLin`, `asmGlLum`, `asmGlLookOf`
 - 16 units: tiles stacked (`asmGlAtlas`), linen and tweed share 14 (`G.clothK`), figure grid `uWg`, a tables texture for legs, `ASM_LIN`, polylines
 - ~197-199 MB at 2048, ~230 MB with a waistcoat (`asmGlBytes`); SwiftShader 0.6-1.8 s a look
 
@@ -1086,6 +1093,7 @@
 - a `sett` draws first (bands, crossings at half opacity, angled for ties); 'fig' keeps the repeat's width share; no sheen line on read tie stripes and figures
 - motifs: 2x2-cell tile (`corner`, `alternate-cells`), 45° for diagonals; figures from the bitmap, T*aspect cells
 - plain wool 'fig' and 'dot' get a faint grain (`FINE_TWILL`), none under stripes or checks (testers read it as stripes)
+- `fabricDef(…, flat)` (draw.js `swatchSVG(i, drawn, flat)`, `itemThumb(i, full, flat)`): plain cloth with no grain; the pattern sheet's tiles and large preview use it (colpick.js `renderPatPick`; audit D1-8-06: the Solid tile read as a stripe); painter calls never pass it; `tests/replay/scripts/D1-8-06.js`
 - small swatches use `fabricDef(…,'dot')`: two band repeats, three motif cells, 2.5 weave repeats at 1.7× contrast; windowpane and jacket checks ~two panes
 - `texTileSmooth` (owner's "Smooth + thread grain"): `TEX_SMOOTH_SIG` .32, `TEX_GRAIN` ±3.5%
 - `casualTile` for `HANDPICK_TYPES`: Breton stripe, heather, cable; knit V-stitch (`CASUAL_KNIT`); 'dot' `CASUAL_DOT` .55
@@ -1316,6 +1324,7 @@
 - `applyMerged` checks deletions with merge.js `tombWins` (reports lost edits; item-view.js `itemSynced`) and writes items, days (`mergeItem(cur,it)`, `mergeDay(cur,d)`), settings (`mergeSettings(cur, merged)` in `atomic('meta','settings',…)`) only when changed; `tests/syncwrite.test.js`
 - the "lacks" check ignores items outweighed by a local deletion (`dead`) and per-server omissions (`sync_off`)
 - a roll-back on another phone since this one last synced (`remote.rolled` {rev, to?}, worker `rollMeta`): toast "Your wardrobe was rolled back to the start of Mon, Dec 7 on another phone." (a month: "…of December 2026…"; `before-restore`: "The last roll-back was undone on another phone."; no copy named: "…rolled back on another phone."), once per rev and server (`roll_seen`, `rollNew`/`rollTell`/`rollWords`), in place of `applyMerged`'s "deleted on another phone" toast that sync (D1-6-04; `tests/rollback.test.js`, replay D1-6-04, D1-6-04-old)
+- another tab (D1-2-02): a change here (`scheduleSync`), a sync that merged changes (`applyMerged`) or `clockFix` sets localStorage `tab_saved` (`tabTell`, `TAB_MS` 150 ms); other tabs hear it, or an older app's backup (`sync_mark`), as a `storage` event and read the database again (`tabHeard`, `tabRefresh`, after their own running sync; a hidden tab when it comes back), shown as after a sync (`syncShow`); no server call; replay D1-2-02
 - `syncRedraw` waits for the item sheet or picker (`syncLater`, `syncLaterRun`) and a finger on Today (`today-busy`); `syncSettingsRedraw` redraws open Settings
 - "Delete everything" elsewhere (worker/account.js `handleAccount`, `WIPED_KEY`): `syncWiped` stops a phone synced before it (`WIPED_SYNC`) and asks "Back it up again" (`wipe_seen`) / "Not now" (`wipeLater`)
 
@@ -1692,6 +1701,7 @@
 - Qty or "x3"/"3x" makes that many, at most `KIT_QTY_MAX` (12); Qty 0 skips the row
 - types: `KIT_TYPE_WORDS`, `kitType` (plurals, everyday names, a known word among others, last word first), one-typo words of 5+ letters (`kitTypeNear`), Arabic (`kitNorm`)
 - colors (`kitColour`): app names first, then own colors (`CUSTOM_COL`), then everyday names (`COL_ALIAS`), said as "read as …"; abbreviations (`KIT_COL_ABBR`), one-typo names (`kitNear`), Arabic with فاتح/غامق (`KIT_AR_COL`), partial reads said (`part`); a color the type lacks is moved by `fitCol` (said); several colors in one cell fill second/third; a plain sock's second color is read as its toe cap (add-save.js too, for a card without the field); a tagged card takes the worker's `toeColor` (app.js `sockTag`)
+- a coat with the Look beta off (`kitPlainCoat`: look-base.js `LOOK_COATS`, not `lookHasPat`) imports plain and one color: a row's pattern, second and third colors are left out and said ("pattern “Herringbone” left out (coats show no pattern)", "second and third colors left out (coats show one color)"); `kitDupKey` matches such a coat without its second color (audit D1-8-05); `tests/replay/scripts/D1-8-05.js`
 - patterns `kitPattern` (synonyms, own patterns `CUSTOM_PAT`; camo, multicam, ocp, woodland → camouflage); materials `kitMaterial` against `MATERIALS_BY` and core.js `matAlias`; a shirt weave in Material (`SHIRT_WEAVE_MAT`) becomes the pattern when plain; leather `kitLeather` (grains, nubuck/suede by style, braided, calf); metals `kitMetal` (gunmetal → 'other'), Metal/Buckle columns
 - text fields cut to `WARD_MAX` in the preview, said
 #### Preview and saving
@@ -1700,7 +1710,8 @@
 - opening the sheet fetches the backup (`kitPullStart` → sync.js `syncPull`) and re-marks the rows when it lands (`kitRemark`: a row keeps its tick unless what it adds changed); `kitImportGo` waits for it up to `KIT_PULL_MS` (8 s) and, if rows changed, redraws instead of adding (D1-6-02: a phone not synced since another imported the same sheet doubled the wardrobe)
 - re-run (the owner's decision 5): a row of the same type and colors with other pattern/name/details (`kitDiff` over `KIT_UPD`) is offered as an update (`x.upd`, `x.diff`, li `.upd`), each piece matched once; "Add as new" (`kitAsNew`)
 - the button says "Add 3, update 7" (`kitAdds`, `kitUpds`), "Adding k of n…" over 40 rows; `kitImportGo` writes adds and updated copies (`kitApply`) in one transaction (`kitStore(list, prog, upd)`), keeping ids; `kitImpBusy` stops a double tap
-- Undo lasts `KIT_IMP_UNDO_MS` (20 s) and restores updated pieces (`kitUnsave({its, qs, olds})` → `kitDelMany(ids, olds)`); then "Take them out" (`kitUnimport`, `KIT_IMP_LAST`) for `KIT_IMP_KEEP_MS` (7 days), added pieces only, leaving pieces changed since (`kitLastImp`), syncing first when connected
+- Undo lasts `KIT_IMP_UNDO_MS` (20 s) and restores updated pieces (`kitImpUndo` → `kitUnsave({its, qs, olds, kept})` → `kitDelMany(ids, olds)`); then "Take them out" (`kitUnimport`, `KIT_IMP_LAST`) for `KIT_IMP_KEEP_MS` (7 days), added pieces only, leaving pieces changed since (`kitLastImp`), syncing first when connected
+- the Undo (`kitImpUndo`, D1-6-05) matches by id and acts only on pieces still at the stamp the import gave them (`at`); it first fetches the backup (`syncPull`, at most `KIT_PULL_MS`; no server write), so a piece renamed on another phone stays: "Undone: 3 items taken out. The one changed since stays." (all changed: "Not undone: the piece was changed since."); replay D1-6-05
 - `kitFixOldImports` (`whenPulled`) turns colors stored as an own color's index into the color its name means, stamped to sync
 - data-act: `kitUnimportTap`, `kitTemplateTap`, `kitFilePick`, `kitPasteFocus`, `kitPasteType`, `kitImpTap`, `kitTickPick` / `kitAsNewTap` (`data-k` = place in `kitImp.rows`), `importOpenTap`
 
@@ -1744,7 +1755,7 @@
 - refusals show the server's `message` (or older `error`), never a code like `kv-limit` (`aboutErrText`, `ABOUT_CODES`)
 - a broken service worker (D1-3-07: an empty sw.js from the browser's update check installs, waits and takes over at the next start, with no fetch handler offline): `aboutSwGuard` (start-up, on `updatefound`, back in front) asks the waiting and active workers `{type:'version'}` (`aboutSwOk`: twice, `ABOUT_SW_ASK_MS` 4 s each); one that doesn't answer is broken, and `reg.update()` runs once `aboutLatest` reads a whole sw.js, every `ABOUT_SW_FIX_MS` (15 s), at most `ABOUT_SW_FIX_N` (40) a page
 - the whole copy replaces a broken waiting worker, or waits behind a broken one in charge for the next start (`skipWaiting` mid-session didn't last past a WebKit restart); a server still sending the broken file can't be helped
-- `aboutAdopt` and the guard ask a waiting worker for `ABOUT_SW_ASK_MS`: `aboutAsk`'s 1.5 s default missed one still starting up
+- `aboutAdopt` and the guard ask a waiting worker for `ABOUT_SW_ASK_MS`: `aboutAsk`'s 1.5 s default could miss one still starting up
 - the privacy note (`.about-fold`) names the server's owner, "a cloud hosting company" (never named), GitHub Pages, Anthropic, OpenAI, Open-Meteo, Nager.Date / Google
 - the after-restart message: `sessionStorage.about_note` (`ABOUT_NOTE`), shown by `aboutStart()`
 #### Deleting data

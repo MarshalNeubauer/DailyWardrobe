@@ -45,7 +45,7 @@ async function aboutAdopt(){const reg=await aboutReg(),w=reg&&(reg.waiting||reg.
   if(reg&&!w&&!aboutWatch){aboutWatch=true;reg.addEventListener('updatefound',()=>{aboutWatch=false;aboutAdopt()},{once:true})}   // the browser's own check comes a moment after the page loads
   if(!w||aboutVer==null||aboutUpdating)return;
   if(w.state==='installing'){w.addEventListener('statechange',()=>{if(w.state==='installed')aboutAdopt()},{once:true});return}
-  // (a waiting worker starts up to answer: 1.5 s missed it on a busy phone, and the copy waited for the next start: the sw test's flake)
+  // (a waiting worker starts up to answer: 1.5 s could miss it on a busy phone, and the copy then waited for the next start)
   if(w.state==='installed'&&await aboutAsk(w,ABOUT_SW_ASK_MS)===aboutVer&&!aboutUpdating)w.postMessage({type:'skipWaiting'})}
 /* a broken service worker (audit D1-3-07): an empty sw.js from the server (any script without handlers) installs like a new version,
    waits, and takes over at the next start; with no fetch handler the app then can't open offline. The page can't refuse what the
@@ -186,7 +186,7 @@ async function loadFeedback(){
    what-to-buy result…), Cache Storage (dw-keep-*: the sharp tagging copies; dw-v*: the app's own files) and the
    localStorage keys below. A key added elsewhere must be added here too (tests/about.test.js reads the sources and checks). */
 const ABOUT_DB='wardrobe';
-const ABOUT_KEYS=['worker_url','app_token','wipe_seen','theme','wx','wx_norm','sync_mark','sync_join','sync_sd','kit_mine','sync_status','list_pause','last_sync','render_queue','tag_bench','bench_pct','tex_swatch','tex_swatch2','spec_recolour','asm_none','asm_vest','asm_paint2','asm_cm','asm_cm_listed','asm_cm_mf','pack_trip','pack_marks','ward_sort','persist_asked','persist_ok','acct_role','acct_was_owner','invite_ended','sync_pause','sync_pause_msg','clock_skew','clock_told','stamp_top','invite_lost','sync_wait','sync_restore','sync_restore_to','roll_seen','sync_off','rec_clean','set_clean','remind','remind_sent','care_told','black_bd','err_log','setup_at','tour_seen','home_told','tex_up','photo_up','asm_gl','del_pending','kit_import_last','ward_pending','missed_ok','safari_remind','backup_file_at','remake_day','missed_seen','plan_rules','cal_last','beta_look'];
+const ABOUT_KEYS=['worker_url','app_token','wipe_seen','theme','wx','wx_norm','sync_mark','sync_join','sync_sd','kit_mine','sync_status','list_pause','last_sync','render_queue','tag_bench','bench_pct','tex_swatch','tex_swatch2','spec_recolour','asm_none','asm_vest','asm_paint2','asm_cm','asm_cm_listed','asm_cm_mf','pack_trip','pack_marks','ward_sort','persist_asked','persist_ok','acct_role','acct_was_owner','invite_ended','sync_pause','sync_pause_msg','clock_skew','clock_told','stamp_top','invite_lost','sync_wait','sync_restore','sync_restore_to','roll_seen','sync_off','tab_saved','rec_clean','set_clean','remind','remind_sent','care_told','black_bd','err_log','setup_at','tour_seen','home_told','tex_up','photo_up','asm_gl','del_pending','kit_import_last','ward_pending','missed_ok','safari_remind','backup_file_at','remake_day','missed_seen','plan_rules','cal_last','beta_look'];
 const ABOUT_KEY_PREFIXES=['nav_fit'];
 const ABOUT_NOTE='about_note';   // sessionStorage: what to say after the restart
 const aboutOwnKey=k=>ABOUT_KEYS.includes(k)||ABOUT_KEY_PREFIXES.some(p=>k.startsWith(p));

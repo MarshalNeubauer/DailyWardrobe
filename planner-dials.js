@@ -1,6 +1,6 @@
 /* Daily Wardrobe: the score dials (Harmony, Texture, Freshness, Variety, Occasion, Interest) and dialLook, the look the rank and the
    planner read; moved from planner.js unchanged (R2d, 2026-11-30), which imports and re-exports its names */
-import {CASUAL_TOPS,COLORS,CUSTOM_COL,LUM,TYPES,camoPants,colName,colOf,dE00,hexRgb,itemSeason,patName,patOf,planCol,pw,rgbLab,seasonFit,sentence,shoeStyle,typeWord} from './core.js';
+import {CASUAL_TOPS,COLORS,CUSTOM_COL,LUM,TYPES,camoPants,colName,colOf,dE00,hexRgb,itemName,itemSeason,items,nameIso,patName,patOf,planCol,pw,rgbLab,seasonFit,sentence,shoeStyle,typeWord} from './core.js';
 import {pcol,SH,HARM,colsOf,darkShirt,darkUnderLight,tieLum,shirtScore,pairScore,patInfo,patsOf,formalTop,sockEcho,sockScore,sockBold,leatherGroup,finish,metalOf,metalSame,psWhite,psSameTie,psEcho,beltFit,shoeFormality,jacketGroup,shirtGroup,tieGroup,PAIR_DAYS,shirtLook,tieLook,shoeSuits,colRun,TIE_ON_SHIRT,isCamo,formalShirt,formalTie,OCC,SHOE_FIT,shoeCtx,shoeClash,favPair,shirtJacketHard,tieShirtHard,blackOnBlack,oneColor,occTop,spokenCol} from './planner-rules.js';
 /* ---- the score dials (2026-11-17, the owner's approved design: C:\code\audit-2026-11-13\score-ideas\score-dials.html) ----
    Today's score card reads an outfit on five dials, 0-100 each: Harmony (the colors together), Texture (cloth surfaces and pattern
@@ -19,6 +19,17 @@ const DIAL_RULES=[['Complete outfit','Complete outfit'],['Shirt','Shirt lighter 
 const dCol=i=>i?colName(spokenCol(i)):'';
 const dJacket=o=>o.top&&o.top.type==='suit'?'suit':'jacket';
 const dPiece=(i,o)=>!i?'':i===o.top?dJacket(o):i.type==='pants'||(o.bot===i&&i.type==='suit')?'pants':i.type==='tie'?'tie':i.type==='shirt'?'shirt':(TYPES[i.type]||i.type).toLowerCase();
+/* a piece as the card names it: its color and kind, "navy suit" (w: the kind's word, else dPiece). When another piece of its type would
+   read the same (D1-5-05: "the navy suit" with a plain navy suit and a navy pinstripe owned, one white shirt "the white shirt" beside two
+   others), it is told apart by what differs from all of those: its pattern ("navy pinstripe suit", "plain navy suit"), its shade ("darker
+   navy suit"), its brand or its name ("navy suit “Interview”"); with nothing that differs, the short form */
+function dWho(i,o,w){const c=dCol(i),k=w||dPiece(i,o),base=`${c} ${k}`;if(!i)return base;
+  const same=items.filter(x=>x&&x.type===i.type&&x.id!==i.id&&dCol(x)===c);if(!same.length)return base;
+  const pat=x=>x.pattern||'solid',p=pat(i);if(p!=='other'&&same.every(x=>pat(x)!==p))return p==='solid'?`plain ${base}`:`${c} ${patName(p)} ${k}`;
+  const sh=x=>+x.shade||0,s=sh(i),many=same.length>1;if(same.every(x=>sh(x)>s))return `${many?'darkest':'darker'} ${base}`;if(same.every(x=>sh(x)<s))return `${many?'lightest':'lighter'} ${base}`;
+  const br=x=>String(x.brand||'').trim(),b=br(i);if(b&&same.every(x=>br(x).toLowerCase()!==b.toLowerCase()))return `${b} ${base}`;
+  const n=itemName(i);if(n&&same.every(x=>itemName(x)!==n))return `${base} “${nameIso(n)}”`;
+  return base}
 /* how much an item's surface catches the light (0 smooth worsted, poplin or silk; 1 a knit or grenadine tie, tweed): its weave pattern or
    its material, whichever is rougher. Items with no material count as smooth */
 const SURF_PAT={knit:1,tweed:1,woven:.7,'royal-oxford':.55,oxford:.5,textured:.5,'fine-texture':.4,chambray:.4,'end-on-end':.4,herringbone:.45,birdseye:.4,nailhead:.4,sharkskin:.35,dobby:.35,pinpoint:.3,twill:.2};
@@ -41,18 +52,18 @@ function dialHarmony(o,core){const {top,shirt,tie}=o,bot=o.suitDay?null:o.bot,P=
   // the uniform blouse over a T-shirt is the uniform (2026-11-17): no "sits close to the jacket"; with camouflage pants it is all one look
   if(shirt&&top&&top.type==='blouse'){const u=CASUAL_TOPS.includes(shirt.type)&&camoPants(bot);P.push([25,u?1:.4,()=>'the T-shirt, uniform blouse and camouflage pants are one uniform',()=>CASUAL_TOPS.includes(shirt.type)?'the uniform blouse goes with camouflage pants':'the uniform blouse goes over a T-shirt'])}
   else if(shirt&&top){const dk=darkUnderLight(top,shirt),g=dk?dLin(LUM(top)-LUM(shirt),20,110):dLin(LUM(shirt)-LUM(top),0,150);let v=.65*g+.35*dLin(shirtScore(top,shirt),-15,5);
-    if(shirtJacketHard(top,shirt))v=Math.min(v,.1);P.push([25,v,()=>`the ${dCol(shirt)} shirt stands clear of the ${dCol(top)} ${jw}`,()=>`the ${dCol(shirt)} shirt sits close to the ${dCol(top)} ${jw}`])}
-  else if(shirt&&o.bot&&!top){const v=pcol(shirt)===pcol(o.bot)?.1:dLin(Math.abs(LUM(shirt)-LUM(o.bot)),10,120);P.push([25,v,()=>`the ${dCol(shirt)} shirt stands clear of the ${dCol(o.bot)} pants`,()=>`the ${dCol(shirt)} shirt sits close to the ${dCol(o.bot)} pants`])}
+    if(shirtJacketHard(top,shirt))v=Math.min(v,.1);P.push([25,v,()=>`the ${dWho(shirt,o,'shirt')} stands clear of the ${dWho(top,o,jw)}`,()=>`the ${dWho(shirt,o,'shirt')} sits close to the ${dWho(top,o,jw)}`])}
+  else if(shirt&&o.bot&&!top){const v=pcol(shirt)===pcol(o.bot)?.1:dLin(Math.abs(LUM(shirt)-LUM(o.bot)),10,120);P.push([25,v,()=>`the ${dWho(shirt,o,'shirt')} stands clear of the ${dWho(o.bot,o,'pants')}`,()=>`the ${dWho(shirt,o,'shirt')} sits close to the ${dWho(o.bot,o,'pants')}`])}
   if(shirt&&tie){const d=darkShirt(shirt)?tieLum(tie)-LUM(shirt):LUM(shirt)-tieLum(tie),raw=planCol(shirt),ts=TIE_ON_SHIRT[raw]||TIE_ON_SHIRT[pcol(shirt)];
     let fit=raw==='white'?.85:darkShirt(shirt)?.7:ts?(ts.includes(pcol(tie))?1:.35):.7;if(raw==='pink'&&['red','pink'].includes(pcol(tie)))fit=.1;
     const c=dLin(d,10,120);let v=.65*c+.35*fit;if(tieShirtHard(shirt,tie))v=Math.min(v,.1);else if(favPair(shirt,tie))v=1;   // (a favorite look's pair: known good, never marked down)
-    P.push([25,v,()=>`the ${dCol(tie)} tie stands out well on the ${dCol(shirt)} shirt`,()=>c<=fit?`the ${dCol(tie)} tie is close in lightness to the ${dCol(shirt)} shirt`:`${dCol(tie)} is an unusual tie color on a ${dCol(shirt)} shirt`])}
+    P.push([25,v,()=>`the ${dWho(tie,o,'tie')} stands out well on the ${dWho(shirt,o,'shirt')}`,()=>c<=fit?`the ${dWho(tie,o,'tie')} is close in lightness to the ${dWho(shirt,o,'shirt')}`:`${dCol(tie)} is an unusual tie color on a ${dCol(shirt)} shirt`])}
   if(tie&&top){const tc=pcol(top),xc=pcol(tie),acc=colsOf(tie).slice(1),echo=acc.length>0&&acc.some(c=>colsOf(shirt).includes(c)||colsOf(top).includes(c));
     const base=xc===tc?(blackOnBlack(top,tie,o.occasion)?0:pw(tie)>0||LUM(tie)<LUM(top)-15?.6:.3):!HARM[tc]?.75:HARM[tc].includes(xc)?1:.4;
     const v=Math.min(1,.6*base+.25*dLin(Math.abs(LUM(tie)-LUM(top)),5,90)+(echo?.25:.1));
-    P.push([22,v,()=>echo?`the ${dCol(tie)} tie picks up a color of the ${xc===tc?'shirt':jw}`:`${dCol(tie)} is a good partner for the ${dCol(top)} ${jw}`,()=>xc===tc?`the ${dCol(tie)} tie sits close to the ${dCol(top)} ${jw} and fades into it`:`${dCol(tie)} is not a classic partner for a ${dCol(top)} ${jw}`])}
+    P.push([22,v,()=>echo?`the ${dWho(tie,o,'tie')} picks up a color of the ${xc===tc?'shirt':jw}`:`${dCol(tie)} is a good partner for the ${dWho(top,o,jw)}`,()=>xc===tc?`the ${dWho(tie,o,'tie')} sits close to the ${dWho(top,o,jw)} and fades into it`:`${dCol(tie)} is not a classic partner for a ${dCol(top)} ${jw}`])}
   if(bot&&top&&top.type==='blouse')P.push([12,camoPants(bot)?1:0,()=>'the camouflage pants match the uniform blouse',()=>'the uniform blouse goes with camouflage pants']);
-  else if(bot&&top)P.push([12,dLin(pairScore(top,bot),-20,14),()=>`the ${dCol(bot)} pants suit the ${dCol(top)} jacket`,()=>`the ${dCol(bot)} pants are a weak match for the ${dCol(top)} jacket`]);
+  else if(bot&&top)P.push([12,dLin(pairScore(top,bot),-20,14),()=>`the ${dWho(bot,o,'pants')} suit the ${dWho(top,o,'jacket')}`,()=>`the ${dWho(bot,o,'pants')} are a weak match for the ${dWho(top,o,'jacket')}`]);
   if(!core&&o.pocket&&top){const p=o.pocket,e=psEcho(p,top,shirt,tie);P.push([6,psSameTie(p,tie)?.1:e.hit?1:psWhite(p)?.85:.4,()=>'the pocket square picks up the outfit',()=>'the pocket square picks up no color of the outfit'])}
   // socks: the planner's sockScore (the pants' color, a patterned pair's rules), and a patterned pair's second or third color picking up the
   // shirt, tie or jacket (2026-11-17, with the sock patterns: colsOf(s).slice(1))
@@ -83,13 +94,13 @@ function dialOccasion(o,fast){const {top,shirt,tie,shoes,belt}=o,legs=o.bot||top
   if(shoes&&top&&top.type==='blouse'&&camoPants(o.bot)&&shoeStyle(shoes)==='boot')P.push([20,1,()=>'boots go with the uniform',()=>'']);
   else if(shoes){const st=shoeStyle(shoes),fit=legs?SHOE_FIT[st][shoeCtx(legs)]:0,f=finish(shoes.leather),w=()=>`${dCol(shoes)} ${f==='suede'?'suede ':f==='grain'?'grain ':''}${st==='oxford'?'oxfords':typeWord(shoes)}`;
     P.push([20,dLin(shoeFormality(shoes,sd)+fit,-30,2),()=>`${w()} have the right polish`,()=>`${w()} are a step down for ${sd?'a suit':'the outfit'}`]);
-    if(legs){const k=(SH[pcol(legs)]||['black','brown']).indexOf(pcol(shoes));P.push([18,shoeClash(top,shoes)||!shoeSuits(top,legs,shoes)?0:st==='combat'?1:k<0?.4:[1,.85,.7,.55][k]??.5,()=>`${dCol(shoes)} shoes suit the ${dCol(legs)} ${sd?'suit':'pants'}`,()=>`${dCol(shoes)} shoes don't suit the ${dCol(legs)} ${sd?'suit':'pants'}`])}}
+    if(legs){const k=(SH[pcol(legs)]||['black','brown']).indexOf(pcol(shoes));P.push([18,shoeClash(top,shoes)||!shoeSuits(top,legs,shoes)?0:st==='combat'?1:k<0?.4:[1,.85,.7,.55][k]??.5,()=>`${dCol(shoes)} shoes suit the ${dWho(legs,o,sd?'suit':'pants')}`,()=>`${dCol(shoes)} shoes don't suit the ${dWho(legs,o,sd?'suit':'pants')}`])}}
   if(shoes&&belt&&shoeStyle(shoes)!=='sneaker'&&shoeStyle(shoes)!=='combat'){const f=beltFit(shoes,belt);P.push([10,f===null?0:f>0?1:.65,()=>'the belt matches the shoes',()=>`a ${dCol(belt)} belt with ${dCol(shoes)} shoes`])}
-  if(tie){const v=formal?dLin(formalTie(tie),-15,3):occ?dLin(OCC[occ].tie(tie),-25,10):dLin(formalTie(tie),-12,3);P.push([14,v,()=>`the ${dCol(tie)} tie suits the day`,()=>`the ${dCol(tie)} tie is a touch casual for the day`])}
-  if(top){const v=formal?dLin(formalTop(top),-25,30):occ?dLin(occTop(occ,top,s),-30,30):sd?(isCamo(top)?0:Math.max(.85,dLin(formalTop(top),-25,30))):.85;/* (an ordinary suit day: any suit suits it, a dark one fully; only camouflage, the uniform, doesn't; the strict dark-suit scale is for formal days and occasions: the owner, 2026-11-17, "a warm taupe suit isn't formal as a suit?") */P.push([14,v,()=>`the ${dCol(top)} ${dJacket(o)} suits the day`,()=>`the ${dCol(top)} ${dJacket(o)} is less formal than ${sd?'a suit day':'the day'} wants`])}
-  if(shirt&&(formal||occ)){const v=formal?dLin(formalShirt(shirt),-14,10):dLin(OCC[occ].shirt(shirt),-20,10);P.push([10,v,()=>`the ${dCol(shirt)} shirt suits the day`,()=>`the ${dCol(shirt)} shirt is not the shirt for the day`])}
+  if(tie){const v=formal?dLin(formalTie(tie),-15,3):occ?dLin(OCC[occ].tie(tie),-25,10):dLin(formalTie(tie),-12,3);P.push([14,v,()=>`the ${dWho(tie,o,'tie')} suits the day`,()=>`the ${dWho(tie,o,'tie')} is a touch casual for the day`])}
+  if(top){const v=formal?dLin(formalTop(top),-25,30):occ?dLin(occTop(occ,top,s),-30,30):sd?(isCamo(top)?0:Math.max(.85,dLin(formalTop(top),-25,30))):.85;/* (an ordinary suit day: any suit suits it, a dark one fully; only camouflage, the uniform, doesn't; the strict dark-suit scale is for formal days and occasions: the owner, 2026-11-17, "a warm taupe suit isn't formal as a suit?") */P.push([14,v,()=>`the ${dWho(top,o,dJacket(o))} suits the day`,()=>`the ${dWho(top,o,dJacket(o))} is less formal than ${sd?'a suit day':'the day'} wants`])}
+  if(shirt&&(formal||occ)){const v=formal?dLin(formalShirt(shirt),-14,10):dLin(OCC[occ].shirt(shirt),-20,10);P.push([10,v,()=>`the ${dWho(shirt,o,'shirt')} suits the day`,()=>`the ${dWho(shirt,o,'shirt')} is not the shirt for the day`])}
   if(s){let f=0,bad=null;for(const i of [top,sd?null:o.bot,shirt,tie]){if(!i)continue;const x=seasonFit(i,s);if(x<f){f=x;bad=i}}
-    P.push([16,f<=-15?0:f<0?.65:1,()=>`the cloth suits a ${s} day`,()=>bad?`the ${dCol(bad)} ${dPiece(bad,o)} is ${itemSeason(bad)}-weather cloth on a ${s} day`:''])}
+    P.push([16,f<=-15?0:f<0?.65:1,()=>`the cloth suits a ${s} day`,()=>bad?`the ${dWho(bad,o)} is ${itemSeason(bad)}-weather cloth on a ${s} day`:''])}
   const r=dialSum(P,DIAL_K.o,fast);if(fast||!r.why)return r;
   const lead=formal?'A formal day: ':occ==='funeral'?'A funeral: ':occ==='wedding'?'A wedding: ':o.occasion==='casual'?'A day without a jacket: ':'';
   return lead?{...r,why:lead+lowFirstD(r.why)}:r}
@@ -112,7 +123,7 @@ function dialFreshness(o,cyc,day){const P=[[o.top,30],[o.suitDay?null:o.bot,10],
   const why=[worn.length?worn.map((x,k)=>k?`${dPiece(x.i,o)} ${days(x.i.rest)}`:`${sentence(dPiece(x.i,o))} rested ${days(x.i.rest)}`).join(', ')+'.':'',
     nw.length?`${sentence(dAnd(nw))} not worn yet.`:'',sh&&!dNew(sh.i,day)?`Shoes ${days(sh.i.rest)}.`:''].filter(Boolean).join(' ');
   const most=r.filter(x=>x.i.type!=='shoes').reduce((m,x)=>!m||x.i.rest/x.c>m.i.rest/m.c?x:m,null);
-  return {v,why,most:most&&{piece:`${dCol(most.i)} ${dPiece(most.i,o)}`,rest:most.i.rest,new:dNew(most.i,day)}}}
+  return {v,why,most:most&&{piece:dWho(most.i,o),rest:most.i.rest,new:dNew(most.i,day)}}}
 /* Variety: the look against the latest workdays before it (recent: [{d, o}], latest first, at most PAIR_DAYS): the same shirt color with
    the same tie (the planner's pairRepeat), the same jacket, tie or look soon after, a run of one shirt color; each costs less the further back */
 const dWhen=(d,i)=>`${i===0?'the workday before':i===1?'two workdays ago':`${i+1} workdays ago`}`+(d?` (${d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})})`:'');
@@ -157,9 +168,9 @@ function dialInterest(o,fast){const {top,shirt,tie,shoes}=o,P=[];
   const n=patsOf([[top,'top'],[o.suitDay?null:o.bot,'bot'],[shirt,'shirt'],[tie,'tie']]).length;
   P.push([25,n>=2?1:n===1?.5:.15,()=>'two patterns work together',()=>n===1?'only one pattern':'no pattern anywhere']);
   if(top){const basic=['navy','charcoal','grey','black'].includes(pcol(top)),pat=!!patInfo(top,'top');
-    P.push([20,!basic?1:pat?.7:.25,()=>!basic?`the ${dCol(top)} ${dJacket(o)} has character`:`the patterned ${dJacket(o)}`,()=>`a standard ${dCol(top)} ${dJacket(o)}`])}
+    P.push([20,!basic?1:pat?.7:.25,()=>!basic?`the ${dWho(top,o,dJacket(o))} has character`:`the patterned ${dJacket(o)}`,()=>`a standard ${dCol(top)} ${dJacket(o)}`])}
   if(shirt){const w=planCol(shirt)==='white',pat=!!patInfo(shirt,'shirt'),wv=INT_WEAVES.includes(patOf(shirt));
-    P.push([15,!w||pat?1:wv?.5:.2,()=>!w||pat?`the ${dCol(shirt)} shirt adds life`:'the woven white shirt',()=>'a plain white shirt'])}
+    P.push([15,!w||pat?1:wv?.5:.2,()=>!w||pat?`the ${dWho(shirt,o,'shirt')} adds life`:'the woven white shirt',()=>'a plain white shirt'])}
   if(shoes&&top){const bl=leatherGroup(planCol(shoes))==='black',dark=['black','charcoal'].includes(pcol(top));
     P.push([10,!bl?1:dark?.6:.35,()=>`${dCol(shoes)} shoes warm it up`,()=>'black shoes, the safe choice'])}
   return dialSum(P,1,fast)}
