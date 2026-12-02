@@ -1,4 +1,4 @@
-/* Daily Wardrobe service worker.
+﻿/* Daily Wardrobe service worker.
    One version at a time: installing downloads every app file afresh (past the browser's HTTP cache) into this version's own
    cache, and the page is then served from that cache only, so it never runs some files of one release and some of the next
    (the old network-first handler with its 4 s race did, on a slow connection right after a release), and it works offline.
@@ -8,7 +8,7 @@
    A request sent with cache:'no-store' is left to the network (about.js checks for a newer sw.js that way).
    Cross-origin requests (the AI worker, weather) are never cached. Caches named dw-keep-* hold the app's own data
    (the sharp tagging copies, tag-request.js) and survive updates. */
-const CACHE='dw-v591';
+const CACHE='dw-v592';
 const ASSETS=['./','index.html','styles.css','merge.js','bus.js','core.js','planner-rules.js','planner-dials.js','planner.js','analysis.js','analysis-worker.js','detect.js','srgb.js','photo-keys.js','mannequin.js','mq/vest.js','mq/suit.js','mq/suit-open.js','mq/shirt-tie.js','mq/shirt-open.js','draw-tex.js','draw-accessories.js','draw-clothes.js','draw.js','app.js','days.js','back.js','act.js','add.js','add-ids.js','fields.js','look-base.js','add-paste.js','add-card.js','add-more.js','add-sheet.js','add-save.js','add-keep.js','item-photo.js','item-view.js','itemsheet.js','history.js','missed.js','locks.js','pickscore.js','scorecard.js','today-plan.js','today.js','today-photofold.js','today-picture.js','today-gestures.js','month.js','photos.js','locale.js','settings.js','daysoff.js','weather.js','toast.js','who.js','theme.js','start.js','nav.js','ui.js','safety.js','dress.js','tag-request.js','migrate.js','measure.js','tagging.js','own-lists.js','pattern-read.js','asm-keys.js','assemble.js','asm-color.js','asm-watch.js','asm-pocket.js','asm-kinds.js','asm-ocp.js','asm-look.js','asm-cm-job.js','asm-today.js','asm-cm-page.js','watch/suit.png','watch/vest.png','watch/shirt-tie.png','watch/shirt-open.png','watch/leather.jpg','asm-gl.js','asm-worker.js','stats.js','care.js','cost.js','fav.js','wardrobe.js','colpick-new.js','colpick-read.js','colpick.js','checklist.js','look.js','pack.js','shop.js','sync-status.js','sync.js','sync-photos.js','snapshots.js','backupfile.js','account.js','remind.js','setup.js','kit-sample.js','kit-import.js','kit.js','uniform.js','calendar.js','calparse.js','cal-worker.js','about.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 // cache:'no-cache' revalidates each file with the server (ETag / Last-Modified): an unchanged file comes back as a small 304 instead of
 // being downloaded in full on every release ('reload' fetched all of them, about 1 MB, and twice on a first visit) (audit 2026-11-13)
@@ -62,13 +62,13 @@ sw.addEventListener('fetch',e=>{
     const cache=await caches.open(CACHE);
     const hit=await cache.match(req,{ignoreSearch:true});
     if(hit)return hit;
-    // a page asked for under another folder (…/app/some/path) goes to the app's root instead, keeping its query (its #… stays
+    // a page asked for under another folder (â€¦/app/some/path) goes to the app's root instead, keeping its query (its #â€¦ stays
     // too: a redirect without one keeps the link's), so the page and every module it imports have one address each: index.html
     // at the deep path ran a module twice (its tag's copy there, the root's for the imports, whose base is the cached file's
     // address; the restructure's S5-0); a page that is there (lab/) is shown as before, so only a 404 or no connection redirects
     const deep=req.mode==='navigate'&&url.pathname.startsWith(SCOPE)&&url.pathname.slice(SCOPE.length).includes('/');
     const root=()=>Response.redirect(ROOT.href+url.search,302);
-    // a deep link (…/app/some/path) is answered with index.html offline, whose styles.css and scripts then resolve under that path:
+    // a deep link (â€¦/app/some/path) is answered with index.html offline, whose styles.css and scripts then resolve under that path:
     // one of this version's files asked for under another folder is that file (the page came up unstyled, audit 2026-11-13); matched by
     // the end of the path, so the files in sub-folders (mq/, watch/) are found too (CR-5-05: offline, the figure's poses didn't load)
     const name=ASSETS.find(a=>a!=='./'&&url.pathname.endsWith('/'+a));
@@ -96,7 +96,7 @@ const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${
 async function reminderNote(){let line='',care='';const k=dayKey(new Date());
   try{const c=await caches.open('dw-keep-remind'),r=await c.match('remind.json'),q=await c.match('care.json');if(r)line=(await r.json())[k]||'';if(q)care=(await q.json())[k]||''}catch{}
   if(care&&!line)return sw.registration.showNotification('Due for cleaning',{body:care,icon:'icon-192.png',badge:'icon-192.png',tag:'dw-morning'});
-  return sw.registration.showNotification('Today’s outfit',{body:(line||'Open the app to see what to wear today.')+(care?'\n'+care:''),icon:'icon-192.png',badge:'icon-192.png',tag:'dw-morning'})}
+  return sw.registration.showNotification('Todayâ€™s outfit',{body:(line||'Open the app to see what to wear today.')+(care?'\n'+care:''),icon:'icon-192.png',badge:'icon-192.png',tag:'dw-morning'})}
 sw.addEventListener('push',e=>{e.waitUntil(reminderNote())});
 sw.addEventListener('notificationclick',e=>{e.notification.close();
   e.waitUntil(sw.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{const c=cs.find(x=>'focus' in x);return c?c.focus():sw.clients.openWindow('./')}))});
