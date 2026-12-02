@@ -44,6 +44,19 @@ const ASM_NK_KNIT={fine:3,mid:3.8,chunky:4.6,cols:8,rows:8,cw:12,ch:9,amp:.42,li
 /* a jersey or fleece stripe (a Breton: about 12 mm a repeat, a third of it the stripe) and a heather's flecks (light and dark fibres,
    about a mm, ±`amp`) */
 const ASM_NK_STRIPE={mm:12,share:.36},ASM_NK_HEATHER={T:64,mm:14,amp:.16,fleck:.5};
+/* (2026-12-02, the owner's "Build it" to the round-7 overcoat, C:\code\audit-2026-11-13\overcoat\overcoat-open-v7.html) a coat worn open over
+   the suit on a cold or rainy day: each jacket master (the suit with a tie, the open collar, the vest) has an overcoat and a raincoat
+   (trench) master, traced over it with the coat as one more zone ('coat', painted in the coat's cloth; asm-color.js asmCmBuild and
+   asm-gl.js) and the suit in the opening as it is. Registered with the new kinds (asm-color.js, non-enumerable: ASM_NK, ASM_CM_KINDS with
+   'coat' added to the base's zones, ASM_GL_KINDS); the outfit's kind is the coat kind whenever the plan has a coat (asm-cm-job.js
+   asmCmKindOf), once its master is on the worker */
+/* each base master's lit level and fold power ([lit level, power, scale], asm-color.js asmCmPrep) for the garments the coat partly covers,
+   measured on the base masters at 2048 with asmCmPrep itself: the coat kinds' light on those garments is the base's */
+const ASM_COAT_LIT={suit:{jacket:[.12433,.32553,.80616],shirt:[.94856,1,1]},'suit-open':{jacket:[.12434,.32496,.80584],shirt:[.93506,1,1]},
+  vest:{jacket:[.13058,.32202,.80745],waistcoat:[.071561,.43331,.87236],shirt:[.92047,1,1]}};
+const ASM_COAT={'suit-coat':{base:'suit',coat:'overcoat',lit:ASM_COAT_LIT.suit},'suit-open-coat':{base:'suit-open',coat:'overcoat',lit:ASM_COAT_LIT['suit-open']},
+  'vest-coat':{base:'vest',coat:'overcoat',lit:ASM_COAT_LIT.vest},'suit-rain':{base:'suit',coat:'raincoat',lit:ASM_COAT_LIT.suit},
+  'suit-open-rain':{base:'suit-open',coat:'raincoat',lit:ASM_COAT_LIT['suit-open']},'vest-rain':{base:'vest',coat:'raincoat',lit:ASM_COAT_LIT.vest}};
 /** @param {*} k */ const asmNkBase=k=>ASM_NK[k]?ASM_NK[k].base:k;
 /* the masters that show trousers: jeans there are painted on the faded copy */
 const ASM_JF_BASES=['shirt-open','shirt-tie'];
@@ -58,5 +71,5 @@ const asmNkStitchMm=i=>{const K=ASM_NK_KNIT,m=String(i&&i.material||'').toLowerC
 function asmNkLeg(u,v){let h=0;for(const dv of [-1,0,1])for(const s of [-1,1]){const cx=.5+s*.24,cy=.5,dx=u-cx,dy=v+dv-cy,a=s*.38,
     x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a),r=(x/.19)**2+(y/.7)**2;if(r<1)h=Math.max(h,Math.pow(1-r,.6))}return h}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
-globalThis.HOOK={__proto__:globalThis.HOOK||null,ASM_JF_BASES,ASM_NK_KNIT,asmNkLin,ASM_NK,asmNkBase};
-export {ASM_NK,ASM_NK_KNIT,asmNkBase,ASM_JF_BASES,asmNkLin,asmNkRnd,asmNkStitchMm,asmNkLeg,ASM_NK_HEATHER,ASM_NK_STRIPE,ASM_NK_MAT,ASM_NKV};
+globalThis.HOOK={__proto__:globalThis.HOOK||null,ASM_JF_BASES,ASM_NK_KNIT,asmNkLin,ASM_NK,asmNkBase,ASM_COAT};
+export {ASM_COAT,ASM_NK,ASM_NK_KNIT,asmNkBase,ASM_JF_BASES,asmNkLin,asmNkRnd,asmNkStitchMm,asmNkLeg,ASM_NK_HEATHER,ASM_NK_STRIPE,ASM_NK_MAT,ASM_NKV};
