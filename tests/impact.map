@@ -1,8 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	9785f6fbc87ca3d26c39
-# tested	7cae4d8b2d6ce7d8e370
-a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
-# tested	828b15b21f6fcc3a86ed
+# tested	933c445bfb8016c8f48e
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -2154,7 +2151,6 @@ asmgl.test.js	tests/fixtures/cm/suit/part-lapelL.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-lapelR.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-sleeveL.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-sleeveR.png	<any>
-asmgl.test.js	tests/webkit.js	<any>
 asmgl.test.js	theme.js	<loaded>	applyTheme
 asmgl.test.js	toast.js	<loaded>
 asmgl.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
@@ -3306,7 +3302,6 @@ backgesture-item.test.js	tests/backgesture-parts.js	<any>
 backgesture-item.test.js	tests/fixedplan.js	<any>
 backgesture-item.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 backgesture-item.test.js	tests/fixtures/suit-mink.jpg	<loaded>
-backgesture-item.test.js	tests/webkit.js	<any>
 backgesture-item.test.js	theme.js	<loaded>	applyTheme
 backgesture-item.test.js	toast.js	<loaded>	toast	undoHere
 backgesture-item.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -5329,7 +5324,7 @@ clock.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 clock.test.js	worker.js	<loaded>	corsFor	fetch	serve
 clock.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsClamp	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 clock.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
-clock.test.js	worker/invites.js	handleInvites	invitesGet
+clock.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
 clock.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
 clock.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 clock.test.js	worker/photostore.js	<loaded>	isPhoto	phCollect	putPhotos	splitPhotos	storePhotos
@@ -5783,7 +5778,7 @@ cmpmeasure.test.js	uniform.js	<loaded>
 cmpmeasure.test.js	wardrobe.js	<loaded>	@afterScripts	giNote	giTag	ivOn	matMigrate	matOnItem	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 cmpmeasure.test.js	weather.js	<loaded>	loadWeather
 cmpmeasure.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-coatpaint.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
+coatpaint.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 coatpaint.test.js	account.js	<loaded>	acctStart
 coatpaint.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
 coatpaint.test.js	add-card.js	<loaded>
@@ -6006,7 +6001,7 @@ coatpaint.test.js	uniform.js	<loaded>
 coatpaint.test.js	wardrobe.js	<loaded>	@afterScripts	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 coatpaint.test.js	weather.js	<loaded>	loadWeather
 coatpaint.test.js	who.js	<loaded>	acctRole	applyRole
-coatroute.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
+coatroute.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 coatroute.test.js	account.js	<loaded>	acctStart
 coatroute.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
 coatroute.test.js	add-card.js	<loaded>
@@ -6231,7 +6226,6 @@ coatroute.test.js	uniform.js	<loaded>
 coatroute.test.js	wardrobe.js	<loaded>	@afterScripts	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 coatroute.test.js	weather.js	<loaded>	loadWeather
 coatroute.test.js	who.js	<loaded>	acctRole	applyRole
-colnew.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
 colnew.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 colnew.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 colnew.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -7421,7 +7415,6 @@ csp.test.js	tests/fixtures/cm/vest/part-lapelR.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-sleeveL.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-sleeveR.png	<any>
 csp.test.js	tests/side.js	<any>
-csp.test.js	tests/webkit.js	<any>
 csp.test.js	theme.js	<any>	<loaded>	applyTheme
 csp.test.js	toast.js	<any>	<loaded>	toast	toastDrop	toastOff	undoOff
 csp.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayCovered	todayFree
@@ -8064,7 +8057,6 @@ editorrework.test.js	tests/fixedplan.js	<any>
 editorrework.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 editorrework.test.js	tests/fixtures/suit-mink.jpg	<loaded>
 editorrework.test.js	tests/side.js	<any>
-editorrework.test.js	tests/webkit.js	<any>
 editorrework.test.js	theme.js	<loaded>	applyTheme
 editorrework.test.js	toast.js	<loaded>	toast	undoFab	undoHere	undoOff
 editorrework.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -11137,7 +11129,7 @@ keptphotos.test.js	checklist.js	<loaded>
 keptphotos.test.js	colpick-new.js	<loaded>
 keptphotos.test.js	colpick-read.js	<loaded>
 keptphotos.test.js	colpick.js	<loaded>
-keptphotos.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	acctCall	acctEsc	applyCustom	askPersist	camoPat	careLimit	careWashed	casualTop	clockAnchor	clockSteady	colBase	colName	colOf	colorDesc	dayClimate	dayFields	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	leatherWord	lum	metalWord	mix	nameHtml	needsTie	nextStamp	nm	nowMs	occOf	offDays	offName	ownMats	patBase	patLabel	patName	patOf	phSigOf	planCol	primaryCol	rgbHex	sentence	set TODAY_OVERRIDE	set dayRecs	set items	setClockSkew	setWardrobe	settingsOpen	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	watchOpts	watchText	wearsJacket	wearsTie	workOnDay
+keptphotos.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	acctCall	acctEsc	applyCustom	askPersist	camoPat	careLimit	careWashed	casualTop	clockAnchor	clockSteady	colBase	colName	colOf	colorDesc	dayClimate	dayFields	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	leatherWord	lum	metalWord	mix	nameHtml	needsTie	nextStamp	nm	nowMs	occOf	offDays	offName	ownMats	patBase	patLabel	patName	patOf	phSigOf	planCol	primaryCol	rgbHex	sentence	set TODAY_OVERRIDE	set dayRecs	set items	setClockSkew	setWardrobe	settingsOpen	shoeStyle	shortCol	shortDate	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	watchOpts	watchText	wearsJacket	wearsTie	workOnDay
 keptphotos.test.js	cost.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwCur	cpwCurOk	cpwFlush	cpwFmt	cpwRegion	cpwSettingsUI	cpwSym	cpwWashLine	cpwWashed
 keptphotos.test.js	days.js	<loaded>	idsOf	lockIds	releaseLocks	saveDay
 keptphotos.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolidays	renderDaysOffUI	renderFormalUI
@@ -11165,7 +11157,7 @@ keptphotos.test.js	mannequin.js	<loaded>	@{}	@{}>btnCol	@{}>esc	@{}>mqData	@{}>o
 keptphotos.test.js	measure.js	<loaded>	cropSource	makeSmall
 keptphotos.test.js	merge.js	<loaded>	dayFlat	dayStamp	fieldStamp	fsOk	fsPack	sameVal	setEntries	setHash	setKeys	setStampOf	stamp	subOk
 keptphotos.test.js	migrate.js	<loaded>	blackBackdrop	fixBlackBackdrops	recolourSpecSetts	remakeAfterPull	remakeLeft	remakeOn	remakeRead	remakeSpend	upgradeCloseups	upgradePhotos
-keptphotos.test.js	missed.js	<loaded>	firstReal	missedCard	missedNote	missedOpen	missedTell
+keptphotos.test.js	missed.js	<loaded>	firstReal	missedCard	missedNote	missedOpen	missedSeen	missedSpan	missedTell
 keptphotos.test.js	month.js	<loaded>	dayMarks	dayOnly	dayWord	homeDay	monthFill	monthFillSoon	monthGridHtml	monthLink	monthPlan	mvSig	nextWorkday	piecesLine	piecesParts	planOn	recentWork	shirtWords	shortRest	shortTop	stackSVG	tieWord	wardShort
 keptphotos.test.js	mq/shirt-open.js	<loaded>
 keptphotos.test.js	mq/shirt-tie.js	<loaded>
@@ -11180,7 +11172,7 @@ keptphotos.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	get renders	ke
 keptphotos.test.js	photos.js	<any>	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	figureLabel	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	remoteHold	remoteList	renderFor	renderItemPicUI	schedulePrefetch	shareLocalPics
 keptphotos.test.js	pickscore.js	<loaded>
 keptphotos.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-keptphotos.test.js	planner-rules.js	<loaded>	favLookOf	favRead	jacketGroup	shirtGroup	spokenCol	tieGroup
+keptphotos.test.js	planner-rules.js	<loaded>	favLookOf	favRead	idsAhead	jacketGroup	lockStale	shirtGroup	spokenCol	tieGroup
 keptphotos.test.js	planner.js	<loaded>
 keptphotos.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 keptphotos.test.js	safety.js	<loaded>	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -11212,7 +11204,7 @@ keptphotos.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	
 keptphotos.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 keptphotos.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 keptphotos.test.js	worker.js	<loaded>	corsFor	fetch	serve
-keptphotos.test.js	worker/backup.js	handleSync
+keptphotos.test.js	worker/backup.js	<loaded>	handleSync
 keptphotos.test.js	worker/caps.js	<loaded>	handleMe	spend	spendEach	usedOf	utcDay
 keptphotos.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
 keptphotos.test.js	worker/items.js	<loaded>	ITEM_BG	ITEM_REF_PROMPT	dataUrlToBlob	itemPhoto	kvIsFull	renderItem
@@ -11907,7 +11899,7 @@ masterspeed.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 masterspeed.test.js	worker.js	<loaded>	corsFor	fetch	serve
 masterspeed.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	handleSync	loadAny	loadSync	syncLiteGet
 masterspeed.test.js	worker/caps.js	<loaded>	handleMe	spend	usedOf	utcDay
-masterspeed.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
+masterspeed.test.js	worker/invites.js	handleInvites	invitesGet
 masterspeed.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	readText	storedVersion	syncVersion
 masterspeed.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 masterspeed.test.js	worker/records.js	<loaded>	getBlob	getRender	renderId
