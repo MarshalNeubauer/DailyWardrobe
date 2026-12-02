@@ -52,6 +52,8 @@ const picker=async({ok,chromium,url,settle:settleFor})=>{
     ok(nl.picked,'the pick holds on its day');
     // ---- correcting a past day ----
     const past=await p.evaluate(async()=>{HOOK.dayRecs={};HOOK.cache={};HOOK.TODAY_OVERRIDE='2026-11-10T12:00:00';HOOK.sel=new Date(2026,10,10);HOOK.view={y:2026,m:10};HOOK.pastEdit=null;HOOK.renderToday();await new Promise(r=>setTimeout(r,400));
+      // (Nov 9 recorded in the background first: 400 ms alone ran out on a loaded machine, and the day wasn't frozen yet)
+      for(let i=0;i<150&&!(HOOK.dayRecs[HOOK.key(new Date(2026,10,9))]||{}).ids;i++){await HOOK.recordRun;await new Promise(r=>setTimeout(r,100))}
       HOOK.sel=new Date(2026,10,9);HOOK.renderToday();const o=HOOK.planFor()[HOOK.key(HOOK.sel)];return {frozen:!!o.frozen,btn:!!document.querySelector('.pastedit'),swaps:document.querySelectorAll('#ibox .swap').length,top:o.top.id,tie:o.tie.id,shirt:o.shirt.id,future:JSON.stringify(HOOK.idsOf(HOOK.planFor()['2026-11-11']))}});
     ok(past.frozen&&past.btn&&past.swaps===0,'a past day has a "Correct this day" button and no change buttons until it is pressed');
     await p.click('.pastedit');await settle();
@@ -98,7 +100,7 @@ const beltswap=async({ok,chromium,url,settle})=>{
         I('belt','black',{leather:'calf',metal:'silver'}),I('belt','brown',{leather:'calf',metal:'silver'}),I('belt','oxblood',{leather:'cordovan',metal:'silver'}),I('socks','navy')];
       HOOK.settings.workdays=[0,1,2,3,4];HOOK.settings.blazerDays=[];HOOK.settings.vestMode='never';HOOK.dayRecs={};HOOK.weather={};HOOK.TODAY_OVERRIDE='2026-11-09T12:00:00';HOOK.cache={};HOOK.sel=new Date(2026,10,9);HOOK.view={y:2026,m:10};HOOK.listOpen=true;HOOK.swapMsg='';HOOK.show('today')},suits);
     const st=()=>p.evaluate(()=>{const o=HOOK.planFor()[HOOK.key(HOOK.sel)];return {ids:HOOK.idsOf(o),belt:o.belt&&o.belt.primaryColor,shoes:o.shoes&&o.shoes.primaryColor,fit:o.belt&&o.shoes?HOOK.beltFit(o.shoes,o.belt):null,
-      msg:HOOK.swapMsg,saved:(HOOK.dayRecs[HOOK.key(HOOK.sel)]||{}).updated||0,notes:(o.notes||[]).join(' | ')}});
+      msg:HOOK.swapMsg,saved:JSON.stringify(HOOK.dayRecs[HOOK.key(HOOK.sel)]||{},(k,v)=>['updated','fs','lockAt'].includes(k)?undefined:v),notes:(o.notes||[]).join(' | ')}});
     // a navy suit: black, brown and oxblood shoes all suit it
     await setup(['navy']);await settle(p,200);
     const a=await st();
@@ -115,7 +117,14 @@ const beltswap=async({ok,chromium,url,settle})=>{
     const d=await st();
     ok(d.belt===a.belt&&d.fit!==null,`a belt chosen from the list brings shoes that match it (${d.belt}/${d.shoes})`);
     // a black suit: only black shoes suit it, so only the black belt can be worn: the swap changes nothing and says why
+    // (drawing Today records the day and locks the week in the background, again after a swap; on a busy cloud shard that write came
+    // after `e` was read, so "nothing is saved" failed 4 runs in 20: the day is let come to rest first, and "saved" compares the
+    // record without its stamps, so a rewrite of the same pieces is not a change)
     await setup(['black']);await settle(p,200);
+    // (at rest = the day recorded with its pieces, not only locked, and the same over 8 looks, each after an idle moment; the recording
+    // waits for the first pull and then for a drawing of Today, which on a loaded machine was the swap's own: so Today is drawn again
+    // until it is recorded)
+    {let last=null,n=0;for(const end=Date.now()+30000;Date.now()<end&&n<8;){const s=await p.evaluate(async()=>{await new Promise(r=>(self.requestIdleCallback||setTimeout)(()=>r(0),{timeout:700}));await HOOK.recordRun;const r=HOOK.dayRecs[HOOK.key(HOOK.sel)]||{};if(!r.ids)HOOK.renderToday();return r.ids?JSON.stringify(r):''});n=s&&s===last?n+1:0;last=s;await settle(p,100)}}
     const e=await st();
     await p.evaluate(()=>HOOK.swapSlot('belt'));await settle(p,300);
     const f=await st();
@@ -123,7 +132,7 @@ const beltswap=async({ok,chromium,url,settle})=>{
     const brown=await p.evaluate(()=>HOOK.items.find(i=>i.type==='belt'&&i.primaryColor==='brown').id);
     await p.evaluate(id=>HOOK.pickItem('belt',id),brown);await settle(p,300);
     const g=await st();
-    ok(g.belt==='black'&&g.saved===e.saved&&/belt stays/.test(g.msg),`choosing the brown belt for the black suit changes nothing and says why ("${g.msg}")`);
+    ok(g.belt==='black'&&g.saved===e.saved&&/belt stays/.test(g.msg),`choosing the brown belt for the black suit changes nothing and says why ("${g.msg}"; belt ${g.belt}, record ${e.saved} -> ${g.saved})`);
     ok(errs.length===0,'no page errors ('+errs.join('; ')+')');
   }finally{await browser.close()}
 };
