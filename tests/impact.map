@@ -1,8 +1,6 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	834c4dd8d941ba08a0f1
+# tested	828b15b21f6fcc3a86ed
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
-# tested	6a56f072a7a3c3a2243d
-a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
 a11y.test.js	add-card.js	<loaded>	addCkCount	addCkSecs	cardSafe	ckLeftLine	ckLr	confBtn	formCard	matExtras	matGuessOf	matNewOf	matOn	shadeRow	shirtColFix	unreadNote
@@ -2153,6 +2151,7 @@ asmgl.test.js	tests/fixtures/cm/suit/part-lapelL.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-lapelR.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-sleeveL.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-sleeveR.png	<any>
+asmgl.test.js	tests/webkit.js	<any>
 asmgl.test.js	theme.js	<loaded>	applyTheme
 asmgl.test.js	toast.js	<loaded>
 asmgl.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
@@ -3304,6 +3303,7 @@ backgesture-item.test.js	tests/backgesture-parts.js	<any>
 backgesture-item.test.js	tests/fixedplan.js	<any>
 backgesture-item.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 backgesture-item.test.js	tests/fixtures/suit-mink.jpg	<loaded>
+backgesture-item.test.js	tests/webkit.js	<any>
 backgesture-item.test.js	theme.js	<loaded>	applyTheme
 backgesture-item.test.js	toast.js	<loaded>	toast	undoHere
 backgesture-item.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -6965,6 +6965,7 @@ csp.test.js	tests/fixtures/cm/vest/part-lapelR.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-sleeveL.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-sleeveR.png	<any>
 csp.test.js	tests/side.js	<any>
+csp.test.js	tests/webkit.js	<any>
 csp.test.js	theme.js	<any>	<loaded>	applyTheme
 csp.test.js	toast.js	<any>	<loaded>	toast	toastDrop	toastOff	undoOff
 csp.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayCovered	todayFree
@@ -7606,6 +7607,7 @@ editorrework.test.js	tests/fixedplan.js	<any>
 editorrework.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 editorrework.test.js	tests/fixtures/suit-mink.jpg	<loaded>
 editorrework.test.js	tests/side.js	<any>
+editorrework.test.js	tests/webkit.js	<any>
 editorrework.test.js	theme.js	<loaded>	applyTheme
 editorrework.test.js	toast.js	<loaded>	toast	undoFab	undoHere	undoOff
 editorrework.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -8070,8 +8072,6 @@ favorites.test.js	wardrobe.js	<loaded>	@afterScripts	giNote	giTag	ivOn	matMigrat
 favorites.test.js	weather.js	<loaded>	loadWeather
 favorites.test.js	who.js	<loaded>	acctRole	applyRole	isTester
 favplan.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
-favplan.test.js	account.js	<loaded>	acctStart
-favplan.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
 favplan.test.js	account.js	<loaded>	acctStart	loadAccount	renderAccountUI
 favplan.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
 favplan.test.js	add-card.js	<loaded>
@@ -10949,7 +10949,7 @@ kitsetup-taps.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	loadRenders
 kitsetup-taps.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	missingItemPics	picCol	prefetchRenders	renderFor	renderItemPicUI	schedulePrefetch	wardPic
 kitsetup-taps.test.js	pickscore.js	<loaded>
 kitsetup-taps.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-kitsetup-taps.test.js	planner-rules.js	<loaded>	favItemSet	favLookOf	favRead	isFavItem	jacketGroup	lockStale	shirtGroup	spokenCol	tieGroup
+kitsetup-taps.test.js	planner-rules.js	<loaded>	favItemSet	favLookOf	favRead	isFavItem	jacketGroup	lockStale	oddVestRate	oddVests	shirtGroup	spokenCol	tieGroup
 kitsetup-taps.test.js	planner.js	<loaded>
 kitsetup-taps.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go	renderRemindUI
 kitsetup-taps.test.js	safety.js	<loaded>	@addEventListenerkeydown	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -11450,7 +11450,7 @@ masterspeed.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 masterspeed.test.js	worker.js	<loaded>	corsFor	fetch	serve
 masterspeed.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	handleSync	loadAny	loadSync	syncLiteGet
 masterspeed.test.js	worker/caps.js	<loaded>	handleMe	spend	usedOf	utcDay
-masterspeed.test.js	worker/invites.js	handleInvites	invitesGet
+masterspeed.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
 masterspeed.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	readText	storedVersion	syncVersion
 masterspeed.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 masterspeed.test.js	worker/records.js	<loaded>	getBlob	getRender	renderId
@@ -16386,6 +16386,7 @@ retry.test.js	tag-request.js	<any>	<loaded>
 retry.test.js	tagging.js	<any>	<loaded>
 retry.test.js	tests/fixedplan.js	<any>
 retry.test.js	tests/safeport.js	<any>
+retry.test.js	tests/webkit.js	<any>
 retry.test.js	theme.js	<any>	<loaded>	applyTheme
 retry.test.js	toast.js	<any>	<loaded>	loadFailed	set loadTold	toast
 retry.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constroot$today}
@@ -17712,7 +17713,7 @@ runorder.test.js	uniform.js	<any>	<loaded>
 runorder.test.js	wardrobe.js	<any>	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 runorder.test.js	weather.js	<any>	<loaded>	loadWeather	locCC	unit	unitCC
 runorder.test.js	who.js	<any>	<loaded>	acctRole	applyRole	setAcct
-safeport.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutTidy	checkForUpdate	swVersionOf
+safeport.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 safeport.test.js	account.js	<loaded>	acctStart
 safeport.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
 safeport.test.js	add-card.js	<loaded>
@@ -21425,7 +21426,7 @@ staledevice.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	listPaused	lo
 staledevice.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fixItemBackdrops	itemDesc	itemKey	itemPic	itemPicHtml	lastWorn	picCol	prefetchRenders	remoteHold	remoteList	renderFor	schedulePrefetch	shareLocalPics
 staledevice.test.js	pickscore.js	<loaded>
 staledevice.test.js	planner-dials.js	<loaded>	dCol	pairSeen
-staledevice.test.js	planner-rules.js	<loaded>	favLookOf	favRead	idsAhead	jacketGroup	lockStale	shirtGroup	spokenCol	tieGroup
+staledevice.test.js	planner-rules.js	<loaded>	favLookOf	favRead	jacketGroup	lockStale	shirtGroup	spokenCol	tieGroup
 staledevice.test.js	planner.js	<loaded>
 staledevice.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
 staledevice.test.js	safety.js	<loaded>	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
@@ -22084,7 +22085,7 @@ syncwrite.test.js	draw.js	<loaded>	figBg	figCloth	figFabric	figGam	figKind	figLi
 syncwrite.test.js	dress.js	<loaded>	dressOn	dressSynced	legacyVest	migrateVests	renderDressUI
 syncwrite.test.js	fav.js	<loaded>	favLookFrom	favPillSeg
 syncwrite.test.js	fields.js	<loaded>
-syncwrite.test.js	history.js	<loaded>	canPick	checkPlanRules	dayActions	dropLearn	recordDays	renderReplanUI	replanCount	resetCard	setTodayPullWait	slotLabel	vestRec	whenPulled
+syncwrite.test.js	history.js	<loaded>	canPick	checkPlanRules	dayActions	dropLearn	recordDays	renderReplanUI	replanCount	resetCard	setTodayPullWait	slotLabel	vestMoved	vestRec	whenPulled
 syncwrite.test.js	index.html	<loaded>
 syncwrite.test.js	item-photo.js	<loaded>	smallPhotos
 syncwrite.test.js	item-view.js	<loaded>	@backLand	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem	synced
@@ -22149,7 +22150,7 @@ syncwrite.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberR
 syncwrite.test.js	worker.js	<loaded>	corsFor	fetch	serve
 syncwrite.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 syncwrite.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
-syncwrite.test.js	worker/invites.js	handleInvites	invitesGet
+syncwrite.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
 syncwrite.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
 syncwrite.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 syncwrite.test.js	worker/photostore.js	<loaded>	isPhoto	phCollect	putPhotos	splitPhotos	storePhotos
@@ -24168,7 +24169,6 @@ typecheck.test.js	tests/scriptlist.js	<any>
 typecheck.test.js	tests/typecheck.js	<any>
 typecheck.test.js	tests/webkit.js	<any>
 ui.test.js	about.js	<loaded>	aboutAdopt	aboutConn	aboutLatest	aboutLive	aboutReadVersion	aboutReg	aboutSay	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	loadFeedback	renderAbout	swVersionOf
-ui.test.js	about.js	<loaded>	aboutAdopt	aboutConn	aboutLatest	aboutLive	aboutReadVersion	aboutReg	aboutSay	aboutShow	aboutStart	aboutTidy	checkForUpdate	loadFeedback	renderAbout	swVersionOf
 ui.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctConnect	acctFailText	acctSettingsPart	acctStart	connectFromLink	dropInviteHash	inviteParts	loadAccount	renderAccountUI
 ui.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
 ui.test.js	add-card.js	<loaded>	shadeRow
@@ -24938,7 +24938,7 @@ wardrobe.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 wardrobe.test.js	worker.js	<loaded>	corsFor	fetch	serve
 wardrobe.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 wardrobe.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	usedOf	utcDay
-wardrobe.test.js	worker/invites.js	handleInvites	invitesGet
+wardrobe.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
 wardrobe.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
 wardrobe.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 wardrobe.test.js	worker/photostore.js	<loaded>	isPhoto	phCollect	putPhotos	splitPhotos	storePhotos
