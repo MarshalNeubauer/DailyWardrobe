@@ -10,7 +10,7 @@ import {ASM_CMV,ASM_CM_KINDS} from './asm-keys.js';
 import {ASM_C2_DL,ASM_C2_DL_HT,asmC2Keep,ASM_BAR_AT,ASM_BAR_LEN,ASM_BAR_MM,ASM_CLOSEUP_MM,ASM_CREASE_DEG,ASM_FLOW,ASM_FORE_K,ASM_HB_AMP,ASM_HB_BREAK,ASM_HB_FLECK,ASM_HB_FLOAT,ASM_HB_FLOATL,ASM_HB_GRAIN,ASM_HB_MM,ASM_HB_MOTTLE,ASM_HB_PBRK,ASM_HB_RIB,ASM_HB_SNAP,ASM_HB_SOFT,ASM_HB_THIN,ASM_HB_TR,ASM_HB_YARN,ASM_LIN,ASM_LINE_PX,ASM_METAL,ASM_MICRO,ASM_MICRO_KINDS,ASM_ON,ASM_PX_MM,ASM_SHIRT_MM,ASM_SIZE,ASM_SLEEVE_FLOW,ASM_STRIPE,ASM_STRIPE_PX,ASM_SUITV,ASM_TEX_MIN_MM,ASM_TIEV,ASM_TIE_FIG_MAX,ASM_TIE_TEX_MAX,ASM_TR_CAP,ASM_TUBE_K,ASM_TWEED,ASM_TWILL,asmAreas,asmBarDraw,asmBodyFlow,asmData,asmFlowAt,asmHbCw,asmImg,asmJpeg,asmLinen,asmLinenTile,asmMicroGrid,asmPolyAt,asmRepeatPx,asmSleeveFlow,asmSleeveSegs,asmStripeCount,asmTexMm,asmTq,asmTqn,asmTqr,asmTried,asmTubeAt,asmTubePart,asmTubePartQ,asmTubeRaw,asmTubeTabs,asmTweedTile} from './assemble.js';
 import {ASM_WATCHV,ASM_WATCH_GEO,ASM_WATCH_MASTER,ASM_WATCH_STRAPS,asmWatchMetal} from './asm-watch.js';
 import {ASM_POCKETV,asmPocketQuad} from './asm-pocket.js';
-import {ASM_CAMO,ASM_CELL_FADE,ASM_CM_AA,ASM_CM_AA_CUT,ASM_CM_AA_FADE,ASM_CM_BG_SHADOW,ASM_CM_BTN,ASM_CM_BTNV,ASM_CM_BTN_MIX,ASM_CM_BTN_PEARL,ASM_CM_COLLAR,ASM_CM_CUFF_PX,ASM_CM_CUFF_STEP,ASM_CM_FIN,ASM_CM_FOLD,ASM_CM_FOLD_KEEP,ASM_CM_FOLD_MAX,ASM_CM_FOLD_Y,ASM_CM_GLOW,ASM_CM_HAND_LIT,ASM_CM_HAND_R,ASM_CM_HAND_STRAY,ASM_CM_JACKET,ASM_CM_LIGHT,ASM_CM_LOD0,ASM_CM_LOOK,ASM_CM_MAT,ASM_CM_MF,ASM_CM_MIPS,ASM_CM_PAINTV,ASM_CM_RIM,ASM_CM_SOFT,ASM_CM_U16,ASM_CM_WINK,ASM_CM_WLIGHT,ASM_CM_ZONE,ASM_CR,ASM_CU,ASM_GEO_PX,ASM_HB_COL_LIFT,ASM_HB_SHIRTV,ASM_HB_SHIRT_Y,ASM_KNIT_ACROSS,ASM_LEGV,ASM_LEG_BLEND,ASM_LEG_FOLD,ASM_LEG_FOLD_MAX,ASM_LEG_HAND,ASM_LEG_K,ASM_LEG_SMOOTH,ASM_LOOK,ASM_PAISLEY_ACROSS,ASM_PILE,ASM_TIE_LIT,ASM_TIE_SHEEN_MIN,ASM_TIE_SHEEN_Y,ASM_WT,asmAaK,asmCellT,asmCellV,asmCmAt,asmCmBlur,asmCmBtnCol,asmCmBuild,asmCmButtons,asmCmCanvas,asmCmCodeText,asmCmFinPrep,asmCmFinish,asmCmFoldW,asmCmHandEdge,asmCmHash,asmCmItems,asmCmKind,asmCmLightPrep,asmCmMips,asmCmMp,asmCmPrep,asmCmRead,asmCmRefit,asmCmSetup,asmCmWk,asmCrFind,asmCrMem,asmCuFine,asmCuMem,asmCuPatch,asmCuWrap,asmGeoPrep,asmH32,asmLegsAt,asmLegsPrep,asmNkBaseOf,asmPileKind,asmPileMem,asmTieLit,asmTieSheenK,asmUvAt,asmWtMem} from './asm-color.js';
+import {ASM_CM_MELTON,asmMelton,ASM_CAMO,ASM_CELL_FADE,ASM_CM_AA,ASM_CM_AA_CUT,ASM_CM_AA_FADE,ASM_CM_BG_SHADOW,ASM_CM_BTN,ASM_CM_BTNV,ASM_CM_BTN_MIX,ASM_CM_BTN_PEARL,ASM_CM_COLLAR,ASM_CM_CUFF_PX,ASM_CM_CUFF_STEP,ASM_CM_FIN,ASM_CM_FOLD,ASM_CM_FOLD_KEEP,ASM_CM_FOLD_MAX,ASM_CM_FOLD_Y,ASM_CM_GLOW,ASM_CM_HAND_LIT,ASM_CM_HAND_R,ASM_CM_HAND_STRAY,ASM_CM_JACKET,ASM_CM_LIGHT,ASM_CM_LOD0,ASM_CM_LOOK,ASM_CM_MAT,ASM_CM_MF,ASM_CM_MIPS,ASM_CM_PAINTV,ASM_CM_RIM,ASM_CM_SOFT,ASM_CM_U16,ASM_CM_WINK,ASM_CM_WLIGHT,ASM_CM_ZONE,ASM_CR,ASM_CU,ASM_GEO_PX,ASM_HB_COL_LIFT,ASM_HB_SHIRTV,ASM_HB_SHIRT_Y,ASM_KNIT_ACROSS,ASM_LEGV,ASM_LEG_BLEND,ASM_LEG_FOLD,ASM_LEG_FOLD_MAX,ASM_LEG_HAND,ASM_LEG_K,ASM_LEG_SMOOTH,ASM_LOOK,ASM_PAISLEY_ACROSS,ASM_PILE,ASM_TIE_LIT,ASM_TIE_SHEEN_MIN,ASM_TIE_SHEEN_Y,ASM_WT,asmAaK,asmCellT,asmCellV,asmCmAt,asmCmBlur,asmCmBtnCol,asmCmBuild,asmCmButtons,asmCmCanvas,asmCmCodeText,asmCmFinPrep,asmCmFinish,asmCmFoldW,asmCmHandEdge,asmCmHash,asmCmItems,asmCmKind,asmCmLightPrep,asmCmMips,asmCmMp,asmCmPrep,asmCmRead,asmCmRefit,asmCmSetup,asmCmWk,asmCrFind,asmCrMem,asmCuFine,asmCuMem,asmCuPatch,asmCuWrap,asmGeoPrep,asmH32,asmLegsAt,asmLegsPrep,asmNkBaseOf,asmPileKind,asmPileMem,asmTieLit,asmTieSheenK,asmUvAt,asmWtMem} from './asm-color.js';
 import {asmGlPref} from './asm-gl.js';
 import {ASM_JF_BASES,ASM_NK,ASM_NKV,ASM_NK_HEATHER,ASM_NK_KNIT,ASM_NK_MAT,ASM_NK_STRIPE,asmNkBase,asmNkLeg,asmNkLin,asmNkRnd,asmNkStitchMm} from './asm-kinds.js';
 import {OCP_RANK_SVG,fabricDef,texPlainBand} from './draw.js';
@@ -48,6 +48,8 @@ const asmCmGeoKeys=kind=>{const u=asmCmKey(kind,'geo/u'),v=asmCmKey(kind,'geo/v'
 const asmCmTieTag=(z,i)=>{if(z!=='tie')return '';const h=String(colOf(i)).replace('#',''),L=ASM_LIN||null;if(!L)return '';
   const y=.2126*L[parseInt(h.slice(0,2),16)||0]+.7152*L[parseInt(h.slice(2,4),16)||0]+.0722*L[parseInt(h.slice(4,6),16)||0];return asmTieSheenK(y)<1?'/tsh1':''};
 function asmCmMat(i,z){if(!i)return [1,1];const M=ASM_CM_MAT,m=String(i.material||'').toLowerCase(),t=(m+' '+patName(i.pattern)+' '+(i.patternText||'')).toLowerCase();
+  // (2026-12-02) a coat: a raincoat (or a cotton or synthetic coat) crisp gabardine, an overcoat heavy wool (melton), a linen one linen
+  if(z==='coat')return i.type==='raincoat'||/gabardine|cotton|nylon|polyester/.test(m)?M.gabardine:/linen/.test(t)?M.linen:M.melton;
   if(z==='tie')return /knit|wool|grenadine|linen|cashmere/.test(t)?M.knit:/cotton/.test(m)?M.chino:M.silk;
   if(z==='shirt')return /linen/.test(t)?M.linen:/seersucker/.test(m)?M.chino:/stretch|nylon|spandex/.test(m)?M.stretch:/sateen|satin/.test(t)?M.sateen:/oxford|flannel|twill|chambray/.test(t)?M.oxford:M.poplin;
   if(/linen/.test(t))return M.linen;if(/velvet/.test(m))return M.velvet;
@@ -99,6 +101,7 @@ const asmCmGaps=()=>items.filter(i=>ASM_CM_ZONE[i.type]&&inRotation(i)&&!dressOu
 const asmCmTrSc=(z,i)=>{if(z!=='trousers')return '';const h=asmCmRoute(i,z).how;return h==='bands'||h==='look'||h==='twill'||h==='herringbone'||h==='tweed'||ASM_MICRO[h]?'/sc/lg'+ASM_LEGV:h==='tile'?'/lg'+ASM_LEGV:''};   // (/lg: the lines follow the legs, asmLegsPrep)
 function asmCmSig(o){const k=asmKindOf(o);if(!k)return '';const b=asmNkBaseOf(k),it=asmCmItems(o,b),s=[k,'p'+ASM_CM_PAINTV+'.'+asmCmCodeSig()];
   if(b!==k)s.push('nk'+asmNkSig());   // a new garment's master (asm-kinds.js): its own code too
+  if(ASM_NK[k]&&ASM_NK[k].coat&&o.coat)s.push(asmCoatSig(o.coat));   // (2026-12-02) a coat kind: the coat's cloth
   const rev=asmCmRev(k);if(rev)s.push('mf:'+rev);   // the painter's code and the master's record dates (asmCmCode, asmCmRev)
   for(const z of Object.keys(it).sort()){const i=it[z];s.push(z+':'+colOf(i)+'/'+(i.pattern||'')+'/'+settSig(usableSett(i))+(i.patternSpec?'/ps'+fnv64(JSON.stringify([i.patternSpec.across,i.patternSpec.along])).slice(0,6):'')+(i.material?'/'+i.material:'')+'/2'+(i.secondaryColor||'')+'/3'+(i.tertiaryColor||'')+asmCmWeaveTag(z,i)+asmCmTrSc(z,i)+asmCmTieTag(z,i)+asmCuTag(z,i)+asmCrTag(z,i)+asmWtTag(z,i)+asmLookTag(z,i))}   // (/2, /3: the second and third colors, which the weaves and tiles paint with)
   if(o.clip&&k!=='vest')s.push('bar:'+asmBarSig(o.clip));
@@ -327,7 +330,7 @@ async function asmCmJob(o){const kind=asmCmKind(o),K=ASM_CM_KINDS[kind];if(!K)re
    and asm-color.js) and the kept setup's key asmCmSrcSig (asmCmPrep and asmCmLightPrep with theirs). ASM_CM_PAINTV was bumped by hand
    and three changes shipped without it. tests/asmcode.test.js reads both files and fails when something these functions reach is
    missing from a list. Not in them: draw.js's drawings (fabricDef) that tiles are made from, and the cloth's own readings (in asmCmSig). */
-const asmCmCode=()=>[ASM_C2_DL,ASM_C2_DL_HT,asmC2Keep,ASM_CAMO,asmCamoTex,ASM_LOOK,asmLookSuit,asmLookTag,ASM_WT,asmWtMem,asmWtWants,asmWorstedTile,ASM_PILE,asmPileMem,asmPileKind,asmPileTile,ASM_CR,asmCrWants,asmCrFind,asmCrTile,asmCrTile1,ASM_CU,asmCuDark,asmCuFine,asmCuWants,asmCuPatch,asmCuWrap,asmCuTile,asmCuTile1,ASM_CM_FOLD_MAX,ASM_CM_FOLD_Y,asmCmFoldW,asmCmMp,ASM_CM_MIPS,ASM_CM_LOD0,asmCmMips,asmCmRead,ASM_CM_MAT,asmCmMat,ASM_TIE_LIT,asmTieLit,ASM_CM_FOLD_KEEP,asmCmFinish,asmCmFinPrep,ASM_CM_FIN,asmCmWk,ASM_CM_WLIGHT,ASM_CM_COLLAR,ASM_CM_GLOW,ASM_CM_WINK,ASM_CM_FOLD,ASM_CM_CUFF_STEP,ASM_CM_CUFF_PX,ASM_CELL_FADE,asmH32,asmCellV,asmCmSetup,ASM_CM_AA,ASM_CM_AA_CUT,ASM_CM_AA_FADE,asmAaK,asmCellT,asmTubePartQ,asmTq,asmTqn,asmTqr,ASM_GEO_PX,asmGeoPrep,asmUvAt,ASM_BAR_AT,ASM_BAR_LEN,ASM_BAR_MM,ASM_CLOSEUP_MM,ASM_CM_BG_SHADOW,ASM_CM_BTN,ASM_CM_BTN_MIX,ASM_CM_BTN_PEARL,ASM_CM_HAND_R,ASM_CM_HAND_STRAY,ASM_CM_HAND_LIT,ASM_CM_JACKET,
+const asmCmCode=()=>[ASM_CM_MELTON,asmMelton,ASM_C2_DL,ASM_C2_DL_HT,asmC2Keep,ASM_CAMO,asmCamoTex,ASM_LOOK,asmLookSuit,asmLookTag,ASM_WT,asmWtMem,asmWtWants,asmWorstedTile,ASM_PILE,asmPileMem,asmPileKind,asmPileTile,ASM_CR,asmCrWants,asmCrFind,asmCrTile,asmCrTile1,ASM_CU,asmCuDark,asmCuFine,asmCuWants,asmCuPatch,asmCuWrap,asmCuTile,asmCuTile1,ASM_CM_FOLD_MAX,ASM_CM_FOLD_Y,asmCmFoldW,asmCmMp,ASM_CM_MIPS,ASM_CM_LOD0,asmCmMips,asmCmRead,ASM_CM_MAT,asmCmMat,ASM_TIE_LIT,asmTieLit,ASM_CM_FOLD_KEEP,asmCmFinish,asmCmFinPrep,ASM_CM_FIN,asmCmWk,ASM_CM_WLIGHT,ASM_CM_COLLAR,ASM_CM_GLOW,ASM_CM_WINK,ASM_CM_FOLD,ASM_CM_CUFF_STEP,ASM_CM_CUFF_PX,ASM_CELL_FADE,asmH32,asmCellV,asmCmSetup,ASM_CM_AA,ASM_CM_AA_CUT,ASM_CM_AA_FADE,asmAaK,asmCellT,asmTubePartQ,asmTq,asmTqn,asmTqr,ASM_GEO_PX,asmGeoPrep,asmUvAt,ASM_BAR_AT,ASM_BAR_LEN,ASM_BAR_MM,ASM_CLOSEUP_MM,ASM_CM_BG_SHADOW,ASM_CM_BTN,ASM_CM_BTN_MIX,ASM_CM_BTN_PEARL,ASM_CM_HAND_R,ASM_CM_HAND_STRAY,ASM_CM_HAND_LIT,ASM_CM_JACKET,
   ASM_CM_KINDS,ASM_CM_LIGHT,ASM_CM_LOOK,ASM_CM_RIM,ASM_CM_SOFT,ASM_CM_U16,ASM_CREASE_DEG,ASM_FLOW,ASM_FORE_K,ASM_HB_AMP,ASM_HB_BREAK,ASM_HB_COL_LIFT,ASM_HB_FLECK,ASM_HB_FLOAT,
   ASM_HB_FLOATL,ASM_HB_GRAIN,ASM_HB_MM,ASM_HB_MOTTLE,ASM_HB_PBRK,ASM_HB_RIB,ASM_HB_SHIRT_Y,ASM_HB_SNAP,ASM_HB_SOFT,ASM_HB_THIN,ASM_HB_TR,ASM_HB_YARN,ASM_KNIT_ACROSS,
   ASM_LEG_BLEND,ASM_LEG_FOLD,ASM_LEG_FOLD_MAX,ASM_LEG_HAND,ASM_LEG_K,ASM_LEG_SMOOTH,ASM_LIN,ASM_LINE_PX,ASM_METAL,ASM_MICRO,ASM_MICRO_KINDS,ASM_PAISLEY_ACROSS,ASM_PX_MM,
@@ -364,13 +367,26 @@ const asmJfWants=(o,k)=>{const b=o&&o.bot;if(!k||!b||b.type!=='pants'||b.trouser
    trousers and a belt, is its own kind; a cardigan or chore jacket over a dress shirt with no tie, its own; any other outfit with a casual
    piece (a casual top under a jacket, a casual jacket with a tie or over a casual top) has no master (null: the drawing); else asmCmKind */
 function asmCmKindOf(o){const k=asmCmKind(o);if(!o)return k;
-  const ct=!!(o.shirt&&CASUAL_TOPS.includes(o.shirt.type)),cj=!!(o.top&&CASUAL_JACKETS.includes(o.top.type));if(!ct&&!cj)return k;if(!k)return null;
+  const ct=!!(o.shirt&&CASUAL_TOPS.includes(o.shirt.type)),cj=!!(o.top&&CASUAL_JACKETS.includes(o.top.type));if(!ct&&!cj)return asmCoatKind(o,k);if(!k)return null;
   if(ct&&!cj&&!o.top&&!o.tie&&k==='shirt-open'&&ASM_NK[o.shirt.type])return o.shirt.type;
   if(cj&&!ct&&!o.tie&&!o.vest&&k==='suit-open'&&o.top.type!=='blouse'&&ASM_NK[o.top.type])return o.top.type;
   // the uniform blouse (asm-ocp.js, 2026-11-17) over a T-shirt, no tie, on pants and a belt: its own master (2026-11-20: from the
   // owner's photo, on the open-shirt master's items; sleeves down: rolled sleeves have no master); over anything else none (the drawing)
   if(cj&&ct&&o.top.type==='blouse'&&o.shirt.type==='tee'&&!o.tie&&!o.vest&&k==='suit-open'&&o.bot&&o.belt&&ASM_NK.blouse)return 'blouse';
   return null}
+/* (2026-12-02, the owner's "Build it" to the round-7 overcoat) a planned coat on a suit, open-collar or vest day: the overcoat or raincoat
+   master of that kind (asm-kinds.js ASM_COAT), always (no switch), once the manifest lists that master; any other day, a coat of another
+   type, or before the master is uploaded, the kind as it was. A vest with an open collar (vest-open) has no coat master yet: painted
+   without the coat */
+/** @param {*} o @param {*} k */ const asmCoatKind=(o,k)=>{const c=o&&o.coat;if(!c||!k||(c.type!=='overcoat'&&c.type!=='raincoat'))return k;
+  const ck=k+(c.type==='raincoat'?'-rain':'-coat');return ASM_NK[ck]&&ASM_NK[ck].coat&&asmCmMfNow().keys[asmCmKey(ck,'master')]?ck:k};   // (only once the manifest lists its master: until then the day paints as before)
+/* the coat's cloth in the job: its colour, its material's light (asmCmMat 'coat': an overcoat heavy wool, a raincoat gabardine) and an
+   overcoat's melton surface; a plain or finely woven coat with a close-up takes its cloth from the close-up (asmCuTile, as a suit does),
+   painted on the CPU */
+/** @param {*} i */ async function asmCoatCloth(i){const c={hex:colOf(i),mat:asmCmMat(i,'coat')};if(c.mat===ASM_CM_MAT.melton)c.melton=true;
+  if(asmCuWants(i,'flat')){const T=await asmCuTile(i);if(T){c.suit=T;delete c.melton}}return c}
+/* the coat's line in the look's key */
+const asmCoatSig=i=>'coat:'+i.type+'/'+colOf(i)+'/'+(i.pattern||'')+(i.material?'/'+i.material:'')+'/2'+(i.secondaryColor||'')+(asmCuWants(i,'flat')?'/cu'+ASM_CU.v+'.'+i.texture.length+i.texture.slice(-12).replace(/[^A-Za-z0-9]/g,''):'');
 /* the second colour of a stripe: the item's own, else navy on a light top and cream on a dark one */
 const asmNkSecond=i=>{const c=i.secondaryColor&&i.secondaryColor!=='none'&&COLORS[i.secondaryColor];if(c)return c;const [r,g,b]=asmNkLin(colOf(i));return .2126*r+.7152*g+.0722*b>.25?'#1f2a44':'#ece6d6'};
 /* the sweater knit tile (cable on 'cable': two ropes crossing in a 6-stitch panel between purl columns) -> {t, TW, TH, mm} in the item's
@@ -414,11 +430,12 @@ function asmNkCloth(i,kind,c){const N=ASM_NK[kind],o={hex:(c&&c.hex)||colOf(i),m
 async function asmNkJob(j,o,k){if(!j)return j;const N=ASM_NK[k];
   if(N){const B=asmCmBaseJob(k,j.size);if(!B)return null;for(const f of ['geoU','geoV','gt','light'])delete j[f];Object.assign(j,B);
     const lks=asmCmLightKeys(k);if(lks.length)j.light=renders[lks[0]].img;
-    const z=N.base==='suit-open'?'jacket':'shirt',it=z==='jacket'?o.top:o.shirt;j.cloth={...j.cloth,[z]:asmNkCloth(it,k,j.cloth[z])}}
+    if(N.coat){if(!o.coat)return null;j.cloth={...j.cloth,coat:await asmCoatCloth(o.coat)}}   // a coat kind: the coat's own cloth
+    else{const z=N.base==='suit-open'?'jacket':'shirt',it=z==='jacket'?o.top:o.shirt;j.cloth={...j.cloth,[z]:asmNkCloth(it,k,j.cloth[z])}}}
   const jf=asmJfWants(o,k);if(jf){const r=renders[jf.key];if(!r)return null;j.master=r.img;j.mk=jf.key;j.mt=r.t}
   return j}
 /* this file's painting code, for the new looks' keys (asmCmSig: 'nk' + it) */
-const asmNkCode=()=>[ASM_NKV,ASM_NK,ASM_NK_MAT,ASM_NK_KNIT,ASM_NK_STRIPE,ASM_NK_HEATHER,ASM_JF_BASES,asmNkLin,asmNkRnd,asmNkStitchMm,asmNkSecond,asmNkLeg,asmNkKnitTile,asmNkTopTile,asmNkCloth,asmNkJob,asmJfWants];
+const asmNkCode=()=>[asmCoatKind,asmCoatCloth,asmCoatSig,ASM_NKV,ASM_NK,ASM_NK_MAT,ASM_NK_KNIT,ASM_NK_STRIPE,ASM_NK_HEATHER,ASM_JF_BASES,asmNkLin,asmNkRnd,asmNkStitchMm,asmNkSecond,asmNkLeg,asmNkKnitTile,asmNkTopTile,asmNkCloth,asmNkJob,asmJfWants];
 let asmNkH=null;
 const asmNkSig=()=>asmNkH||(asmNkH=asmCmHash(asmCmCodeText(asmNkCode())));
 function asmOcpTex(i){const s=usableSett(i);if(!s||!s.ocp)return null;const k=s.camo.seed;if(asmOcpMemo.has(k))return asmOcpMemo.get(k);
@@ -464,7 +481,7 @@ function asmOcpDecal(it){if(typeof document==='undefined')return null;const T=bl
 /** @param {*} o */ async function asmJob(o){const k=asmCmUse(o);if(!k)return null;const ob=asmOcpBase(o,k);let j=/** @type {any} */(await asmCmJob(ob));   // (the blouse's master is built on the open-shirt master's items: asm-ocp.js)
   if(j)j=await asmNkJob(j,ob,k);   // a new garment's master and cloth, the faded master for jeans (asm-kinds.js)
   if(j){const w=asmWatchJob(o,asmNkBaseOf(k));if(w)j.watch=w}
-  if(j){const q=asmPocketJob(o,asmNkBaseOf(k));if(q)j.pocket=q}
+  if(j&&!(ASM_NK[k]&&ASM_NK[k].coat)){const q=asmPocketJob(o,asmNkBaseOf(k));if(q)j.pocket=q}   // (a coat covers the jacket's breast pocket)
   if(j)j=await asmOcpJob(j,o,k);   // the uniform blouse (no watch or pocket square, the rank), OCP pants (asm-ocp.js)
   return j}   // (the day's watch painted after: asm-watch.js; a new kind's watch is its base master's)
 const setAsmCmMf=v=>{asmCmMf=v};   // (asm-cm-page.js asmCmMfApply: an imported binding is read-only)

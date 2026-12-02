@@ -25,7 +25,7 @@ import {ASM_CREASE_DEG,ASM_FLOW,ASM_FORE_K,ASM_LIN,ASM_PX_MM,ASM_SIZE,ASM_SLEEVE
 import {asmWatchPaint} from './asm-watch.js';
 import {asmPocketPaint} from './asm-pocket.js';
 import {ASM_GL_KINDS,asmGlTry} from './asm-gl.js';
-import {ASM_NK,asmNkBase} from './asm-kinds.js';
+import {ASM_COAT,ASM_NK,asmNkBase} from './asm-kinds.js';
 import {ASM_OCP_KINDS,asmOcpPaint} from './asm-ocp.js';
 const ASM_CM='asm_cm';   // localStorage: '0' = this phone puts pictures together the earlier way
 const asmCmPref=()=>{try{return localStorage.getItem(ASM_CM)!=='0'}catch{return true}};
@@ -144,7 +144,7 @@ const ASM_CM_U16=65535;
 /* (2026-11-14) the folds' depth, fitted to real photographs (the owner's references: a navy pinstripe suit in a studio, a white shirt
    and tie outdoors): per zone [the median light over the lit level, the least and the greatest power]. Measured on the references: jacket
    p10 .43, median .74, p90 1.33; shirt p10 .67, median .91, p90 1.12. The bench is C:\code\watch-test\light (stats.js) */
-const ASM_CM_FOLD={jacket:[.82,.44,.3],waistcoat:[.82,.44,.3],trousers:[.82,.44,.35]};   // (shirts and ties keep their folds: opened, a burgundy shirt lost its sleeves' shadows)   // [median, 10th percentile, least power] (set a little over the references': the contact shadows and the window's light come after)
+const ASM_CM_FOLD={jacket:[.82,.44,.3],waistcoat:[.82,.44,.3],trousers:[.82,.44,.35],coat:[.82,.44,.3]};   // (shirts and ties keep their folds: opened, a burgundy shirt lost its sleeves' shadows)   // [median, 10th percentile, least power] (set a little over the references': the contact shadows and the window's light come after)
 /* with a light map the window's light is on the body's shape, and the old ramp across the whole picture keeps ASM_CM_WINK of its strength */
 const ASM_CM_WINK=.8;
 /* a weave shows by the light: its ribs' relief is strongest where the cloth is lit and fades in the folds' shade. A jacket's, waistcoat's
@@ -170,7 +170,20 @@ function asmCmMp(P,z,c,lin){const f=P.fold&&P.fold[z==='waistcoat'?'jacket':z],m
    tropical wool a little less (tropical); a cotton suit or blazer matt like chinos; a performance stretch shirt a little sheen; a cotton
    tie matt, not silk-shiny. The new cloths are read from the item's material only (its description could name any of them) */
 const ASM_CM_MAT={linen:[1.15,.8],soft:[.96,.6],worsted:[1,1.15],chino:[1.05,.7],oxford:[.95,.8],sateen:[1,1.3],poplin:[1,1],silk:[1.1,1.3],knit:[.9,.4],
-  velvet:[1.2,1.45],sheen:[1,1.3],tropical:[1,1],stretch:[1,1.2]};
+  velvet:[1.2,1.45],sheen:[1,1.3],tropical:[1,1],stretch:[1,1.2],
+  // (2026-12-02, the overcoat build) an overcoat's heavy wool: rounder folds and a soft matt highlight (melton, its brushed surface in
+  // asmMelton); a raincoat's cotton gabardine: crisp folds and a dry, slightly sharper highlight
+  melton:[.9,.45],gabardine:[1.06,.8]};
+/* (2026-12-02, the overcoat build, the owner's approved round 7) a heavy wool coat's brushed surface, the same on the CPU and the graphics
+   chip (asm-gl.js meltonC): a fine felted fibre (each phone pixel's hash averaged with its two neighbours along a diagonal that turns every
+   16 px, ±fib of its light) and a soft nap that catches the light (a slow value noise, `m` phone px a cell, lifting lit cloth toward neutral
+   by up to `nap` of its brightness; none below s0 of the lit level). Whole phone pixels and asmH32 only, so both painters agree */
+const ASM_CM_MELTON={fib:.016,nap:.035,m:18,s0:.55,s1:1.05};
+function asmMelton(c,x,y,s,ls){const M=ASM_CM_MELTON,u=Math.floor(x/ls),v=Math.floor(y/ls),hf=(i,j)=>asmH32(i,j,2654435761,2246822519)%1024/512-1,d=asmH32(u>>4,v>>4,374761393,668265263)&1?-1:1;
+  const n=(hf(u,v)+hf(u+d,v+1)+hf(u-d,v-1))/3,a=x/ls/M.m,b=y/ls/M.m,i0=Math.floor(a),j0=Math.floor(b),fa=a-i0,fb=b-j0,sa=fa*fa*(3-2*fa),sb=fb*fb*(3-2*fb);
+  const hn=(i,j)=>asmH32(i,j,1103515245,12345)%2048/1024-1,vn=(hn(i0,j0)*(1-sa)+hn(i0+1,j0)*sa)*(1-sb)+(hn(i0,j0+1)*(1-sa)+hn(i0+1,j0+1)*sa)*sb;
+  const lit=Math.min(1,Math.max(0,(s-M.s0)/(M.s1-M.s0))),f=1+M.fib*n,h=M.nap*lit*(.6+.4*vn)*(.2126*c[0]+.7152*c[1]+.0722*c[2]);
+  c[0]=c[0]*f+h;c[1]=c[1]*f+h;c[2]=c[2]*f+h}
 /* a tie's sheen lies where the tie itself is lit (its knot's dimple and its folds shape it): none below ASM_TIE_LIT[0] of its lit level,
    full ASM_TIE_LIT[1] above that, at most ASM_TIE_LIT[2] (it was one even band down the blade) */
 const ASM_TIE_LIT=[.7,.35,1.25];
@@ -181,11 +194,13 @@ function asmCmLightPrep(P){const {S,N,A,geo}=P,LI=ASM_CM_LIGHT,LK=ASM_CM_LOOK,sc
   const dvn=(m,R)=>{let g=m;for(let i=0;i<2;i++){const b=asmCmBlur(g,S,R),d=(2*R+1)*(2*R+1),o=new Float32Array(N);for(let k=0;k<N;k++)o[k]=b[k]/d;g=o}return q16(g,ASM_CM_U16)};
   const shift=(m,dx,dy)=>{const o=new Float32Array(N);for(let y=0;y<S;y++){const yy=y-dy;if(yy<0||yy>=S)continue;for(let x=0;x<S;x++){const xx=x-dx;if(xx>=0&&xx<S)o[y*S+x]=m[yy*S+xx]}}return o};
   // a zone's mean light and its large folds (the shading smoothed, normalised by the zone's own coverage)
-  for(const z of ['jacket','waistcoat','shirt','trousers']){const sh=P.shade[z];if(!sh||!A[z])continue;let t=0,n=0;for(let k=0;k<N;k+=3)if(A[z][k]>=248){t+=sh[k]/40000;n++}if(!n)continue;X.sm[z]=t/n;
+  for(const z of ['jacket','waistcoat','shirt','trousers','coat']){const sh=P.shade[z];if(!sh||!A[z])continue;let t=0,n=0;for(let k=0;k<N;k+=3)if(A[z][k]>=248){t+=sh[k]/40000;n++}if(!n)continue;X.sm[z]=t/n;
     const R=Math.max(2,Math.round(LK.lr*sc)),v=new Float32Array(N),w=new Float32Array(N);for(let k=0;k<N;k++)if(A[z][k]>127){v[k]=sh[k]/40000;w[k]=1}
     let bv=asmCmBlur(v,S,R),bw=asmCmBlur(w,S,R);for(let k=0;k<N;k++)v[k]=bw[k]>0?bv[k]/bw[k]*w[k]:0;bv=asmCmBlur(v,S,R);bw=asmCmBlur(w,S,R);
     const o=new Float32Array(N);for(let k=0;k<N;k++)o[k]=bw[k]>0?bv[k]/bw[k]:0;X.smb[z]=q16(o,40000)}
-  const OVER={shirt:['tie','waistcoat','jacket','skin'],waistcoat:['jacket','skin'],jacket:['skin'],tie:['skin'],trousers:['belt','buckle','skin']};
+  // (2026-12-02) an overcoat over the suit (the coat kinds): it lies on everything under it, so its outline casts the same contact shadow
+  // on the jacket, vest, shirt and tie inside its opening (only where a master has a coat zone)
+  const OVER={shirt:['tie','waistcoat','jacket','skin','coat'],waistcoat:['jacket','skin','coat'],jacket:['skin','coat'],tie:['skin','coat'],trousers:['belt','buckle','skin'],coat:['skin']};
   const dx=Math.round(LI.adx*sc),dy=Math.round(LI.ady*sc),R=Math.max(2,Math.round(LI.ar*sc));
   for(const z in OVER){if(!A[z])continue;const m=new Float32Array(N);for(const o of OVER[z])if(A[o])for(let k=0;k<N;k++){const v=A[o][k]/255;if(v>m[k])m[k]=v}X.ao[z]=dvn(shift(m,dx,dy),R)}
   if(geo&&geo.gar==='jacket'&&A.jacket){const m=new Float32Array(N);for(let k=0;k<N;k++)if(geo.seg[k]&&A.jacket[k]>127)m[k]=1;if(A.skin)for(let k=0;k<N;k++){const v=A.skin[k]/255;if(v>m[k])m[k]=v}X.aob=dvn(shift(m,dx,dy),R)}
@@ -401,7 +416,9 @@ let asmCmPrep=async function asmCmPrep(job){const S=job.size,N=S*S,K=ASM_CM_KIND
     if(KEEP.has(z)){const idx=[];for(let k=0;k<N;k++)if(a[k]&&a[k]<CLEAN)idx.push(k);const I=Int32Array.from(idx),C=new Float32Array(3*I.length);
       for(let q=0;q<3;q++){const v=new Float32Array(N);for(let k=0;k<N;k++)v[k]=L[M[4*k+q]];const o=pushOut(a,v);for(let i=0;i<I.length;i++)C[3*i+q]=o[I[i]]}
       keep[z]={I,C};continue}   // (the edge pixels in order: looked up by binary search, a map over every pixel was 33 MB a zone at 2880)
-    const sh=z==='shirt',ref=pct(a,sh?.9:.75)||1,cap=sh?1.15:1.6,v=new Float32Array(N);
+    // (2026-12-02) a coat kind pins the lit level and fold power of the garments the coat partly covers (K.lit: the base master's, measured
+    // at 2048 with this function): measured on the opening alone they came out about 9 levels lighter than on a day without the coat
+    const sh=z==='shirt',pin=K.lit&&K.lit[z],ref=pin?pin[0]:pct(a,sh?.9:.75)||1,cap=sh?1.15:1.6,v=new Float32Array(N);
     // (2026-11-14: reading the light along the cloth's own colour was tried for its lower noise and dropped: in the masters' shadows the
     // strong channel falls less than the others, so shadows read about 30% lighter and a navy pinstripe lost its darker far side)
     for(let k=0;k<N;k++)v[k]=Math.min(cap,Y[k]/ref);
@@ -410,7 +427,7 @@ let asmCmPrep=async function asmCmPrep(job){const S=job.size,N=S*S,K=ASM_CM_KIND
     // the folds' depth as in real photographs (ASM_CM_FOLD): below its lit level a cloth's light is raised to the power that puts the
     // zone's median where the reference photos have it (the masters' shadows are far deeper: a jacket's median .55 of its lit level
     // against .74 on a photographed navy suit, and darker still once painted); above the lit level nothing changes
-    const tg=ASM_CM_FOLD[z];let gm=1;if(tg){const s=[];for(let k=0;k<N;k+=7)if(a[k]>=CLEAN)s.push(v[k]);s.sort((x,y)=>x-y);const md=s.length?s[s.length>>1]:1;
+    const tg=ASM_CM_FOLD[z];let gm=1;if(pin){if(pin[1]!==1||pin[2]!==1)fold[z]=[pin[1],pin[2]]}else if(tg){const s=[];for(let k=0;k<N;k+=7)if(a[k]>=CLEAN)s.push(v[k]);s.sort((x,y)=>x-y);const md=s.length?s[s.length>>1]:1;
       const lo=s.length?s[Math.floor(s.length*.1)]:1;   // (the shadows' depth too: the power that lifts the 10th percentile to the references', when that is the smaller)
       if(md>.02&&md<.98)gm=Math.min(1,Math.log(tg[0])/Math.log(md));if(lo>.02&&lo<tg[1])gm=Math.min(gm,Math.log(tg[1])/Math.log(lo));gm=Math.max(tg[2],gm);
       // (the owner, 2026-11-14: "everything looks more washed out") lifting the shadows alone made every garment lighter overall; the
@@ -706,9 +723,9 @@ let asmCmBuild=async function asmCmBuild(job){const hit=await asmCmSetup(job);
   const SU=new Float64Array(9),SV=new Float64Array(9);   // one pixel's read points (asmCmRead)
   const WALL=hexLin('#E6E2DC'),KEEP=new Set(['skin','watch','buckle','dark']),CLEAN=248;
   // the cloth look (ASM_CM_LOOK; job.look false leaves it out): per garment its lift and how much bolder its weave is drawn
-  const LK=job.look===false?null:ASM_CM_LOOK,GARZ={jacket:1,waistcoat:1,shirt:1,trousers:1},lum=v=>.2126*v[0]+.7152*v[1]+.0722*v[2],lb=[0,0,0];let SUITTW=1;
+  const LK=job.look===false?null:ASM_CM_LOOK,GARZ={jacket:1,waistcoat:1,shirt:1,trousers:1,coat:1},lum=v=>.2126*v[0]+.7152*v[1]+.0722*v[2],lb=[0,0,0];let SUITTW=1;
   // the lighting (ASM_CM_LIGHT) on the jacket, waistcoat, shirt and tie; its master-only part kept with the master's setup
-  const LI=ASM_CM_LIGHT,WIN=LI.win*(job.light?ASM_CM_WINK:1),LZ={jacket:1,waistcoat:1,shirt:1,tie:1,trousers:1},LXP=LK?(hit.lx||(hit.lx=P.lx=asmCmLightPrep(P))):null;
+  const LI=ASM_CM_LIGHT,WIN=LI.win*(job.light?ASM_CM_WINK:1),LZ={jacket:1,waistcoat:1,shirt:1,tie:1,trousers:1,coat:1},LXP=LK?(hit.lx||(hit.lx=P.lx=asmCmLightPrep(P))):null;
   const lxF=(z,k,x,y,e)=>{let f=1;const a=LXP.ao[z];if(a){let v=a[k];if(z==='jacket'&&LXP.aob&&geo&&!geo.seg[k])v=Math.max(v,LXP.aob[k]);f*=1-LI.ak*v/ASM_CM_U16}
     f*=1+WIN*(e.look?LI.wd:1)*(1-2*x/S);
     if(z==='tie'&&LXP.tl&&LXP.tl[y]>=0){const w=LXP.tr[y]-LXP.tl[y];if(w>4){const t=(x-LXP.tl[y])/w;f*=1-LI.te*Math.pow(Math.abs(t-.5)*2,3)}}return f};
@@ -753,7 +770,7 @@ let asmCmBuild=async function asmCmBuild(job){const hit=await asmCmSetup(job);
     if(LK&&GARZ[z]){if(c.suit&&c.suit.k!=null)e.keep=1;else if(lum(e.flat)<LK.dark)e.look=lookOf(e.flat);else e.light=1}
     // trousers fill a large, evenly lit area on the shirt masters: the full look's bolder weave read as diagonal lines down each leg and
     // its sheen turned the window-side leg a blotchy grey beside a black one, so trousers of any colour take the folds' lighting only
-    if(z==='trousers'&&e.look){delete e.look;e.light=1}cl[z]=e}
+    if(z==='trousers'&&e.look){delete e.look;e.light=1}if(c.melton&&!e.suit&&!e.tile)e.melton=1;cl[z]=e}   // (a heavy wool coat's brushed surface, asmMelton)
   const lin2=Object.values(cl).some(e=>e.suit&&e.suit.linen)?asmLinenTile():null,td2=Object.values(cl).some(e=>e.suit&&e.suit.tweed)?asmTweedTile():null,cm=[0,0,0],tmp=[0,0,0];
   // the app's suit cloth (asmSuitPaintTex) with this picture's coordinates and light
   // (a suit's cloth on a shirt master's trousers, 2026-11-13: that master is framed wider, so its cloth is drawn at the master's own scale)
@@ -879,6 +896,7 @@ let asmCmBuild=async function asmCmBuild(job){const hit=await asmCmSetup(job);
       const plain=!!e&&base===e.flat;if(e&&e.look)base=lookBase(base,e);
       if(s<=1){c[0]=base[0]*s;c[1]=base[1]*s;c[2]=base[2]*s}else{const yb=.2126*base[0]+.7152*base[1]+.0722*base[2];c[0]=base[0]+(s-1)*yb;c[1]=base[1]+(s-1)*yb;c[2]=base[2]+(s-1)*yb}
       if(e&&e.look)lookAfter(c,s,z,x,y,plain,1,e.look.boost);
+      if(e&&e.melton)asmMelton(c,x,y,s,ls);
       if(lit)lxPost(c,z,k,x,y,s);
       r+=a*c[0];g+=a*c[1];b+=a*c[2]}
     const m=Math.max(r,g,b);if(m>1){const w=Math.min(1,(m-1)/m);r=r/m+(1-r/m)*w;g=g/m+(1-g/m)*w;b=b/m+(1-b/m)*w}   // past full brightness: toward white, keeping the hue
@@ -912,7 +930,13 @@ async function asmBuildAfter(r,job){if(job.watch)r=await asmWatchPaint(r,job.wat
     if(!own(ASM_CM_KINDS,k))Object.defineProperty(ASM_CM_KINDS,k,{value:{...B,zones:[...B.zones],lapels:v.lapels!=null?v.lapels:B.lapels},enumerable:false});
     if(v.btn&&!own(ASM_CM_BTN,k))Object.defineProperty(ASM_CM_BTN,k,{value:v.btn,enumerable:false});
     ASM_GL_KINDS.add(k)}})();
+/* (2026-12-02) the coat kinds (asm-kinds.js ASM_COAT): the base master's zones and parts with 'coat' added, its drawn shirt buttons */
 (()=>{const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  for(const [k,v] of Object.entries(ASM_COAT)){const B=ASM_CM_KINDS[v.base];
+    if(!own(ASM_NK,k))Object.defineProperty(ASM_NK,k,{value:v,enumerable:false});
+    if(!own(ASM_CM_KINDS,k))Object.defineProperty(ASM_CM_KINDS,k,{value:{...B,zones:[...B.zones,'coat'],lit:v.lit},enumerable:false});
+    if(ASM_CM_BTN[v.base]&&!own(ASM_CM_BTN,k))Object.defineProperty(ASM_CM_BTN,k,{value:ASM_CM_BTN[v.base],enumerable:false});
+    ASM_GL_KINDS.add(k)}})();(()=>{const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   for(const [k,v] of Object.entries(ASM_OCP_KINDS)){const B=ASM_CM_KINDS[v.base];
     if(!own(ASM_NK,k))Object.defineProperty(ASM_NK,k,{value:v,enumerable:false});
     if(!own(ASM_CM_KINDS,k))Object.defineProperty(ASM_CM_KINDS,k,{value:{...B,zones:[...B.zones],lapels:v.lapels},enumerable:false});
@@ -922,4 +946,4 @@ async function asmBuildAfter(r,job){if(job.watch)r=await asmWatchPaint(r,job.wat
 const setAsmCmPack=f=>{asmCmPack=f},setAsmCmDiskPut=f=>{asmCmDiskPut=f},setAsmCmMem=v=>{asmCmMem=v},setAsmCmWarming=v=>{asmCmWarming=v};
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,ASM_CM_HAND_STRAY,ASM_CM_ZONE,ASM_CR,ASM_GEO_PX,ASM_NO_PAINTER,asmCmBlur,asmCmDb,get asmCmHandEdge(){return asmCmHandEdge},set asmCmHandEdge(v){asmCmHandEdge=v},asmCmItems,get asmCmSrc(){return asmCmSrc},set asmCmSrc(v){asmCmSrc=v},asmCmSrcSig,asmCmUnpack,asmCuFine,asmGeoPrep,asmLegsAt,asmLegsPrep,asmUvAt,get asmCmMem(){return asmCmMem},set asmCmMem(v){asmCmMem=v},get asmCmPrep(){return asmCmPrep},set asmCmPrep(v){asmCmPrep=v},get asmCmBuild(){return asmCmBuild},set asmCmBuild(v){asmCmBuild=v},get asmCmSetup(){return asmCmSetup},set asmCmSetup(v){asmCmSetup=v},ASM_CM_BTN,asmCmCodeText,ASM_CU,ASM_HB_COL_LIFT,ASM_HB_SHIRT_Y,asmBuild,asmCmBtnCol,asmCmDiskGet,asmCmDiskKey,asmCmKind,asmCmLightPrep,get asmCmPack(){return asmCmPack},set asmCmPack(v){asmCmPack=v}};
-export {asmBuild,asmBuildAfter,setAsmCmPack,setAsmCmDiskPut,setAsmCmMem,setAsmCmWarming,asmCmKind,asmNkBaseOf,ASM_CM_LOOK,asmTieSheenK,ASM_CM_LIGHT,ASM_CM_BTN,asmCmBtnCol,asmCmButtons,ASM_CM_HAND_STRAY,ASM_CM_U16,ASM_CM_WINK,ASM_CM_WLIGHT,asmCmMp,ASM_TIE_LIT,asmCmLightPrep,ASM_NO_PAINTER,ASM_CM_ZONE,asmCmItems,ASM_CM_BG_SHADOW,ASM_CR,ASM_HB_COL_LIFT,ASM_HB_SHIRT_Y,ASM_CU,asmCuFine,ASM_WT,asmCmCanvas,asmCmBlur,asmLegsPrep,ASM_GEO_PX,ASM_CM_AA,ASM_CM_AA_CUT,ASM_CM_AA_FADE,asmGeoPrep,asmUvAt,asmLegsAt,ASM_CM_MIPS,ASM_CM_LOD0,asmCmMips,ASM_CELL_FADE,asmCmHash,asmCmCodeText,asmCmSrcSig,asmCmDb,asmCmDiskGet,asmCmUnpack,asmCmFinish,asmCmDiskKey,asmCmWarming,asmCmMem,asmCmSrc,asmCmHandEdge,asmCmPrep,asmCmDiskPut,asmCmPack,asmCmSetup,asmCmBuild,ASM_CM_MAT,ASM_HB_SHIRTV,ASM_PILE,ASM_KNIT_ACROSS,ASM_PAISLEY_ACROSS,asmPileKind,ASM_LEGV,ASM_CM_PAINTV,ASM_CM_BTNV,ASM_CM_MF,asmCrMem,asmCrFind,ASM_CM_SOFT,asmCuMem,asmCuPatch,asmCuWrap,ASM_LOOK,asmWtMem,asmPileMem,ASM_CAMO,ASM_CM_FOLD_MAX,ASM_CM_FOLD_Y,asmCmFoldW,asmCmRead,asmTieLit,ASM_CM_FOLD_KEEP,asmCmFinPrep,ASM_CM_FIN,asmCmWk,ASM_CM_COLLAR,ASM_CM_GLOW,ASM_CM_FOLD,ASM_CM_CUFF_STEP,ASM_CM_CUFF_PX,asmH32,asmCellV,asmAaK,asmCellT,ASM_CM_BTN_MIX,ASM_CM_BTN_PEARL,ASM_CM_HAND_R,ASM_CM_HAND_LIT,ASM_CM_JACKET,ASM_CM_RIM,ASM_LEG_BLEND,ASM_LEG_FOLD,ASM_LEG_FOLD_MAX,ASM_LEG_HAND,ASM_LEG_K,ASM_LEG_SMOOTH,ASM_TIE_SHEEN_MIN,ASM_TIE_SHEEN_Y,asmCmAt,asmCmRefit,ASM_CM_MF_RE,asmCmWarmed,ASM_CM};
+export {ASM_CM_MELTON,asmMelton,asmBuild,asmBuildAfter,setAsmCmPack,setAsmCmDiskPut,setAsmCmMem,setAsmCmWarming,asmCmKind,asmNkBaseOf,ASM_CM_LOOK,asmTieSheenK,ASM_CM_LIGHT,ASM_CM_BTN,asmCmBtnCol,asmCmButtons,ASM_CM_HAND_STRAY,ASM_CM_U16,ASM_CM_WINK,ASM_CM_WLIGHT,asmCmMp,ASM_TIE_LIT,asmCmLightPrep,ASM_NO_PAINTER,ASM_CM_ZONE,asmCmItems,ASM_CM_BG_SHADOW,ASM_CR,ASM_HB_COL_LIFT,ASM_HB_SHIRT_Y,ASM_CU,asmCuFine,ASM_WT,asmCmCanvas,asmCmBlur,asmLegsPrep,ASM_GEO_PX,ASM_CM_AA,ASM_CM_AA_CUT,ASM_CM_AA_FADE,asmGeoPrep,asmUvAt,asmLegsAt,ASM_CM_MIPS,ASM_CM_LOD0,asmCmMips,ASM_CELL_FADE,asmCmHash,asmCmCodeText,asmCmSrcSig,asmCmDb,asmCmDiskGet,asmCmUnpack,asmCmFinish,asmCmDiskKey,asmCmWarming,asmCmMem,asmCmSrc,asmCmHandEdge,asmCmPrep,asmCmDiskPut,asmCmPack,asmCmSetup,asmCmBuild,ASM_CM_MAT,ASM_HB_SHIRTV,ASM_PILE,ASM_KNIT_ACROSS,ASM_PAISLEY_ACROSS,asmPileKind,ASM_LEGV,ASM_CM_PAINTV,ASM_CM_BTNV,ASM_CM_MF,asmCrMem,asmCrFind,ASM_CM_SOFT,asmCuMem,asmCuPatch,asmCuWrap,ASM_LOOK,asmWtMem,asmPileMem,ASM_CAMO,ASM_CM_FOLD_MAX,ASM_CM_FOLD_Y,asmCmFoldW,asmCmRead,asmTieLit,ASM_CM_FOLD_KEEP,asmCmFinPrep,ASM_CM_FIN,asmCmWk,ASM_CM_COLLAR,ASM_CM_GLOW,ASM_CM_FOLD,ASM_CM_CUFF_STEP,ASM_CM_CUFF_PX,asmH32,asmCellV,asmAaK,asmCellT,ASM_CM_BTN_MIX,ASM_CM_BTN_PEARL,ASM_CM_HAND_R,ASM_CM_HAND_LIT,ASM_CM_JACKET,ASM_CM_RIM,ASM_LEG_BLEND,ASM_LEG_FOLD,ASM_LEG_FOLD_MAX,ASM_LEG_HAND,ASM_LEG_K,ASM_LEG_SMOOTH,ASM_TIE_SHEEN_MIN,ASM_TIE_SHEEN_Y,asmCmAt,asmCmRefit,ASM_CM_MF_RE,asmCmWarmed,ASM_CM};

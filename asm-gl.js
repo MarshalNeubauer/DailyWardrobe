@@ -36,7 +36,7 @@
 import {linSrgb8} from './srgb.js';
 import {ASM_CM_KINDS} from './asm-keys.js';
 import {ASM_FLOW,ASM_LIN,ASM_PX_MM,ASM_SIZE,ASM_TUBE_K,asmBarDraw,asmData,asmJpeg,asmLinenTile,asmTq,asmTqn,asmTqr,asmTweedTile} from './assemble.js';
-import {ASM_CELL_FADE,ASM_CM_AA,ASM_CM_AA_CUT,ASM_CM_AA_FADE,ASM_CM_BG_SHADOW,ASM_CM_LIGHT,ASM_CM_LOD0,ASM_CM_LOOK,ASM_CM_MIPS,ASM_CM_U16,ASM_CM_WINK,ASM_CM_WLIGHT,ASM_TIE_LIT,asmCmButtons,asmCmCanvas,asmCmFinish,asmCmMips,asmCmMp,asmBuildAfter,asmCmSetup,asmTieSheenK} from './asm-color.js';
+import {ASM_CM_MELTON,ASM_CELL_FADE,ASM_CM_AA,ASM_CM_AA_CUT,ASM_CM_AA_FADE,ASM_CM_BG_SHADOW,ASM_CM_LIGHT,ASM_CM_LOD0,ASM_CM_LOOK,ASM_CM_MIPS,ASM_CM_U16,ASM_CM_WINK,ASM_CM_WLIGHT,ASM_TIE_LIT,asmCmButtons,asmCmCanvas,asmCmFinish,asmCmMips,asmCmMp,asmBuildAfter,asmCmSetup,asmTieSheenK} from './asm-color.js';
 const ASM_GL_SEGS=7;   // body + two sleeves + two lapels (and room)
 const ASM_GL_TILE=4096;   // a band tile larger than this either way stays on the CPU (asmSuitTex's are about 256 across)
 const ASM_GL_CUFFS=15;   // (stage 4) turned shirt parts (P.cuffAng not 0) the shader takes: their index in the lighting texture's high byte
@@ -79,6 +79,9 @@ const asmGlTileOk=(t,c)=>!!(t&&c&&t.TW>=1&&t.TH>=1&&c.length>=3*t.TW*t.TH&&t.TW<
 /* the look's garments: each zone the master paints has its cloth; then the tie and shirt, then the outer garment */
 function asmGlWhyCloth(Z,jk,cl){const oz=jk?'jacket':'trousers';
   for(const z of [oz,'shirt',...['tie','waistcoat','belt'].filter(z=>Z.includes(z))])if(!cl[z])return 'no '+z;
+  // (2026-12-02) a coat (the coat kinds, asm-kinds.js ASM_COAT): its own flat cloth (and the melton surface); a coat painted from a
+  // close-up or a tile is painted on the CPU
+  if(Z.includes('coat')){const co=cl.coat;if(!co)return 'no coat';if(co.suit||co.tile||co.tie)return 'patterned coat'}
   return asmGlWhyTieShirt(cl.tie||{},cl.shirt)||asmGlWhyOuter(cl,oz,jk)}
 /* (stage 4) a tie read from a tile (asmTieFor: bands, motifs, weaves; knit, paisley) and a shirt drawn from one (asmCmTile: stripes,
    checks, motifs, woven and herringbone shirts) are covered; a tie or shirt painted any other way (no route gives one today) is not */
@@ -173,7 +176,7 @@ function asmGlPack(P){const S=P.S,LX=P.lx,geo=P.geo;
   const row=new Int32Array(2*S).fill(-1);if(LX.tl)for(let y=0;y<S;y++){row[2*y]=LX.tl[y];row[2*y+1]=LX.tr[y]}
   const cuCs=new Float32Array(4*8);cuCs.set(cu.cs.slice(0,32));
   return {S,a,s4,l1,l2,keep,G,Q,tube,tw,th,flow,fl:fl?[fl.mid,fl.hw,fl.ysh,1]:[0,1,0,0],row,sm:[LX.sm[z0]||0,LX.sm.shirt||0],cuCs,cuff:P.cuff?1:0,
-    W,smW:LX.sm.waistcoat||0,tab,TWb,THb:3+polys.length,out:jk?0:1,legs:LG?1:0,ly:LG?[LG.y0,LG.y1]:[0,0],garS:geo&&geo.gar==='shirt'?1:0}}
+    W,Wv:P.A.waistcoat?1:0,Wc:P.A.coat?1:0,smC:LX.sm.coat||0,smW:LX.sm.waistcoat||0,tab,TWb,THb:3+polys.length,out:jk?0:1,legs:LG?1:0,ly:LG?[LG.y0,LG.y1]:[0,0],garS:geo&&geo.gar==='shirt'?1:0}}
 /* the per-pixel channels: shares (a), shading and the background's shadow (s4), the large folds' light and contact shadows (l1, l2), the
    part channel; and the waistcoat's (W) */
 function asmGlPackChans(P,jk,z0,cu){const N=P.N,A=P.A,LX=P.lx,geo=P.geo,z8=new Uint8Array(N),z16=new Uint16Array(N);
@@ -190,7 +193,11 @@ function asmGlPackChans(P,jk,z0,cu){const N=P.N,A=P.A,LX=P.lx,geo=P.geo,z8=new U
   // bytes, +128) and the belt's share in the part channel's high byte take their places
   else{ch(l2,1,sh.belt||z16);const L=P.legs;for(let k=0;k<N;k++){l2[4*k+2]=L?(L.du[k]+128)|((L.dv[k]+128)<<8):128|128<<8;if(A.belt)l2[4*k+3]|=A.belt[k]<<8}}
   // (stage 5) the waistcoat (vest masters): its share, light, large folds and contact shadow, one more texture
-  let W=null;if(A.waistcoat){W=new Uint16Array(4*N);ch(W,0,A.waistcoat);ch(W,1,sh.waistcoat||z16);ch(W,2,LX.smb.waistcoat||z16);ch(W,3,LX.ao.waistcoat||z16)}
+  let W=null;if(A.waistcoat&&!A.coat){W=new Uint16Array(4*N);ch(W,0,A.waistcoat);ch(W,1,sh.waistcoat||z16);ch(W,2,LX.smb.waistcoat||z16);ch(W,3,LX.ao.waistcoat||z16)}
+  // (2026-12-02) a coat (the coat kinds): its share, light, large folds and contact shadow beside the waistcoat's in the same texture,
+  // 32 bits a channel (the sampler units are all taken): the waistcoat's in the low bits (its share in the low byte), the coat's above
+  if(A.coat){W=new Uint32Array(4*N);const wz=A.waistcoat,ws=sh.waistcoat,wl=LX.smb.waistcoat,wa=LX.ao.waistcoat,cs=sh.coat||z16,cb=LX.smb.coat||z16,ca=LX.ao.coat||z16;
+    for(let k=0;k<N;k++){const j=4*k;W[j]=(wz?wz[k]:0)|(A.coat[k]<<8);W[j+1]=((ws?ws[k]:0)|(cs[k]<<16))>>>0;W[j+2]=((wl?wl[k]:0)|(cb[k]<<16))>>>0;W[j+3]=((wa?wa[k]:0)|(ca[k]<<16))>>>0}}
   return {a,s4,l1,l2,W}}
 /* (stage 5) small tables (RGBA32F, max(S, 256) wide): row 0 the legs' fly and cylinder middles per row and floor(i / lsc) (the tweed's
    cell: lsc = 116/174 on the shirt masters is no power of two, and float32 could land in the next cell), row 1 the cylinders' radii,
@@ -265,7 +272,10 @@ precision highp float;precision highp int;precision highp usampler2D;precision h
 uniform usampler2D uA,uSh,uL1,uL2,uBG,uGR,uGeoI,uW;uniform sampler2D uKeep,uTube,uFlow,uGeo,uTile,uTab;uniform isampler2D uRow;
 // (stage 5) the master: the outer garment (0 the jacket, 1 the trousers), the legs' table there, a waistcoat (uW), the shirt's sleeves
 // (geo.gar 'shirt'); the legs' first and last row; the waistcoat's mean light; the belt's colour; a read trousers' tile (has one, repeat)
-const int uOut=${V[0]|0},uWc=${V[1]|0},uGarS=${V[2]|0},uLegs=${V[3]|0},uPoly=${V[4]|0};uniform ivec2 uLy;uniform float uSmW;uniform vec3 uBelt;uniform vec4 uOT;
+const int uOut=${V[0]|0},uWc=${V[1]|0},uGarS=${V[2]|0},uLegs=${V[3]|0},uPoly=${V[4]|0},uCt=${V[5]|0};
+// (2026-12-02) a coat (uCt): its flat colour, its look (full look, folds' lighting, melton, lit), the look's lift and boost, its material,
+// its zone mean light
+uniform vec3 uCo,uMatC;uniform vec4 uCoM,uCoL;uniform float uSmC;uniform ivec2 uLy;uniform float uSmW;uniform vec3 uBelt;uniform vec4 uOT;
 uniform int uS,uHasGeo,uGeo16;uniform vec4 uG[${ASM_GL_SEGS*9}];uniform ivec4 uQ[${ASM_GL_SEGS*4}];uniform vec4 uFl;uniform vec2 uSm;
 uniform vec3 uJ,uJ2,uSt,uTi,uBtn,uSg;uniform vec4 uJm;uniform vec4 uJl;uniform vec4 uSlv;uniform vec4 uTw;uniform vec4 uSl;uniform vec3 uMatO,uMatS,uMatT;uniform float uWin,uTieK,uLs,uAA;
 uniform ivec4 uTT;uniform vec4 uRep,uSk,uCl;   // the band tile (TW, TH, has a tile, has the stripe breakup); its repeat, the breakup, the grain
@@ -349,6 +359,19 @@ vec3 post(vec3 c,int z,uint k,int x,ivec2 tr,float s,float rim){float h=0.,sl=mi
 // a garment's flat colour (lookBase if dark), times its light (above 1: neutral light), then the look's after-part
 vec3 flatC(vec3 base,float s,bool look,float lift,float bo,bool shirt,int x,int y){if(look)base=lookBase(base,lift);vec3 c;
   if(s<=1.)c=base*s;else c=base+(s-1.)*lum(base);if(look)c=lookAfter(c,s,shirt,x,y,true,1.,bo);return c;}
+// (2026-12-02) a heavy wool coat's brushed surface (asm-color.js asmMelton): a felted fibre along a turning diagonal, a nap lifting lit cloth
+float hFb(int i,int j){return float(h32(i,j,2654435761u,2246822519u)%1024u)/512.-1.;}
+float hNp(int i,int j){return float(h32(i,j,1103515245u,12345u)%2048u)/1024.-1.;}
+vec3 meltonC(vec3 c,int x,int y,float s){float u0=float(x)/uLs,v0=float(y)/uLs;int u=int(floor(u0)),v=int(floor(v0)),d=(h32(u>>4,v>>4,374761393u,668265263u)&1u)!=0u?-1:1;
+  float n=(hFb(u,v)+hFb(u+d,v+1)+hFb(u-d,v-1))/3.,a=u0/${f(ASM_CM_MELTON.m)},b=v0/${f(ASM_CM_MELTON.m)},i0=floor(a),j0=floor(b),fa=a-i0,fb=b-j0,sa=fa*fa*(3.-2.*fa),sb=fb*fb*(3.-2.*fb);int i=int(i0),j=int(j0);
+  float vn=(hNp(i,j)*(1.-sa)+hNp(i+1,j)*sa)*(1.-sb)+(hNp(i,j+1)*(1.-sa)+hNp(i+1,j+1)*sa)*sb,lt=clamp((s-${f(ASM_CM_MELTON.s0)})/${f(ASM_CM_MELTON.s1-ASM_CM_MELTON.s0)},0.,1.);
+  return c*(1.+${f(ASM_CM_MELTON.fib)}*n)+${f(ASM_CM_MELTON.nap)}*lt*(.6+.4*vn)*lum(c);}
+// (2026-12-02) the coat: its light s (the material's folds, a lighter cloth's large folds sl around the zone mean), its contact shadow ao,
+// the window; its flat colour (the full look on a dark cloth), the melton surface, the lighting's after-part (no rim, no sheen band)
+vec3 coatC(int x,int y,uint k,ivec2 tr,float s,float sl,float ao){bool look=uCoM.x>.5;s=matS(s,uMatC);
+  if(uCoM.y>.5&&uSmC>0.){if(sl>.01)s=uSmC*pow(sl/uSmC,${f(LK.lgam)})*(s/sl);}
+  if(uCoM.w>.5){s*=1.-${f(LI.ak)}*ao/${f(ASM_CM_U16)};s*=1.+uWin*(look?${f(LI.wd)}:1.)*(1.-2.*float(x)/float(uS));}
+  vec3 c=flatC(uCo,s,look,uCoL.x,uCoL.y,false,x,y);if(uCoM.z>.5)c=meltonC(c,x,y,s);if(uCoM.w>.5)c=post(c,2,k,x,tr,s,0.);return c;}
 // the app's suit cloth (suitCol): a band tile read at four points a pixel (asmCmAt: bilinear, wrapping), or a 1x1 tile's colour
 // (stage 4) tile t of the three stacked in uTile (uTO[t]: its place and size)
 // (2026-11-14) filtered reads (asm-color.js asmCmRead): uTO[5t+L] is tile t's level L (0 the tile, 1..4 its halvings, asmCmMips); tileRead:
@@ -477,10 +500,12 @@ void main(){int x=int(gl_FragCoord.x),y=int(gl_FragCoord.y);ivec2 p=ivec2(x,y);u
   vec3 sum=vec3(0);float S=float(uS);ivec2 tr=texelFetch(uRow,ivec2(y,0),0).xy;int si=int(L2.w&255u),cu=uOut==1?0:int(L2.w>>8u);
   // the jacket (z 0; the jacket body's shadow under its sleeves and its rim) or (stage 5) the trousers
   // (stage 5) and the waistcoat (the jacket's cloth; no body shadow, no rim), only in the vest masters' program (uWc a constant)
-  uvec4 W=uWc==1?texelFetch(uW,p,0):uvec4(0u);vec3 cb=vec3(0.);float ctw=1.,shm=1.;
+  uvec4 W0=uWc==1||uCt==1?texelFetch(uW,p,0):uvec4(0u),W=uCt==1?uvec4(W0.x&255u,W0.y&65535u,W0.z&65535u,W0.w&65535u):W0;vec3 cb=vec3(0.);float ctw=1.,shm=1.;   // (2026-12-02: with a coat, the waistcoat's half)
   if(A.x>0u||W.x>0u){if(uJm.z>.5)cb=suit(si,x,y,p,ctw,shm);else if(uOut==1&&uOT.x>.5)cb=trTile(si,x,y,p);}
   if(A.x>0u)sum+=float(A.x)/255.*outer(x,y,k,tr,float(SH.x)/40000.,float(L1.x)/40000.,uSm.x,float(L1.z),uOut==0&&si==0?float(L2.y):0.,uOut==0?float(L2.z)/${f(ASM_CM_U16)}:0.,cb,ctw,shm);
   if(W.x>0u)sum+=float(W.x)/255.*outer(x,y,k,tr,float(W.y)/40000.,float(W.z)/40000.,uSmW,float(W.w),0.,0.,cb,ctw,shm);
+  // (2026-12-02) the coat (the coat kinds): the high half of the waistcoat's texture
+  if(uCt==1){uint ca=(W0.x>>8u)&255u;if(ca>0u)sum+=float(ca)/255.*coatC(x,y,k,tr,float(W0.y>>16u)/40000.,float(W0.z>>16u)/40000.,float(W0.w>>16u));}
   // (stage 5) the belt (shirt masters): flat, neither look nor lighting
   if(uOut==1){uint bs=L2.w>>8u;if(bs>0u)sum+=float(bs)/255.*flatC(uBelt,float(L2.y)/40000.,false,0.,1.,false,x,y);}
   // the tie (z 1): its flat colour or (stage 4) its tile, its edges darker
@@ -502,7 +527,7 @@ void main(){int x=int(gl_FragCoord.x),y=int(gl_FragCoord.y);ivec2 p=ivec2(x,y);u
 const ASM_GL_VERT=`#version 300 es
 void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}`;
 /* (stage 5) the program's variant for a packed master, and the program for it (built once per context and variant) */
-const asmGlVar=pk=>[pk.out,pk.W?1:0,pk.garS,pk.legs,pk.THb>3?1:0].join('');
+const asmGlVar=pk=>[pk.out,pk.Wv!=null?pk.Wv:pk.W?1:0,pk.garS,pk.legs,pk.THb>3?1:0].join('')+(pk.Wc?'1':'');   // (2026-12-02: a coat's program has a sixth switch)
 function asmGlUse(G,v){if(!G.progs){G.progs={};if(G.prog)G.progs[G.pv||'00000']=G.prog}let p=G.progs[v];if(!p)p=G.progs[v]=asmGlProgram(G.gl,v);G.prog=p;G.pv=v;return p}
 function asmGlProgram(gl,v){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error('shader: '+gl.getShaderInfoLog(o));return o};
   const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,ASM_GL_VERT));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,asmGlFrag(v)));gl.linkProgram(p);
@@ -530,7 +555,7 @@ function asmGlUploadSteps(G,pk){const gl=G.gl,S=pk.S,T=[];
   tx(2,S,S,gl.RGBA16UI,gl.RGBA_INTEGER,gl.UNSIGNED_SHORT,pk.l1);tx(3,S,S,gl.RGBA16UI,gl.RGBA_INTEGER,gl.UNSIGNED_SHORT,pk.l2);
   tx(5,S,S,gl.RGBA16F,gl.RGBA,gl.FLOAT,pk.keep);
   // (stage 5) the waistcoat on unit 6 (a 1x1 stand-in without one; ASM_LIN moved into the tables), the tables on unit 15
-  if(pk.W)tx(6,S,S,gl.RGBA16UI,gl.RGBA_INTEGER,gl.UNSIGNED_SHORT,pk.W);else tx(6,1,1,gl.RGBA16UI,gl.RGBA_INTEGER,gl.UNSIGNED_SHORT,new Uint16Array(4));
+  if(pk.W&&pk.Wc)tx(6,S,S,gl.RGBA32UI,gl.RGBA_INTEGER,gl.UNSIGNED_INT,pk.W);else if(pk.W)tx(6,S,S,gl.RGBA16UI,gl.RGBA_INTEGER,gl.UNSIGNED_SHORT,pk.W);else tx(6,1,1,gl.RGBA16UI,gl.RGBA_INTEGER,gl.UNSIGNED_SHORT,new Uint16Array(4));
   tx(7,pk.tw,pk.th,gl.RG32F,gl.RG,gl.FLOAT,pk.tube);
   tx(8,ASM_FLOW.nu,ASM_FLOW.nv,gl.RG32F,gl.RG,gl.FLOAT,pk.flow);tx(9,S,1,gl.RG32I,gl.RG_INTEGER,gl.INT,pk.row);
   tx(15,pk.TWb,pk.THb,gl.RGBA32F,gl.RGBA,gl.FLOAT,pk.tab);
@@ -539,9 +564,9 @@ function asmGlUniforms(G,pk,u){const gl=G.gl,S=pk.S;
   [['uA',0],['uSh',1],['uL1',2],['uL2',3],['uBG',4],['uKeep',5],['uW',6],['uTube',7],['uFlow',8],['uRow',9],['uGeo',10],['uGR',11],['uTile',12],['uGeoI',13],['uLinT',14],['uTab',15]].forEach(([n,i])=>gl.uniform1i(u(n),i));
   gl.uniform1i(u('uS'),S);gl.uniform4fv(u('uG'),pk.G);gl.uniform4iv(u('uQ'),pk.Q);gl.uniform4fv(u('uFl'),pk.fl);gl.uniform2fv(u('uSm'),pk.sm);
   gl.uniform4fv(u('uCu'),pk.cuCs);G.cuff=pk.cuff;   // (stage 4) the turned shirt parts' cos/sin; whether the master has its shirt's parts
-  gl.uniform2iv(u('uLy'),pk.ly);gl.uniform1f(u('uSmW'),pk.smW);   // (stage 5: the outer garment, waistcoat, shirt sleeves, legs and polylines are the program's constants, asmGlVar)
+  gl.uniform2iv(u('uLy'),pk.ly);gl.uniform1f(u('uSmW'),pk.smW);gl.uniform1f(u('uSmC'),pk.smC||0);   // (stage 5: the outer garment, waistcoat, shirt sleeves, legs and polylines are the program's constants, asmGlVar)
   // the master's texture memory (bytes), for the tests' report: these, the background and the output
-  G.masterBytes=S*S*(4+8+8+8+8+(pk.W?8:0)+4+4)+8*pk.tw*pk.th+8*ASM_FLOW.nu*ASM_FLOW.nv+8*S+16*pk.TWb*pk.THb;
+  G.masterBytes=S*S*(4+8+8+8+8+(pk.W?pk.Wc?16:8:0)+4+4)+8*pk.tw*pk.th+8*ASM_FLOW.nu*ASM_FLOW.nv+8*S+16*pk.TWb*pk.THb;
   G.bgk=null}
 /* (tests, the report) the textures held now, in bytes: the master's, its solved positions, the look's tiles and cloth texture */
 const asmGlBytes=G=>G?{master:G.masterBytes||0,geo:G.geoBytes||0,tiles:G.tileBytes||0,cloth:G.clothBytes||0,all:(G.masterBytes||0)+(G.geoBytes||0)+(G.tileBytes||0)+(G.clothBytes||0)}:null;
@@ -634,7 +659,10 @@ function asmGlCloth(G,job,S,u,T,keep,tile){const gl=G.gl;
 function asmGlColors(G,P,u,cl,jk,OZ,J){const gl=G.gl,S=P.S,LK=ASM_CM_LOOK;
   const St=asmGlHexLin(cl.shirt.hex),sl=asmGlLum(St)<LK.dark?asmGlLookOf(St):null;gl.uniform3fv(u('uSt'),St);gl.uniform4f(u('uSl'),sl?1:0,sl?0:1,sl?sl.lift:0,sl?sl.boost:1);
   const Ti=cl.tie?asmGlHexLin(cl.tie.hex):[0,0,0];gl.uniform3fv(u('uTi'),Ti);gl.uniform1f(u('uTieK'),asmTieSheenK(asmGlLum(Ti))*(cl.tie&&Array.isArray(cl.tie.mat)?cl.tie.mat[1]:1));{const mo=asmCmMp(P,jk?'jacket':'trousers',OZ,J),ms=asmCmMp(P,'shirt',cl.shirt,St),mt=cl.tie?asmCmMp(P,'tie',cl.tie,Ti):[1,1,1];gl.uniform3f(u('uMatO'),mo[0],mo[1],mo[2]);gl.uniform3f(u('uMatS'),ms[0],ms[1],ms[2]);gl.uniform3f(u('uMatT'),mt[0],mt[1],mt[2])}gl.uniform1f(u('uLs'),S/ASM_SIZE);
-  const Lf=Math.max(1e-4,asmGlLum(J));gl.uniform3fv(u('uBtn'),J.map(v=>v/Lf*.6+.4))}
+  const Lf=Math.max(1e-4,asmGlLum(J));gl.uniform3fv(u('uBtn'),J.map(v=>v/Lf*.6+.4));
+  // (2026-12-02) a coat: its color, look (asmCmBuild's: the full look on a dark cloth, else the folds' lighting), melton, material
+  if(cl.coat){const Co=asmGlHexLin(cl.coat.hex),cm=asmGlLum(Co)<LK.dark?asmGlLookOf(Co):null,mc=asmCmMp(P,'coat',cl.coat,Co);gl.uniform3fv(u('uCo'),Co);gl.uniform4f(u('uCoM'),cm?1:0,cm?0:1,cl.coat.melton?1:0,1);
+    gl.uniform4f(u('uCoL'),cm?cm.lift:0,cm?cm.boost:1,0,0);gl.uniform3f(u('uMatC'),mc[0],mc[1],mc[2])}}
 /* (stage 4) the tie read from its tile (asmCmBuild's e.tie: only with the master's tie geometry, else its colour): its repeat (the count
    across the blade, twice the size for a motif), the turns' cos and sin worked out here in float64 (blade, knot; the pattern's own on the
    solved pieces 80/81); the shirt read from its tile (asmCmTile, its repeat in mm at the master's px per mm). Returns both tiles (or null) */
