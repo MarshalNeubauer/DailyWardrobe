@@ -947,6 +947,9 @@
 - a coat's contact shadow on the suit comes from `asmCmLightPrep`'s `OVER` lists ('coat' over jacket, vest, shirt, tie)
 - melton (asm-color.js `ASM_CM_MELTON`, `asmMelton`; GLSL `meltonC`): an overcoat's brushed surface from whole phone pixels and `asmH32`, the same on both painters; a raincoat is gabardine (`ASM_CM_MAT.gabardine`), no melton
 - a coat painted from a close-up (`asmCuTile`) is painted on the CPU (`asmGlWhy` 'patterned coat'); `tests/coatpaint.test.js` (fixtures `tests/fixtures/cm/<coat kind>/`, made from the built masters)
+- routing (asm-cm-job.js `asmCoatKind`, from `asmCmKindOf`): a planned overcoat or raincoat on a suit, suit-open or vest day takes that coat kind, always (the owner: no switch), once the manifest lists its master; vest-open, shirt days and casual outfits keep their kind
+- the coat in the job (`asmNkJob` → `asmCoatCloth`: colour, `asmCmMat` 'coat', melton on an overcoat, a close-up's tile when it has one) and in the key (`asmCoatSig`); no pocket square on a coat day (the coat covers the breast pocket)
+- coat masters are built on the owner's PC (C:\code\audit-2026-11-13\overcoat\tools\coat_masters.py, from the round-7 tracing) and uploaded with upload-coat-masters.ps1 there; `tests/coatroute.test.js`
 
 ### `asm-ocp.js`
 

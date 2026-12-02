@@ -39,8 +39,11 @@ for(const k of ['cardigan','chore'])ZONES[k]=ZONES['suit-open'];
 // (2026-11-20) the uniform blouse's master (asm-ocp.js): made from the owner's own photo, on the open-collar shirt master's zones (the
 // blouse kept as photographed in the dark zone)
 ZONES.blouse=ZONES['shirt-open'];
-const NEW_KINDS=['tee','polo','henley','sweater','sweatshirt','hoodie','qzip','cardigan','chore','blouse'];
-const ASM_LAPELS=new Set(['suit','vest','suit-open','vest-open','chore']),OPTIONAL=new Set(['suit-open','vest-open',...NEW_KINDS]);
+// (2026-12-02) the coat masters (asm-kinds.js ASM_COAT): an overcoat and a raincoat over each jacket master, its zones plus 'coat', its
+// sleeve and lapel parts (the jacket's); uploaded once their out-<kind> folder exists
+const COAT_KINDS=[];for(const b of ['suit','suit-open','vest'])for(const c of ['coat','rain']){const k=b+'-'+c;ZONES[k]=[...ZONES[b],'coat'];COAT_KINDS.push(k)}
+const NEW_KINDS=['tee','polo','henley','sweater','sweatshirt','hoodie','qzip','cardigan','chore','blouse',...COAT_KINDS];
+const ASM_LAPELS=new Set(['suit','vest','suit-open','vest-open','chore',...COAT_KINDS]),OPTIONAL=new Set(['suit-open','vest-open',...NEW_KINDS]);
 // (2026-11-20) personal masters: made from the owner's own photos, so for him alone. Their records go up and into the manifest like any
 // other, but never into the shared list (cm:shared), so the worker never serves them to a tester: a tester's phone gets a 404 and shows
 // the drawing (asmCmUse null), as before any master was uploaded

@@ -1,4 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
+# tested	933c445bfb8016c8f48e
 # tested	cc953a95d28745dbb519
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
@@ -1233,7 +1234,7 @@ asmahead.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 asmahead.test.js	add.js	<loaded>	@document.addEventListenerclick
 asmahead.test.js	analysis.js	<loaded>
 asmahead.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	afterDom	afterScripts	announce	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	fitNav	fitNavSoon	focusWatch	get sel	keepFocus	metaGet	metaPut	set sel	set view	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-asmahead.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
+asmahead.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
 asmahead.test.js	asm-cm-page.js	<loaded>	asmCmEnsure	asmCmGet	asmCmMfGet	asmCmMfGet1	asmCmWarm	asmNkGet
 asmahead.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmBuild	asmBuildAfter	asmCmBuild	asmCmButtons	asmCmCodeText	asmCmDb	asmCmDiskGet	asmCmDiskKey	asmCmFoldW	asmCmHash	asmCmItems	asmCmKind	asmCmMp	asmCmPref	asmCmPrepCode	asmCmSetup	asmCmSrcSig	asmCmUnpack	asmH32	asmNkBaseOf	asmTieLit	asmTieSheenK	setAsmCmWarming
 asmahead.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus	asmGlTry	asmGlWhy
@@ -1354,7 +1355,7 @@ asmaheadonce.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 asmaheadonce.test.js	add.js	<loaded>
 asmaheadonce.test.js	analysis.js	<loaded>
 asmaheadonce.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	addTombstones	afterDom	afterScripts	announce	atomic	busyLabelFor	cap1	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	set sel	set view	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-asmaheadonce.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
+asmaheadonce.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
 asmaheadonce.test.js	asm-cm-page.js	<loaded>	asmCmEnsure	asmCmGet	asmCmMfGet	asmCmMfGet1	asmCmStatus	asmCmUI	asmCmWarm	asmGapUI	asmNkGet
 asmaheadonce.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmCodeText	asmCmDb	asmCmDiskGet	asmCmDiskKey	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmCmPrepCode	asmCmSrcSig	asmNkBaseOf	asmPileKind	asmTieSheenK	setAsmCmWarming
 asmaheadonce.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus	asmGlUI
@@ -1583,7 +1584,7 @@ asmcode.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 asmcode.test.js	add.js	<loaded>
 asmcode.test.js	analysis.js	<loaded>
 asmcode.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	afterDom	afterScripts	ask	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-asmcode.test.js	asm-cm-job.js	<any>	<loaded>	asmCmAssets	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmKindOf	asmCmLightKeys	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmKindOf	asmLookTag	asmOcpSig	asmWatchPaints	asmWtTag	asmWtWants	set asmCmCodeH
+asmcode.test.js	asm-cm-job.js	<any>	<loaded>	asmCmAssets	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmKindOf	asmCmLightKeys	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmKindOf	asmLookTag	asmOcpSig	asmWatchPaints	asmWtTag	asmWtWants	set asmCmCodeH
 asmcode.test.js	asm-cm-page.js	<loaded>
 asmcode.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmCodeText	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmCmPrepCode	asmCmSrcSig	asmNkBaseOf	asmPileKind	asmTieSheenK	get asmCmHandEdge	set asmCmHandEdge	set asmCmSrc
 asmcode.test.js	asm-gl.js	<loaded>
@@ -1691,7 +1692,7 @@ asmcolor.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 asmcolor.test.js	add.js	<loaded>
 asmcolor.test.js	analysis.js	<loaded>
 asmcolor.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	addTombstones	afterDom	afterScripts	atomic	busyLabelFor	cap1	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-asmcolor.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants	setAsmCmMf
+asmcolor.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants	setAsmCmMf
 asmcolor.test.js	asm-cm-page.js	<loaded>	asmCmEnsure	asmCmGet	asmCmMfApply	asmCmMfGet	asmCmMfGet1	asmCmSet	asmCmStatus	asmCmUI	asmGapUI	asmNkGet
 asmcolor.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmAt	asmCmBlur	asmCmBtnCol	asmCmBuild	asmCmButtons	asmCmCodeText	asmCmDb	asmCmDiskGet	asmCmDiskKey	asmCmFoldW	asmCmHandEdge	asmCmHash	asmCmItems	asmCmKind	asmCmLightPrep	asmCmMips	asmCmMp	asmCmPack	asmCmPref	asmCmPrep	asmCmPrepCode	asmCmRead	asmCmRefit	asmCmSetup	asmCmSrcSig	asmCmUnpack	asmH32	asmLegsPrep	asmNkBaseOf	asmPileKind	asmTieLit	asmTieSheenK	get asmCmBuild	get asmCmHandEdge	get asmCmMem	get asmCmPack	get asmCmPrep	set asmCmMem
 asmcolor.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus	asmGlTry	asmGlUI	asmGlWhy
@@ -2043,7 +2044,7 @@ asmgl.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 asmgl.test.js	add.js	<loaded>
 asmgl.test.js	analysis.js	<loaded>
 asmgl.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	addTombstones	afterDom	afterScripts	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-asmgl.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTile	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmHbShirtLook	asmJfWants	asmKindOf	asmKnitTile	asmLookSuit	asmLookTag	asmOcpSig	asmPaisleyTile	asmWatchPaints	asmWorstedTile	asmWtTag	asmWtWants
+asmgl.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTile	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmHbShirtLook	asmJfWants	asmKindOf	asmKnitTile	asmLookSuit	asmLookTag	asmOcpSig	asmPaisleyTile	asmWatchPaints	asmWorstedTile	asmWtTag	asmWtWants
 asmgl.test.js	asm-cm-page.js	<loaded>	asmCmGet	asmCmMfGet	asmCmMfGet1	asmGlPick
 asmgl.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmAaK	asmCellT	asmCellV	asmCmAt	asmCmBlur	asmCmBtnCol	asmCmBuild	asmCmButtons	asmCmCanvas	asmCmCodeText	asmCmDb	asmCmDiskGet	asmCmDiskKey	asmCmFinPrep	asmCmFinish	asmCmFoldW	asmCmHandEdge	asmCmHash	asmCmItems	asmCmKind	asmCmLightPrep	asmCmMips	asmCmMp	asmCmPref	asmCmPrep	asmCmPrepCode	asmCmRead	asmCmRefit	asmCmSetup	asmCmSrcSig	asmCmWk	asmGeoPrep	asmH32	asmLegsAt	asmLegsPrep	asmNkBaseOf	asmPileKind	asmTieLit	asmTieSheenK	asmUvAt	get asmCmBuild	get asmCmSetup
 asmgl.test.js	asm-gl.js	<any>	<loaded>	asmGlAtlas	asmGlBg	asmGlButtons	asmGlBytes	asmGlCloth	asmGlColors	asmGlContext	asmGlCovers	asmGlCuffs	asmGlDraw	asmGlEncode	asmGlF	asmGlFrag	asmGlGeoPack	asmGlHashGlsl	asmGlHexLin	asmGlInit	asmGlLegsOk	asmGlLookOf	asmGlLost	asmGlLum	asmGlNote	asmGlOnPage	asmGlOuter	asmGlPack	asmGlPackChans	asmGlPackGeo	asmGlPackKeep	asmGlPackTab	asmGlPaint	asmGlPref	asmGlProbe	asmGlProgram	asmGlRead	asmGlRelease	asmGlRenderer	asmGlReset	asmGlSame	asmGlSet	asmGlStatus	asmGlTail	asmGlTex	asmGlTileOk	asmGlTileUniforms	asmGlTry	asmGlUI	asmGlUniforms	asmGlUpload	asmGlUploadGeo	asmGlUploadSteps	asmGlUse	asmGlVar	asmGlWhy	asmGlWhyCloth	asmGlWhyOuter	asmGlWhySetup	asmGlWhySuit	asmGlWhyTieShirt	get asmGlRetry	get asmGlState	set asmGlRetry
@@ -2151,7 +2152,6 @@ asmgl.test.js	tests/fixtures/cm/suit/part-lapelL.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-lapelR.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-sleeveL.png	<any>
 asmgl.test.js	tests/fixtures/cm/suit/part-sleeveR.png	<any>
-asmgl.test.js	tests/webkit.js	<any>
 asmgl.test.js	theme.js	<loaded>	applyTheme
 asmgl.test.js	toast.js	<loaded>
 asmgl.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
@@ -2177,7 +2177,7 @@ asmrelease.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 asmrelease.test.js	add.js	<loaded>
 asmrelease.test.js	analysis.js	<loaded>
 asmrelease.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	@document.addEventListenervisibilitychange	addEventListener.once	afterDom	afterScripts	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-asmrelease.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfNow	asmCmRoute	asmCmTile	asmCuWants	asmHbShirt	asmHbShirtLook	asmJfWants	asmJob	asmKindOf	asmNkJob	asmOcpJob	asmPocketJob	asmWatchJob	asmWatchPaints
+asmrelease.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfNow	asmCmRoute	asmCmTile	asmCoatKind	asmCuWants	asmHbShirt	asmHbShirtLook	asmJfWants	asmJob	asmKindOf	asmNkJob	asmOcpJob	asmPocketJob	asmWatchJob	asmWatchPaints
 asmrelease.test.js	asm-cm-page.js	<loaded>
 asmrelease.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmBlur	asmCmBtnCol	asmCmBuild	asmCmButtons	asmCmCodeText	asmCmDb	asmCmFinPrep	asmCmFinish	asmCmFoldW	asmCmHandEdge	asmCmHash	asmCmItems	asmCmKind	asmCmLightPrep	asmCmMp	asmCmPref	asmCmPrep	asmCmPrepCode	asmCmRefit	asmCmSetup	asmCmSrcSig	asmH32	asmNkBaseOf	asmPileKind	asmTieLit	asmTieSheenK	get asmCmBuild	get asmCmMem	get asmCmPrep	get asmCmSetup	set asmCmBuild	set asmCmMem	set asmCmPrep	set asmCmSetup
 asmrelease.test.js	asm-gl.js	<any>	<loaded>	asmGlAtlas	asmGlBg	asmGlButtons	asmGlCloth	asmGlColors	asmGlContext	asmGlCovers	asmGlCuffs	asmGlDraw	asmGlEncode	asmGlF	asmGlFail	asmGlFrag	asmGlFree	asmGlGeoPack	asmGlHashGlsl	asmGlHexLin	asmGlInit	asmGlLookOf	asmGlLost	asmGlLum	asmGlNote	asmGlOnPage	asmGlOuter	asmGlPack	asmGlPackChans	asmGlPackGeo	asmGlPackKeep	asmGlPackTab	asmGlPage	asmGlPaint	asmGlPref	asmGlProbe	asmGlProgram	asmGlRead	asmGlRelease	asmGlRenderer	asmGlReset	asmGlStatus	asmGlTail	asmGlTex	asmGlTileUniforms	asmGlTry	asmGlUniforms	asmGlUpload	asmGlUploadGeo	asmGlUploadSlow	asmGlUploadSteps	asmGlUse	asmGlVar	asmGlWhy	asmGlWhyCloth	asmGlWhyOuter	asmGlWhySetup	asmGlWhyTieShirt	get asmGlPage	get asmGlPaint	get asmGlState	set asmGlPage	set asmGlPaint
@@ -2429,7 +2429,7 @@ asmserverpic.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 asmserverpic.test.js	add.js	<loaded>
 asmserverpic.test.js	analysis.js	<loaded>
 asmserverpic.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	addTombstones	afterDom	afterScripts	announce	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	get sel	keepFocus	metaGet	metaPut	set sel	set view	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-asmserverpic.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
+asmserverpic.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
 asmserverpic.test.js	asm-cm-page.js	<loaded>	asmCmEnsure	asmCmGet	asmCmMfGet	asmCmMfGet1	asmNkGet
 asmserverpic.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmCodeText	asmCmDb	asmCmDiskGet	asmCmDiskKey	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmCmPrepCode	asmCmSrcSig	asmNkBaseOf	asmPileKind	asmTieSheenK
 asmserverpic.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus
@@ -2767,7 +2767,7 @@ asmwatch.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 asmwatch.test.js	add.js	<loaded>
 asmwatch.test.js	analysis.js	<loaded>
 asmwatch.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	afterDom	afterScripts	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-asmwatch.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmKindOf	asmCmLightKeys	asmCmMfNow	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmKindOf	asmLookTag	asmOcpSig	asmWatchDark	asmWatchJob	asmWatchPaints	asmWatchSig	asmWtTag	asmWtWants
+asmwatch.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmKindOf	asmCmLightKeys	asmCmMfNow	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmKindOf	asmLookTag	asmOcpSig	asmWatchDark	asmWatchJob	asmWatchPaints	asmWatchSig	asmWtTag	asmWtWants
 asmwatch.test.js	asm-cm-page.js	<loaded>
 asmwatch.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmCodeText	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmNkBaseOf	asmPileKind	asmTieSheenK
 asmwatch.test.js	asm-gl.js	<any>	<loaded>
@@ -2987,7 +2987,7 @@ assemble.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 assemble.test.js	add.js	<loaded>
 assemble.test.js	analysis.js	<loaded>
 assemble.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	addTombstones	afterDom	afterScripts	atomic	busyLabelFor	cap1	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	put	putRaw	renderBusy	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-assemble.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmKindOf	asmCmLightKeys	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmOcpSig	asmWatchPaints	asmWtTag	asmWtWants
+assemble.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmKindOf	asmCmLightKeys	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmOcpSig	asmWatchPaints	asmWtTag	asmWtWants
 assemble.test.js	asm-cm-page.js	<loaded>	asmCmEnsure	asmCmMfGet	asmCmMfGet1	asmCmStatus	asmCmUI	asmGapUI
 assemble.test.js	asm-color.js	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmCodeText	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmNkBaseOf	asmPileKind	asmTieSheenK
 assemble.test.js	asm-gl.js	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus	asmGlUI
@@ -3824,6 +3824,7 @@ bridge.test.js	tests/closeupsheet.test.js	<any>
 bridge.test.js	tests/cmhandedge.test.js	<any>
 bridge.test.js	tests/cmpmeasure.test.js	<any>
 bridge.test.js	tests/coatpaint.test.js	<any>
+bridge.test.js	tests/coatroute.test.js	<any>
 bridge.test.js	tests/colnew.test.js	<any>
 bridge.test.js	tests/colormath.test.js	<any>
 bridge.test.js	tests/colors.test.js	<any>
@@ -6001,6 +6002,231 @@ coatpaint.test.js	uniform.js	<loaded>
 coatpaint.test.js	wardrobe.js	<loaded>	@afterScripts	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 coatpaint.test.js	weather.js	<loaded>	loadWeather
 coatpaint.test.js	who.js	<loaded>	acctRole	applyRole
+coatroute.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
+coatroute.test.js	account.js	<loaded>	acctStart
+coatroute.test.js	act.js	<loaded>	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
+coatroute.test.js	add-card.js	<loaded>
+coatroute.test.js	add-ids.js	<loaded>
+coatroute.test.js	add-keep.js	<loaded>	addKeep	addRestore	start-safety
+coatroute.test.js	add-more.js	<loaded>	checkArrivals
+coatroute.test.js	add-paste.js	<loaded>
+coatroute.test.js	add-save.js	<loaded>
+coatroute.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
+coatroute.test.js	add.js	<loaded>
+coatroute.test.js	analysis.js	<loaded>
+coatroute.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	addTombstones	afterDom	afterScripts	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
+coatroute.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatCloth	asmCoatKind	asmCoatSig	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkCode	asmNkJob	asmNkSig	asmOcpJob	asmOcpSig	asmPocketSig	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants	set asmCmMf	setAsmCmMf
+coatroute.test.js	asm-cm-page.js	<loaded>	asmCmGet	asmCmMfApply	asmCmMfGet	asmCmMfGet1	asmNkGet
+coatroute.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmCodeText	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmNkBaseOf	asmPileKind	asmTieSheenK
+coatroute.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus
+coatroute.test.js	asm-keys.js	<any>	<loaded>
+coatroute.test.js	asm-kinds.js	<any>	<loaded>	asmNkBase
+coatroute.test.js	asm-look.js	<loaded>	asmCmHeld	asmCmKey	asmCmUse	asmDrawn	asmGet	asmGetOnce	asmKey	asmListGet	asmMicroKind	asmSuitBands	asmSuitTwill	asmSuitWeave	set asmList	setAsmOut
+coatroute.test.js	asm-ocp.js	<any>	<loaded>	asmOcpBase
+coatroute.test.js	asm-pocket.js	<any>	<loaded>	asmPocketQuad
+coatroute.test.js	asm-today.js	<loaded>	asmBlobUp	asmCmLook	asmLoad	asmSync	set asmAhead	set asmAheadSoon
+coatroute.test.js	asm-watch.js	<any>	<loaded>
+coatroute.test.js	asm-worker.js	<any>
+coatroute.test.js	assemble.js	<any>	<loaded>	@	ASM_OUT_RANGE	asmData	asmIdleArm	asmImg	asmOffPage	asmPost	asmPump	asmRun	asmWorker	get asmData
+coatroute.test.js	back.js	<loaded>	backApp	backDrop	backLand	backOn	backOver
+coatroute.test.js	backupfile.js	<loaded>
+coatroute.test.js	bus.js	<loaded>	ask	emit	need	needFn	on	register	runHooks	serve	slotsOf
+coatroute.test.js	calendar.js	<loaded>	@afterScripts	calAuto	calBanner	calLink
+coatroute.test.js	care.js	<loaded>
+coatroute.test.js	checklist.js	<loaded>
+coatroute.test.js	colpick-new.js	<loaded>
+coatroute.test.js	colpick-read.js	<loaded>
+coatroute.test.js	colpick.js	<loaded>
+coatroute.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	acctBase	applyCustom	camoPat	casualTop	cleanState	clockAnchor	clockSteady	colOf	dayClimate	di	esc	get dayRecs	get items	get settings	hasInviteHash	homeAndroid	homeIOS	homeNeeded	inviteOver	isConnected	isWorkday	isoKey	key	keySettings	keySplit	mergeState	metalWord	now	nowMs	occOf	offDays	offName	patBase	patLabel	patName	primaryCol	setWardrobe	settingsOpen	subHashes	syncMark	syncUrl	takeSettings	todayDate	watchOpts	workOnDay
+coatroute.test.js	cost.js	<loaded>
+coatroute.test.js	days.js	<loaded>
+coatroute.test.js	daysoff.js	<loaded>	refreshHolidays
+coatroute.test.js	detect.js	<loaded>	@	camoLook	claudeOnly	lookOf	motifPat	ownSett	readable	settSig	settToTag	settable	texPat	tieWeave	usableSett
+coatroute.test.js	draw-accessories.js	<loaded>
+coatroute.test.js	draw-clothes.js	<loaded>
+coatroute.test.js	draw-tex.js	<loaded>	@polkadotfoulardpaisleytieMotifTile.flatMap
+coatroute.test.js	draw.js	<loaded>
+coatroute.test.js	dress.js	<loaded>	migrateVests
+coatroute.test.js	fav.js	<loaded>
+coatroute.test.js	fields.js	<loaded>
+coatroute.test.js	history.js	<loaded>	checkPlanRules	dropLearn	whenPulled
+coatroute.test.js	index.html	<loaded>
+coatroute.test.js	item-photo.js	<loaded>	smallPhotos
+coatroute.test.js	item-view.js	<loaded>	@serveitemopen	@{constb$ivbody}	itemShown	page-shown	renderItem
+coatroute.test.js	itemsheet.js	<loaded>	@{constel$wardrobe}	page-shown
+coatroute.test.js	kit-import.js	<loaded>	kitFixOldImports
+coatroute.test.js	kit-sample.js	<loaded>	kitHasSample	kitSampleBanner	kitSampleMigrate	kitShareDone	kitShareFilter	kitStartRow
+coatroute.test.js	kit.js	<loaded>	@servekitquiet	homeAbout	homeLabel	start-safety	sync-send
+coatroute.test.js	locale.js	<loaded>	appLocale
+coatroute.test.js	locks.js	<loaded>
+coatroute.test.js	look-base.js	<loaded>
+coatroute.test.js	look.js	<loaded>
+coatroute.test.js	mannequin.js	<loaded>	@{}
+coatroute.test.js	measure.js	<loaded>
+coatroute.test.js	merge.js	<loaded>	mergeList	mergeStateBy	setEntries	setHash	setKeys	setStampOf	stateSig	subOk
+coatroute.test.js	migrate.js	<loaded>	fixBlackBackdrops	recolourSpecSetts	remakeAfterPull	upgradeCloseups	upgradePhotos
+coatroute.test.js	missed.js	<loaded>
+coatroute.test.js	month.js	<loaded>	dayOnly	homeDay
+coatroute.test.js	mq/shirt-open.js	<loaded>
+coatroute.test.js	mq/shirt-tie.js	<loaded>
+coatroute.test.js	mq/suit-open.js	<loaded>
+coatroute.test.js	mq/suit.js	<loaded>
+coatroute.test.js	mq/vest.js	<loaded>
+coatroute.test.js	nav.js	<loaded>	pageIn	setPagesOn	settingsClosed	show	showWanted
+coatroute.test.js	own-lists.js	<loaded>
+coatroute.test.js	pack.js	<loaded>	packShow	page-shown
+coatroute.test.js	pattern-read.js	<loaded>
+coatroute.test.js	photo-keys.js	<loaded>	fnv64	get renders	keepRender	listPaused	loadRenders	picsDrawn	workerBase	workerList
+coatroute.test.js	photos.js	<loaded>	asmLive	fixItemBackdrops
+coatroute.test.js	pickscore.js	<loaded>
+coatroute.test.js	planner-dials.js	<loaded>
+coatroute.test.js	planner-rules.js	<loaded>
+coatroute.test.js	planner.js	<loaded>
+coatroute.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindStart{}	remindStart{}>go
+coatroute.test.js	safety.js	<loaded>	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
+coatroute.test.js	scorecard.js	<loaded>
+coatroute.test.js	settings.js	<loaded>	@constsetChan{try}	@onpageshowing	backupSummary	closeSettings	refreshToday	setLock	setSetSeen	setWanted
+coatroute.test.js	setup.js	<loaded>	page-shown	setupAuto	setupDress	setupNeeds	setupResume	setupShown	setupStart	setupToday	setupYield
+coatroute.test.js	shop.js	<loaded>	@db.then	@db.thenmetaGetshop.then	page-shown
+coatroute.test.js	snapshots.js	<loaded>
+coatroute.test.js	srgb.js	<any>	<loaded>	srgbLin	srgbLin8
+coatroute.test.js	start.js	<loaded>	applyStored	loadStored	retryDone	startChecks	startJobs	startUp
+coatroute.test.js	stats.js	<loaded>	@afterScripts	page-shown
+coatroute.test.js	styles.css	#col-backdrop	#col-sheet	#item-backdrop	#item-view	#modal-backdrop	#modal-backdrop,#settings-modal	#nps-backdrop,#shop-backdrop	#nps-sheet,#shop-sheet	#pick-backdrop	#pick-backdrop,#ask-backdrop,#col-backdrop,#cu-backdrop,#rd-backdrop,#kit-backdrop,#item-backdrop,#modal-backdrop,#nps-backdrop,#shop-backdrop	#pick-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet	#pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet	#settings-modal	#settings-modal,#setup,#kitsheet	#shop-sheet	#toast	#toast,body.iv-on #toast	#toast:not(.on)	#today	#undo-fab	#ward-add	#wardrobe	#wardrobe,#item-view,#add,#stats,#pack,#care,#settings-modal	*	.day h2	.day h2 .dshort	.day h2 .wx	.day h2 .wx .wxc	.day h2 .wx a	.firstrun	.firstrun h3	.fr-add	.fr-it	.fr-it:first-child	.fr-list	.fr-st	.fr-sub	.fr-t	.fr-t small	.fr-tick	.hbtns	.hgear	.kit-start	.linkbtn	.linkbtn,.day h2 .wx a,.sicw	.linkbtn::after	.mut,small	.nav	.nav.day	.nav.day>button	.nav.day>button,.row .swap,#wardrobe .chip	.nav.day>button::after	.pri	.slide	.stage	.stage .firstrun	.vh	.wxc.wxlk	.wxl	:root	<loaded>	[hidden]	body	button	button,.btn,select,input	h1	h1,h2	h2	header	header button	header button,.linkbtn,#toast button,#settings-modal .dtog	header button::after	header button::after,.linkbtn::after,#toast button::after,#settings-modal .dtog::after	header h1	html	html,body	main	nav	nav button	nav button.on	nav::before
+coatroute.test.js	sync-photos.js	<loaded>
+coatroute.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
+coatroute.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	clockLearn	localState	pullDone	pulledYet	restoreDone	restoreWanted	setSyncMark	setSyncStatus	syncJoinAt	syncJoinMark	syncNeedsPull	syncNow	syncOnce	syncPaused	syncSaved	syncStart	syncWaiting	synced
+coatroute.test.js	tag-request.js	<loaded>
+coatroute.test.js	tagging.js	<loaded>
+coatroute.test.js	tests/fixedplan.js	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-coat.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-tie.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-coat/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-coat.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-coat/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-coat.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open-rain/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-open/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-coat.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-tie.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit-rain/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-tie.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/suit/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/suit/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-coat.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-tie.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-waistcoat.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-coat/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-coat.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-tie.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-waistcoat.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest-rain/part-sleeveR.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-background.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-dark.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-jacket.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-shirt.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-skin.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-tie.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-waistcoat.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/mask-watch.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/master.jpg	<any>
+coatroute.test.js	tests/fixtures/cm/vest/part-lapelL.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/part-lapelR.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/part-sleeveL.png	<any>
+coatroute.test.js	tests/fixtures/cm/vest/part-sleeveR.png	<any>
+coatroute.test.js	theme.js	<loaded>	applyTheme
+coatroute.test.js	toast.js	<loaded>
+coatroute.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
+coatroute.test.js	today-photofold.js	<loaded>
+coatroute.test.js	today-picture.js	<loaded>	@{constel$todayinPice}	applyZoom	swApply	zoomTarget
+coatroute.test.js	today-plan.js	<loaded>	hasOutfit	oddVestOn	planFor	planMonth	planSnapUse
+coatroute.test.js	today.js	<loaded>	renderToday	todaySay	wornPill	wxFit	wxPreload
+coatroute.test.js	tools/asm-cm-upload.js	<any>
+coatroute.test.js	tools/upload-budget.js	<any>
+coatroute.test.js	ui.js	<loaded>	layerInert	layerUp
+coatroute.test.js	uniform.js	<loaded>
+coatroute.test.js	wardrobe.js	<loaded>	@afterScripts	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
+coatroute.test.js	weather.js	<loaded>	loadWeather
+coatroute.test.js	who.js	<loaded>	acctRole	applyRole
 colnew.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 colnew.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 colnew.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -7041,7 +7267,7 @@ csp.test.js	analysis-worker.js	<any>
 csp.test.js	analysis.js	<any>	<loaded>	horizonKeys
 csp.test.js	app.js	<any>	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	@document.addEventListenervisibilitychange	S	addEventListener.once	addTombstones	afterDom	afterScripts	aiLabel	announce	ask	atomic	busyLabelFor	busyStart	cap1	cardAt	cleanStored	cleanStoredSettings	connKeep	connNow	cropSwatch	dbLive	dbOpen	dbRetry	deadCanvas	endedAnswer	fill	fitNav	fitNavSoon	fixupRedraw	focusActs	focusAt	focusFind	focusKey	focusOpens	focusSafe	focusWatch	generateSwatch	keepFocus	loadImg	matTag	metaGet	metaPut	normTag	ownColorsOf	put	renderBusy	setEditing	setSel	setView	shrink	sockTag	texSwatches	tx	txFail	txs	window.fetch
 csp.test.js	apple-touch-icon.png	<loaded>
-csp.test.js	asm-cm-job.js	<any>	<loaded>	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmGapNote	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmPocketSig	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
+csp.test.js	asm-cm-job.js	<any>	<loaded>	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmGapNote	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmPocketSig	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
 csp.test.js	asm-cm-page.js	<any>	<loaded>	asmCmEnsure	asmCmGet	asmCmMfGet	asmCmMfGet1	asmCmStatus	asmCmUI	asmCmWarm	asmGapUI	asmNkGet
 csp.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmBuild	asmBuildAfter	asmCmBlur	asmCmBuild	asmCmButtons	asmCmCodeText	asmCmDb	asmCmDiskGet	asmCmDiskKey	asmCmDiskPut	asmCmFinPrep	asmCmFinish	asmCmFoldW	asmCmHandEdge	asmCmHash	asmCmItems	asmCmKind	asmCmLightPrep	asmCmMp	asmCmPack	asmCmPref	asmCmPrep	asmCmPrepCode	asmCmRefit	asmCmSetup	asmCmSrcSig	asmCmUnpack	asmH32	asmNkBaseOf	asmPileKind	asmTieSheenK	setAsmCmWarming
 csp.test.js	asm-gl.js	<any>	<loaded>	asmGlAtlas	asmGlBg	asmGlButtons	asmGlCloth	asmGlColors	asmGlContext	asmGlCuffs	asmGlDraw	asmGlEncode	asmGlF	asmGlFrag	asmGlGeoPack	asmGlHashGlsl	asmGlHexLin	asmGlInit	asmGlLum	asmGlNote	asmGlOnPage	asmGlOuter	asmGlPack	asmGlPackChans	asmGlPackGeo	asmGlPackKeep	asmGlPackTab	asmGlPaint	asmGlPref	asmGlProgram	asmGlRead	asmGlRenderer	asmGlSame	asmGlStatus	asmGlTail	asmGlTex	asmGlTileUniforms	asmGlTry	asmGlUI	asmGlUniforms	asmGlUpload	asmGlUploadGeo	asmGlUploadSteps	asmGlUse	asmGlVar	asmGlWhy	asmGlWhyCloth	asmGlWhyOuter	asmGlWhySetup	asmGlWhyTieShirt
@@ -7499,7 +7725,7 @@ drawnonly.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 drawnonly.test.js	add.js	<loaded>
 drawnonly.test.js	analysis.js	<loaded>
 drawnonly.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	@document.addEventListenervisibilitychange	addEventListener.once	addTombstones	afterDom	afterScripts	announce	atomic	busyLabelFor	cap1	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	get sel	keepFocus	metaGet	metaPut	set sel	set view	setEditing	setSel	setView	storeFailure	texSwatches	tx	txFail	txs	window.fetch
-drawnonly.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmGapNote	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
+drawnonly.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmGapNote	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
 drawnonly.test.js	asm-cm-page.js	<loaded>	asmCmEnsure	asmCmGet	asmCmMfGet	asmCmMfGet1	asmCmStatus	asmCmUI	asmGapUI	asmNkGet
 drawnonly.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmCodeText	asmCmDb	asmCmDiskGet	asmCmDiskKey	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmCmPrepCode	asmCmSrcSig	asmNkBaseOf	asmPileKind	asmTieSheenK
 drawnonly.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus	asmGlUI
@@ -7832,7 +8058,6 @@ editorrework.test.js	tests/fixedplan.js	<any>
 editorrework.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 editorrework.test.js	tests/fixtures/suit-mink.jpg	<loaded>
 editorrework.test.js	tests/side.js	<any>
-editorrework.test.js	tests/webkit.js	<any>
 editorrework.test.js	theme.js	<loaded>	applyTheme
 editorrework.test.js	toast.js	<loaded>	toast	undoFab	undoHere	undoOff
 editorrework.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -8979,7 +9204,7 @@ garmentpaint.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 garmentpaint.test.js	add.js	<loaded>
 garmentpaint.test.js	analysis.js	<loaded>
 garmentpaint.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	addTombstones	afterDom	afterScripts	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	setEditing	setSel	setView	sockTag	texSwatches	tx	txFail	txs	window.fetch
-garmentpaint.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTile	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfKey	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkCloth	asmNkCode	asmNkJob	asmNkKnitTile	asmNkSecond	asmNkSig	asmNkTopTile	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchJob	asmWatchPaints	asmWatchSig	asmWtTag	asmWtWants	set asmCmMf	setAsmCmMf
+garmentpaint.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTile	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfKey	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkCloth	asmNkCode	asmNkJob	asmNkKnitTile	asmNkSecond	asmNkSig	asmNkTopTile	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchJob	asmWatchPaints	asmWatchSig	asmWtTag	asmWtWants	set asmCmMf	setAsmCmMf
 garmentpaint.test.js	asm-cm-page.js	<loaded>	asmCmGet	asmCmMfApply	asmCmMfGet	asmCmMfGet1	asmNkGet
 garmentpaint.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmCodeText	asmCmDb	asmCmDiskGet	asmCmDiskKey	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmCmPrepCode	asmCmSrcSig	asmNkBaseOf	asmPileKind	asmTieSheenK
 garmentpaint.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus	asmGlTileOk	asmGlWhy	asmGlWhyCloth	asmGlWhyOuter	asmGlWhySetup	asmGlWhyTieShirt
@@ -10905,7 +11130,7 @@ keptphotos.test.js	checklist.js	<loaded>
 keptphotos.test.js	colpick-new.js	<loaded>
 keptphotos.test.js	colpick-read.js	<loaded>
 keptphotos.test.js	colpick.js	<loaded>
-keptphotos.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	acctCall	acctEsc	applyCustom	askPersist	camoPat	careLimit	careWashed	casualTop	clockAnchor	clockSteady	colBase	colName	colOf	colorDesc	dayClimate	dayFields	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	leatherWord	lum	metalWord	mix	nameHtml	needsTie	nextStamp	nm	nowMs	occOf	offDays	offName	ownMats	patBase	patLabel	patName	patOf	phSigOf	planCol	primaryCol	rgbHex	sentence	set TODAY_OVERRIDE	set dayRecs	set items	setClockSkew	setWardrobe	settingsOpen	shoeStyle	shortCol	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	watchOpts	watchText	wearsJacket	wearsTie	workOnDay
+keptphotos.test.js	core.js	$	<loaded>	@PATS_BY{constsuitingsolidpinstripechalks}	@constMETAL_OPTSObject.keysMETAL.map	accentOf	acctBase	acctCall	acctEsc	applyCustom	askPersist	camoPat	careLimit	careWashed	casualTop	clockAnchor	clockSteady	colBase	colName	colOf	colorDesc	dayClimate	dayFields	desc	di	esc	get dayRecs	get items	get settings	hasInviteHash	hasVest	hexRgb	homeAndroid	homeIOS	homeNeeded	inRotation	inviteOver	iosDevice	iosInSafari	isCargo	isConnected	isHandPick	isWorkday	isoKey	itemFields	itemName	itemTitle	key	keyDate	keySettings	keySplit	leatherWord	lum	metalWord	mix	nameHtml	needsTie	nextStamp	nm	nowMs	occOf	offDays	offName	ownMats	patBase	patLabel	patName	patOf	phSigOf	planCol	primaryCol	rgbHex	sentence	set TODAY_OVERRIDE	set dayRecs	set items	setClockSkew	setWardrobe	settingsOpen	shoeStyle	shortCol	shortDate	shortDesc	sockPatterned	sockToe	sockToeKey	strapBand	styleWord	subHashes	syncMark	syncUrl	takeSettings	thirdOf	titleCls	todayDate	trueToday	typeWord	watchOpts	watchText	wearsJacket	wearsTie	workOnDay
 keptphotos.test.js	cost.js	<loaded>	@addEventListenerpagehide	@document.addEventListenervisibilitychange	cpwCur	cpwCurOk	cpwFlush	cpwFmt	cpwRegion	cpwSettingsUI	cpwSym	cpwWashLine	cpwWashed
 keptphotos.test.js	days.js	<loaded>	idsOf	lockIds	releaseLocks	saveDay
 keptphotos.test.js	daysoff.js	<loaded>	countryName	daysOffListen	isoDate	refreshHolidays	renderDaysOffUI	renderFormalUI
@@ -10933,7 +11158,7 @@ keptphotos.test.js	mannequin.js	<loaded>	@{}	@{}>btnCol	@{}>esc	@{}>mqData	@{}>o
 keptphotos.test.js	measure.js	<loaded>	cropSource	makeSmall
 keptphotos.test.js	merge.js	<loaded>	dayFlat	dayStamp	fieldStamp	fsOk	fsPack	sameVal	setEntries	setHash	setKeys	setStampOf	stamp	subOk
 keptphotos.test.js	migrate.js	<loaded>	blackBackdrop	fixBlackBackdrops	recolourSpecSetts	remakeAfterPull	remakeLeft	remakeOn	remakeRead	remakeSpend	upgradeCloseups	upgradePhotos
-keptphotos.test.js	missed.js	<loaded>	firstReal	missedCard	missedNote	missedOpen	missedTell
+keptphotos.test.js	missed.js	<loaded>	firstReal	missedCard	missedNote	missedOpen	missedSeen	missedSpan	missedTell
 keptphotos.test.js	month.js	<loaded>	dayMarks	dayOnly	dayWord	homeDay	monthFill	monthFillSoon	monthGridHtml	monthLink	monthPlan	mvSig	nextWorkday	piecesLine	piecesParts	planOn	recentWork	shirtWords	shortRest	shortTop	stackSVG	tieWord	wardShort
 keptphotos.test.js	mq/shirt-open.js	<loaded>
 keptphotos.test.js	mq/shirt-tie.js	<loaded>
@@ -11564,7 +11789,7 @@ masterspeed.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 masterspeed.test.js	add.js	<loaded>
 masterspeed.test.js	analysis.js	<loaded>
 masterspeed.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	@document.addEventListenervisibilitychange	addEventListener.once	addTombstones	afterDom	afterScripts	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-masterspeed.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmGaps	asmCmGeoKeys	asmCmKindOf	asmCmLightKeys	asmCmMfKey	asmCmMfNow	asmKindOf	setAsmCmMf
+masterspeed.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmGaps	asmCmGeoKeys	asmCmKindOf	asmCmLightKeys	asmCmMfKey	asmCmMfNow	asmCoatKind	asmKindOf	setAsmCmMf
 masterspeed.test.js	asm-cm-page.js	<loaded>	asmCmGet	asmCmMfApply	asmCmMfGet	asmCmMfGet1	asmCmStatus	asmCmUI	asmCmWarm	asmGapUI
 masterspeed.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmBlur	asmCmCodeText	asmCmDb	asmCmDiskGet	asmCmDiskKey	asmCmDiskPut	asmCmHandEdge	asmCmHash	asmCmKind	asmCmLightPrep	asmCmPack	asmCmPref	asmCmPrep	asmCmPrepCode	asmCmRefit	asmCmSetup	asmCmSrcSig	asmCmUnpack	get asmCmPrep	get asmCmSetup	set asmCmMem	set asmCmPrep	setAsmCmWarming
 masterspeed.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus	asmGlUI
@@ -11675,7 +11900,7 @@ masterspeed.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 masterspeed.test.js	worker.js	<loaded>	corsFor	fetch	serve
 masterspeed.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	handleSync	loadAny	loadSync	syncLiteGet
 masterspeed.test.js	worker/caps.js	<loaded>	handleMe	spend	usedOf	utcDay
-masterspeed.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
+masterspeed.test.js	worker/invites.js	handleInvites	invitesGet
 masterspeed.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	readText	storedVersion	syncVersion
 masterspeed.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 masterspeed.test.js	worker/records.js	<loaded>	getBlob	getRender	renderId
@@ -11946,7 +12171,7 @@ modload.test.js	add.js	<any>	<loaded>	@document.addEventListenerclick	addNoteTex
 modload.test.js	analysis-worker.js	<any>
 modload.test.js	analysis.js	<any>	<loaded>	horizonKeys
 modload.test.js	app.js	<any>	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	@document.addEventListenervisibilitychange	addEventListener.once	addTombstones	afterDom	afterScripts	announce	atomic	busyLabelFor	cap1	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	fixupRedraw	focusWatch	get queue	keepFocus	metaGet	metaPut	put	setEditing	setSel	setView	storeFailure	texSwatches	tx	txFail	txs	window.fetch
-modload.test.js	asm-cm-job.js	<any>	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmPocketSig	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
+modload.test.js	asm-cm-job.js	<any>	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmPocketSig	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
 modload.test.js	asm-cm-page.js	<any>	<loaded>	asmCmEnsure	asmCmGet	asmCmMfGet	asmCmMfGet1	asmCmStatus	asmCmUI	asmGapUI	asmNkGet
 modload.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmBlur	asmCmBuild	asmCmCodeText	asmCmDb	asmCmDiskGet	asmCmDiskKey	asmCmHandEdge	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmCmPrep	asmCmPrepCode	asmCmSetup	asmCmSrcSig	asmCmUnpack	asmNkBaseOf	asmPileKind	asmTieSheenK
 modload.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus	asmGlUI
@@ -12193,6 +12418,7 @@ modtools.test.js	tests/closeupsheet.test.js	<any>
 modtools.test.js	tests/cmhandedge.test.js	<any>
 modtools.test.js	tests/cmpmeasure.test.js	<any>
 modtools.test.js	tests/coatpaint.test.js	<any>
+modtools.test.js	tests/coatroute.test.js	<any>
 modtools.test.js	tests/colnew.test.js	<any>
 modtools.test.js	tests/colormath.test.js	<any>
 modtools.test.js	tests/colors.test.js	<any>
@@ -13489,7 +13715,7 @@ ocpblouse.test.js	add.js	<loaded>
 ocpblouse.test.js	analysis-worker.js	<any>
 ocpblouse.test.js	analysis.js	<any>	<loaded>
 ocpblouse.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	addTombstones	afterDom	afterScripts	announce	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	get sel	keepFocus	metaGet	metaPut	set sel	set view	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-ocpblouse.test.js	asm-cm-job.js	<loaded>	asmCamoTex	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkCloth	asmNkCode	asmNkJob	asmNkSig	asmNkTopTile	asmOcpClothKey	asmOcpClothT	asmOcpDecal	asmOcpJob	asmOcpPhotoTex	asmOcpSig	asmOcpTex	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
+ocpblouse.test.js	asm-cm-job.js	<loaded>	asmCamoTex	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkCloth	asmNkCode	asmNkJob	asmNkSig	asmNkTopTile	asmOcpClothKey	asmOcpClothT	asmOcpDecal	asmOcpJob	asmOcpPhotoTex	asmOcpSig	asmOcpTex	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
 ocpblouse.test.js	asm-cm-page.js	<loaded>	asmCmEnsure	asmCmGet	asmCmMfGet	asmCmMfGet1	asmNkGet
 ocpblouse.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmBtnCol	asmCmCodeText	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmNkBaseOf	asmPileKind
 ocpblouse.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus
@@ -13643,7 +13869,7 @@ ocpcloth.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 ocpcloth.test.js	add.js	<loaded>
 ocpcloth.test.js	analysis.js	<loaded>
 ocpcloth.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	@document.addEventListenervisibilitychange	addEventListener.once	addTombstones	afterDom	afterScripts	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-ocpcloth.test.js	asm-cm-job.js	<loaded>	asmCamoTex	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkCloth	asmNkCode	asmNkJob	asmNkSig	asmNkTopTile	asmOcpClothKey	asmOcpClothT	asmOcpJob	asmOcpPhotoTex	asmOcpSig	asmOcpTex	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
+ocpcloth.test.js	asm-cm-job.js	<loaded>	asmCamoTex	asmCmAssets	asmCmBaseJob	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkCloth	asmNkCode	asmNkJob	asmNkSig	asmNkTopTile	asmOcpClothKey	asmOcpClothT	asmOcpJob	asmOcpPhotoTex	asmOcpSig	asmOcpTex	asmPocketJob	asmWatchJob	asmWatchPaints	asmWtTag	asmWtWants
 ocpcloth.test.js	asm-cm-page.js	<loaded>	asmCmEnsure	asmCmGet	asmCmMfGet	asmCmMfGet1	asmCmStatus	asmCmUI	asmGapUI	asmNkGet
 ocpcloth.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmCodeText	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmNkBaseOf
 ocpcloth.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus	asmGlUI
@@ -13775,7 +14001,7 @@ oddvest.test.js	add.js	<loaded>	@document.addEventListenerclick
 oddvest.test.js	analysis-worker.js	<any>
 oddvest.test.js	analysis.js	<any>	<loaded>
 oddvest.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	addTombstones	afterDom	afterScripts	announce	atomic	busyLabelFor	cap1	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusActs	focusAt	focusFind	focusKey	focusOpens	focusSafe	focusWatch	get sel	keepFocus	metaGet	metaPut	set sel	set view	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-oddvest.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmGapNote	asmHbShirt	asmJfWants	asmKindOf	asmLookTag	asmOcpSig	asmWatchPaints	asmWtTag	asmWtWants
+oddvest.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmGapNote	asmHbShirt	asmJfWants	asmKindOf	asmLookTag	asmOcpSig	asmWatchPaints	asmWtTag	asmWtWants
 oddvest.test.js	asm-cm-page.js	<loaded>	asmCmGet	asmCmMfGet	asmCmMfGet1
 oddvest.test.js	asm-color.js	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmBlur	asmCmBuild	asmCmButtons	asmCmCodeText	asmCmFinPrep	asmCmFinish	asmCmFoldW	asmCmHandEdge	asmCmHash	asmCmItems	asmCmKind	asmCmLightPrep	asmCmMp	asmCmPref	asmCmPrep	asmCmPrepCode	asmCmRefit	asmCmSetup	asmCmSrcSig	asmH32	asmNkBaseOf	asmPileKind	asmTieLit	asmTieSheenK	get asmCmBuild
 oddvest.test.js	asm-gl.js	<loaded>	asmGlPref	asmGlSame	asmGlWhy	asmGlWhyCloth	asmGlWhyOuter	asmGlWhyTieShirt
@@ -15957,7 +16183,7 @@ pocketsquare.test.js	add.js	<loaded>	@document.addEventListenerclick	addNoteText
 pocketsquare.test.js	analysis-worker.js	<any>
 pocketsquare.test.js	analysis.js	<any>	<loaded>
 pocketsquare.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	S	addEventListener.once	afterDom	afterScripts	announce	atomic	busyLabelFor	cap1	cardAt	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	fitNav	fitNavSoon	focusActs	focusAt	focusFind	focusKey	focusOpens	focusSafe	focusWatch	get queue	get sel	keepFocus	matTag	metaGet	metaPut	normTag	ownColorsOf	set sel	set view	setEditing	setSel	setView	sockTag	texSwatches	tx	txFail	txs	window.fetch
-pocketsquare.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmKindOf	asmCmLightKeys	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmKindOf	asmLookTag	asmOcpSig	asmPocketJob	asmPocketSig	asmWatchPaints	asmWtTag	asmWtWants
+pocketsquare.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGeoKeys	asmCmKindOf	asmCmLightKeys	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmKindOf	asmLookTag	asmOcpSig	asmPocketJob	asmPocketSig	asmWatchPaints	asmWtTag	asmWtWants
 pocketsquare.test.js	asm-cm-page.js	<loaded>	asmCmGet	asmCmMfGet	asmCmMfGet1
 pocketsquare.test.js	asm-color.js	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmBtnCol	asmCmCodeText	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmNkBaseOf	asmPileKind	asmTieSheenK
 pocketsquare.test.js	asm-gl.js	<loaded>
@@ -18087,6 +18313,7 @@ safeport.test.js	tests/closeupsheet.test.js	<any>
 safeport.test.js	tests/cmhandedge.test.js	<any>
 safeport.test.js	tests/cmpmeasure.test.js	<any>
 safeport.test.js	tests/coatpaint.test.js	<any>
+safeport.test.js	tests/coatroute.test.js	<any>
 safeport.test.js	tests/colnew.test.js	<any>
 safeport.test.js	tests/colormath.test.js	<any>
 safeport.test.js	tests/colors.test.js	<any>
@@ -20348,7 +20575,7 @@ sharedmasters.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 sharedmasters.test.js	add.js	<loaded>
 sharedmasters.test.js	analysis.js	<loaded>
 sharedmasters.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	afterDom	afterScripts	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	setEditing	setSel	setView	storeFailure	tx	txFail	txs	window.fetch
-sharedmasters.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchDark	asmWatchJob	asmWatchPaints	asmWatchSig	asmWtTag	asmWtWants	setAsmCmMf
+sharedmasters.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmCode	asmCmCodeSig	asmCmGaps	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmOutKey	asmCmRev	asmCmRoute	asmCmSig	asmCmStamp	asmCmTieTag	asmCmTrSc	asmCmWeaveTag	asmCoatKind	asmCrTag	asmCrWants	asmCuTag	asmCuWants	asmHbShirt	asmJfWants	asmJob	asmKindOf	asmLookTag	asmNkJob	asmOcpJob	asmOcpSig	asmPocketJob	asmWatchDark	asmWatchJob	asmWatchPaints	asmWatchSig	asmWtTag	asmWtWants	setAsmCmMf
 sharedmasters.test.js	asm-cm-page.js	<loaded>	asmCmEnsure	asmCmGet	asmCmMfApply	asmCmMfGet	asmCmMfGet1	asmCmStatus	asmCmUI	asmGapUI	asmNkGet
 sharedmasters.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmBuild	asmCmButtons	asmCmCodeText	asmCmDb	asmCmDiskGet	asmCmDiskKey	asmCmFoldW	asmCmHash	asmCmItems	asmCmKind	asmCmMp	asmCmPref	asmCmPrepCode	asmCmSetup	asmCmSrcSig	asmCmUnpack	asmH32	asmNkBaseOf	asmPileKind	asmTieLit	asmTieSheenK
 sharedmasters.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus	asmGlTry	asmGlUI	asmGlWhy
@@ -23080,7 +23307,7 @@ takeoff.test.js	add.js	<loaded>	@document.addEventListenerclick
 takeoff.test.js	analysis-worker.js	<any>
 takeoff.test.js	analysis.js	<any>	<loaded>
 takeoff.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	@document.addEventListenervisibilitychange	addEventListener.once	afterDom	afterScripts	announce	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	fitNav	fitNavSoon	fixupRedraw	focusActs	focusAt	focusFind	focusKey	focusOpens	focusSafe	focusWatch	get sel	keepFocus	metaGet	metaPut	put	set sel	set view	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-takeoff.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmGeoKeys	asmCmKindOf	asmCmLightKeys	asmCmMfNow	asmCmRoute	asmCmTrSc	asmKindOf	asmWtWants
+takeoff.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmGeoKeys	asmCmKindOf	asmCmLightKeys	asmCmMfNow	asmCmRoute	asmCmTrSc	asmCoatKind	asmKindOf	asmWtWants
 takeoff.test.js	asm-cm-page.js	<loaded>	asmCmGet	asmCmMfGet	asmCmMfGet1
 takeoff.test.js	asm-color.js	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmBlur	asmCmBtnCol	asmCmItems	asmCmKind	asmCmPref	asmLegsAt	asmLegsPrep	asmNkBaseOf	asmPileKind
 takeoff.test.js	asm-gl.js	<loaded>
@@ -25860,7 +26087,7 @@ workersweep.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 workersweep.test.js	add.js	<loaded>
 workersweep.test.js	analysis.js	<loaded>
 workersweep.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	addTombstones	afterDom	afterScripts	atomic	busyLabelFor	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	endedAnswer	fitNav	fitNavSoon	focusWatch	keepFocus	metaGet	metaPut	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch
-workersweep.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmRoute	asmCmTile	asmCrWants	asmCuWants	asmHbShirt	asmHbShirtLook	asmJfWants	asmJob	asmKindOf	asmKnitTile	asmNkJob	asmOcpJob	asmPaisleyTile	asmPocketJob	asmWatchDark	asmWatchJob	asmWatchPaints	asmWorstedTile	asmWtWants
+workersweep.test.js	asm-cm-job.js	<loaded>	asmCmAssets	asmCmBgGet	asmCmBgKey	asmCmGeoKeys	asmCmJob	asmCmKindOf	asmCmLightKeys	asmCmMat	asmCmMfKey	asmCmMfNow	asmCmRoute	asmCmTile	asmCoatKind	asmCrWants	asmCuWants	asmHbShirt	asmHbShirtLook	asmJfWants	asmJob	asmKindOf	asmKnitTile	asmNkJob	asmOcpJob	asmPaisleyTile	asmPocketJob	asmWatchDark	asmWatchJob	asmWatchPaints	asmWorstedTile	asmWtWants
 workersweep.test.js	asm-cm-page.js	<loaded>	asmCmGet	asmCmMfGet	asmCmMfGet1
 workersweep.test.js	asm-color.js	<any>	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmCodeText	asmCmDb	asmCmDiskGet	asmCmDiskKey	asmCmHash	asmCmItems	asmCmKind	asmCmPref	asmCmPrepCode	asmCmSrcSig	asmNkBaseOf	asmPileKind
 workersweep.test.js	asm-gl.js	<any>	<loaded>	asmGlNote	asmGlOnPage	asmGlPref	asmGlStatus
