@@ -5,7 +5,7 @@
    and pairs of shoes (on a copy of the day records, like the month's drag preview), and "Keep these outfits" locks the
    trip's days with the planner's own lock (rec.lock), so the list stays true when other days change.
    The trip and its limits are kept on the device in localStorage.pack_trip, ticks and travel wear per trip in pack_marks. */
-import {$,SLOTS,TYPES,arriveN,colName,dayRecs,di,handPickSlot,inRotation,isWorkday,isoKey,items,key,keyDate,listAnd,nameHtml,nameIso,needsJacket,nm,occOf,offName,planCol,primaryCol,setWardrobe,todayDate,esc} from './core.js';
+import {$,SLOTS,TYPES,arriveN,colName,dayRecs,di,handPickSlot,inRotation,isWorkday,isoKey,items,key,keyDate,listAnd,nameHtml,nameIso,needsJacket,nm,occOf,offName,planCol,primaryCol,setWardrobe,todayDate,uniWorn,esc} from './core.js';
 import {leatherGroup,planSim,planStart,rateOutfit} from './planner.js';
 import {lockIds,saveDay} from './days.js';
 import {cache,hasOutfit,planMonth} from './today-plan.js';
@@ -85,7 +85,7 @@ function packList(days,wear){const live=days.filter(x=>x.o),by=new Map(),W=new S
     else extra.push({key:'x-belt-'+g,i:null,type:'belt',name:`A ${colName(g)} belt for the ${colName(primaryCol(e.shoes))} shoes (none of yours matches)`,n:e.n})}
   const fr=live.filter(x=>x.o.shirt&&x.o.shirt.cuff==='french'&&!x.o.links).length;
   if(fr)extra.push({key:'x-links',i:null,type:'cufflinks',name:'Cufflinks for the French-cuff shirt (none in your wardrobe)',n:fr});
-  const cold=live.filter(x=>!x.o.coat&&x.o.clim&&(x.o.clim.cold||x.o.clim.rain)).length;
+  const cold=live.filter(x=>!x.o.coat&&!uniWorn(x.o)&&x.o.clim&&(x.o.clim.cold||x.o.clim.rain)).length;
   if(cold)extra.push({key:'x-coat',i:null,type:'overcoat',name:'A coat or umbrella (cold or wet weather; no coat in your wardrobe)',n:cold});
   const lines=[...by.values()].map(e=>({key:e.key,i:e.i,type:e.type,n:e.n,name:e.vestOnly?nameIso(packName(e.i))+'’s vest':nameIso(packName(e.i))+(e.vest?' with its vest':'')})).concat(extra);
   const groups=[],counts={},worn=[];let total=0;
@@ -240,7 +240,7 @@ function renderPack(){
 import {register} from './bus.js';
 import {scheduleSync} from './sync.js';
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
-globalThis.HOOK={__proto__:globalThis.HOOK||null,PACK_TITLE,packComplete,packDefault,packLock,packLockState,packMark,get packNow(){return packNow},set packNow(v){packNow=v},packRelease,packSetCap,packSetDate,get packT(){return packT},set packT(v){packT=v},packTrip,packUses,packWear,renderPack,openPack};
+globalThis.HOOK={__proto__:globalThis.HOOK||null,PACK_TITLE,packComplete,packDefault,packList,packLock,packLockState,packMark,get packNow(){return packNow},set packNow(v){packNow=v},packRelease,packSetCap,packSetDate,get packT(){return packT},set packT(v){packT=v},packTrip,packUses,packWear,renderPack,openPack};
 export {PACK_TITLE,packT,packNow,packDefault,packTrip,packMark,packUses,packComplete,packLockState,packLock,packRelease,packSetDate,packSetTrip,packSetCap,packWear,packShow,openPack,renderPack};
 /* what the controls do (act.js). index.html's: Settings' Packing list link */
 function packOpenTap(){openPack()}
