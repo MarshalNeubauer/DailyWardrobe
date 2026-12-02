@@ -14,7 +14,7 @@ async function run(eng,browser,{ok,url,settle}){
   await ctx.route('https://w.test/**',route=>route.fulfill({status:503,headers:{'content-type':'application/json','access-control-allow-origin':'*'},body:'{"error":"server"}'}));
   await ctx.addInitScript(()=>{localStorage.setItem('tour_seen','1');window.__foc=[];const f=HTMLElement.prototype.focus;
     HTMLElement.prototype.focus=function(...a){window.__foc.push(this.tagName+(this.getAttribute('type')?':'+this.getAttribute('type'):''));return f.apply(this,a)}});   // (the type written: WebKit's Linux build has no date field and says 'text')
-  const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.setDefaultTimeout(8000);
+  const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.setDefaultTimeout(20000);p.setDefaultNavigationTimeout(60000);   // (8 s ran out on a loaded machine: scrollIntoViewIfNeeded and the catch-all waits, WebKit)
   await p.goto(url);await p.waitForFunction(()=>window.appReady);
   await p.evaluate(()=>{HOOK.CK_OPEN['*']=true;let k=0;const I=(type,primaryColor,x={})=>({id:type+(k++),type,primaryColor,pattern:'solid',...x});
     HOOK.items=[I('suit','navy'),I('shirt','white'),I('tie','burgundy'),I('shoes','black',{leather:'calf'}),I('tie','green',{paused:true,order:true,arrives:'2099-01-10'})];
@@ -25,11 +25,14 @@ async function run(eng,browser,{ok,url,settle}){
   /* a tap on the control (or a key press on it), then the choice made in it; -> what code focused and where the focus is */
   const pick=async(sel,val,via)=>{const l=p.locator(sel).first();await l.scrollIntoViewIfNeeded();
     if(via==='touch')await l.tap();else{await l.focus();await p.keyboard.press('Shift')}
-    await l.focus();await p.evaluate(()=>{window.__foc=[]});
+    await l.focus();await p.evaluate(()=>{window.__foc=[]});const was=await l.elementHandle();
     if(await l.evaluate(e=>e.tagName==='SELECT'))await l.selectOption(val);
     else{const h=await l.elementHandle();await h.fill(val);   // (WebKit's Linux date field says `change` only when left; the phone's wheel says it at once)
       if(await h.evaluate(e=>e.isConnected))await h.evaluate(e=>e.dispatchEvent(new Event('change',{bubbles:true})))}
-    await p.waitForTimeout(500);   // (to see that no focus comes)
+    // the choice redraws the section (the old control leaves the page), then 500 ms to see that no focus comes; a fixed 500 ms alone
+    // ended before a late redraw on a loaded machine (WebKit: "keeps the focus" saw no focus yet, then the old control was gone)
+    await p.waitForFunction(e=>!e.isConnected,was,{timeout:5000}).catch(()=>{});
+    await p.waitForTimeout(500);
     return {opened:await p.evaluate(()=>window.__foc.filter(t=>/^SELECT|^INPUT:date/.test(t)).length),active:await act(),
       now:await p.evaluate(s=>{const e=document.querySelector(s);return e?{tag:e.tagName,v:e.value,has:e===document.activeElement}:null},sel)}};
   const check=async(what,sel,val,via)=>{const r=await pick(sel,val,via);
