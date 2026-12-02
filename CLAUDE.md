@@ -941,6 +941,12 @@
 - jersey and fleece plain; Breton bands (`ASM_NK_STRIPE`, 12 mm), heather (`ASM_NK_HEATHER`); chore flat canvas
 - cardigans paint on the CPU (jacket tile); tops and chore on the GPU
 - `ASM_JF_BASES`: masters showing trousers (can take jeans' faded master)
+- coat masters (owner approved round 7 of the overcoat mockup, 2026-12-02): `ASM_COAT` suit-coat, suit-open-coat, vest-coat (overcoat) and suit-rain, suit-open-rain, vest-rain (trench), each its base's zones plus 'coat'
+- coat kinds join `ASM_NK` (non-enumerable, `coat` set) and `ASM_CM_KINDS` with `lit` (`ASM_COAT_LIT`): the base master's lit level and fold power for jacket, vest, shirt, so the suit in the opening paints as on a day without the coat
+- the coat zone: CPU in `asmCmBuild` like any garment (look, lighting, `asmMelton`); GPU in asm-gl.js `coatC`, its share and light in the high half of the waistcoat texture (RGBA32UI) and a sixth program switch
+- a coat's contact shadow on the suit comes from `asmCmLightPrep`'s `OVER` lists ('coat' over jacket, vest, shirt, tie)
+- melton (asm-color.js `ASM_CM_MELTON`, `asmMelton`; GLSL `meltonC`): an overcoat's brushed surface from whole phone pixels and `asmH32`, the same on both painters; a raincoat is gabardine (`ASM_CM_MAT.gabardine`), no melton
+- a coat painted from a close-up (`asmCuTile`) is painted on the CPU (`asmGlWhy` 'patterned coat'); `tests/coatpaint.test.js` (fixtures `tests/fixtures/cm/<coat kind>/`, made from the built masters)
 
 ### `asm-ocp.js`
 
