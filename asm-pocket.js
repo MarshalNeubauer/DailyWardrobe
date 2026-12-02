@@ -32,72 +32,86 @@ const ASM_POCKET_LIT=.84;   // the strip's light against the chest's just above 
   if(res.px){px=res.px;S=res.S}else if(res.url){img=await asmData(res.url);px=img.data;S=img.width}else return res;
   asmPocketDo(px,S,J);
   if(img)res.url=await asmJpeg(img);return res}
-function asmPocketDo(px,S,J){const Q=asmPocketQuad(J.kind);if(!Q)return;const f=S/2048,L=srgbLin8;
+/* (H4, 2026-12-02) in named steps: the strip's frame at this size (asmPocketFrame), the chest's light beside it (asmPocketLight), then
+   per pixel the shadow on the welt (asmPocketWelt), the fold's shading (asmPocketFold) and the cloth (asmPocketCloth) */
+function asmPocketDo(px,S,J){const Q=asmPocketQuad(J.kind);if(!Q)return;const L=srgbLin8;
   const gam=linSrgb8;   // (srgb.js)
+  const fr=asmPocketFrame(Q,S),{f,b0,b1,t0,t1,H,top,bot,topAt,Ww}=fr,{kl,kr}=asmPocketLight(px,S,fr);
   const hex=h=>[1,3,5].map(i=>L(parseInt(String(h).slice(i,i+2),16)||0));
-  const P=k=>[Q[k][0]*f,Q[k][1]*f],b0=P('b0'),b1=P('b1'),t0=P('t0'),t1=P('t1'),H=ASM_POCKET_SHAPE.h*f,W=b1[0]-b0[0],slope=(b1[1]-b0[1])/W;
-  const Y=(i)=>.2126*L(px[i])+.7152*L(px[i+1])+.0722*L(px[i+2]);
-  const mean=(x0,x1,y0,y1)=>{let s=0,n=0;for(let y=Math.max(0,Math.round(y0));y<Math.min(S,Math.round(y1));y++)for(let x=Math.max(0,Math.round(x0));x<Math.min(S,Math.round(x1));x++){s+=Y(4*(y*S+x));n++}return n?s/n:0};
-  // the local light: just above the strip (left and right thirds) over the box around the pocket
-  const top=x=>t0[1]+(x-t0[0])*slope,bot=x=>b0[1]+(x-b0[0])*slope;
-  const big=mean(b0[0]-60*f,b1[0]+40*f,t1[1]-90*f,b0[1]+120*f)||1e-3;
-  const near=x=>mean(x-W/6,x+W/6,top(x)-22*f,top(x)-6*f)/big;
-  const kl=Math.min(1.15,Math.max(.7,near(b0[0]+W/6))),kr=Math.min(1.15,Math.max(.7,near(b1[0]-W/6)));
   const C=hex(J.col),C2=J.c2?hex(J.c2):null,C3=J.c3?hex(J.c3):C2,u=f;   // u: one 2048 pixel
-  // the cloth at a point of the strip (x along it from its left end, v down it 0..1): its colour in linear light
-  // (vv: 2048 px down from the fold, so a print and the border follow the folded edge; the border's lower edge anti-aliased)
-  const cloth=(x,v,vv)=>{const X=x/u,Yv=vv;
-    if(J.pat==='border'&&C2){const a=Math.min(1,Math.max(0,7.6-vv+.5)),b=Math.min(1,Math.max(0,9.2-vv+.5))*.25;return C.map((c,i)=>c+(C2[i]-c)*Math.max(a,b))}
-    if(J.pat==='polka-dot'&&C2){const g=9,row=Math.floor(Yv/g),cx=((X+(row%2)*g/2)%g+g)%g-g/2,cy=(Yv%g)-g/2;return cx*cx+cy*cy<2.3*2.3?C2:C}
-    if(J.pat==='stripe'&&C2){const s=((X+Yv)%10+10)%10;return s<3.2?C2:C3&&s>6&&s<7.2?C3:C}
-    if(J.pat==='check'&&C2){const a=(X%10+10)%10<1.8,b=(Yv%10+10)%10<1.8;return a||b?(a&&b?C2.map(c=>c*.85):C2):C}
-    if((J.pat==='paisley'||J.pat==='foulard')&&C2){const g=12,row=Math.floor(Yv/g),cx=((X+(row%2)*g/2)%g+g)%g-g/2,cy=(Yv%g)-g/2,d=Math.abs(cx)+Math.abs(cy);
-      if(J.pat==='foulard')return d<1.2&&C3?C3:d<3.2?C2:C;
-      // a paisley: a teardrop (a round body and its curled tail) in the second colour, its eye in the third
-      const body=(cx+.6)*(cx+.6)/7+cy*cy/4.4<1,tail=(cx-2.2)*(cx-2.2)+(cy+1.7)*(cy+1.7)<1.4,eye=(cx+.6)*(cx+.6)+cy*cy<1.1;return eye&&C3?C3:body||tail?C2:C}
-    if(J.pat==='woven'||J.linen){const n=Math.sin(X*1.7+Math.sin(Yv*.9)*2)*.5+Math.sin(Yv*2.3+X*.31)*.5;return C.map(c=>c*(1+.035*n))}
-    return C};
-  /* (v2, 2026-11-16, the owner: "add more of a fold, it looks too cartoony") folded cloth, all in 2048 px (uu along the strip from its left
-     end, vv down from the welt-parallel line t0-t1):
-     - the top is a fold, not a cut: very slightly uneven (dv, about a pixel), a touch lower at the corners where the fold rounds off
-     - the crease rolls: a highlight along the edge (vv about 1.3), the underside of the roll a soft shadow just below (about 4.5), then
-       flat cloth, darker into the pocket's mouth
-     - two layers at each end: the outer edge turning away and the second layer's edge a pixel and a half inside it
-     - one or two faint vertical creases where the fold relaxes, lit on their left (the window) and shaded on their right
-     - at the bottom corners the cloth tucks into the opening: a small corner shadow inside the strip and on the welt beside it
-     - silk a soft sheen along the fold and across the strip; linen and cotton matte with a fine weave */
-  const Hh=ASM_POCKET_SHAPE.h,Ww=W/f,ex=Math.exp;
-  const dv=uu=>.38*Math.sin(uu*.034+.4)+.22*Math.sin(uu*.093+2.1)+1*ex(-uu/3)+1*ex(-(Ww-uu)/3);   // the fold line's small waver, rounded corners
-  const topAt=x=>top(x)+dv((x-b0[0])/f)*f;
-  const CREASES=[[.34,1],[.71,.7]];
   const x0=Math.max(0,Math.floor(Math.min(t0[0],b0[0])-8*f)),x1=Math.min(S-1,Math.ceil(Math.max(t1[0],b1[0])+8*f)),y0=Math.max(0,Math.floor(t1[1]-3*f)),y1=Math.min(S-1,Math.ceil(b0[1]+8*f));
   const SS=4,inside=(x,y)=>x>=b0[0]&&x<=b1[0]&&y>=topAt(x)&&y<=bot(x);
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=4*(y*S+x);let cov=0;
     for(let a=0;a<SS;a++)for(let b=0;b<SS;b++)if(inside(x+(a+.5)/SS,y+(b+.5)/SS))cov++;cov/=SS*SS;
-    const bx=x+.5,by=y+.5,below=(by-bot(bx))/f;
-    // on the jacket: the shadow on the welt under the strip (the pocket's mouth), a little to its right (the window is on the left), and
-    // the tucks' corner shadows at both ends of the opening
-    let sh=0;if(bx>=b0[0]&&bx<=b1[0]&&below>0&&below<4)sh=.28*(1-below/4);
-    const right=(bx-b1[0])/f;if(right>0&&right<6&&by>topAt(b1[0])+2*f&&by<bot(b1[0])+3*f)sh=Math.max(sh,.18*(1-right/6));
-    for(const c of [b0,b1]){const d=Math.hypot(bx-c[0],by-c[1])/f;if(d<6)sh=Math.max(sh,.22*(1-d/6))}
+    const bx=x+.5,by=y+.5,sh=asmPocketWelt(fr,bx,by);
     if(cov<=0&&sh<=0)continue;
     const lin=[L(px[i]),L(px[i+1]),L(px[i+2])],out=lin.map(c=>c*(1-sh));
     if(cov>0){const uu=(bx-b0[0])/f,vv=(by-topAt(bx))/f,t=Math.min(1,Math.max(0,uu/Ww)),v=Math.min(1,Math.max(0,(by-top(bx))/H)),k=(kl+(kr-kl)*t)*ASM_POCKET_LIT;
-      // down the strip: the lit crease, the roll's underside, flat, then into the pocket
-      const hi=(J.silk?.32:.24)*ex(-(((vv-1.4)/1.2)**2)),roll=.18*ex(-(((vv-4.8)/1.8)**2)),mouth=vv>Hh*.5?.4*Math.pow(Math.min(1,(vv-Hh*.5)/(Hh*.5)),1.4):0;
-      // the two layers at each end: the outer edge, a gap, the inner layer's edge
-      const lay=e=>.2*ex(-(((e-.4)/.7)**2))+.2*ex(-(((e-2.6)/.6)**2)),endL=lay(uu),endR=Math.min(.5,lay(Ww-uu)*1.25);
-      // where the fold relaxes: faint vertical creases, strongest a third of the way down
-      let cr=0;for(const [p,s] of CREASES){const d=uu-p*Ww,w=s*ex(-(((vv-Hh*.4)/(Hh*.35))**2));cr+=w*(.06*ex(-(((d-1.4)/2.8)**2))-.045*ex(-(((d+2)/2.2)**2)))}
-      // the tuck at the bottom corners: the cloth turns into the opening
-      const tuck=.3*ex(-Math.hypot(uu,Hh-vv)/5)+.34*ex(-Math.hypot(Ww-uu,Hh-vv)/5);
-      const side=1.05-.1*t,shade=Math.max(.2,(1+hi)*(1-roll)*(1-mouth)*(1-endL)*(1-endR)*(1-tuck)*(1-cr)*side);
-      // the cloth: a fine weave on linen and cotton (matte), a soft sheen on silk
-      const weave=J.silk?1:1+(J.linen?.045:.03)*((((Math.floor(uu*1.1)+Math.floor(vv*1.1))&1)?1:-1)*.6+(J.linen?Math.sin(uu*.9+Math.sin(vv*.7)*2)*.6:0));
-      const sheen=J.silk?.16*ex(-(((vv-7)/4.5)**2))*(.65+.35*Math.sin(uu*.05+1.3))+.1*hi:0;
-      const c=cloth(bx-b0[0],v,vv);
+      const {shade,weave,sheen}=asmPocketFold(J,uu,vv,Ww,t);
+      const c=asmPocketCloth(J,C,C2,C3,u,bx-b0[0],v,vv);
       for(let q=0;q<3;q++){const base=c[q]*k*shade*weave,lit=base+(Math.min(1,k*1.05)-base)*sheen;out[q]=out[q]*(1-cov)+Math.min(1,lit)*cov}}
     for(let q=0;q<3;q++)px[i+q]=gam(out[q])}}
+/* the strip at the picture's size S: its corners, height and width, its welt's slope; its top (t0-t1) and bottom (the opening) lines; the
+   fold line (topAt: the top with its small waver and rounded corners, dv) */
+function asmPocketFrame(Q,S){const f=S/2048,ex=Math.exp;
+  const P=k=>[Q[k][0]*f,Q[k][1]*f],b0=P('b0'),b1=P('b1'),t0=P('t0'),t1=P('t1'),H=ASM_POCKET_SHAPE.h*f,W=b1[0]-b0[0],slope=(b1[1]-b0[1])/W;
+  const top=x=>t0[1]+(x-t0[0])*slope,bot=x=>b0[1]+(x-b0[0])*slope;
+  const Ww=W/f;
+  const dv=uu=>.38*Math.sin(uu*.034+.4)+.22*Math.sin(uu*.093+2.1)+1*ex(-uu/3)+1*ex(-(Ww-uu)/3);   // the fold line's small waver, rounded corners
+  const topAt=x=>top(x)+dv((x-b0[0])/f)*f;
+  return {f,b0,b1,t0,t1,H,W,top,bot,topAt,Ww}}
+/* the local light: just above the strip (left and right thirds) over the box around the pocket, from the painted picture */
+function asmPocketLight(px,S,{f,b0,b1,t1,W,top}){const L=srgbLin8;
+  const Y=(i)=>.2126*L(px[i])+.7152*L(px[i+1])+.0722*L(px[i+2]);
+  const mean=(x0,x1,y0,y1)=>{let s=0,n=0;for(let y=Math.max(0,Math.round(y0));y<Math.min(S,Math.round(y1));y++)for(let x=Math.max(0,Math.round(x0));x<Math.min(S,Math.round(x1));x++){s+=Y(4*(y*S+x));n++}return n?s/n:0};
+  const big=mean(b0[0]-60*f,b1[0]+40*f,t1[1]-90*f,b0[1]+120*f)||1e-3;
+  const near=x=>mean(x-W/6,x+W/6,top(x)-22*f,top(x)-6*f)/big;
+  return {kl:Math.min(1.15,Math.max(.7,near(b0[0]+W/6))),kr:Math.min(1.15,Math.max(.7,near(b1[0]-W/6)))}}
+/* on the jacket at (bx, by): the shadow on the welt under the strip (the pocket's mouth), a little to its right (the window is on the
+   left), and the tucks' corner shadows at both ends of the opening */
+function asmPocketWelt({f,b0,b1,bot,topAt},bx,by){const below=(by-bot(bx))/f;
+  let sh=0;if(bx>=b0[0]&&bx<=b1[0]&&below>0&&below<4)sh=.28*(1-below/4);
+  const right=(bx-b1[0])/f;if(right>0&&right<6&&by>topAt(b1[0])+2*f&&by<bot(b1[0])+3*f)sh=Math.max(sh,.18*(1-right/6));
+  for(const c of [b0,b1]){const d=Math.hypot(bx-c[0],by-c[1])/f;if(d<6)sh=Math.max(sh,.22*(1-d/6))}
+  return sh}
+/* (v2, 2026-11-16, the owner: "add more of a fold, it looks too cartoony") folded cloth, all in 2048 px (uu along the strip from its left
+   end, vv down from the welt-parallel line t0-t1; Ww its width, t 0..1 across it):
+   - the top is a fold, not a cut: very slightly uneven (dv, about a pixel), a touch lower at the corners where the fold rounds off
+   - the crease rolls: a highlight along the edge (vv about 1.3), the underside of the roll a soft shadow just below (about 4.5), then
+     flat cloth, darker into the pocket's mouth
+   - two layers at each end: the outer edge turning away and the second layer's edge a pixel and a half inside it
+   - one or two faint vertical creases where the fold relaxes, lit on their left (the window) and shaded on their right
+   - at the bottom corners the cloth tucks into the opening: a small corner shadow inside the strip and on the welt beside it
+   - silk a soft sheen along the fold and across the strip; linen and cotton matte with a fine weave */
+const ASM_POCKET_CREASES=[[.34,1],[.71,.7]];
+function asmPocketFold(J,uu,vv,Ww,t){const Hh=ASM_POCKET_SHAPE.h,ex=Math.exp;
+  // down the strip: the lit crease, the roll's underside, flat, then into the pocket
+  const hi=(J.silk?.32:.24)*ex(-(((vv-1.4)/1.2)**2)),roll=.18*ex(-(((vv-4.8)/1.8)**2)),mouth=vv>Hh*.5?.4*Math.pow(Math.min(1,(vv-Hh*.5)/(Hh*.5)),1.4):0;
+  // the two layers at each end: the outer edge, a gap, the inner layer's edge
+  const lay=e=>.2*ex(-(((e-.4)/.7)**2))+.2*ex(-(((e-2.6)/.6)**2)),endL=lay(uu),endR=Math.min(.5,lay(Ww-uu)*1.25);
+  // where the fold relaxes: faint vertical creases, strongest a third of the way down
+  let cr=0;for(const [p,s] of ASM_POCKET_CREASES){const d=uu-p*Ww,w=s*ex(-(((vv-Hh*.4)/(Hh*.35))**2));cr+=w*(.06*ex(-(((d-1.4)/2.8)**2))-.045*ex(-(((d+2)/2.2)**2)))}
+  // the tuck at the bottom corners: the cloth turns into the opening
+  const tuck=.3*ex(-Math.hypot(uu,Hh-vv)/5)+.34*ex(-Math.hypot(Ww-uu,Hh-vv)/5);
+  const side=1.05-.1*t,shade=Math.max(.2,(1+hi)*(1-roll)*(1-mouth)*(1-endL)*(1-endR)*(1-tuck)*(1-cr)*side);
+  // the cloth: a fine weave on linen and cotton (matte), a soft sheen on silk
+  const weave=J.silk?1:1+(J.linen?.045:.03)*((((Math.floor(uu*1.1)+Math.floor(vv*1.1))&1)?1:-1)*.6+(J.linen?Math.sin(uu*.9+Math.sin(vv*.7)*2)*.6:0));
+  const sheen=J.silk?.16*ex(-(((vv-7)/4.5)**2))*(.65+.35*Math.sin(uu*.05+1.3))+.1*hi:0;
+  return {shade,weave,sheen}}
+/* the cloth at a point of the strip (x along it from its left end, v down it 0..1): its color in linear light (C, C2, C3 the square's
+   colors, u one 2048 pixel; vv: 2048 px down from the fold, so a print and the border follow the folded edge; the border's lower edge
+   anti-aliased) */
+function asmPocketCloth(J,C,C2,C3,u,x,v,vv){const X=x/u,Yv=vv;
+  if(J.pat==='border'&&C2){const a=Math.min(1,Math.max(0,7.6-vv+.5)),b=Math.min(1,Math.max(0,9.2-vv+.5))*.25;return C.map((c,i)=>c+(C2[i]-c)*Math.max(a,b))}
+  if(J.pat==='polka-dot'&&C2){const g=9,row=Math.floor(Yv/g),cx=((X+(row%2)*g/2)%g+g)%g-g/2,cy=(Yv%g)-g/2;return cx*cx+cy*cy<2.3*2.3?C2:C}
+  if(J.pat==='stripe'&&C2){const s=((X+Yv)%10+10)%10;return s<3.2?C2:C3&&s>6&&s<7.2?C3:C}
+  if(J.pat==='check'&&C2){const a=(X%10+10)%10<1.8,b=(Yv%10+10)%10<1.8;return a||b?(a&&b?C2.map(c=>c*.85):C2):C}
+  if((J.pat==='paisley'||J.pat==='foulard')&&C2){const g=12,row=Math.floor(Yv/g),cx=((X+(row%2)*g/2)%g+g)%g-g/2,cy=(Yv%g)-g/2,d=Math.abs(cx)+Math.abs(cy);
+    if(J.pat==='foulard')return d<1.2&&C3?C3:d<3.2?C2:C;
+    // a paisley: a teardrop (a round body and its curled tail) in the second colour, its eye in the third
+    const body=(cx+.6)*(cx+.6)/7+cy*cy/4.4<1,tail=(cx-2.2)*(cx-2.2)+(cy+1.7)*(cy+1.7)<1.4,eye=(cx+.6)*(cx+.6)+cy*cy<1.1;return eye&&C3?C3:body||tail?C2:C}
+  if(J.pat==='woven'||J.linen){const n=Math.sin(X*1.7+Math.sin(Yv*.9)*2)*.5+Math.sin(Yv*2.3+X*.31)*.5;return C.map(c=>c*(1+.035*n))}
+  return C}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,asmPocketDo,asmPocketQuad};
 export {asmPocketQuad,asmPocketPaint,asmPocketDo,ASM_POCKETV};
