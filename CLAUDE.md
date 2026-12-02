@@ -1086,6 +1086,7 @@
 - a `sett` draws first (bands, crossings at half opacity, angled for ties); 'fig' keeps the repeat's width share; no sheen line on read tie stripes and figures
 - motifs: 2x2-cell tile (`corner`, `alternate-cells`), 45° for diagonals; figures from the bitmap, T*aspect cells
 - plain wool 'fig' and 'dot' get a faint grain (`FINE_TWILL`), none under stripes or checks (testers read it as stripes)
+- `fabricDef(…, flat)` (draw.js `swatchSVG(i, drawn, flat)`, `itemThumb(i, full, flat)`): plain cloth with no grain; the pattern sheet's tiles and large preview use it (colpick.js `renderPatPick`; audit D1-8-06: the Solid tile read as a stripe); painter calls never pass it; `tests/replay/scripts/D1-8-06.js`
 - small swatches use `fabricDef(…,'dot')`: two band repeats, three motif cells, 2.5 weave repeats at 1.7× contrast; windowpane and jacket checks ~two panes
 - `texTileSmooth` (owner's "Smooth + thread grain"): `TEX_SMOOTH_SIG` .32, `TEX_GRAIN` ±3.5%
 - `casualTile` for `HANDPICK_TYPES`: Breton stripe, heather, cable; knit V-stitch (`CASUAL_KNIT`); 'dot' `CASUAL_DOT` .55
@@ -1692,6 +1693,7 @@
 - Qty or "x3"/"3x" makes that many, at most `KIT_QTY_MAX` (12); Qty 0 skips the row
 - types: `KIT_TYPE_WORDS`, `kitType` (plurals, everyday names, a known word among others, last word first), one-typo words of 5+ letters (`kitTypeNear`), Arabic (`kitNorm`)
 - colors (`kitColour`): app names first, then own colors (`CUSTOM_COL`), then everyday names (`COL_ALIAS`), said as "read as …"; abbreviations (`KIT_COL_ABBR`), one-typo names (`kitNear`), Arabic with فاتح/غامق (`KIT_AR_COL`), partial reads said (`part`); a color the type lacks is moved by `fitCol` (said); several colors in one cell fill second/third; a plain sock's second color is read as its toe cap (add-save.js too, for a card without the field); a tagged card takes the worker's `toeColor` (app.js `sockTag`)
+- a coat with the Look beta off (`kitPlainCoat`: look-base.js `LOOK_COATS`, not `lookHasPat`) imports plain and one color: a row's pattern, second and third colors are left out and said ("pattern “Herringbone” left out (coats show no pattern)", "second and third colors left out (coats show one color)"); `kitDupKey` matches such a coat without its second color (audit D1-8-05); `tests/replay/scripts/D1-8-05.js`
 - patterns `kitPattern` (synonyms, own patterns `CUSTOM_PAT`; camo, multicam, ocp, woodland → camouflage); materials `kitMaterial` against `MATERIALS_BY` and core.js `matAlias`; a shirt weave in Material (`SHIRT_WEAVE_MAT`) becomes the pattern when plain; leather `kitLeather` (grains, nubuck/suede by style, braided, calf); metals `kitMetal` (gunmetal → 'other'), Metal/Buckle columns
 - text fields cut to `WARD_MAX` in the preview, said
 #### Preview and saving

@@ -19,11 +19,12 @@ let swN=0;
 /* drawn: Today's pieces list, vest row and outfit chips show the drawn swatch (the pattern and weave readings) even for an item with
    a close-up. Every drawn swatch is scaled to read at this size ('dot' in fabricDef): two repeats of a stripe or windowpane, three
    motif cells, two and a half weave repeats with their contrast raised. */
-/** @param {*} i @param {*} [drawn] */ function swatchSVG(i,drawn){
+/* flat: plain cloth with no grain (the pattern sheet's tiles: fabricDef's flat) */
+/** @param {*} i @param {*} [drawn] @param {*} [flat] */ function swatchSVG(i,drawn,flat){
   const P='sw'+(swN++)+'-';let body;
   if(!drawn&&FABRIC.includes(i.type)&&i.swatch&&i.swSrc==='tex'&&i.texture&&TEXTURE_TYPES.includes(i.type))body=`<image href="${i.swatch}" width="16" height="16" preserveAspectRatio="xMidYMid slice"/>`;
   else if(FABRIC.includes(i.type)||HANDPICK_TYPES.includes(i.type)){const role=i.type==='tie'?'tie':i.type==='shirt'?'shirt':i.type==='pants'?'bot':'top';   // (the casual garments' stripe, heather or cable too, 2026-11-16)
-    body=`<defs>${fabricDef(P+'f',i,role,'dot')}<linearGradient id="${P}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient></defs><rect width="16" height="16" fill="url(#${P}f)"/><rect width="16" height="16" fill="url(#${P}g)"/>`}
+    body=`<defs>${fabricDef(P+'f',i,role,'dot',flat)}<linearGradient id="${P}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient></defs><rect width="16" height="16" fill="url(#${P}f)"/><rect width="16" height="16" fill="url(#${P}g)"/>`}
   else if(sockPat(i)){const sp=sockPat(i),[b]=sockCols(i);   // a patterned sock (2026-11-17): its knit flat, upright, two argyle diamonds across; a clock's motif in the middle
     body=`<defs>${sp.p==='clock'?'':sockPatDef(P+'f',sp.p,b,sp.c2,sp.c3,.62,0)}<linearGradient id="${P}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient></defs><rect width="16" height="16" fill="${sp.p==='clock'?b:`url(#${P}f)`}"/>`+
       (sp.p==='clock'?`<g transform="translate(8 14.5) scale(.62) rotate(${-SOCK_TILT})">${sockClock(0,0,sp.c2)}</g>`:'')+`<rect width="16" height="16" fill="url(#${P}g)"/>`}
@@ -67,11 +68,12 @@ function pocketMarks(i,P){const e=pocketEdge(i),c=colOf(i),ln=lum(c)>.55?'#000':
     `<path d="${PS_FRONT}" fill="none" stroke="${ln}" stroke-opacity=".2" stroke-width=".5"/>`}
 /* square thumbnail for items saved without a photo (also used as the live preview while adding one) */
 let thumbN=0;
-/* full: a fabric item drawn as a plain, edge-to-edge sample (no outline or shading), for comparing with its photo */
-function itemThumb(i,full){
+/* full: a fabric item drawn as a plain, edge-to-edge sample (no outline or shading), for comparing with its photo; flat: plain cloth
+   with no grain (the pattern sheet's preview: fabricDef's flat) */
+/** @param {*} i @param {*} [full] @param {*} [flat] */ function itemThumb(i,full,flat){
   const P='th'+(thumbN++)+'-';let g='';
   if(full&&FABRIC.includes(i.type)){const role=i.type==='tie'?'tie':i.type==='shirt'?'shirt':i.type==='pants'?'bot':'top';
-    g=`<defs>${fabricDef(P+'f',i,role)}</defs><rect width="100" height="100" fill="url(#${P}f)"/>`}
+    g=`<defs>${fabricDef(P+'f',i,role,undefined,flat)}</defs><rect width="100" height="100" fill="url(#${P}f)"/>`}
   else if(i.type==='blazer')g=blazerMarks(i,P);
   else if(i.type==='tie')g=tieMarks(i,P);   /* the traced tie with its rolled end (TIE_D) */
   else if(i.type==='shirt')g=shirtMarks(i,P);   /* the traced folded shirt (SHIRT_D) */   /* the traced coat with its model (BLAZER_D) */
