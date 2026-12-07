@@ -100,8 +100,11 @@ module.exports=async({ok,chromium,url,settle})=>{
     // ---- the holiday list from outside: only dated, named holidays
     await p.selectOption('#cfg-country','US');await p.waitForFunction(()=>HOOK.settings.holidays&&HOOK.settings.holidays.country==='US'&&HOOK.settings.holidays.fetched>0,null,{timeout:8000});
     await p.waitForFunction(()=>document.querySelectorAll('#holiday-list .hrow').length===HOOK.settings.holidays.list.length,null,{timeout:5000}).catch(()=>{});   // (drawn just after the list is saved)
-    const h=await p.evaluate(()=>({list:HOOK.settings.holidays.list.map(x=>x.d+' '+x.n),hits:__rxs.slice(),rows:document.querySelectorAll('#holiday-list .hrow').length}));
-    ok(h.list.length&&h.list.every(x=>/^\d{4}-12-02 Good Day b$/.test(x))&&!h.hits.length&&h.rows===h.list.length,`a holiday list with a crafted date keeps only the good holidays, names cleaned (${h.list.join(' | ')})`);
+    // Settings draws only the coming holidays (daysoff.js renderDaysOffUI); the list also keeps those from a month back and past ones for good
+    // (holPast, W1-8-01), so the rows are compared with the coming ones: comparing with the whole list broke once Dec 2 of this year had passed
+    const h=await p.evaluate(()=>{const t=new Date(),tk=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'),l=HOOK.settings.holidays.list;
+      return {list:l.map(x=>x.d+' '+x.n),up:l.filter(x=>x.d>=tk).length,hits:__rxs.slice(),rows:document.querySelectorAll('#holiday-list .hrow').length}});
+    ok(h.list.length&&h.up&&h.list.every(x=>/^\d{4}-12-02 Good Day b$/.test(x))&&!h.hits.length&&h.rows===h.up,`a holiday list with a crafted date keeps only the good holidays, names cleaned, the coming ones drawn (${h.list.join(' | ')}; ${h.rows} of ${h.up} coming drawn)`);
     ok(errs.length===0,'no page errors ('+errs.join('; ')+')');
   }finally{await browser.close()}
 };
