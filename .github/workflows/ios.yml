@@ -31,7 +31,7 @@ env:
 jobs:
   simulator:
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.upload)
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
@@ -91,7 +91,7 @@ jobs:
 
   upload:
     if: startsWith(github.ref, 'refs/tags/ios-v') || (github.event_name == 'workflow_dispatch' && inputs.upload)
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       # no secrets (none are set before the owner's Apple enrollment): say so and stop, successfully

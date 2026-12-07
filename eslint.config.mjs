@@ -106,5 +106,5 @@ export default [
     rules: {...loose, 'no-unused-vars': ['warn', {...unused, vars: 'local'}]}},
   // the iOS app (native/): copy-web.js runs in Node; the smoke check runs in the app's page and its own worker (copy-web.js --smoke)
   {files: ['native/*.js', 'native/ci/*.js'], languageOptions: {ecmaVersion: 'latest', sourceType: 'commonjs', globals: globals.node}, rules: loose},
-  {files: ['native/smoke/*.js'], languageOptions: {ecmaVersion: 'latest', sourceType: 'module', globals: {...globals.browser, ...globals.worker, HOOK: 'readonly'}}, rules: loose},
+  {files: ['native/smoke/smoke.js', 'native/smoke/smoke-worker.js'], languageOptions: {ecmaVersion: 'latest', sourceType: 'module', globals: {...globals.browser, ...globals.worker, HOOK: 'readonly'}}, rules: loose},
 ];
