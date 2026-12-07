@@ -24,7 +24,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ios-${{ github.ref }}
+  group: ios-app-${{ github.ref }}
   cancel-in-progress: true
 env:
   BUNDLE_ID: io.github.marshalneubauer.dailywardrobe
