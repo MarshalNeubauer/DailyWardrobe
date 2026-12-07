@@ -74,7 +74,7 @@ const uniWhen=()=>dayWord()==='today'?'today':'on '+shortDate(sel);
 /* wear the uniform on the day shown (added: the ids of pieces just added for it, which its Undo takes out again) */
 async function uniWear(added){const k=key(sel),o=planFor()[k];if(!uniDay(o))return;const u=uniSet(o);if(!u)return uniOffer();
   const was=dayRecs[k]?{...dayRecs[k]}:{date:k},rec={...was,ids:idsOf(o),suitDay:o.suitDay,vestOn:!!o.vest},follow=new Set(['top',...FOLLOW.top]),force={};
-  for(const s of SLOTS)if(!follow.has(s)&&o[s]&&!(s==='bot'&&o.suitDay))force[s]=o[s].id;   // (the coat and cufflinks stay as the day had them)
+  for(const s of SLOTS)if(!follow.has(s)&&s!=='coat'&&o[s]&&!(s==='bot'&&o.suitDay))force[s]=o[s].id;   // (the cufflinks stay as the day had them; no coat with the uniform, the owner 2026-12-02)
   for(const s of ['top','bot','shirt','shoes','belt','socks','watch'])if(u[s])force[s]=u[s].id;
   rec.force=force;delete rec.skip;delete rec.lock;delete rec.off;delete rec.kind;rec.uniPrev=uniKeep(was);notAhead(rec,k);
   setSwapMsg('');await saveDay(rec);await unlockClash(k);renderToday();
