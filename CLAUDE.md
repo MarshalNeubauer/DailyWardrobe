@@ -2618,6 +2618,7 @@
 - IndexedDB keeps objects and Blobs; localStorage and sessionStorage work; `navigator.storage.persist` exists (`persisted` false), quota about 10 GB
 - Add's file input takes a photo (a card with its picture); `navigator.share` and the clipboard exist; `Notification` and `PushManager` don't (reminders need local notifications, N5)
 - a file input's `click()` from code opens nothing (WebKit wants a real tap)
+- a real tap (idb, run 47903364250) on a `capture="environment"` input opens iOS's menu, "Photo Library" and "Choose File" (no "Take Photo": the simulator has no camera), and the app keeps running; the camera itself is checked on a phone (N8)
 - `window.Capacitor.Plugins` holds Filesystem, Geolocation, LocalNotifications, Share, SplashScreen and the built-ins (CapacitorCookies, CapacitorHttp, Console, SystemBars, WebView); a plain page script calls them with no bundler (the smoke check's `Filesystem.writeFile`)
 - the splash screen hides itself 500 ms after launch (`launchAutoHide`; Capacitor logs that the page should call `SplashScreen.hide()`)
 
