@@ -673,18 +673,31 @@ function simPlanDay(s,d,rec,fav){const w=d.getDay();if(rec&&rec.lock&&!simLockOf
   const day={formal,occ:occ&&occ!=='formal'?occ:null,clim:dayClimate(d),hasLinks:s.hasLinks,prev:s.prev,prev3:s.prev3,ahead:simFixedAhead(s,d),hist:s.hist,pairs:s.pairs};
   const o=(fav&&s.FL.length&&favFree(s,rec,d)&&simFavDay(s,d,n,sd,rec,day))||outfit(sd,n,s.byOn(n),s.last,rec,day);
   o.overrides=!!(rec&&(rec.force||rec.skip||rec.reroll));o.worn=rec&&rec.worn;o.ctx={prev:s.prev,prev3:s.prev3,n};return o}
-/* peek(k, rec): the outfit day k would get with this record, nothing kept (the piece picker's labels and Suggest another, history.js
-   pickScores): the days before k are planned once, then each try plans k alone and puts the rest counts back. A sim that has peeked
-   plans on only up to k (use a sim of its own) */
-function simPeek(s,k,rec){const t=keyDate(k);simUpTo(s,new Date(t.getFullYear(),t.getMonth(),t.getDate()-1));const keep={...s.last};
-  try{return simPlanDay(s,t,rec)}finally{restoreLast(s.last,keep)}}
+/* peek(k, rec): the outfit day k would get with this record, nothing kept (the piece picker's labels and Suggest another, pickscore.js
+   pickScores): as the pick itself re-plans them, the days before k that look ahead to it are planned again with the record in place
+   (simFixedAhead looks up to 3 workdays and 10 days ahead, odd vests and favorite looks 7: PEEK_BACK days), from the state kept at the
+   start of that window, which is put back after each try. Planning k alone over the days as planned without the pick (before H5, W2-17-03
+   under load) missed that a jacket picked on k is held back on the days before and their pieces change: on days the week's lock doesn't
+   hold, a suit labeled "Best match" lowered the score once picked. A sim already planned past the window plans k alone as before */
+const PEEK_BACK=10;
+function simPeek(s,k,rec){const t=keyDate(k),dt=n=>new Date(t.getFullYear(),t.getMonth(),t.getDate()-n);
+  if(!(s.pk&&s.pk.k===k)&&di(s.d)<=di(dt(PEEK_BACK))){simUpTo(s,dt(PEEK_BACK+1));s.pk={k,snap:simSnap(s)}}
+  if(!(s.pk&&s.pk.k===k)){simUpTo(s,dt(1));const keep={...s.last};try{return simPlanDay(s,t,rec)}finally{restoreLast(s.last,keep)}}
+  s.over={k,rec};try{simUpTo(s,dt(1));return simPlanDay(s,t,rec)}finally{s.over=null;simBack(s,s.pk.snap)}}
+/* a day's record as the look-ahead reads it: the record a peek tries in place of day k's own */
+const recAt=(s,k)=>s.over&&s.over.k===k?s.over.rec:dayRecs[k];
+/* what planning a day changes in a simulation, kept (simSnap) and put back (simBack); the plan, rest counts (last) and day keep their objects */
+function simSnap(s){return {last:{...s.last},keys:new Set(Object.keys(s.plan)),d:new Date(s.d),prev:s.prev.slice(),prev3:s.prev3,pairs:s.pairs.slice(),
+  hist:Object.fromEntries(Object.entries(s.hist).map(([k,h])=>[k,h.slice()])),wn:s.wn,favW:{...s.favW},favN:s.favN,oddN:s.oddN,oddW:{...s.oddW},cw:{...s.cw}}}
+function simBack(s,p){restoreLast(s.last,p.last);for(const k of Object.keys(s.plan))if(!p.keys.has(k))delete s.plan[k];s.d.setTime(+p.d);
+  Object.assign(s,{prev:p.prev.slice(),prev3:p.prev3,pairs:p.pairs.slice(),hist:Object.fromEntries(Object.entries(p.hist).map(([k,h])=>[k,h.slice()])),wn:p.wn,favW:{...p.favW},favN:p.favN,oddN:p.oddN,oddW:{...p.oddW},cw:{...p.cw}})}
 /* the rest counts put back as they were (keep: a copy of last) */
 function restoreLast(last,keep){for(const x of Object.keys(last))if(!(x in keep))delete last[x];Object.assign(last,keep)}
 /* ---- look-ahead: what the next 3 workdays have fixed ----
    jackets already fixed on the next workdays (worn, or picked by the user): the next one's colour group, and the ids of
    those within the next 3 workdays, which are held back so a pinned jacket is not worn just before its day. {next, ids, soft, fx} */
 function simFixedAhead(s,d){const x=new Date(d),ids=[],fx=[];let next=null,soft=null,w=0;for(let g=0;g<10&&w<3;g++){x.setDate(x.getDate()+1);if(!isWorkday(x))continue;
-    const r=dayRecs[key(x)];
+    const r=recAt(s,key(x));
     const lk=simLockOf(s,r,di(x)),rids=r&&r.ids&&(x<s.T||r.worn===true)&&!idsAhead(r)?r.ids:null;
     if(r&&r.worn!==false){const f=aheadClothes(r,rids,lk,x,w);if(f)fx.push(f)}
     const id=r&&(r.force&&r.force.top||(rids&&rids.top)||(lk&&lk.top)),it=id&&items.find(i=>i.id===id);
@@ -745,10 +758,10 @@ function simOddVest(s,d,rec,o,n){
 function oddPairs(s,suits){const k=suits.map(i=>i.id).join();let p=s.oddP.get(k);
   if(p==null){p=0;for(const t of suits)if(hasVest(t))p+=oddVests(suits,t).length;s.oddP.set(k,p)}return p}
 /* an odd vest the owner chose, or a lock holds, within ODD_WEEK days after d */
-function simOddAhead(s,d){const x=new Date(d);for(let g=1;g<ODD_WEEK;g++){x.setDate(x.getDate()+1);const r=dayRecs[key(x)];if(!r||r.worn===false||+x<+s.T)continue;
+function simOddAhead(s,d){const x=new Date(d);for(let g=1;g<ODD_WEEK;g++){x.setDate(x.getDate()+1);const r=recAt(s,key(x));if(!r||r.worn===false||+x<+s.T)continue;
     if((r.vest===true&&typeof r.vestOf==='string')||(r.lock&&typeof r.lock.vestOf==='string'))return true}return false}
 /* the jacket of the next workday after d: as worn, else planned ahead with nothing kept (rest counts put back), or null */
-function simNextJacket(s,d){const x=new Date(d);for(let g=0;g<10;g++){x.setDate(x.getDate()+1);if(!isWorkday(x))continue;const r=dayRecs[key(x)];
+function simNextJacket(s,d){const x=new Date(d);for(let g=0;g<10;g++){x.setDate(x.getDate()+1);if(!isWorkday(x))continue;const r=recAt(s,key(x));
     if(r&&r.ids&&(x<s.T||r.worn===true)&&!idsAhead(r))return r.worn===false?null:r.ids.top||null;
     if((s.W0&&x<s.W0&&x<s.T)||(r&&r.noOutfit&&x<s.T))return null;
     const keep={...s.last};s.wn++;try{const o=simPlanDay(s,new Date(x),r,true);return o&&o.top?o.top.id:null}finally{s.wn--;restoreLast(s.last,keep)}}
@@ -775,7 +788,7 @@ function oddCareSeed(byId,start,T){const cw={};
 function simFavNote(s,o,n){if(!s.FL.length||!o)return;const l=favLookOf(o);if(l){s.favW[favLookKey(l)]=s.wn;s.favN=n}}
 const favFree=(s,rec,d)=>+d>=+s.T&&!(rec&&(rec.ids||rec.lock||rec.force||rec.skip||rec.reroll||rec.kind||rec.trip||rec.off||rec.formal||rec.occasion||typeof rec.vest==='boolean'||rec.worn===false));
 /* a favorite look already fixed (picked or locked) within FAV_WEEK days after d */
-function simFavAhead(s,d){const x=new Date(d);for(let g=1;g<FAV_WEEK;g++){x.setDate(x.getDate()+1);const r=dayRecs[key(x)];if(!r||r.worn===false)continue;
+function simFavAhead(s,d){const x=new Date(d);for(let g=1;g<FAV_WEEK;g++){x.setDate(x.getDate()+1);const r=recAt(s,key(x));if(!r||r.worn===false)continue;
     const pk=k=>(r.force&&r.force[k])||(r.lock&&r.lock[k])||null;if(s.FL.some(l=>favLookKey(l)===favKey(pk('top'),pk('shirt'),pk('tie'))))return true}return false}
 /* the favorite look due on day d, the longest rested first: {l, force} (its pieces as a pick), or null */
 function simFavPick(s,d,n,sd,day){const {FL,favW,wn,favN}=s;if(day.formal||day.occ||n-favN<FAV_WEEK)return null;

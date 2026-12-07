@@ -6,9 +6,12 @@ async function tick(ms){const t=Math.max(A.now(),B.now())+ms;await A.setTime(t);
 async function rollBack(ph,date){
   await ph.page.evaluate(()=>HOOK.openSettings());await L.sleep(900);
   if(await ph.page.evaluate(()=>document.querySelector('#sc-backup .scat-head').getAttribute('aria-expanded'))!=='true'){await ph.page.evaluate(()=>document.querySelector('#sc-backup .scat-head').scrollIntoView({block:'center'}));await ph.tap('#sc-backup .scat-head');await L.sleep(2500)}
+  await ph.page.waitForFunction(d=>[...document.querySelectorAll('#snap-list option')].some(o=>o.value===d),date,{timeout:30000}).catch(()=>{});   // (the list of copies comes from the server)
   const opts=await ph.page.evaluate(()=>[...document.querySelectorAll('#snap-list option')].map(o=>[o.value,o.textContent]));
   const v=(opts.find(o=>o[0]===date)||[])[0];if(!v)throw new Error('no copy '+date+' in '+JSON.stringify(opts));
-  await ph.page.selectOption('#snap-list',v);await L.sleep(300);await ph.tap('#snap-btn');await L.sleep(800);await L.confirmDialog(ph,/^Roll back$/);await L.sleep(5000);
+  await ph.page.selectOption('#snap-list',v);await L.sleep(300);await ph.tap('#snap-btn');await L.sleep(800);const was=await ph.page.evaluate(()=>document.querySelector('#snap-status').textContent);
+  await L.confirmDialog(ph,/^Roll back$/);await L.sleep(3000);
+  await ph.page.waitForFunction(w=>!HOOK.syncing&&document.querySelector('#snap-status').textContent!==w,was,{timeout:30000}).catch(()=>{});await L.sleep(1000);
   return ph.page.evaluate(()=>document.querySelector('#snap-status').textContent)}
 L.main(async()=>{
   await L.startLab('W1-6-06','2026-11-15T09:00:00+03:00');

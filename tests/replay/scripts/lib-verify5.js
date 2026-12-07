@@ -5,7 +5,7 @@ const RP = require('../harness/paths.js');
 const fs = require('fs'), { spawn } = require('child_process');
 const H = RP.H;
 const P = require(H + 'phone.js');
-const PORT = 9650, WURL = `http://127.0.0.1:${PORT + 1}/`;
+const PORT = RP.port(9650), WURL = `http://127.0.0.1:${PORT + 1}/`;
 const T0 = '2026-11-16T09:00:00+03:00';   // a Monday: a workday with either work week
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let lab = null; const phones = [];
@@ -51,23 +51,34 @@ async function startTwo(tag, { bOffsetMs = 0 } = {}) {
   const L = await startLab(`verify5-${tag}`);
   await mock('clock', { at: new Date(T0).toISOString() });
   const A = await P.openPhone({ profile: `verify5-${tag}-a`, fresh: true, time: T0 }); phones.push(A);
-  await A.page.goto(L.inviteLink); await A.ready(); await sleep(3000); await wu(A);
+  // (each step waits for what the tap brings, not a fixed time: on a loaded machine the setup opened after the page's load event, seconds
+  // after appReady, and a step drawn late had its button replaced under the next tap, "Element is not attached to the DOM")
+  await A.page.goto(L.inviteLink); await A.ready(); await A.started(); await sleep(3000); await wu(A);
   for (let k = 0; k < 16; k++) {   // the setup: the primary button each step, default answers
-    if (!(await A.page.locator('#setup').isVisible().catch(() => false))) break;
+    if (!(await A.page.evaluate(() => HOOK.setupShown()))) break;
+    const at = await A.page.evaluate(() => HOOK.setup.at);
     const b = A.page.locator('#setup button.pri').filter({ visible: true }).last(); if (!(await b.count())) break;
-    if (/first item/i.test(await b.innerText())) { await tapL(A, b); await sleep(1200); break }
-    await tapL(A, b); await sleep(600);
+    const last = /first item/i.test(await b.innerText());
+    await tapL(A, b);
+    await A.page.waitForFunction(at => !HOOK.setupShown() || HOOK.setup.at !== at, at, { timeout: 15000 });
+    if (last) break; await sleep(400);
   }
-  const x = A.page.locator('button:visible', { hasText: '✕' }); if (await x.count()) { await tapL(A, x); await sleep(600) }   // the tour that follows the setup
+  // the tour that follows the setup, then Add (the tour's close goes there)
+  await A.page.waitForFunction(() => { const v = s => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden' }; return v('#kitsheet') || v('#add-import') }, null, { timeout: 20000 }).catch(() => {});
+  const x = A.page.locator('button:visible', { hasText: '✕' }); if (await x.count()) { await tapL(A, x); await sleep(600) }
+  await A.page.waitForFunction(() => !document.querySelector('#kitsheet') || !document.querySelector('#kitsheet').getClientRects().length, null, { timeout: 15000 }).catch(() => {});
   if (!(await vis(A, '#add-import'))) { await tapL(A, A.page.locator('#ward-add')); await sleep(600) }
+  await A.page.locator('#add-import').waitFor({ state: 'visible', timeout: 20000 }); await sleep(300);
   await A.tap('#add-import'); await sleep(600);
   const ta = A.page.locator('textarea:visible').first(); await ta.fill(CSV); await ta.dispatchEvent('input'); await sleep(600);
-  await tapL(A, btn(A, /^Add 18 items$/)); await sleep(1500);
+  await tapL(A, btn(A, /^Add 18 items$/));
+  await A.page.waitForFunction(() => HOOK.items.length === 18, null, { timeout: 30000 }).catch(() => {}); await sleep(800);
   if (await vis(A, '.kit-x')) await A.tap('.kit-x');
   await tapL(A, btn(A, /^Today$/)); await sleep(1200);
   await sync(A);
   const B = await P.openPhone({ profile: `verify5-${tag}-b`, fresh: true, time: new Date(A.now() - bOffsetMs).toISOString() }); phones.push(B);
-  await B.page.goto(L.inviteLink); await B.ready(); await sleep(4000); await wu(B);
+  await B.page.goto(L.inviteLink); await B.ready(); await B.started(); await sleep(2000); await wu(B);
+  await B.page.waitForFunction(() => HOOK.items.length === 18 && !HOOK.syncing, null, { timeout: 30000 }).catch(() => {}); await sleep(1000);   // (B's first sync)
   const got = btn(B, /Got it/); if (await got.count()) await tapL(B, got);
   const n = { A: await A.page.evaluate(() => HOOK.items.length), B: await B.page.evaluate(() => HOOK.items.length) };
   if (n.A !== 18 || n.B !== 18) throw new Error('setup failed ' + JSON.stringify(n));

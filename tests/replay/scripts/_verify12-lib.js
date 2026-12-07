@@ -6,7 +6,7 @@ const RP = require('../harness/paths.js');
 const fs = require('fs'), { spawn } = require('child_process');
 const H = RP.H;
 const P = require(H + 'phone.js');
-const PORT = 9720, WURL = `http://127.0.0.1:${PORT + 1}/`;
+const PORT = RP.port(9720), WURL = `http://127.0.0.1:${PORT + 1}/`;
 const T0 = '2026-11-16T07:40:00+03:00';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let lab = null, info = null, tag = '';
@@ -35,7 +35,7 @@ async function phone(name, { invite = true } = {}) {
   const w = await ph.page.evaluate(() => localStorage.worker_url);
   if (invite && w !== WURL) throw new Error('WORKER URL WRONG ' + w);
   if (!invite && w && w !== WURL) throw new Error('WORKER URL WRONG ' + w);
-  if (await ph.page.locator('#su-skip').isVisible().catch(() => false)) { await ph.tap('#su-skip'); await sleep(800) }
+  if (await ph.skipSetup()) await sleep(800);   // (waits for the page's load: the setup opens only then)
   await ph.page.keyboard.press('Escape'); await sleep(300);
   return ph;
 }

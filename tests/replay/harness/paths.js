@@ -75,6 +75,9 @@ module.exports = {
   SCRIPTS: slash(path.join(REPLAY, 'scripts')),
   FIX: slash(path.join(REPLAY, 'fixtures')),
   labInfo: port => slash(path.join(SCRATCH, 'labs', `lab-${port}.json`)),
+  // a script's lab port: its own, or DW_REPLAY_PORT (with DW_REPLAY_SCRATCH, several copies of one script run side by side on ports
+  // outside the replay's, as a load test does); the libraries that read it say so
+  port: own => +process.env.DW_REPLAY_PORT || own,
   old: oldBuild,
   get SAMPLES_A() { ensurePhotos(); return slash(path.join(PHOTOS, 'a')) },
   get SAMPLES_B() { ensurePhotos(); return slash(path.join(PHOTOS, 'b')) },

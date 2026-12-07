@@ -392,6 +392,7 @@
 - locks go through `simLockOf` (`lockStale`) in `simPlanDay` and `simFixedAhead`
 - `planSim` keeps its state in one object (`simStart`: `by`, `byOn`, `last`, `plan`, `prev`, `prev3`, `pairs`, `hist`, `d`, the favorites' `favW`, `wn`, `favN`)
 - the loop: `simUpTo` → `simWorkday` (frozen or `simPlanDay`) → `simWorn` (`simSumUp`, `simRemember`, `simFavNote`); `peek` is `simPeek`; `restoreLast` puts rest counts back
+- `simPeek` (the picker's labels, Suggest another) plans the days within `PEEK_BACK` (10) before k again with the tried record in place (`s.over`, read by the look-ahead through `recAt`), from the state kept at the window's start (`simSnap`/`simBack`), as a real pick re-plans them; planning k alone labeled a suit "Best match" that lowered the score on days the week's lock doesn't hold (W2-17-03, seen under load before the locks were written; the replay now also checks with the locks set aside)
 - look-ahead: `simFixedAhead` with `aheadClothes`, `aheadOccSuit`, `aheadBlazerDue`
 - favorite looks: `simFavDay` → `simFavPick` (`simFavAhead`, `favLookFits`); `favFree`
 
@@ -2806,6 +2807,10 @@
 - Pages have two guards (a local proxy refusing all connections, an init script pointing both data services at a local replay server), since with the service worker in control WebKit sends cross-origin fetches past Playwright's routes.
 - One replay run at a time per machine: `tests/replay/run.js` takes `dw-replay-ports.lock` in the temp folder and waits (all checkouts share lab ports).
 - The 2026-12-01 audit's replays are `D1-<verifier>-<n>.js`, grouped and ported like W scripts; D1-4-01 to D1-4-04 (day one) share `_v4d1-lib.js`, port 9640, the phone and server set to Tue Dec 1 2026 09:00 Kuwait.
+- `ph.started()` (phone.js) waits for appReady and the page's load event: the setup opens only at load (start.js `startJobs` → `afterScripts`), which can come seconds after appReady on a loaded machine
+- `ph.skipSetup()` clicks Skip in the page in one step and waits for the setup to close; an invited phone's setup closes by itself when the account's wardrobe arrives (`setupYield`); used by `_verify6-lib.js`, `_verify12-lib.js`, `lib-verify17.js`
+- `DW_REPLAY_PORT` with `DW_REPLAY_SCRATCH` runs a script on another lab port and scratch folder (`RP.port(own)` in paths.js; lib-verify5, _verify6-lib, _verify12-lib, lib-verify17 read it), so several copies run side by side outside the replay's ports, as H5's load test did (20 runs each, 5 at once beside 6 asmgl.test runs)
+- a script waits for what a tap brings (a sync ended: `!HOOK.syncing && !HOOK.syncDue`; the setup's step changed: `HOOK.setup.at`; items in), never a longer fixed sleep: W1-5-04, W1-6-02, W1-6-06 and W2-12-01 lost taps or read too early on a loaded machine with fixed sleeps
 
 #### On Windows
 - The suite runs on Windows too (the owner's PC, C:\code\DailyWardrobe, 16 cores / 32 threads).
