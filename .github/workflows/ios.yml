@@ -76,13 +76,9 @@ jobs:
           [ $code -eq 0 ] || tail -n 60 "$RUNNER_TEMP/build.log"
           exit $code
       # idb taps the simulator's screen (the camera input needs a real tap); without it the check runs and says it didn't tap
-      - name: A tapper for the simulator (idb; optional)
-        continue-on-error: true
-        timeout-minutes: 8
+      - name: A tapper for the simulator, optional
         run: |
-          brew tap facebook/fb >/dev/null && brew install facebook/fb/idb-companion >/dev/null
-          pipx install fb-idb >/dev/null
-          idb --help >/dev/null && echo "idb ready"
+          { brew tap facebook/fb && brew install facebook/fb/idb-companion && pipx install fb-idb && idb --help; } > "$RUNNER_TEMP/idb.log" 2>&1 && echo "idb ready" || { echo "no idb"; tail -n 20 "$RUNNER_TEMP/idb.log"; }
       - name: Smoke check in the simulator
         run: |
           mkdir -p "$RUNNER_TEMP/smoke"; cp "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/smoke/" || true
