@@ -186,6 +186,11 @@ async function run(eng,browser,{ok,url,settle}){
     await HOOK.saveDay({date:k,force:f,uniPrev:{force:{coat:'oc'}}});HOOK.cache={};HOOK.listOpen=true;HOOK.renderToday()},K);await settle(p,300);
   const c4=await coatNow();
   ok(c4.top==='ub'&&!c4.coat&&c4.force.coat==='oc'&&c4.prevCoat==='oc'&&!c4.tile&&!c4.row&&!c4.wx,`${T}a record from before forcing a coat with the uniform: no coat shown, the record keeps the coat's id (${JSON.stringify(c4)})`);
+  // the painter's master (asm-cm-job.js asmCmKindOf, #733: a coat day paints on a coat kind once the manifest lists it): with every coat
+  // kind listed, the old record's uniform day picks no coat kind, while the cold day after, not in uniform, does
+  const ck=await p.evaluate(()=>{const keep=HOOK.asmCmMf,all={};for(const b of ['suit','suit-open','vest','shirt-tie','shirt-open'])for(const s of ['','-coat','-rain'])all[HOOK.asmCmKey(b+s,'master')]=1;
+    HOOK.asmCmMf={keys:all};const u=HOOK.planMonth(2026,10)['2026-11-30'],d=HOOK.planMonth(2026,11)['2026-12-1'];const r={uni:HOOK.asmCmKindOf(u),uniCoat:u.coat&&u.coat.id,next:HOOK.asmCmKindOf(d),nextCoat:d.coat&&d.coat.id};HOOK.asmCmMf=keep;return r});
+  ok(!/-(coat|rain)$/.test(String(ck.uni))&&!ck.uniCoat&&/-coat$/.test(String(ck.next))&&ck.nextCoat==='oc',`${T}the painter picks no coat master for the uniform day (old record forcing a coat), but does for the cold suit day after (${JSON.stringify(ck)})`);
   const pk=await p.evaluate(()=>{const P=HOOK.planMonth(2026,10),Q=HOOK.planMonth(2026,11),past=P['2026-11-24'],d1=Q['2026-12-1'];
     const keep=HOOK.items;HOOK.items=keep.filter(i=>i.id!=='oc');HOOK.cache={};const o=HOOK.planMonth(2026,10)['2026-11-30'],x=HOOK.planMonth(2026,11)['2026-12-1'];
     const lines=HOOK.packList([{k:'2026-11-30',o}],[]).groups.flatMap(g=>g.lines).filter(l=>l.key==='x-coat').length,lines2=HOOK.packList([{k:'2026-12-1',o:x}],[]).groups.flatMap(g=>g.lines).filter(l=>l.key==='x-coat').length;
