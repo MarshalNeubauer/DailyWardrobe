@@ -3,8 +3,8 @@
    needs from WKWebView on capacitor://localhost: the app's three module workers, WebGL2 on the page and in a worker, Cache Storage,
    IndexedDB, storage, and a photo going through Add's file input. It never calls a server. The results go to
    Documents/dw-smoke.json (the Filesystem plugin: .github/workflows/ios.yml reads it from the app's container), to the console as one
-   "DW-SMOKE {...}" line, and onto the screen for the screenshot. Last, it clicks a camera input (capture="environment") so the second
-   screenshot shows whether the picker opens without a tap. */
+   "DW-SMOKE {...}" line, and onto the screen for the screenshot. Last, it lays a camera input (capture="environment") under the whole
+   screen for the workflow's tap; the second screenshot shows what the tap opens. */
 const T0=performance.now(),R={v:1,steps:{}},ms=()=>Math.round(performance.now()-T0);
 const sleep=t=>new Promise(r=>setTimeout(r,t));
 const errText=e=>String(e&&(e.message||e.name)||e);
@@ -80,7 +80,7 @@ async function run(){
   R.pageErrors=pageErrors.slice(0,20);R.errLogAfter=localStorage.getItem('err_log');R.totalMs=ms();
   const s=R.steps;R.summary={appReady:R.started,asmWorker:!!s.asmWorker?.ok,asmWorkerGl:!!s.asmWorker?.answer?.gl,analysisWorker:!!s.analysisWorker?.ok,calWorker:!!s.calWorker?.ok,
     workerWebgl2:!!s.smokeWorker?.answer?.webgl2?.ok,pageWebgl2:!!s.pageWebgl2?.ok,cachesRelative:s.caches?.relative===true,cachesHttps:s.caches?.https===true,
-    indexedDB:!!s.indexedDB?.ok,fileInput:!!s.fileInput?.ok,serviceWorker:!!s.env?.serviceWorker};
+    indexedDB:!!s.indexedDB?.ok,indexedDBBlob:s.indexedDB?.blob===true,fileInput:!!s.fileInput?.ok,noServiceWorker:!s.env?.serviceWorker,plugins:(s.env?.plugins||[]).includes('Filesystem')};
   const text=JSON.stringify(R);console.log('DW-SMOKE '+text);
   const C=window.Capacitor,FS=C&&C.Plugins&&C.Plugins.Filesystem;
   try{if(FS)await FS.writeFile({path:'dw-smoke.json',data:text,directory:'DOCUMENTS',encoding:'utf8'});R.wrote=!!FS}catch(e){console.log('DW-SMOKE write failed '+errText(e))}
@@ -88,8 +88,13 @@ async function run(){
   box.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;margin:0;padding:60px 10px 10px;background:rgba(0,0,0,.85);color:#7f7;font:11px/1.35 ui-monospace,monospace;white-space:pre-wrap;pointer-events:none';
   box.textContent='DW SMOKE '+ms()+' ms\n'+Object.entries(R.summary).map(([k,v])=>(v?'PASS ':'FAIL ')+k).join('\n')+(pageErrors.length?'\nerrors: '+pageErrors.slice(0,3).join(' | '):'');
   document.body.appendChild(box);
-  // last: a camera input clicked by code, with no tap. The workflow's second screenshot shows whether the picker opened
-  await sleep(4000);
-  try{const cam=document.createElement('input');cam.type='file';cam.accept='image/*';cam.setAttribute('capture','environment');cam.className='vfile';document.body.appendChild(cam);cam.click();console.log('DW-SMOKE camera input clicked')}
-  catch(e){console.log('DW-SMOKE camera click threw '+errText(e))}}
+  // last: a camera input (capture="environment", as ui.js's close-up chooser) under the whole screen, a label as the app's are: the
+  // workflow taps the screen (idb) and its second screenshot shows what opens; the simulator has no camera. (A click from code opens
+  // nothing: WebKit wants a real tap, run 47897030708.)
+  const lab=document.createElement('label');lab.id='dw-smoke-cam';lab.style.cssText='position:fixed;inset:0;z-index:99998;display:block;background:transparent';
+  const cam=document.createElement('input');cam.type='file';cam.accept='image/*';cam.setAttribute('capture','environment');cam.className='vfile';lab.appendChild(cam);document.body.appendChild(lab);
+  cam.addEventListener('change',()=>console.log('DW-SMOKE camera input changed: '+cam.files.length+' file(s)'));
+  addEventListener('blur',()=>console.log('DW-SMOKE window blur (a picker took over)'));
+  lab.addEventListener('click',e=>console.log('DW-SMOKE camera label tapped (trusted '+e.isTrusted+')'));
+  console.log('DW-SMOKE camera input ready')}
 run().catch(e=>console.log('DW-SMOKE crashed '+errText(e)));

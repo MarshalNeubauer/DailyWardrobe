@@ -39,8 +39,14 @@ done
 echo "results after $(( $(date +%s) - T0 )) s: $got"
 xcrun simctl io "$UDID" screenshot "$OUT/screen-1-results.png" || true
 if [ "$got" = 1 ]; then cp "$RES" "$OUT/dw-smoke.json"; fi
-# the smoke check clicks a camera input 4 s after its results: does a picker open with no tap?
-sleep 9
+# the smoke check lays a camera input under the whole screen after its results: a real tap (idb, when the workflow could install it)
+# shows what opens, the simulator having no camera
+sleep 4
+if command -v idb >/dev/null 2>&1; then
+  { idb connect "$UDID" && idb ui tap --udid "$UDID" 201 600 && echo "tapped"; } > "$OUT/tap.txt" 2>&1 || echo "tap failed" >> "$OUT/tap.txt"
+else echo "no idb: not tapped" > "$OUT/tap.txt"; fi
+cat "$OUT/tap.txt"
+sleep 5
 xcrun simctl io "$UDID" screenshot "$OUT/screen-2-camera.png" || true
 sleep 2
 # the app's storage after the run (what WebKit keeps where, for the native-mode work)
