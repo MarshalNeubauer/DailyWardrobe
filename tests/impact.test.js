@@ -81,6 +81,8 @@ module.exports=async({ok,chromium,url,ROOT,impactRec})=>{
     const P=(...c)=>{const r=I.pick(map,all,c);return r.all?'ALL':[...r.tests.keys()].sort().join(' ')},has=(s,t)=>s.split(' ').includes(t);
     const U=(file,kind,units=[],top=false)=>({file,kind,units:new Set(units),top});
     ok(P(U('CLAUDE.md','other'))==='new.test.js','a docs change runs no test (only one that was never recorded)');
+    ok(P(U('native/ios/App/App/Info.plist','other'),U('native/copy-web.js','js',[],true))==='new.test.js','an iOS shell change (native/) runs no test, like docs');
+    ok(P(U('native/package.json','other'),U('wrangler.toml','other'))==='new.test.js odd.test.js w.test.js','a native/ change beside another file: only that file selects');
     ok(P(U('worker.js','js',['handleRender']))==='new.test.js odd.test.js w.test.js','a worker function: the tests that run it, without the app start check');
     ok(P(U('app.js','js',['foo']))===[I.SMOKE,'a.test.js','new.test.js','odd.test.js'].sort().join(' '),'an app function: the tests that run it, plus the app start check');
     ok(has(P(U('app.js','js',[],true)),'b.test.js')&&!has(P(U('app.js','js',[],true)),'w.test.js'),'top-level app code: every test that loads the file');

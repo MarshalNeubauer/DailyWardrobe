@@ -2599,6 +2599,29 @@
 - window (`dueDay`): the local clock from 15 min before to now, so 23:46–23:59 fires at the 23:45–00:00 run (for the day before), a skipped hour fires at the run jumping over it, a repeated hour sends once; `tests/workerfix.test.js`
 - secrets `VAPID_PUBLIC_KEY` (base64url 65-byte public point), `VAPID_PRIVATE_KEY` (base64url 32-byte scalar), variable `VAPID_SUBJECT` (the app's https address); `tests/remind.test.js`
 
+### `native/`
+
+- the iOS app (plan: C:\code\appstore\PLAN.md): the web app's files in a Capacitor shell, served from `capacitor://localhost`; not served by GitHub Pages, not in sw.js `ASSETS`, so no `CACHE` rule; tests/impact.js `NATIVE`: a change here alone selects no test
+- `native/package.json` (own `package-lock.json`, `npm ci` in native/) holds Capacitor 9 (core, ios, cli) and the plugins filesystem, share, local-notifications, splash-screen, geolocation; the root package.json is unchanged
+- `native/capacitor.config.json`: appId `io.github.marshalneubauer.dailywardrobe`, appName "Daily Wardrobe", `webDir` www, `ios.contentInset` never, background #101820; Xcode scheme stays "App"; never set `server.url` (a "repackaged website" rejection)
+- `node native/copy-web.js` copies exactly sw.js's `ASSETS` into native/www/ (git-ignored), writes `native-build.json` ({web, cache}), then `npx cap sync ios`; `--smoke` adds the smoke check, `--no-sync` copies only
+- `native/ios/App/` is the Xcode project (Capacitor 9's SwiftUI template, Swift Package Manager, no CocoaPods), committed; `App/App/public`, `config.xml`, `capacitor.config.json` and `CapApp-SPM/symlinks` are made by `cap sync`
+- `cap add ios` runs on Windows up to the plugin links (symlink EPERM): Package.swift's plugin list comes from the macOS runner's `cap sync` (the `ios-project` artifact); commit that file from the artifact when the plugins change
+- Info.plist holds the usage strings (camera, photo library, photo library add, location when in use) and `ITSAppUsesNonExemptEncryption` false; the camera ends the app without `NSCameraUsageDescription`; `native/ci/smoke-report.js` fails the run if one is missing
+- launch screen: `LaunchScreen.storyboard`, #101820 with the `Splash` image (icon-512.png) centered at 160 pt; app icon `AppIcon-1024.png`, a placeholder upscale of icon-512.png on #101820 until the 1024 source (D4)
+- `native/version.json` `marketing` is the store version (raise by hand per release); build number `<CACHE number>.<run number>`
+- `.github/workflows/ios.yml`: `simulator` on pull requests touching native/ or the workflow and "Run workflow" (upload unchecked): `cap sync`, simulator build, `native/ci/smoke.sh`, summary; `upload` on tags `ios-v*` or "Run workflow" with upload: ends successfully doing nothing without `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` and `APPLE_TEAM_ID`; `native/ExportOptions.plist` (app-store-connect, destination upload)
+- the smoke check (`native/smoke/smoke.js`, `smoke-worker.js`; only in `--smoke` builds): after `appReady` checks the app's three module workers, WebGL2 on the page and in a worker, Cache Storage (relative and https keys), IndexedDB (objects and Blobs), storage, a photo through Add's file input (`HOOK.queue`), then lays a camera input under the screen for the workflow's tap (idb); writes Documents/dw-smoke.json (Filesystem plugin), a `DW-SMOKE` console line and an overlay; the `smoke` artifact keeps it with two screenshots and the logs
+- found in the simulator (iOS 26.2, iPhone 17 Pro, run 47897030708): the app starts (`appReady` in ~0.25 s) on `capacitor://localhost`; no `navigator.serviceWorker`, so sw.js never registers; the user agent says "iPhone OS 18_7" (WebKit's frozen UA), `navigator.standalone` false
+- asm-worker.js, analysis-worker.js and cal-worker.js start as module workers and answer; asm-worker.js reports `gl:true` (WebGL2 in OffscreenCanvas in the worker; Apple GPU, max texture 8192 in the simulator)
+- Cache Storage exists, but a relative key (tag-request.js `new Request('tagimg/<id>')`, resolved to capacitor://) is refused ("Request url is not HTTP/HTTPS"); an https key works, on the page and in a worker: the kept sharp copies and other `caches` uses need https keys in native mode (N2)
+- IndexedDB keeps objects and Blobs; localStorage and sessionStorage work; `navigator.storage.persist` exists (`persisted` false), quota about 10 GB
+- Add's file input takes a photo (a card with its picture); `navigator.share` and the clipboard exist; `Notification` and `PushManager` don't (reminders need local notifications, N5)
+- a file input's `click()` from code opens nothing (WebKit wants a real tap)
+- a real tap (idb, run 47903364250) on a `capture="environment"` input opens iOS's menu, "Photo Library" and "Choose File" (no "Take Photo": the simulator has no camera), and the app keeps running; the camera itself is checked on a phone (N8)
+- `window.Capacitor.Plugins` holds Filesystem, Geolocation, LocalNotifications, Share, SplashScreen and the built-ins (CapacitorCookies, CapacitorHttp, Console, SystemBars, WebView); a plain page script calls them with no bundler (the smoke check's `Filesystem.writeFile`)
+- the splash screen hides itself 500 ms after launch (`launchAutoHide`; Capacitor logs that the page should call `SplashScreen.hide()`)
+
 ### `README.md`
 
 - covers what the app is, joining by invite link, privacy, hosting (GitHub Pages + the Cloudflare Worker), running the tests

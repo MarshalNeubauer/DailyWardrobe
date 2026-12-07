@@ -1,0 +1,18 @@
+{
+  "appId": "io.github.marshalneubauer.dailywardrobe",
+  "appName": "Daily Wardrobe",
+  "webDir": "www",
+  "backgroundColor": "#101820",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#101820"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 500,
+      "backgroundColor": "#101820",
+      "showSpinner": false
+    }
+  }
+}

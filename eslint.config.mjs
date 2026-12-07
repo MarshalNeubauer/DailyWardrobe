@@ -88,7 +88,7 @@ const moduleRules = {...rules, 'no-undef': ['error', {typeof: true}],
 const loose = {...rules, 'no-unused-vars': ['warn', {...unused, vars: 'all'}], 'no-redeclare': ['error', {builtinGlobals: false}]};
 
 export default [
-  {ignores: ['node_modules/**', 'atlas/**', 'tests/fixtures/**', 'tests/replay/.work/**', '.claude/**', '.wrangler/**', '**/*.mjs']},
+  {ignores: ['node_modules/**', 'atlas/**', 'tests/fixtures/**', 'tests/replay/.work/**', '.claude/**', '.wrangler/**', '**/*.mjs', 'native/node_modules/**', 'native/www/**', 'native/ios/**']},
   {linterOptions: {reportUnusedDisableDirectives: 'off'}},
   // each classic script: the platform, and the top-level names of the other scripts it shares a scope with (of a module, its bridge)
   // each module: the same, as sourceType 'module'
@@ -104,4 +104,7 @@ export default [
   // Node scripts. Tests and tools also hand functions to page.evaluate(), which run in the app's page: its names are known there
   {files: ['tools/**/*.js', 'tests/**/*.js'], languageOptions: {ecmaVersion: 'latest', sourceType: 'commonjs', globals: {...globals.node, ...globals.browser, ...writable(appNames), ...writable(pageExtra), ...writable(testExtra)}},
     rules: {...loose, 'no-unused-vars': ['warn', {...unused, vars: 'local'}]}},
+  // the iOS app (native/): copy-web.js runs in Node; the smoke check runs in the app's page and its own worker (copy-web.js --smoke)
+  {files: ['native/*.js', 'native/ci/*.js'], languageOptions: {ecmaVersion: 'latest', sourceType: 'commonjs', globals: globals.node}, rules: loose},
+  {files: ['native/smoke/smoke.js', 'native/smoke/smoke-worker.js'], languageOptions: {ecmaVersion: 'latest', sourceType: 'module', globals: {...globals.browser, ...globals.worker, HOOK: 'readonly'}}, rules: loose},
 ];

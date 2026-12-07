@@ -1,0 +1,100 @@
+/* The iOS smoke check (N1). copy-web.js --smoke copies this file and smoke-worker.js into www/ and adds this file's tag after the
+   entry; a store build never has them. In the simulator it waits for the app to start (window.appReady), then checks what the app
+   needs from WKWebView on capacitor://localhost: the app's three module workers, WebGL2 on the page and in a worker, Cache Storage,
+   IndexedDB, storage, and a photo going through Add's file input. It never calls a server. The results go to
+   Documents/dw-smoke.json (the Filesystem plugin: .github/workflows/ios.yml reads it from the app's container), to the console as one
+   "DW-SMOKE {...}" line, and onto the screen for the screenshot. Last, it lays a camera input (capture="environment") under the whole
+   screen for the workflow's tap; the second screenshot shows what the tap opens. */
+const T0=performance.now(),R={v:1,steps:{}},ms=()=>Math.round(performance.now()-T0);
+const sleep=t=>new Promise(r=>setTimeout(r,t));
+const errText=e=>String(e&&(e.message||e.name)||e);
+const step=async(name,fn)=>{const t=performance.now();try{R.steps[name]=await fn()}catch(e){R.steps[name]={error:errText(e)}}
+  const s=R.steps[name];if(s&&typeof s==='object'&&!Array.isArray(s))s.ms=Math.round(performance.now()-t)};
+const until=async(test,max)=>{const t=performance.now();while(performance.now()-t<max){try{if(test())return true}catch(e){}await sleep(100)}return false};
+const pageErrors=[];
+addEventListener('error',e=>pageErrors.push((e.filename?e.filename.replace(location.origin,'')+': ':'')+errText(e.error||e.message)),true);
+addEventListener('unhandledrejection',e=>pageErrors.push('rejection: '+errText(e.reason)));
+/* one of the app's workers: started as the app starts it, answered within max ms (or its error) */
+const workerCheck=(file,hello,ok,max=20000)=>new Promise(res=>{let w,done=false;const t=performance.now();
+  const end=r=>{if(done)return;done=true;try{w&&w.terminate()}catch(e){}res({...r,ms:Math.round(performance.now()-t)})};
+  try{w=new Worker(file,{type:'module'})}catch(e){end({ok:false,why:'new Worker threw: '+errText(e)});return}
+  w.onerror=e=>end({ok:false,why:'error event: '+errText(e.message||e)+(e.filename?' at '+e.filename+':'+e.lineno:'')});
+  w.onmessageerror=()=>end({ok:false,why:'messageerror'});
+  w.onmessage=e=>{const d=e.data||{};if(ok(d))end({ok:true,answer:d})};
+  if(hello)w.postMessage(hello);setTimeout(()=>end({ok:false,why:'no answer in '+max+' ms'}),max)});
+const idb=(name,val)=>new Promise((res,rej)=>{const q=indexedDB.open(name,1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onerror=()=>rej(q.error||new Error('open failed'));
+  q.onsuccess=()=>{const db=q.result,t=db.transaction('s','readwrite'),p=t.objectStore('s').put(val,'k');p.onerror=()=>rej(p.error||new Error('put failed'));
+    t.onerror=()=>rej(t.error||new Error('transaction failed'));t.onabort=()=>rej(t.error||new Error('transaction aborted'));
+    t.oncomplete=()=>{const g=db.transaction('s').objectStore('s').get('k');g.onerror=()=>rej(g.error);g.onsuccess=()=>{db.close();res(g.result)}}}});
+const jpeg=(w,h)=>new Promise(res=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.fillStyle='#1c2a44';x.fillRect(0,0,w,h);x.fillStyle='#c9c2b4';for(let i=0;i<w;i+=24)x.fillRect(i,0,6,h);c.toBlob(b=>res(b),'image/jpeg',.9)});
+
+async function run(){
+  R.started=await until(()=>window.appReady===true,90000);R.appReadyMs=ms();
+  await step('env',()=>{const C=window.Capacitor;
+    return {href:location.href,protocol:location.protocol,origin:location.origin,ua:navigator.userAgent,
+      capacitor:!!C,native:!!(C&&C.isNativePlatform&&C.isNativePlatform()),platform:C&&C.getPlatform?C.getPlatform():null,
+      plugins:C&&C.Plugins?Object.keys(C.Plugins).sort():[],
+      serviceWorker:'serviceWorker' in navigator,controller:!!(navigator.serviceWorker&&navigator.serviceWorker.controller),standalone:navigator.standalone,
+      dwEntry:!!window.dwEntry,startFailCard:!!document.querySelector('#start-fail'),todayChars:(document.querySelector('#today')||{}).textContent?.length||0,
+      title:document.title,errLog:localStorage.getItem('err_log'),screen:[screen.width,screen.height,devicePixelRatio],
+      inner:[innerWidth,innerHeight],safeTop:getComputedStyle(document.documentElement).getPropertyValue('padding-top')}});
+  await step('features',()=>({OffscreenCanvas:typeof OffscreenCanvas!=='undefined',createImageBitmap:typeof createImageBitmap!=='undefined',
+    share:typeof navigator.share==='function',clipboardWrite:!!(navigator.clipboard&&navigator.clipboard.writeText),clipboardRead:!!(navigator.clipboard&&navigator.clipboard.readText),
+    Notification:typeof Notification!=='undefined',PushManager:typeof PushManager!=='undefined',geolocation:!!navigator.geolocation,
+    storagePersist:!!(navigator.storage&&navigator.storage.persist),storageEstimate:!!(navigator.storage&&navigator.storage.estimate),
+    BroadcastChannel:typeof BroadcastChannel!=='undefined',ResizeObserver:typeof ResizeObserver!=='undefined',vibrate:typeof navigator.vibrate==='function',
+    DataTransfer:typeof DataTransfer!=='undefined',webkitMessageHandlers:!!(window.webkit&&window.webkit.messageHandlers)}));
+  await step('pageWebgl2',()=>{const c=document.createElement('canvas'),gl=c.getContext('webgl2');if(!gl)return {ok:false};
+    const d=gl.getExtension('WEBGL_debug_renderer_info');return {ok:true,renderer:d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),maxTex:gl.getParameter(gl.MAX_TEXTURE_SIZE)}});
+  await step('pageOffscreenWebgl2',()=>{if(typeof OffscreenCanvas==='undefined')return {ok:false,why:'no OffscreenCanvas'};return {ok:!!new OffscreenCanvas(4,4).getContext('webgl2')}});
+  // the app's own workers, each as the app starts it
+  await step('asmWorker',()=>workerCheck('asm-worker.js',null,d=>'ready' in d,30000));
+  await step('analysisWorker',()=>workerCheck('analysis-worker.js',{hello:1},d=>d.hello===1));
+  await step('calWorker',()=>workerCheck('cal-worker.js',{op:'hello'},d=>d.hello===1));
+  await step('smokeWorker',()=>workerCheck('smoke-worker.js',{go:1},d=>'webgl2' in d,30000));
+  await step('caches',async()=>{if(!self.caches)return {ok:false,why:'no window.caches'};const c=await caches.open('dw-keep-smoke'),o={ok:true};
+    // the app's own keys are relative (tag-request.js 'tagimg/<id>', resolved against capacitor://localhost/), so try that form and an https one
+    for(const [k,key] of [['relative','tagimg/smoke'],['https','https://dw.invalid/smoke']]){try{await c.put(new Request(key),new Response('x',{headers:{'content-type':'image/jpeg'}}));
+        const r=await c.match(new Request(key));o[k]=r?(await r.text())==='x':'put ok, match empty'}catch(e){o[k]='refused: '+errText(e)}}
+    o.keys=(await caches.keys()).filter(n=>n.startsWith('dw-'));await caches.delete('dw-keep-smoke');o.ok=o.relative===true;return o});
+  await step('indexedDB',async()=>{const o={};
+    try{const got=await idb('dw-smoke',{n:42});o.ok=!!got&&got.n===42}catch(e){o.ok=false;o.why=errText(e)}
+    // the app keeps pictures as Blobs (asm:out:<key>, assemble.js)
+    try{const got=await idb('dw-smoke-blob',{blob:new Blob([new Uint8Array([1,2,3,4])],{type:'image/jpeg'})});o.blob=!!got&&got.blob instanceof Blob&&got.blob.size===4}catch(e){o.blob='refused: '+errText(e)}
+    indexedDB.deleteDatabase('dw-smoke');indexedDB.deleteDatabase('dw-smoke-blob');
+    if(indexedDB.databases)o.databases=(await indexedDB.databases()).map(d=>d.name+'@'+d.version);return o});
+  await step('storage',async()=>{const o={};localStorage.setItem('dw_smoke','1');o.localStorage=localStorage.getItem('dw_smoke')==='1';localStorage.removeItem('dw_smoke');
+    try{o.sessionStorage=(sessionStorage.setItem('dw_smoke','1'),sessionStorage.getItem('dw_smoke')==='1')}catch(e){o.sessionStorage=errText(e)}
+    if(navigator.storage&&navigator.storage.persisted)o.persisted=await navigator.storage.persisted();
+    if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();o.quotaMB=Math.round((e.quota||0)/1e6);o.usageMB=Math.round((e.usage||0)/1e6)}
+    return o});
+  // a photo through Add's "One item" file input, as a picked photo arrives: the card gets its picture (not connected: no reading is asked)
+  await step('fileInput',async()=>{const tab=document.querySelector('[data-act="tabTap"][data-page="add"]');if(tab)tab.click();await sleep(400);
+    const input=/** @type {HTMLInputElement} */(document.querySelector('#add-one input[type=file]'));if(!input)return {ok:false,why:'no #add-one input'};
+    const blob=await jpeg(1200,900),file=new File([blob],'smoke.jpg',{type:'image/jpeg'}),dt=new DataTransfer();dt.items.add(file);input.files=dt.files;
+    input.dispatchEvent(new Event('change',{bubbles:true}));const H=globalThis.HOOK;
+    const ok=await until(()=>H&&H.queue&&H.queue[0]&&!H.queue[0].busy,20000),q=H&&H.queue&&H.queue[0];
+    return {ok:ok&&!!q&&!q.err,accept:input.accept,capture:input.getAttribute('capture'),card:q?Object.keys(q).filter(k=>!/^_/.test(k)).sort():null,err:q&&q.err||null,
+      photo:!!(q&&(q.photo||q.img||q.dataUrl)),cards:document.querySelectorAll('#add .card').length}});
+  R.pageErrors=pageErrors.slice(0,20);R.errLogAfter=localStorage.getItem('err_log');R.totalMs=ms();
+  const s=R.steps;R.summary={appReady:R.started,asmWorker:!!s.asmWorker?.ok,asmWorkerGl:!!s.asmWorker?.answer?.gl,analysisWorker:!!s.analysisWorker?.ok,calWorker:!!s.calWorker?.ok,
+    workerWebgl2:!!s.smokeWorker?.answer?.webgl2?.ok,pageWebgl2:!!s.pageWebgl2?.ok,cachesRelative:s.caches?.relative===true,cachesHttps:s.caches?.https===true,
+    indexedDB:!!s.indexedDB?.ok,indexedDBBlob:s.indexedDB?.blob===true,fileInput:!!s.fileInput?.ok,noServiceWorker:!s.env?.serviceWorker,plugins:(s.env?.plugins||[]).includes('Filesystem')};
+  const text=JSON.stringify(R);console.log('DW-SMOKE '+text);
+  const C=window.Capacitor,FS=C&&C.Plugins&&C.Plugins.Filesystem;
+  try{if(FS)await FS.writeFile({path:'dw-smoke.json',data:text,directory:'DOCUMENTS',encoding:'utf8'});R.wrote=!!FS}catch(e){console.log('DW-SMOKE write failed '+errText(e))}
+  const box=document.createElement('pre');box.id='dw-smoke';
+  box.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;margin:0;padding:60px 10px 10px;background:rgba(0,0,0,.85);color:#7f7;font:11px/1.35 ui-monospace,monospace;white-space:pre-wrap;pointer-events:none';
+  box.textContent='DW SMOKE '+ms()+' ms\n'+Object.entries(R.summary).map(([k,v])=>(v?'PASS ':'FAIL ')+k).join('\n')+(pageErrors.length?'\nerrors: '+pageErrors.slice(0,3).join(' | '):'');
+  document.body.appendChild(box);
+  // last: a camera input (capture="environment", as ui.js's close-up chooser) under the whole screen, a label as the app's are: the
+  // workflow taps the screen (idb) and its second screenshot shows what opens; the simulator has no camera. (A click from code opens
+  // nothing: WebKit wants a real tap, run 47897030708.)
+  const lab=document.createElement('label');lab.id='dw-smoke-cam';lab.style.cssText='position:fixed;inset:0;z-index:99998;display:block;background:transparent';
+  const cam=document.createElement('input');cam.type='file';cam.accept='image/*';cam.setAttribute('capture','environment');cam.className='vfile';lab.appendChild(cam);document.body.appendChild(lab);
+  cam.addEventListener('change',()=>console.log('DW-SMOKE camera input changed: '+cam.files.length+' file(s)'));
+  addEventListener('blur',()=>console.log('DW-SMOKE window blur (a picker took over)'));
+  lab.addEventListener('click',e=>console.log('DW-SMOKE camera label tapped (trusted '+e.isTrusted+')'));
+  console.log('DW-SMOKE camera input ready')}
+run().catch(e=>console.log('DW-SMOKE crashed '+errText(e)));
