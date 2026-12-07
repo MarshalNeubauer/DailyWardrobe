@@ -48,6 +48,28 @@ module.exports=async({ok,chromium,url,ROOT})=>{
     const a2=await A.p.evaluate(()=>{HOOK.cache={};HOOK.listOpen=true;HOOK.renderToday();const r=HOOK.dayRecs['2026-11-30'],o=HOOK.planFor()['2026-11-30'];return {prev:!!(r&&r.uniPrev),top:o.top&&o.top.id,off:!!document.querySelector('#unib:not(.on)')}});
     const after=await rec(A.p);
     ok(!a2.prev&&a2.top!=='ub'&&a2.off&&after===before,`"Back to plan" on B reaches A: the day exactly as before the tap, its own pick included (${JSON.stringify(a2)}${after===before?'':`; ${before} / ${after}`})`);
+    // ---- no coat with the uniform (2026-12-02): an overcoat owned and a cold day on both devices
+    const cold=p=>p.evaluate(()=>{HOOK.weather={'2026-11-30':{tmax:3,pop:0}};HOOK.cache={};HOOK.listOpen=true;HOOK.renderToday()});
+    const coat=p=>p.evaluate(()=>{HOOK.weather={'2026-11-30':{tmax:3,pop:0}};HOOK.cache={};HOOK.listOpen=true;HOOK.renderToday();const r=HOOK.dayRecs['2026-11-30']||{},o=HOOK.planFor()['2026-11-30'];
+      return {top:o.top&&o.top.id,coat:o.coat&&o.coat.id,forced:r.force?r.force.coat||null:null,tile:!!document.querySelector('.coat-tile')}});
+    await A.p.evaluate(async()=>{const it={id:'oc',type:'overcoat',primaryColor:'charcoal',pattern:'solid',added:+new Date(2026,8,1)};await HOOK.put(it);HOOK.items.push(it)});
+    await cold(A.p);await cold(B.p);await sync(A.p);await sync(B.p);
+    const c0=await coat(B.p);
+    ok(c0.top!=='ub'&&c0.coat==='oc',`the cold day as planned wears the overcoat on B (${JSON.stringify(c0)})`);
+    // A wears the uniform: no coat in its picks; B shows none
+    await A.p.evaluate(()=>HOOK.uniWear());await A.p.waitForFunction(()=>HOOK.dayRecs['2026-11-30']&&HOOK.dayRecs['2026-11-30'].uniPrev);await sync(A.p);await sync(B.p);
+    const c1=await coat(B.p),a1=await coat(A.p);
+    ok(c1.top==='ub'&&!c1.coat&&!c1.forced&&!c1.tile&&a1.top==='ub'&&!a1.coat,`a uniform worn on A on a cold day reaches B with no coat, forced or shown (A ${JSON.stringify(a1)}, B ${JSON.stringify(c1)})`);
+    await B.p.evaluate(()=>HOOK.uniBack());await B.p.waitForFunction(()=>!(HOOK.dayRecs['2026-11-30']&&HOOK.dayRecs['2026-11-30'].uniPrev));await sync(B.p);await sync(A.p);
+    const a2c=await coat(A.p);
+    ok(a2c.top!=='ub'&&a2c.coat==='oc',`"Back to plan" on B brings A's overcoat back (${JSON.stringify(a2c)})`);
+    // a record from an older app: the uniform forced with the coat; it syncs as it is, and neither device shows the coat
+    await A.p.evaluate(async()=>{await HOOK.saveDay({date:'2026-11-30',force:{top:'ub',bot:'up',shirt:'ut',shoes:'uc',belt:'ul',socks:'uk',watch:'w1',coat:'oc'},uniPrev:{}})});
+    await sync(A.p);await sync(B.p);
+    const a3=await coat(A.p),b3=await coat(B.p);
+    ok(a3.top==='ub'&&b3.top==='ub'&&!a3.coat&&!b3.coat&&!b3.tile&&a3.forced==='oc'&&b3.forced==='oc',`an older record forcing a coat with the uniform: kept as it is on both devices, no coat shown on either (A ${JSON.stringify(a3)}, B ${JSON.stringify(b3)})`);
     ok(!A.errs.length&&!B.errs.length,`no page errors (${[...A.errs,...B.errs].join('; ')})`);
   }finally{await browser.close()}
 };
+// the real planner (not tests/fixedplan.js): no coat with the uniform is the planner's rule (2026-12-02)
+module.exports.realPlanner=true;

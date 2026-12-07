@@ -14,6 +14,8 @@ module.exports=async({ok,engines,url,settle})=>{
     try{browser=await launch()}catch(e){ok(false,`${eng}: the browser starts (${e.message.split('\n')[0]})`);continue}
     try{await run(eng,browser,{ok,url,settle})}finally{await browser.close()}}
 };
+// the real planner (not tests/fixedplan.js): no coat with the uniform is the planner's rule (2026-12-02)
+module.exports.realPlanner=true;
 const K='2026-11-30';
 // a made-up wardrobe: three suits and their pieces, the uniform pieces, and the blouse worn on Nov 24 with the tan T-shirt, the tan belt,
 // the tan socks and the black watch (the fallbacks would take the coyote ones and the day's planned watch)
@@ -126,9 +128,10 @@ async function run(eng,browser,{ok,url,settle}){
   await shot('5-back-390-light');
   await toastUndo();await p.waitForFunction(()=>document.querySelector('#unib.on'));
   ok(true,`${T}Undo of "Back to plan" wears the uniform again`);
-  // the record with rec.uniPrev plans as the same record without it (no planner reads it)
+  // the record with rec.uniPrev plans as the same record without it (no planner reads it); both planned afresh (the real planner's kept
+  // month may predate the last record)
   const pu=await p.evaluate(k=>{const sig=()=>JSON.stringify(Object.entries(HOOK.planMonth(2026,10)).map(([d,o])=>[d,HOOK.idsOf(o)]))+JSON.stringify(Object.entries(HOOK.planMonth(2026,11)).map(([d,o])=>[d,HOOK.idsOf(o)]));
-    const a=sig(),r=HOOK.dayRecs[k],c={...r};delete c.uniPrev;HOOK.dayRecs[k]=c;HOOK.cache={};const b=sig();HOOK.dayRecs[k]=r;HOOK.cache={};HOOK.renderToday();return a===b},K);
+    HOOK.cache={};const a=sig(),r=HOOK.dayRecs[k],c={...r};delete c.uniPrev;HOOK.dayRecs[k]=c;HOOK.cache={};const b=sig();HOOK.dayRecs[k]=r;HOOK.cache={};HOOK.renderToday();return a===b},K);
   ok(pu,`${T}rec.uniPrev changes no plan`);
   await p.locator('#unib').tap();await p.waitForFunction(()=>document.querySelector('#unib:not(.on)'));await settle(p,300);
 
@@ -158,6 +161,45 @@ async function run(eng,browser,{ok,url,settle}){
   const ahead=await p.evaluate(()=>{const r=HOOK.dayRecs['2026-12-1'];return {top:r.force.top,ids:'ids' in r}});
   ok(ahead.top==='ub'&&!ahead.ids,`${T}on a coming day too ("Wearing your uniform on Tue, Dec 1."), its record holding no pieces ahead of the day`);
   await toastUndo();await p.waitForFunction(()=>!(HOOK.dayRecs['2026-12-1']&&HOOK.dayRecs['2026-12-1'].uniPrev));
+
+  // ---- no coat with the uniform (the owner, 2026-12-02: "if I'm in uniform it won't add or suggest an overcoat"): a cold Nov 30 and Dec 1
+  // with an overcoat owned: the planned day has it; the Wear uniform button forces none and Today shows none (no coat tile, no Coat row);
+  // "Back to plan" brings the coat back; a record from before forcing a coat with the uniform shows none and keeps the coat's id; a past
+  // uniform day recorded with a coat shows none; Pack, the score and the notes ask for none; the cold non-uniform day keeps its coat
+  await p.evaluate(()=>{HOOK.toastDrop&&HOOK.toastDrop()});
+  await p.evaluate(SETUP);
+  await p.evaluate(()=>{HOOK.items.push({id:'oc',type:'overcoat',primaryColor:'charcoal',pattern:'solid',added:+new Date(2026,8,1)});
+    HOOK.weather={'2026-11-30':{tmax:3,pop:0},'2026-12-1':{tmax:3,pop:0}};HOOK.dayRecs['2026-11-24'].ids.coat='oc';HOOK.cache={};HOOK.listOpen=true;HOOK.renderToday()});await settle(p,300);
+  const coatNow=()=>p.evaluate(k=>{const o=HOOK.planFor()[k],r=HOOK.dayRecs[k]||{},list=document.querySelector('#today .list'),rt=HOOK.rateOutfit(o);
+    return {top:o.top&&o.top.id,coat:o.coat&&o.coat.id,force:r.force||null,prevCoat:r.uniPrev&&r.uniPrev.force?r.uniPrev.force.coat||null:null,tile:!!document.querySelector('.coat-tile'),
+      row:!!list&&/Overcoat|\bCoat\b/.test(list.textContent),wx:rt.checks.filter(c=>/coat/.test(c.why||'')).length,notes:o.notes.filter(t=>/coat/i.test(t)).length}},K);
+  const c1=await coatNow();
+  ok(c1.top!=='ub'&&c1.coat==='oc'&&c1.tile,`${T}a cold day as planned wears the overcoat (${JSON.stringify(c1)})`);
+  await p.locator('#unib').tap();await p.waitForFunction(k=>HOOK.dayRecs[k]&&HOOK.dayRecs[k].uniPrev&&document.querySelector('#unib.on'),K);await settle(p,300);
+  const c2=await coatNow();
+  ok(c2.top==='ub'&&!c2.coat&&!('coat' in c2.force)&&!c2.tile&&!c2.row&&!c2.wx&&!c2.notes,`${T}Wear uniform on that cold day: no coat forced, planned or shown, no Coat row, no coat in the score or notes (${JSON.stringify(c2)})`);
+  await p.locator('#unib').tap();await p.waitForFunction(k=>!(HOOK.dayRecs[k]&&HOOK.dayRecs[k].uniPrev)&&document.querySelector('#unib:not(.on)'),K);await settle(p,300);
+  const c3=await coatNow();
+  ok(c3.top!=='ub'&&c3.coat==='oc'&&c3.tile,`${T}"Back to plan" brings the overcoat back (${JSON.stringify(c3)})`);
+  // a record from before 2026-12-02: the uniform forced with the day's coat, its uniPrev forcing the coat too
+  await p.evaluate(async k=>{const f={top:'ub',bot:'up',shirt:'ut2',shoes:'uc',belt:'ul2',socks:'uk2',watch:'w2',coat:'oc'};
+    await HOOK.saveDay({date:k,force:f,uniPrev:{force:{coat:'oc'}}});HOOK.cache={};HOOK.listOpen=true;HOOK.renderToday()},K);await settle(p,300);
+  const c4=await coatNow();
+  ok(c4.top==='ub'&&!c4.coat&&c4.force.coat==='oc'&&c4.prevCoat==='oc'&&!c4.tile&&!c4.row&&!c4.wx,`${T}a record from before forcing a coat with the uniform: no coat shown, the record keeps the coat's id (${JSON.stringify(c4)})`);
+  // the painter's master (asm-cm-job.js asmCmKindOf, #733: a coat day paints on a coat kind once the manifest lists it): with every coat
+  // kind listed, the old record's uniform day picks no coat kind, while the cold day after, not in uniform, does
+  const ck=await p.evaluate(()=>{const keep=HOOK.asmCmMf,all={};for(const b of ['suit','suit-open','vest','shirt-tie','shirt-open'])for(const s of ['','-coat','-rain'])all[HOOK.asmCmKey(b+s,'master')]=1;
+    HOOK.asmCmMf={keys:all};const u=HOOK.planMonth(2026,10)['2026-11-30'],d=HOOK.planMonth(2026,11)['2026-12-1'];const r={uni:HOOK.asmCmKindOf(u),uniCoat:u.coat&&u.coat.id,next:HOOK.asmCmKindOf(d),nextCoat:d.coat&&d.coat.id};HOOK.asmCmMf=keep;return r});
+  ok(!/-(coat|rain)$/.test(String(ck.uni))&&!ck.uniCoat&&/-coat$/.test(String(ck.next))&&ck.nextCoat==='oc',`${T}the painter picks no coat master for the uniform day (old record forcing a coat), but does for the cold suit day after (${JSON.stringify(ck)})`);
+  const pk=await p.evaluate(()=>{const P=HOOK.planMonth(2026,10),Q=HOOK.planMonth(2026,11),past=P['2026-11-24'],d1=Q['2026-12-1'];
+    const keep=HOOK.items;HOOK.items=keep.filter(i=>i.id!=='oc');HOOK.cache={};const o=HOOK.planMonth(2026,10)['2026-11-30'],x=HOOK.planMonth(2026,11)['2026-12-1'];
+    const lines=HOOK.packList([{k:'2026-11-30',o}],[]).groups.flatMap(g=>g.lines).filter(l=>l.key==='x-coat').length,lines2=HOOK.packList([{k:'2026-12-1',o:x}],[]).groups.flatMap(g=>g.lines).filter(l=>l.key==='x-coat').length;
+    const notes=o.notes.filter(t=>/overcoat|raincoat/i.test(t)).length,notes2=x.notes.filter(t=>/overcoat|raincoat/i.test(t)).length;
+    HOOK.items=keep;HOOK.cache={};HOOK.renderToday();return {past:past.frozen&&past.top&&past.top.id,pastCoat:past.coat&&past.coat.id,rec:HOOK.dayRecs['2026-11-24'].ids.coat,d1:d1.top&&d1.top.id,d1Coat:d1.coat&&d1.coat.id,lines,lines2,notes,notes2}});
+  ok(pk.past==='ub'&&!pk.pastCoat&&pk.rec==='oc',`${T}a past uniform day recorded with a coat shows none, its record unchanged (${JSON.stringify(pk)})`);
+  ok(pk.d1!=='ub'&&pk.d1Coat==='oc',`${T}the cold day after, not in uniform, still wears the overcoat`);
+  ok(!pk.lines&&!pk.notes&&pk.lines2===1&&pk.notes2===1,`${T}with no coat owned, the uniform day asks for none in Pack or its notes; the day after still does`);
+  await p.evaluate(async k=>{await HOOK.saveDay({date:k});HOOK.weather={};HOOK.cache={};HOOK.renderToday()},K);
 
   // ---- a tester without the pieces: the button shows; a tap asks; Cancel adds nothing; Add and wear adds and wears; Undo takes them out
   await p.evaluate(()=>{HOOK.toastDrop&&HOOK.toastDrop()});
