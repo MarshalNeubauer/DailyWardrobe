@@ -1,5 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	a9a3a3f52fef4f23b8a0
+# tested	bc3e9f3422683b838a2a
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -4965,6 +4965,7 @@ care.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	clockFix
 care.test.js	tag-request.js	<loaded>
 care.test.js	tagging.js	<loaded>
 care.test.js	tests/fixedplan.js	<any>
+care.test.js	tests/webkit.js	<any>
 care.test.js	theme.js	<loaded>	applyTheme
 care.test.js	toast.js	<loaded>	toast	toastOff	undoHere
 care.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold	todayBusy
@@ -6434,7 +6435,6 @@ colors.test.js	pickscore.js	<loaded>
 colors.test.js	planner-dials.js	<loaded>	dCol	dJacket	dLin	dStretch	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	intChr	intHx	intLabs	pairSeen	surfOf
 colors.test.js	planner-rules.js	<loaded>	accFams	accMetal	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	clipAllowed	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkMode	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalShirt	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lightTop	lockStale	lookRepeat	metalOf	metalSame	nearCost	occTop	oddA	oddCol	oddVestRate	oddVests	oddWeight	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirt	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockBright	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tie	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	top	topGw	uniformSplit	wardStart	watchFit	withColRun
 colors.test.js	planner.js	<loaded>	aheadBlazerDue	aheadClothes	buildPlan	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	oddCareAdd	oddCareSeed	oddKey	oddPairs	oddPut	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	recAt	rerollOf	restoreLast	simFavNote	simFixedAhead	simLockOf	simNextJacket	simOddAhead	simOddVest	simOddWorn	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
-colors.test.js	planner.js	<loaded>	aheadBlazerDue	aheadClothes	buildPlan	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	oddCareAdd	oddCareSeed	oddKey	oddPairs	oddPut	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	restoreLast	simFavNote	simFixedAhead	simLockOf	simNextJacket	simOddAhead	simOddVest	simOddWorn	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 colors.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go
 colors.test.js	safety.js	<loaded>	@addEventListenererror	@forconstkofpointerupclickaddEventListenerk	dbWatch	errList	errMsg	errNoise	errNote	errSoon	errTell	errWhere	guardUnsaved	pruneTagImgs	safetyStart
 colors.test.js	scorecard.js	<loaded>	cardLabel	dialHtml	dialTone	dialsFor	ordinal	outfitKey	rankFor	rankLine	rerollHtml	scoreCard	scoreTap	swapsHtml	toggleScore	weekOf	weekVariety	weeksHtml	whyText	wxLine
@@ -10196,6 +10196,7 @@ history.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	
 history.test.js	tag-request.js	<loaded>
 history.test.js	tagging.js	<loaded>
 history.test.js	tests/fixedplan.js	<any>
+history.test.js	tests/webkit.js	<any>
 history.test.js	theme.js	<loaded>	applyTheme
 history.test.js	toast.js	<loaded>
 history.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>cancelHold
@@ -11546,6 +11547,7 @@ lookbeta.test.js	sync.js	<loaded>	afterPull	backedUpWords	clockLearn	localState	
 lookbeta.test.js	tag-request.js	<loaded>	describeEstimate	readEstimate	tagImgOf	visTok
 lookbeta.test.js	tagging.js	<loaded>	confTxt	tagNotes
 lookbeta.test.js	tests/fixedplan.js	<any>
+lookbeta.test.js	tests/webkit.js	<any>
 lookbeta.test.js	theme.js	<loaded>	applyTheme
 lookbeta.test.js	toast.js	<loaded>	toast	toastOff	undoHere
 lookbeta.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -22143,6 +22145,7 @@ stylea11y.test.js	sync.js	<any>	<loaded>	afterPull	pulledYet	scheduleSync	setSyn
 stylea11y.test.js	tag-request.js	<any>	<loaded>	tagStatsCard
 stylea11y.test.js	tagging.js	<any>	<loaded>	tagNotes
 stylea11y.test.js	tests/fixedplan.js	<any>
+stylea11y.test.js	tests/webkit.js	<any>
 stylea11y.test.js	theme.js	<any>	<loaded>	@apreferscolorschemedark.addEventListenerchange	applyTheme
 stylea11y.test.js	toast.js	<any>	<loaded>	toastDrop	undoOff
 stylea11y.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constroot$today}	@{constroot$today}>@root.addEventListenerclick	todayCovered
@@ -22265,6 +22268,7 @@ sw.test.js	tag-request.js	<any>	<loaded>
 sw.test.js	tagging.js	<any>	<loaded>
 sw.test.js	tests/fixedplan.js	<any>
 sw.test.js	tests/safeport.js	<any>
+sw.test.js	tests/webkit.js	<any>
 sw.test.js	theme.js	<any>	<loaded>	applyTheme
 sw.test.js	toast.js	<any>	<loaded>	toast	toastOff
 sw.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constroot$today}
@@ -23401,6 +23405,7 @@ takeoff.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
 takeoff.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	syncLaterRun	syncNeedsPull	syncNow	syncOnce	syncPaused	syncStart	syncWaiting	tabTell
 takeoff.test.js	tag-request.js	<loaded>
 takeoff.test.js	tagging.js	<loaded>
+takeoff.test.js	tests/webkit.js	<any>
 takeoff.test.js	theme.js	<loaded>	applyTheme
 takeoff.test.js	toast.js	<loaded>
 takeoff.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>cancelHold	moveRecs
@@ -24932,7 +24937,7 @@ uniform.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRender	fi
 uniform.test.js	pickscore.js	<loaded>	bootsOff	keepHand	keepOff	pocketOn	suitPants
 uniform.test.js	planner-dials.js	<loaded>	dAnd	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dWho	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	lowFirstD	pairSeen	surfOf
 uniform.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalShirt	formalTie	formalTop	groupsNear	idsAhead	isCamo	isFavItem	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	occTop	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirt	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockBright	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tie	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	top	topGw	uniformSplit	wardStart	watchFit	withColRun
-uniform.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	aheadOccSuit	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	oddCareAdd	oddCareSeed	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	simFavNote	simFixedAhead	simLockOf	simOddVest	simOddWorn	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
+uniform.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	aheadOccSuit	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	oddCareAdd	oddCareSeed	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	recAt	rerollOf	simFavNote	simFixedAhead	simLockOf	simOddVest	simOddWorn	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 uniform.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>go
 uniform.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 uniform.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	failText	itemWord	lowFirst	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	rerollHtml	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
@@ -24949,6 +24954,7 @@ uniform.test.js	sync-status.js	<loaded>	@onbackupchanged	showSyncStatus
 uniform.test.js	sync.js	<loaded>	afterPull	pulledYet	scheduleSync	setSyncStatus	syncLaterRun	syncNeedsPull	syncNow	syncOnce	syncPaused	syncStart	syncWaiting	tabTell
 uniform.test.js	tag-request.js	<loaded>
 uniform.test.js	tagging.js	<loaded>
+uniform.test.js	tests/webkit.js	<any>
 uniform.test.js	theme.js	<loaded>	applyTheme
 uniform.test.js	toast.js	<loaded>	toast	toastDrop	undoHere	undoOff
 uniform.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayFree
@@ -25040,7 +25046,7 @@ uniformsync.test.js	photos.js	<loaded>	aAn	asmLive	fetchItemPic	fetchRemoteRende
 uniformsync.test.js	pickscore.js	<loaded>	bootsOff	keepHand	keepOff	pocketOn	suitPants
 uniformsync.test.js	planner-dials.js	<loaded>	dCol	dJacket	dLin	dNew	dPiece	dStretch	dWhen	dWho	dialFreshness	dialHarmony	dialInterest	dialLook	dialOccasion	dialSum	dialTexture	dialVariety	intChr	intHx	intLabs	pairSeen	surfOf
 uniformsync.test.js	planner-rules.js	<loaded>	accFams	aheadShirt	aheadTie	beltFit	beltWait	blackOnBlack	clothesHard	clothesScore	colourRepeat	colsOf	colsOf0	comboRepeat	darkJkt	darkShirt	darkUnderLight	fam	favItemSet	favLookOf	favLooks	favPair	favRead	finish	formalTie	formalTop	groupsNear	idsAhead	isCamo	jacketGroup	leatherGroup	lockStale	lookRepeat	metalOf	metalSame	nearCost	oneColor	outfitScore	pairRepeat	pairScore	pantsAsJacket	patInfo	patsHard	patsOf	patternScore	pcol	shirtGroup	shirtJacketHard	shirtLook	shirtRepeat	shirtScore	shoeClash	shoeCtx	shoeFormality	shoeScore	shoeSuits	sockBold	sockDayScore	sockEcho	sockFormalDay	sockMatFit	sockScore	spokenCol	tieAsShirt	tieFlat	tieGroup	tieLook	tieLum	tieRepeat	tieScore	tieShirtHard	topGw	uniformSplit	wardStart	watchFit	withColRun
-uniformsync.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	oddCareAdd	oddCareSeed	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	rerollOf	simFavNote	simFixedAhead	simLockOf	simOddVest	simOddWorn	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
+uniformsync.test.js	planner.js	<any>	<loaded>	aheadBlazerDue	aheadClothes	chooseAccessories	chooseClothes	chooseJacket	chooseLeather	clothesCands	clothesChooser	clothesLook	clothesPick	clothesRepeats	clothesShortlist	dayDress	dayHandPicks	dayLock	dayPool	dayPools	dayRest	dayShoes	dayTake	dayWash	frozenOutfit	leatherPick	lookLeather	metalsWhy	oddCareAdd	oddCareSeed	outfit	outfitNotes	planLook	planSim	planStart	rateBelt	rateComplete	rateFormality	rateFuneral	rateHarmony	rateLeather	rateMetals	rateOutfit	ratePants	ratePatterns	ratePocket	rateShirt	rateShirtPants	rateShoes	rateSocks	rateStrap	rateTieJacket	rateTieShirt	rateTotal	rateVariety	rateWeather	rateWedding	recAt	rerollOf	simFavNote	simFixedAhead	simLockOf	simOddVest	simOddWorn	simPlanDay	simRemember	simStart	simSumUp	simUpTo	simWorkday	simWorn	takeClothes	takeOff
 uniformsync.test.js	remind.js	<loaded>	remindAny	remindCareOn	remindHidden	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go
 uniformsync.test.js	safety.js	<loaded>	dbWatch	errReporting	errSend	errSoon	pruneTagImgs	safetyStart
 uniformsync.test.js	scorecard.js	<loaded>	cardLabel	dialCycle	dialHtml	dialTone	dialsFor	itemWord	ordinal	outfitKey	rankFill	rankFor	rankLine	rankPools	rankWorker	rerollHtml	scoreCard	swapsHtml	weekOf	weekVariety	weeksHtml	whyText	wxLine
@@ -25072,7 +25078,7 @@ uniformsync.test.js	who.js	<loaded>	acctRole	applyRole	rememberRole
 uniformsync.test.js	worker.js	<loaded>	corsFor	fetch	serve
 uniformsync.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 uniformsync.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
-uniformsync.test.js	worker/invites.js	handleInvites	invitesGet
+uniformsync.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
 uniformsync.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
 uniformsync.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 uniformsync.test.js	worker/photostore.js	<loaded>	isPhoto	phCollect	putPhotos	splitPhotos	storePhotos
