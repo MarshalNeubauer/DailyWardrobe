@@ -2599,6 +2599,20 @@
 - window (`dueDay`): the local clock from 15 min before to now, so 23:46–23:59 fires at the 23:45–00:00 run (for the day before), a skipped hour fires at the run jumping over it, a repeated hour sends once; `tests/workerfix.test.js`
 - secrets `VAPID_PUBLIC_KEY` (base64url 65-byte public point), `VAPID_PRIVATE_KEY` (base64url 32-byte scalar), variable `VAPID_SUBJECT` (the app's https address); `tests/remind.test.js`
 
+### `native/`
+
+- the iOS app (plan: C:\code\appstore\PLAN.md): the web app's files in a Capacitor shell, served from `capacitor://localhost`; not served by GitHub Pages, not in sw.js `ASSETS`, so no `CACHE` rule; tests/impact.js `NATIVE`: a change here alone selects no test
+- `native/package.json` (own `package-lock.json`, `npm ci` in native/) holds Capacitor 9 (core, ios, cli) and the plugins filesystem, share, local-notifications, splash-screen, geolocation; the root package.json is unchanged
+- `native/capacitor.config.json`: appId `io.github.marshalneubauer.dailywardrobe`, appName "Daily Wardrobe", `webDir` www, `ios.contentInset` never, background #101820; Xcode scheme stays "App"; never set `server.url` (a "repackaged website" rejection)
+- `node native/copy-web.js` copies exactly sw.js's `ASSETS` into native/www/ (git-ignored), writes `native-build.json` ({web, cache}), then `npx cap sync ios`; `--smoke` adds the smoke check, `--no-sync` copies only
+- `native/ios/App/` is the Xcode project (Capacitor 9's SwiftUI template, Swift Package Manager, no CocoaPods), committed; `App/App/public`, `config.xml`, `capacitor.config.json` and `CapApp-SPM/symlinks` are made by `cap sync`
+- `cap add ios` runs on Windows up to the plugin links (symlink EPERM): Package.swift's plugin list comes from the macOS runner's `cap sync` (the `ios-project` artifact); commit that file from the artifact when the plugins change
+- Info.plist holds the usage strings (camera, photo library, photo library add, location when in use) and `ITSAppUsesNonExemptEncryption` false; the camera ends the app without `NSCameraUsageDescription`; `native/ci/smoke-report.js` fails the run if one is missing
+- launch screen: `LaunchScreen.storyboard`, #101820 with the `Splash` image (icon-512.png) centered at 160 pt; app icon `AppIcon-1024.png`, a placeholder upscale of icon-512.png on #101820 until the 1024 source (D4)
+- `native/version.json` `marketing` is the store version (raise by hand per release); build number `<CACHE number>.<run number>`
+- `.github/workflows/ios.yml`: `simulator` on pull requests touching native/ or the workflow and "Run workflow" (upload unchecked): `cap sync`, simulator build, `native/ci/smoke.sh`, summary; `upload` on tags `ios-v*` or "Run workflow" with upload: ends successfully doing nothing without `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` and `APPLE_TEAM_ID`; `native/ExportOptions.plist` (app-store-connect, destination upload)
+- the smoke check (`native/smoke/smoke.js`, `smoke-worker.js`; only in `--smoke` builds): after `appReady` checks the app's three module workers, WebGL2 on the page and in a worker, Cache Storage (relative and https keys), IndexedDB (objects and Blobs), storage, a photo through Add's file input (`HOOK.queue`), then clicks a camera input; writes Documents/dw-smoke.json (Filesystem plugin), a `DW-SMOKE` console line and an overlay; the `smoke` artifact keeps it with two screenshots and the logs
+
 ### `README.md`
 
 - covers what the app is, joining by invite link, privacy, hosting (GitHub Pages + the Cloudflare Worker), running the tests

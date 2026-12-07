@@ -1,0 +1,161 @@
+name: iOS app
+# The iOS app: the web app's files (sw.js ASSETS, native/copy-web.js) in a Capacitor shell (native/, the Xcode project in native/ios/App).
+#   simulator  builds the app for the iOS simulator with the smoke check (native/smoke/smoke.js), boots an iPhone simulator, starts the
+#              app and reports what WKWebView on capacitor://localhost gives the app (workers, WebGL2, Cache Storage, IndexedDB, a photo
+#              through Add's file input) in the run's summary; artifacts: `smoke` (results, screenshots, logs) and `ios-project` (native/ios
+#              after `cap sync`, to commit when Capacitor changed it). Fails only when the app doesn't start or a usage string is missing.
+#   upload     archives, signs (cloud-managed, the App Store Connect API key) and uploads to App Store Connect / TestFlight. Only on a
+#              tag ios-v* or "Run workflow" with upload checked, and only with the secrets ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 and the
+#              variable APPLE_TEAM_ID (PLAN.md, owner to-do 6): without them it says so and ends successfully, doing nothing.
+# Runs on pull requests that touch native/ or this file, never on every push; it deploys nothing to GitHub Pages or the worker.
+# Build number: <CACHE number>.<run number> (593.14: which web version is inside); version: native/version.json "marketing".
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: 'Archive and upload to App Store Connect (needs the Apple secrets)'
+        type: boolean
+        required: false
+        default: false
+  push:
+    tags: ['ios-v*']
+  pull_request:
+    paths: ['native/**', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  BUNDLE_ID: io.github.marshalneubauer.dailywardrobe
+jobs:
+  simulator:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.upload)
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X/Contents/Developer"; fi
+          xcodebuild -version
+      - name: Capacitor (native/package-lock.json)
+        working-directory: native
+        run: npm ci --no-audit --no-fund
+      - name: The web app and the smoke check into the project (copy-web.js --smoke; cap sync ios)
+        id: web
+        run: |
+          node native/copy-web.js --smoke | tee "$RUNNER_TEMP/copy.txt"
+          echo "web=$(sed -n 's/^web version //p' "$RUNNER_TEMP/copy.txt")" >> "$GITHUB_OUTPUT"
+          echo "marketing=$(node -p "require('./native/version.json').marketing")" >> "$GITHUB_OUTPUT"
+      - name: What cap sync changed in the committed project
+        run: |
+          git status --porcelain -- native/ios
+          git diff --stat -- native/ios
+          git diff -- native/ios | head -n 200
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-project
+          path: |
+            native/ios
+            !native/ios/App/App/public
+            !native/ios/App/CapApp-SPM/symlinks
+          retention-days: 14
+      - name: Build for the simulator
+        run: |
+          code=0
+          xcodebuild -project native/ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" \
+            MARKETING_VERSION=${{ steps.web.outputs.marketing }} CURRENT_PROJECT_VERSION=${{ steps.web.outputs.web }}.${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/build.log" 2>&1 || code=$?
+          grep -E 'error:|warning:|BUILD (SUCCEEDED|FAILED)' "$RUNNER_TEMP/build.log" | sort -u | head -n 80 || true
+          [ $code -eq 0 ] || tail -n 60 "$RUNNER_TEMP/build.log"
+          exit $code
+      - name: Smoke check in the simulator
+        run: |
+          mkdir -p "$RUNNER_TEMP/smoke"; cp "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/smoke/" || true
+          bash native/ci/smoke.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/smoke"
+      - name: The smoke check's results
+        if: always()
+        run: node native/ci/smoke-report.js "$RUNNER_TEMP/smoke" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke
+          path: ${{ runner.temp }}/smoke/
+          retention-days: 14
+
+  upload:
+    if: startsWith(github.ref, 'refs/tags/ios-v') || (github.event_name == 'workflow_dispatch' && inputs.upload)
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      # no secrets (none are set before the owner's Apple enrollment): say so and stop, successfully
+      - name: The Apple secrets
+        id: gate
+        env:
+          K: ${{ secrets.ASC_KEY_ID }}
+          I: ${{ secrets.ASC_ISSUER_ID }}
+          P: ${{ secrets.ASC_KEY_P8 }}
+          T: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$K" ] && [ -n "$I" ] && [ -n "$P" ] && [ -n "$T" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "ok=false" >> "$GITHUB_OUTPUT"
+          msg="No upload: the secrets ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 and the variable APPLE_TEAM_ID are not all set (PLAN.md, owner to-do 6)."
+          echo "::notice title=iOS upload skipped::$msg"; echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.gate.outputs.ok == 'true'
+        uses: actions/checkout@v5
+      - if: steps.gate.outputs.ok == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Xcode
+        if: steps.gate.outputs.ok == 'true'
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X/Contents/Developer"; fi
+          xcodebuild -version
+      - name: Capacitor and the web app (copy-web.js; cap sync ios)
+        if: steps.gate.outputs.ok == 'true'
+        id: web
+        run: |
+          (cd native && npm ci --no-audit --no-fund)
+          node native/copy-web.js | tee "$RUNNER_TEMP/copy.txt"
+          echo "web=$(sed -n 's/^web version //p' "$RUNNER_TEMP/copy.txt")" >> "$GITHUB_OUTPUT"
+          echo "marketing=$(node -p "require('./native/version.json').marketing")" >> "$GITHUB_OUTPUT"
+      - name: Archive and upload (signed in the cloud with the API key)
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          KEY="$RUNNER_TEMP/AuthKey.p8"; printf '%s\n' "$ASC_KEY_P8" > "$KEY"; chmod 600 "$KEY"
+          trap 'rm -f "$KEY"' EXIT
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          mkdir -p "$RUNNER_TEMP/keep"; code=0
+          xcodebuild -project native/ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" archive DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            MARKETING_VERSION=${{ steps.web.outputs.marketing }} CURRENT_PROJECT_VERSION=${{ steps.web.outputs.web }}.${{ github.run_number }} \
+            "${AUTH[@]}" > "$RUNNER_TEMP/keep/archive.log" 2>&1 || code=$?
+          grep -E 'error:|ARCHIVE (SUCCEEDED|FAILED)' "$RUNNER_TEMP/keep/archive.log" | sort -u | head -n 80 || true
+          [ $code -eq 0 ] || { tail -n 60 "$RUNNER_TEMP/keep/archive.log"; exit $code; }
+          sed "s/__TEAM__/$APPLE_TEAM_ID/" native/ExportOptions.plist > "$RUNNER_TEMP/ExportOptions.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/out" "${AUTH[@]}" > "$RUNNER_TEMP/keep/export.log" 2>&1 || code=$?
+          tail -n 40 "$RUNNER_TEMP/keep/export.log"
+          [ $code -eq 0 ] || exit $code
+          cp -R "$RUNNER_TEMP/App.xcarchive/dSYMs" "$RUNNER_TEMP/keep/" 2>/dev/null || true
+          cp "$RUNNER_TEMP"/out/*.ipa "$RUNNER_TEMP/keep/" 2>/dev/null || true
+          echo "Uploaded build ${{ steps.web.outputs.marketing }} (${{ steps.web.outputs.web }}.${{ github.run_number }})" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.gate.outputs.ok == 'true'
+        with:
+          name: ios-build
+          path: ${{ runner.temp }}/keep/
+          retention-days: 14

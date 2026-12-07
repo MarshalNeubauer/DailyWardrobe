@@ -321,6 +321,9 @@ const save=async(root,results,all,passed,fixedOf)=>{const out=load(root)||new Ma
 
 /* ---------- choosing ---------- */
 const FULL=/^(?:tests\/run\.js|tests\/impact\.js|tests\/fixedplan\.js|tests\/childrec\.js|tests\/webkit\.js|package(?:-lock)?\.json)$/;   // (fixedplan.js is put into the pages of most tests, not served: nothing records it; childrec.js records what child processes read; webkit.js is run.js's own: the engines every file gets, and every test under --webkit)
+/* the iOS app's shell (native/: Capacitor, the Xcode project, copy-web.js; .github/workflows/ios.yml builds and checks it): no test
+   runs it and phones never load it (not in sw.js ASSETS, so no CACHE rule), so like the docs it alone selects no test */
+const NATIVE=f=>f.startsWith('native/');
 const servedFile=f=>!f.includes('/')&&/\.(?:js|html|css|webmanifest|png|svg|ico)$/.test(f)&&f!=='worker.js';
 /* the worker: worker.js (the entry) and its ES modules in worker/ (2026-11-14): one world of its own, run in Node, recorded function by function */
 const workerFile=f=>f==='worker.js'||/^worker\/[^/]+\.js$/.test(f);
@@ -333,7 +336,7 @@ const pick=(map,all,changes)=>{const out=new Map(),add=(t,why)=>{if(all.includes
     if(FULL.test(f))return {all:true,why:f+' changed'};
     if(c.kind==='test'){add(f.slice(6),'edited');continue}
     if(c.kind==='named'){for(const t of c.tests)add(t,'names '+c.name);continue}
-    if(!/\.md$/.test(f))real=true;
+    if(!/\.md$/.test(f)&&!NATIVE(f))real=true;
     for(const t of users(f,k=>k===ANY))add(t,'reads '+f);
     if(c.kind==='js'||c.kind==='css'){for(const u of c.units)for(const t of users(f,k=>k===u))add(t,(c.kind==='js'?'runs '+u+(u[0]==='@'?'':'()'):'uses the rule '+u)+' in '+f);
       if(c.top)for(const t of users(f,()=>true))add(t,'loads '+f)}

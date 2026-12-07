@@ -1,0 +1,21 @@
+{
+  "name": "daily-wardrobe-native",
+  "private": true,
+  "description": "Daily Wardrobe's iOS app: the web app's files (sw.js ASSETS, copied by copy-web.js) in a Capacitor shell",
+  "scripts": {
+    "copy-web": "node copy-web.js",
+    "smoke": "node copy-web.js --smoke"
+  },
+  "dependencies": {
+    "@capacitor/core": "9.1.1",
+    "@capacitor/ios": "9.1.1",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/geolocation": "9.0.0",
+    "@capacitor/local-notifications": "9.0.0",
+    "@capacitor/share": "9.0.2",
+    "@capacitor/splash-screen": "9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.1"
+  }
+}

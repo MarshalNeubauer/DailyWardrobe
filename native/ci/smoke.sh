@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# The iOS smoke check (.github/workflows/ios.yml, macOS runner): boots an iPhone simulator, installs the app built with
+# `copy-web.js --smoke`, starts it and waits for the page's results (Documents/dw-smoke.json, written by native/smoke/smoke.js through
+# the Filesystem plugin). Keeps the results, two screenshots, the app's console and system log in $OUT.
+#   native/ci/smoke.sh <App.app> <out dir>
+set -uo pipefail
+APP="$1"; OUT="$2"; BUNDLE=io.github.marshalneubauer.dailywardrobe; WAIT=${SMOKE_WAIT:-240}
+mkdir -p "$OUT"
+
+# the newest iOS runtime, and an iPhone on it (a Pro if there is one)
+RT=$(xcrun simctl list runtimes available -j | node -e 'const r=JSON.parse(require("fs").readFileSync(0)).runtimes.filter(r=>r.platform==="iOS"||/iOS/.test(r.name)).sort((a,b)=>a.version.localeCompare(b.version,undefined,{numeric:true}));const x=r.pop();if(!x)process.exit(1);console.log(x.identifier)')
+[ -n "$RT" ] || { echo "no iOS simulator runtime"; xcrun simctl list runtimes; exit 1; }
+DT=$(xcrun simctl list devicetypes -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devicetypes.filter(d=>/^iPhone \d+/.test(d.name)&&!/(Plus|Max|mini|Air|e)$/.test(d.name.trim()));d.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));const pro=d.filter(x=>/Pro$/.test(x.name));console.log((pro.pop()||d.pop()).identifier)')
+echo "runtime $RT, device type $DT"
+UDID=$(xcrun simctl create dw-smoke "$DT" "$RT") || exit 1
+echo "simulator $UDID"
+xcrun simctl boot "$UDID" || exit 1
+xcrun simctl bootstatus "$UDID" -b || true
+xcrun simctl list devices | grep "$UDID" | tee "$OUT/device.txt"
+
+xcrun simctl install "$UDID" "$APP" || exit 1
+# what the installed app says about itself (the usage strings must be there: the camera crashes the app without its string)
+/usr/libexec/PlistBuddy -c Print "$APP/Info.plist" > "$OUT/Info.plist.txt" 2>&1 || true
+
+# the system log (WebKit's and the app's lines) and the app's own console (Capacitor prints the page's console.log there in a Debug build)
+xcrun simctl spawn "$UDID" log stream --level debug --style compact --predicate 'process == "App" OR process CONTAINS "WebContent" OR process CONTAINS "com.apple.WebKit"' > "$OUT/system.log" 2>&1 &
+LOGPID=$!
+xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BUNDLE" > "$OUT/console.log" 2>&1 &
+APPPID=$!
+
+DATA=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data)
+echo "app data: $DATA"
+RES="$DATA/Documents/dw-smoke.json"
+T0=$(date +%s); got=0
+while [ $(( $(date +%s) - T0 )) -lt "$WAIT" ]; do
+  if [ -s "$RES" ]; then got=1; break; fi
+  sleep 2
+done
+echo "results after $(( $(date +%s) - T0 )) s: $got"
+xcrun simctl io "$UDID" screenshot "$OUT/screen-1-results.png" || true
+if [ "$got" = 1 ]; then cp "$RES" "$OUT/dw-smoke.json"; fi
+# the smoke check clicks a camera input 4 s after its results: does a picker open with no tap?
+sleep 9
+xcrun simctl io "$UDID" screenshot "$OUT/screen-2-camera.png" || true
+sleep 2
+# the app's storage after the run (what WebKit keeps where, for the native-mode work)
+( cd "$DATA" && find . -maxdepth 6 | head -n 200 ) > "$OUT/container.txt" 2>&1 || true
+
+kill "$APPPID" "$LOGPID" 2>/dev/null || true
+xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+xcrun simctl shutdown "$UDID" 2>/dev/null || true
+grep -h "DW-SMOKE" "$OUT/console.log" "$OUT/system.log" | cut -c1-400 | head -n 20 || true
+[ "$got" = 1 ]
