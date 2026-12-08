@@ -2613,7 +2613,7 @@
 - `native/ios/App/` is the Xcode project (Capacitor 9's SwiftUI template, Swift Package Manager, no CocoaPods), committed; `App/App/public`, `config.xml`, `capacitor.config.json` and `CapApp-SPM/symlinks` are made by `cap sync`
 - `cap add ios` runs on Windows up to the plugin links (symlink EPERM): Package.swift's plugin list comes from the macOS runner's `cap sync` (the `ios-project` artifact); commit that file from the artifact when the plugins change
 - Info.plist holds the usage strings (camera, photo library, photo library add, location when in use) and `ITSAppUsesNonExemptEncryption` false; the camera ends the app without `NSCameraUsageDescription`; `native/ci/smoke-report.js` fails the run if one is missing
-- launch screen: `LaunchScreen.storyboard`, #101820 with the `Splash` image (icon-512.png) centered at 160 pt; app icon `AppIcon-1024.png`, a placeholder upscale of icon-512.png on #101820 until the 1024 source (D4)
+- launch screen: `LaunchScreen.storyboard`, #101820 with the `Splash` image (icon-512.png) centered at 160 pt; app icon `AppIcon-1024.png`, icon-512.png enlarged on the PC (HighQualityBicubic, 24-bit RGB, no alpha; the owner's OK and rights, 2026-12-08; made by C:\code\appstore\store\make-icon.ps1)
 - `native/version.json` `marketing` is the store version (raise by hand per release); build number `<CACHE number>.<run number>`
 - the worker answers store builds up to 3 releases back (see `worker.js`, "store builds stay answered"); the app is to send `x-app-version` (its `CACHE` number) on every worker request in native mode only (not sent yet: App Store run N2); until it does, `MIN_APP_VERSION` must stay unset
 - `.github/workflows/ios.yml`: `simulator` on pull requests touching native/ or the workflow and "Run workflow" (upload unchecked): `cap sync`, simulator build, `native/ci/smoke.sh`, summary; `upload` on tags `ios-v*` or "Run workflow" with upload: ends successfully doing nothing without `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` and `APPLE_TEAM_ID`; `native/ExportOptions.plist` (app-store-connect, destination upload)
@@ -2627,6 +2627,12 @@
 - a real tap (idb, run 47903364250) on a `capture="environment"` input opens iOS's menu, "Photo Library" and "Choose File" (no "Take Photo": the simulator has no camera), and the app keeps running; the camera itself is checked on a phone (N8)
 - `window.Capacitor.Plugins` holds Filesystem, Geolocation, LocalNotifications, Share, SplashScreen and the built-ins (CapacitorCookies, CapacitorHttp, Console, SystemBars, WebView); a plain page script calls them with no bundler (the smoke check's `Filesystem.writeFile`)
 - the splash screen hides itself 500 ms after launch (`launchAutoHide`; Capacitor logs that the page should call `SplashScreen.hide()`)
+
+### `privacy.html`, `support.html`
+
+- the App Store's privacy policy and support URLs (GitHub Pages: /DailyWardrobe/privacy.html, /support.html; drafts and owner review in C:\code\appstore\store\); standalone pages with inline styles in the app's colors and type, light and dark; not in sw.js `ASSETS`, so no `CACHE` rule
+- the policy names Anthropic (photo reading), OpenAI (only on Generate item pictures) and Cloudflare (the owner's choice, 2026-12-08; the app's own screens still say "a cloud hosting company"); no "Claude" in either page
+- the seller's name, the public contact email and the effective date are the owner's (2026-12-08); no phone number goes in the repo
 
 ### `README.md`
 
