@@ -1,6 +1,6 @@
 /* Daily Wardrobe: the weather: units, the location and its search, the 16-day forecast and the usual weather by month
    (An ES module since 2026-11-23, loaded in index.html's order like the other scripts; split out of settings.js on 2026-11-17.) */
-import {$,climate,key,setClimate,setWeather,settings,settingsOpen,weather,esc} from './core.js';
+import {$,climate,key,nativePlugin,setClimate,setWeather,settings,settingsOpen,weather,esc} from './core.js';
 import {refreshToday,renderSettingsExtras,saveUserSettings,settingsSummaries,todayDirty} from './settings.js';
 import {announce} from './app.js';
 import {planDirty} from './today-plan.js';
@@ -22,7 +22,13 @@ function renderWxLoc(){
   if($('#wx-loc'))$('#wx-loc').textContent=settings.location?`Weather for ${settings.location.name}.`+(climate?` Beyond the 16-day forecast, days are planned from the usual weather there: highs of about ${temp(Math.min(...climate.map(m=>m.tmax)))}° in the coolest month and ${temp(Math.max(...climate.map(m=>m.tmax)))}° in the hottest.`:' Beyond the 16-day forecast, days follow the calendar season.'):'No location set: outfits follow the calendar season.'}
 /** @param {*} v */ function setUnits(v){settings.units=v;saveUserSettings();todayDirty();renderWxLoc();settingsSummaries()}
 /** @param {*} loc */ function setLocation(loc){const fromList=!!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#city-results'));if(loc&&loc.alt!==undefined){loc={...loc};delete loc.alt}settings.location=loc;localStorage.removeItem('wx');localStorage.removeItem('wx_norm');setWeather({});setClimate(null);saveUserSettings().then(()=>loadWeather(true));renderSettingsExtras();if($('#city-results'))$('#city-results').innerHTML='';if(loc)announce('Location set to '+loc.name);if(fromList&&$('#cfg-city'))try{$('#cfg-city').focus({preventScroll:true})}catch{}}   // (the result pressed is gone: the field keeps the keyboard)
-function useMyLocation(){if(!navigator.geolocation){tell('Location is not available on this device.');return}
+/* in the iOS app (PLAN.md N2) its Geolocation plugin asks in the app's own name (WKWebView's own can ask again naming "localhost"), and the
+   spot is kept to 2 decimals (about 1 km, what Apple counts as coarse location); the web keeps 3 */
+async function useMyLocationNative(G){
+  try{const p=await G.getCurrentPosition({enableHighAccuracy:false,timeout:20000,maximumAge:600000}),la=p.coords.latitude,lo=p.coords.longitude;setLocation({lat:+la.toFixed(2),lon:+lo.toFixed(2),name:geoName(la,lo)})}
+  catch(e){console.warn('location',e);tell('Location permission was denied. Search for your city instead.')}}
+function useMyLocation(){const G=nativePlugin('Geolocation');if(G){useMyLocationNative(G);return}
+  if(!navigator.geolocation){tell('Location is not available on this device.');return}
   navigator.geolocation.getCurrentPosition(p=>setLocation({lat:+p.coords.latitude.toFixed(3),lon:+p.coords.longitude.toFixed(3),name:geoName(p.coords.latitude,p.coords.longitude)}),()=>tell('Location permission was denied. Search for your city instead.'))}
 /* "Use my location" has no place name (Open-Meteo can't look one up): the spot itself, so it doesn't read "your current location" after a trip */
 const geoName=(la,lo)=>`your location (${Math.abs(la).toFixed(2)}° ${la<0?'S':'N'}, ${Math.abs(lo).toFixed(2)}° ${lo<0?'W':'E'})`;

@@ -29,7 +29,9 @@ if (smoke) {
   fs.writeFileSync(ix, html.replace('</body>', '<script type="module" src="smoke.js"></script>\n</body>'));
 }
 const version = +cache[1].replace(/\D+/g, '');
-fs.writeFileSync(path.join(WWW, 'native-build.json'), JSON.stringify({web: version, cache: cache[1], smoke}) + '\n');
+// build: the build number Xcode is given in ios.yml (<web version>.<run number>), shown in Settings → About (about.js aboutBuild); '' off GitHub
+const run = process.env.GITHUB_RUN_NUMBER, build = run ? version + '.' + run : '';
+fs.writeFileSync(path.join(WWW, 'native-build.json'), JSON.stringify({web: version, cache: cache[1], build, smoke}) + '\n');
 console.log('copied ' + assets.length + ' files (' + cache[1] + (smoke ? ', with the smoke check' : '') + ') to native/www');
 console.log('web version ' + version);
 if (sync && fs.existsSync(path.join(HERE, 'ios'))) execSync('npx cap sync ios', {cwd: HERE, stdio: 'inherit'});

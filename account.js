@@ -10,7 +10,7 @@ import {backWanted} from './back.js';
 import {addGate,askConfirm,renderConnUI} from './ui.js';
 import {settingsSummaries} from './settings.js';
 import {connKeep,connRestored,endedAnswer,inviteEnded,tx,txs} from './app.js';
-import {acctBase,acctCall,acctEsc,dayRecs,hasInviteHash,homeBrowser,inviteOver,iosInSafari,items,mergeState,myInviteLink,settingsOpen,syncMark} from './core.js';
+import {acctBase,acctCall,acctEsc,appBase,dayRecs,hasInviteHash,homeBrowser,inviteOver,iosInSafari,isNative,items,mergeState,myInviteLink,settingsOpen,syncMark} from './core.js';
 import {toast} from './toast.js';
 import {acts} from './act.js';
 import {acct,acctRole,applyRole,isTester,rememberRole,setAcct} from './who.js';
@@ -44,7 +44,7 @@ function acctOwnServer(url){let u;try{u=new URL(url)}catch{return false}
   if(acctLoopback(location.hostname))return /\.test$/.test(u.hostname)||acctLoopback(u.hostname)&&+u.port===+location.port+1;
   return false}
 const INVITE_STRANGER='That invitation link points to a server this app doesn’t use, so it wasn’t opened and nothing was sent. Only open invitation links from the person who invited you.';
-const inviteLink=code=>{const b=acctBase();return location.origin+location.pathname+'#invite='+code+'&w='+encodeURIComponent(b?b.url:'')};
+const inviteLink=code=>{const b=acctBase();return appBase()+'#invite='+code+'&w='+encodeURIComponent(b?b.url:'')};
 function dropInviteHash(){try{if(/(^#|&)invite=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch{}backWanted()}   // (a Back entry that waited for the address to lose the invitation: back.js)
 /* why the last connectFromLink didn't connect, for the place that asked (Settings' and the setup's paste fields say it in a line of
    their own): 'bad' a link that can't be read (cut short, no server part), 'refused' the server said no (acctWhyMsg: its sentence),
@@ -228,7 +228,7 @@ function renderAccountUI(){const el=/** @type {HTMLElement} */(document.querySel
     <div class="acct-uses" id="acct-uses">${acctUse(m.used,m.caps)}</div><p class="shelp">These limits start again at midnight UTC.${m.firstUntil&&m.firstUntil>Date.now()?` Your first week has twice the usual limits, until ${new Date(m.firstUntil).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}.`:''}</p>
     ${iosInSafari()?(b=>`<p class="shelp acct-ios">You’re using the app in ${b}. Add it to your Home Screen, open it there and paste your invitation link: iPhone keeps the two apart, and can clear ${b}’s copy after a week.</p>`)(homeBrowser()):''}
     <div class="sactions"><button type="button" data-act="acctMyLinkTap">Copy my invitation link</button></div>
-    <p class="shelp">To connect the app on your Home Screen or another phone. Keep it somewhere safe, such as a note or your mail: if this phone’s data is ever cleared, the link brings your wardrobe back. Keep it to yourself: it opens your wardrobe.</p>
+    <p class="shelp">To connect the app on ${isNative()?'':'your Home Screen or '}another phone. Keep it somewhere safe, such as a note or your mail: if this phone’s data is ever cleared, the link brings your wardrobe back. Keep it to yourself: it opens your wardrobe.</p>
     <input type="text" id="acct-mylink" class="acct-mylink" readonly hidden aria-label="Your invitation link">`;
   else if(m){
     const list=(acct.invites||[]).map(v=>`<div class="acct-inv${v.off?' off':''}" data-id="${acctEsc(v.id)}"><div class="acct-inv-top"><b>${acctEsc(v.name)}</b>${v.off?`<span class="acct-tag">Switched off</span><button type="button" class="danger" data-act="acctPurgeTap" data-id="${acctEsc(v.id)}">Delete their data</button>`:`<span class="acct-btns"><button type="button" class="acct-new" data-act="acctReissueTap" data-id="${acctEsc(v.id)}"${acct.busy?' disabled':''}>New link</button><button type="button" class="danger" data-act="acctRevokeTap" data-id="${acctEsc(v.id)}">Revoke</button></span>`}</div>

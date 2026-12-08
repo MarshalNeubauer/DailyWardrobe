@@ -1,7 +1,7 @@
 /* The smoke check's summary for the workflow run's page (.github/workflows/ios.yml): node native/ci/smoke-report.js <out dir> >> $GITHUB_STEP_SUMMARY
    Fails (exit 1) only when the app itself is broken in the simulator: no results, the app didn't start (appReady), or a usage string
    is missing from the built Info.plist (iOS ends the app when the camera opens without NSCameraUsageDescription). Every other line is
-   a finding for the native-mode work (N2), reported whether it passed or not. */
+   a finding, reported whether it passed or not, except native mode (N2: smoke.js nativeMode), which fails it too. */
 const fs = require('fs'), path = require('path');
 const out = process.argv[2] || '.', read = f => { try { return fs.readFileSync(path.join(out, f), 'utf8'); } catch (e) { return null; } };
 const lines = ['## iOS smoke check (simulator)', ''], bad = [];
@@ -16,6 +16,8 @@ try { R = raw && JSON.parse(raw); } catch (e) { bad.push('dw-smoke.json does not
 if (!R) bad.push('no results from the page (Documents/dw-smoke.json)');
 else {
   if (!R.started) bad.push('the app did not start (window.appReady never set)');
+  // native mode (N2) is the app's own code: its check failing fails the run (the step's fields say which part)
+  if (R.started && R.summary && 'nativeMode' in R.summary && !R.summary.nativeMode) bad.push('native mode (N2) failed: ' + JSON.stringify((R.steps || {}).nativeMode || {}).slice(0, 600));
   lines.push('App started: **' + (R.started ? 'yes' : 'NO') + '** after ' + R.appReadyMs + ' ms; whole check ' + R.totalMs + ' ms', '');
   lines.push('| check | result |', '|---|---|');
   for (const [k, v] of Object.entries(R.summary || {})) lines.push('| ' + k + ' | ' + (v ? 'yes' : '**no**') + ' |');

@@ -5,7 +5,7 @@
    and pairs of shoes (on a copy of the day records, like the month's drag preview), and "Keep these outfits" locks the
    trip's days with the planner's own lock (rec.lock), so the list stays true when other days change.
    The trip and its limits are kept on the device in localStorage.pack_trip, ticks and travel wear per trip in pack_marks. */
-import {$,SLOTS,TYPES,arriveN,colName,dayRecs,di,handPickSlot,inRotation,isWorkday,isoKey,items,key,keyDate,listAnd,nameHtml,nameIso,needsJacket,nm,occOf,offName,planCol,primaryCol,setWardrobe,todayDate,uniWorn,esc} from './core.js';
+import {$,SLOTS,TYPES,arriveN,colName,dayRecs,di,handPickSlot,inRotation,isWorkday,isoKey,items,key,keyDate,listAnd,nameHtml,nameIso,nativePlugin,needsJacket,nm,occOf,offName,planCol,primaryCol,setWardrobe,todayDate,uniWorn,esc} from './core.js';
 import {leatherGroup,planSim,planStart,rateOutfit} from './planner.js';
 import {lockIds,saveDay} from './days.js';
 import {cache,hasOutfit,planMonth} from './today-plan.js';
@@ -193,7 +193,11 @@ async function packCopy(){if(!packNow)return;const text=packNow.text;let ok=fals
   try{await navigator.clipboard.writeText(text);ok=true}catch(e){
     try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}}
   toast(ok?'List copied.':'Could not copy the list here.')}
-async function packShare(){if(!packNow||!navigator.share)return;try{await navigator.share({title:'Packing list',text:packNow.text})}catch(e){}}
+/* Share: the browser's share sheet, or in the iOS app its Share plugin (PLAN.md N2) */
+const packCanShare=()=>!!(nativePlugin('Share')||navigator.share);
+async function packShare(){if(!packNow)return;const SH=nativePlugin('Share');
+  if(SH){try{await SH.share({title:'Packing list',text:packNow.text})}catch(e){}return}
+  if(!navigator.share)return;try{await navigator.share({title:'Packing list',text:packNow.text})}catch(e){}}
 
 /* ---- the page ---- */
 /** @param {*} t */ function packShow(t){const el=$('#pack');if(!el)return;el.hidden=t!=='pack';if(t==='pack')renderPack()}
@@ -232,7 +236,7 @@ function renderPack(){
     (live.length?`<div class="card pk-card" id="pk-list"><div class="pk-h"><h3>To pack</h3><small class="mut" id="pk-done"></small></div><p class="pk-count" id="pk-count">${esc(packCount(list.counts)||'Nothing left to pack')}</p>`+
       list.groups.map(g=>`<div class="pk-group"><h4>${g.title}</h4>${g.lines.map(line).join('')}</div>`).join('')+
       `<div class="pk-group pk-travel"><h4>Wearing on the way</h4>${list.worn.length?list.worn.map(wornLine).join(''):''}<p class="mut pk-help">${list.worn.length?'Not counted as packed.':'Tap Wear on what you travel in, and it isn’t counted as packed.'}</p>${first?`<button type="button" id="pk-wearday" data-act="packWearDayTap" data-day="${first.k}">${firstAll?`Pack ${esc(packDate(first.d))}’s outfit instead`:`Travel in ${esc(packDate(first.d))}’s outfit`}</button>`:''}</div>`+
-      `<div class="btns pk-out"><button type="button" class="pri" id="pk-copy" data-act="packCopyTap">Copy list</button>${navigator.share?`<button type="button" id="pk-share" data-act="packShareTap">Share</button>`:''}</div></div>`
+      `<div class="btns pk-out"><button type="button" class="pri" id="pk-copy" data-act="packCopyTap">Copy list</button>${packCanShare()?`<button type="button" id="pk-share" data-act="packShareTap">Share</button>`:''}</div></div>`
       :`<p class="mut empty" id="pk-none">No outfits are planned for these days.</p>`)+
     (lock.of&&!light?`<div class="card pk-card" id="pk-lock"><h3>Keep these outfits</h3><p class="pk-note" id="pk-lockmsg">${allLocked?'<b>Locked.</b> These outfits stay as shown, whatever you change on other days.':lock.n?`<b>${lock.n} of ${lock.of} day${lock.of===1?'':'s'} locked.</b> The others can still change when another day changes or you add an item.`:'<b>Not locked.</b> The list is only right while the plan doesn’t move: a change on another day or a new item can still change these outfits.'}</p><div class="btns">${allLocked?'':`<button type="button" class="pri" id="pk-lockbtn" data-act="packKeepTap">Keep these outfits</button>`}${lock.n?`<button type="button" id="pk-release" data-act="packReleaseTap">Let the plan change again</button>`:''}</div><p class="mut pk-help">The app keeps today through Friday as shown by itself. A swap you make on one of these days re-plans that day only.</p></div>`:'');
   packProgress()}

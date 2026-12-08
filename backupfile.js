@@ -1,16 +1,22 @@
 /* Daily Wardrobe: download and restore a backup file (split from sync.js, 2026-11-17); works without a connection (saves to Files on
    iPhone) */
-import {cleanState,itemName,items,nm,nowMs,stampAllSettings} from './core.js';
+import {cleanState,isNative,itemName,items,nativeSaveFile,nm,nowMs,stampAllSettings} from './core.js';
 import {applyMerged,localState,scheduleSync} from './sync.js';
 import {tell} from './ui.js';
 import {showSyncStatus} from './sync-status.js';
 import {acts} from './act.js';
 async function downloadBackup(){
   const data={app:'daily-wardrobe',version:1,exported:new Date().toISOString(),...await localState()};
+  if(isNative())return nativeBackup(data);
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
   a.download=`daily-wardrobe-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();try{localStorage.setItem('backup_file_at',String(Date.now()))}catch{}   // (kit.js safariRemind: a copy was kept)
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
+/* the iOS app (PLAN.md N2): a download link does nothing in WKWebView, so the file goes to the share sheet ("Save to Files"); kept is
+   noted only when it was shared */
+async function nativeBackup(data){
+  try{if(await nativeSaveFile(`daily-wardrobe-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(data),'Daily Wardrobe backup'))try{localStorage.setItem('backup_file_at',String(Date.now()))}catch{}}
+  catch(e){console.warn('backup file not saved',e);tell('The backup file couldn’t be saved. Try again.')}}
 async function restoreBackup(file){
   if(!file)return;let data;
   try{data=JSON.parse(await file.text())}catch{tell('That file is not a Daily Wardrobe backup.');return}

@@ -2621,6 +2621,18 @@
 - a real tap (idb, run 47903364250) on a `capture="environment"` input opens iOS's menu, "Photo Library" and "Choose File" (no "Take Photo": the simulator has no camera), and the app keeps running; the camera itself is checked on a phone (N8)
 - `window.Capacitor.Plugins` holds Filesystem, Geolocation, LocalNotifications, Share, SplashScreen and the built-ins (CapacitorCookies, CapacitorHttp, Console, SystemBars, WebView); a plain page script calls them with no bundler (the smoke check's `Filesystem.writeFile`)
 - the splash screen hides itself 500 ms after launch (`launchAutoHide`; Capacitor logs that the page should call `SplashScreen.hide()`)
+#### native mode in the web code (N2)
+- core.js `isNative()` = `globalThis.Capacitor.isNativePlatform()` (false in browsers, workers and Node); `nativePlugin(name)` gives a plugin or null; `Capacitor` is in tests/bridge.test.js `GLOBALS`
+- in the app `homeStandalone()` and `standaloneApp()` are true, so no Home Screen step, sheet, About button, Safari notes (account.js, sync-status.js, kit.js `safariRemind`) or the reminders' Home Screen line
+- links people share use `appBase()`: `APP_PUBLIC` (https://marshalneubauer.github.io/DailyWardrobe/) in the app, the page's own address on the web (core.js `myInviteLink`, account.js `inviteLink`)
+- Cache Storage keys go through core.js `keepKey(path)`: relative on http(s) as before, under `APP_PUBLIC` elsewhere (tag-request.js, remind.js); cal-worker.js `keyOf` has the same rule
+- Download backup (backupfile.js `nativeBackup`) and the import template (kit-import.js `kitTemplateNative`) go through core.js `nativeSaveFile`: Filesystem `writeFile` to CACHE, then Share with `files`; a closed sheet keeps nothing (no `backup_file_at`)
+- the Packing list's Share uses the Share plugin in the app (pack.js `packCanShare`)
+- in the app every request to the server carries `x-app-version` (sw.js CACHE's number, the server's `MIN_APP_VERSION`): app.js wraps the page's fetch (core.js `toServer`: the request has `x-app-token` or goes to `worker_url`'s origin; `appVer`, `withAppVer`), asm-worker.js its own picture fetches (`asmFetch`, by its capacitor:// address); other sites and the web send nothing new; `<img>` loads can't carry it
+- "Use my location" uses the Geolocation plugin in the app and keeps 2 decimals (coarse location for the App Privacy label); the web keeps 3
+- About in the app (about.js): "Version N (build N.run)" from `native-build.json` (copy-web.js `build`, from `GITHUB_RUN_NUMBER`), no Check for updates, no Update, no update checks; the Privacy fold's "Privacy policy" link (`#about-policy`, hidden on the web)
+- the start-up card in the app says "Something in this version is broken. Update the app from the App Store, or reinstall it. Your wardrobe is safe on this phone." (index.html's catcher reads `Capacitor`)
+- the web app behaves as before outside the app; `tests/native.test.js` (both engines) stands a Capacitor with the three plugins in; the smoke check's `nativeMode` step checks the real app and fails the ios.yml run when it fails
 
 ### `README.md`
 

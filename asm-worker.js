@@ -19,7 +19,12 @@ import './asm-pocket.js';
 import './asm-kinds.js';
 import './asm-ocp.js';
 const ASM_CAN=typeof OffscreenCanvas!=='undefined'&&typeof createImageBitmap!=='undefined'&&typeof FileReaderSync!=='undefined';
-setAsmData(async(u,W)=>{const bm=await createImageBitmap(await (await fetch(u)).blob()),w=W||bm.width,c=new OffscreenCanvas(w,w),x=c.getContext('2d',{willReadFrequently:true});
+/* the iOS app (capacitor://, where this worker's pictures come from the server over https): each request says the app's version in
+   x-app-version, sw.js CACHE's number, as the page's do (core.js appVer, withAppVer, which this worker can't import); the web: as before */
+const ASM_APP=!/^https?:$/.test(self.location.protocol);let asmVerP=null;
+const asmVer=()=>asmVerP||(asmVerP=fetch('sw.js').then(r=>r.ok?r.text():'').then(t=>{const m=/const CACHE\s*=\s*['"]dw-v(\d+)['"]/.exec(t);return m?m[1]:''},()=>''));
+const asmFetch=async u=>{if(!ASM_APP||!/^https?:/.test(String(u)))return fetch(u);const v=await asmVer();return fetch(u,v?{headers:{'x-app-version':v}}:undefined)};
+setAsmData(async(u,W)=>{const bm=await createImageBitmap(await (await asmFetch(u)).blob()),w=W||bm.width,c=new OffscreenCanvas(w,w),x=c.getContext('2d',{willReadFrequently:true});
   x.drawImage(bm,0,0,w,w);if(bm.close)bm.close();return x.getImageData(0,0,w,w)});
 setAsmJpeg(async img=>{const c=new OffscreenCanvas(img.width,img.height);c.getContext('2d').putImageData(img,0,0);
   return new FileReaderSync().readAsDataURL(await c.convertToBlob({type:'image/jpeg',quality:.9}))});

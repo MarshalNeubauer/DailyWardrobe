@@ -69,6 +69,23 @@ async function run(){
     if(navigator.storage&&navigator.storage.persisted)o.persisted=await navigator.storage.persisted();
     if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();o.quotaMB=Math.round((e.quota||0)/1e6);o.usageMB=Math.round((e.usage||0)/1e6)}
     return o});
+  // native mode (N2): the app's own code knows it is the app, keeps its sharp copies and the calendar's copy under https keys, writes a
+  // file for the share sheet (the sheet itself is not opened: it would cover the screenshots) and About shows no update controls
+  await step('nativeMode',async()=>{const imp=f=>import(new URL('./'+f,location.href).href),c=await imp('core.js'),t=await imp('tag-request.js'),o={};
+    o.isNative=c.isNative();o.homeNeeded=c.homeNeeded();o.iosInSafari=c.iosInSafari();o.appBase=c.appBase();o.keepKey=c.keepKey('tagimg/smoke');
+    try{const cv=document.createElement('canvas');cv.width=cv.height=8;cv.getContext('2d').fillRect(0,0,8,8);
+      await t.keepTagImg('smoke-n2',cv.toDataURL('image/jpeg'));const back=await t.tagImgOf('smoke-n2');o.keptCopy=typeof back==='string'&&back.startsWith('data:image/jpeg');
+      await (await caches.open(c.TAGIMG_CACHE)).delete(c.keepKey('tagimg/smoke-n2'))}catch(e){o.keptCopy='failed: '+errText(e)}
+    o.calKept=await new Promise(res=>{let w;try{w=new Worker('cal-worker.js',{type:'module'})}catch(e){res('new Worker threw: '+errText(e));return}
+      const end=v=>{try{w.terminate()}catch(e){}res(v)};setTimeout(()=>end('no answer'),15000);w.onerror=e=>end('error: '+errText(e.message||e));
+      const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n',url='https://cal.invalid/dw-smoke.ics';
+      w.onmessage=e=>{const d=e.data||{};if(d.id===1)w.postMessage({op:'meta',id:2,url});else if(d.id===2){w.postMessage({op:'forget',id:3});end(d.kept!==false&&d.has===true)}};
+      w.postMessage({op:'read',id:1,url,buf:new TextEncoder().encode(ics).buffer,from:'2026-12-01',days:1,tz:'UTC'})});
+    try{const w=await c.nativePlugin('Filesystem').writeFile({path:'dw-smoke-n2.json',data:'{}',directory:'CACHE',encoding:'utf8'});o.cacheWrite=/^file:/.test(w.uri||'')}catch(e){o.cacheWrite='failed: '+errText(e)}
+    o.sharePlugin=!!c.nativePlugin('Share');o.geoPlugin=!!c.nativePlugin('Geolocation');
+    const ab=s=>document.querySelector(s);o.about={ver:ab('#about-ver')?.textContent,check:!!ab('#about-check')&&!ab('#about-check').hidden,update:!!ab('#about-update')&&!ab('#about-update').hidden,policy:!!ab('#about-policy')&&!ab('#about-policy').hidden};
+    o.ok=o.isNative&&!o.homeNeeded&&!o.iosInSafari&&o.appBase==='https://marshalneubauer.github.io/DailyWardrobe/'&&/^https:/.test(o.keepKey)&&o.keptCopy===true&&o.calKept===true&&o.cacheWrite===true&&o.sharePlugin&&o.geoPlugin&&!o.about.check&&!o.about.update&&o.about.policy;
+    return o});
   // a photo through Add's "One item" file input, as a picked photo arrives: the card gets its picture (not connected: no reading is asked)
   await step('fileInput',async()=>{const tab=document.querySelector('[data-act="tabTap"][data-page="add"]');if(tab)tab.click();await sleep(400);
     const input=/** @type {HTMLInputElement} */(document.querySelector('#add-one input[type=file]'));if(!input)return {ok:false,why:'no #add-one input'};
@@ -80,7 +97,7 @@ async function run(){
   R.pageErrors=pageErrors.slice(0,20);R.errLogAfter=localStorage.getItem('err_log');R.totalMs=ms();
   const s=R.steps;R.summary={appReady:R.started,asmWorker:!!s.asmWorker?.ok,asmWorkerGl:!!s.asmWorker?.answer?.gl,analysisWorker:!!s.analysisWorker?.ok,calWorker:!!s.calWorker?.ok,
     workerWebgl2:!!s.smokeWorker?.answer?.webgl2?.ok,pageWebgl2:!!s.pageWebgl2?.ok,cachesRelative:s.caches?.relative===true,cachesHttps:s.caches?.https===true,
-    indexedDB:!!s.indexedDB?.ok,indexedDBBlob:s.indexedDB?.blob===true,fileInput:!!s.fileInput?.ok,noServiceWorker:!s.env?.serviceWorker,plugins:(s.env?.plugins||[]).includes('Filesystem')};
+    indexedDB:!!s.indexedDB?.ok,indexedDBBlob:s.indexedDB?.blob===true,fileInput:!!s.fileInput?.ok,noServiceWorker:!s.env?.serviceWorker,plugins:(s.env?.plugins||[]).includes('Filesystem'),nativeMode:!!s.nativeMode?.ok};
   const text=JSON.stringify(R);console.log('DW-SMOKE '+text);
   const C=window.Capacitor,FS=C&&C.Plugins&&C.Plugins.Filesystem;
   try{if(FS)await FS.writeFile({path:'dw-smoke.json',data:text,directory:'DOCUMENTS',encoding:'utf8'});R.wrote=!!FS}catch(e){console.log('DW-SMOKE write failed '+errText(e))}
