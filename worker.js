@@ -8,6 +8,10 @@
 //   APP_TOKEN       secret; the owner's token, the App Token in the app's settings. Required: without it every route refuses.
 //                   Invited testers connect with a code of their own (POST /invites), each with their own storage and daily caps.
 //   ALLOWED_ORIGIN  e.g. https://YOURNAME.github.io          (optional; omit to allow any origin; several: separate with commas)
+//                   The iOS app's origin, capacitor://localhost, is always allowed (NATIVE_ORIGIN, corsFor).
+//   MIN_APP_VERSION optional: the oldest iOS app build still answered, as the web version number it sends in x-app-version
+//                   (sw.js CACHE's number, e.g. 600). Older or unnumbered builds get 426 "Update Daily Wardrobe from the App Store."
+//                   Unset or 0: off. Only requests from capacitor://localhost are checked: the web app is never refused by it.
 //   MODEL           optional Workers AI model, defaults to @cf/meta/llama-3.2-11b-vision-instruct
 //   (GET /fetch?url=… also uses APP_TOKEN: it downloads photo links for the app; so does GET /holidays?country=XX)
 //   OPENAI_API_KEY  secret; enables POST /render {mode:'item'} (Settings → Generate item pictures). Requires APP_TOKEN.
@@ -77,6 +81,10 @@ async function serve(req, env, cors, allowed, origin) {
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
   if (allowed.length && !allowed.includes(origin)) return json({ error: 'forbidden origin' }, 403);
   const path = new URL(req.url).pathname.replace(/\/+$/, ''); where = path;
+  // the iOS app's build (x-app-version, sent only by the native app): logged, nothing stored; one too old is asked to update
+  const ver = req.headers.get('x-app-version');
+  if (ver != null) console.log('app version', String(ver).slice(0, 32), origin === NATIVE_ORIGIN ? 'native' : 'web', req.method, path || '/');
+  if (tooOld(req, env, origin, path)) return json({ error: 'update-app', message: UPDATE_APP, detail: UPDATE_APP }, 426);
   const deny = (a, unset) => json({ error: a.unset && unset || a.error, ...(a.message ? { message: a.message } : {}), ...(a.replaced ? { replaced: true } : {}) }, a.status);   // (replaced: a link the owner made anew, people.js)
   const route = ROUTES[`${req.method} ${path}`] || ROUTES[`* ${path}`];
   if (route) {
@@ -99,19 +107,38 @@ async function serve(req, env, cors, allowed, origin) {
   return handleTagOne(req, env, json, a.who);
 }
 
+/* the iOS app (Capacitor serves its bundled files from this origin, page and Web Workers alike): always allowed, whatever
+   ALLOWED_ORIGIN lists; its requests may carry x-app-version. A store build lives on phones for weeks: see CLAUDE.md, worker.js */
+const NATIVE_ORIGIN = 'capacitor://localhost';
+const UPDATE_APP = 'Update Daily Wardrobe from the App Store.';
+/* x-app-version as a number (the web version, e.g. "600" or "600.14"); missing or anything else is 0 */
+const appVersionOf = v => { const s = String(v == null ? '' : v).trim(); return /^\d{1,9}(\.\d{1,9})?$/.test(s) ? Number(s) : 0; };
+/* MIN_APP_VERSION (off when unset or 0): an iOS app build below it is refused with 426. Never a web request (another origin), never
+   a preflight (answered before this), never DELETE /account (an old build can still delete everything: App Store rule 5.1.1(v)) */
+function tooOld(req, env, origin, path) {
+  const min = Number(env.MIN_APP_VERSION) || 0;
+  if (!(min > 0) || origin !== NATIVE_ORIGIN) return false;
+  if (req.method === 'DELETE' && path === '/account') return false;
+  return appVersionOf(req.headers.get('x-app-version')) < min;
+}
+
 /* the CORS headers for a request's Origin. ALLOWED_ORIGIN may list several origins, separated by commas; the one that matches is
-   echoed. Max-Age: the browser keeps a preflight's answer 2 hours, so most calls skip the extra round trip (100-300 ms from Kuwait) */
+   echoed. The iOS app's origin is added to a list (the headers of every other origin's answers are as before: Vary only with
+   several listed origins or for the app itself). Max-Age: the browser keeps a preflight's answer 2 hours, so most calls skip the
+   extra round trip (100-300 ms from Kuwait) */
 function corsFor(req, env) {
   const origin = req.headers.get('Origin') || '';
-  const allowed = String(env.ALLOWED_ORIGIN || '').split(',').map(o => o.trim()).filter(Boolean);
+  const listed = String(env.ALLOWED_ORIGIN || '').split(',').map(o => o.trim()).filter(Boolean);
+  const native = origin === NATIVE_ORIGIN;
+  const allowed = listed.length && !listed.includes(NATIVE_ORIGIN) ? [...listed, NATIVE_ORIGIN] : listed;
   return { allowed, origin, cors: {
-    'Access-Control-Allow-Origin': !allowed.length ? '*' : allowed.includes(origin) ? origin : allowed[0],
-    'Access-Control-Allow-Headers': 'content-type,x-app-token',
+    'Access-Control-Allow-Origin': !listed.length ? '*' : allowed.includes(origin) ? origin : listed[0],
+    'Access-Control-Allow-Headers': native ? 'content-type,x-app-token,x-app-version' : 'content-type,x-app-token',
     'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
     'Access-Control-Max-Age': '7200',
     // the server's time on every answer (fix round 3): the app learns its clock's gap from it and stamps by the right time (sync.js clockLearn)
     'x-now': String(Date.now()), 'Access-Control-Expose-Headers': 'x-now',
-    ...(allowed.length > 1 ? { Vary: 'Origin' } : {}),
+    ...(listed.length > 1 || native && listed.length ? { Vary: 'Origin' } : {}),
   } };
 }
 /* what any uncaught error answers (a KV write over the day's allowance, a Durable Object restarting): a JSON 503 with the CORS
