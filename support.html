@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#101820">
+<title>Support · Daily Wardrobe</title>
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* the app's colors and type (styles.css :root, body, .sgroup, .slabel, .shelp, .about-fold) */
+:root{--bg:#e8ebec;--card:#fbfbf8;--ink:#101820;--mut:#5d6872;--acc:#d9a21b;--acc-ink:#7a5900;--line:#cdd3d6;--r-card:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0d141b;--card:#16202a;--ink:#e9eef0;--mut:#93a0aa;--line:#26333f;--acc-ink:var(--acc)}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main{max-width:640px;margin:0 auto}
+.head{display:flex;align-items:center;gap:12px;margin:8px 0 16px}
+.head img{width:48px;height:48px;border-radius:11px;flex:none}
+.head h1{margin:0;font-size:1.375rem;line-height:1.2}
+.head small{display:block;color:var(--mut);font-size:.8125rem;font-weight:400}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:4px 16px;margin-bottom:12px}
+.contact{padding:14px 16px}
+.contact p{margin:0 0 4px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;margin-top:8px}
+details{border-top:1px solid var(--line)}
+details:first-child{border-top:0}
+summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.9375rem;font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"›";color:var(--mut);font-size:1.25rem;font-weight:400;transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+details p,details li{font-size:.9375rem;margin:0 0 8px}
+details ul,details ol{padding-left:1.2em;margin:0 0 10px}
+h2{font-size:.8125rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:18px 4px 6px}
+a{color:var(--acc-ink)}
+.btn,.btn:visited{color:var(--bg)}
+footer{margin:16px 4px;color:var(--mut);font-size:.8125rem}
+</style></head><body><main>
+<div class="head"><img src="icon-192.png" alt=""><h1>Daily Wardrobe<small>Support</small></h1></div>
+
+<div class="card contact">
+<p><b>Need help, or found a problem?</b></p>
+<p>Write to <a href="mailto:marshal.neubauer@outlook.com">marshal.neubauer@outlook.com</a>. You can also send feedback from inside the app: Settings → About → Send.</p>
+<a class="btn" href="mailto:marshal.neubauer@outlook.com?subject=Daily%20Wardrobe">Email support</a>
+</div>
+
+<h2>Getting started</h2>
+<div class="card">
+<details><summary>What does Daily Wardrobe do?</summary>
+<p>It picks what you wear each workday from the clothes you own. It rotates your suits, shirts, ties and vests so nothing is worn out or forgotten, follows the weather and your calendar, and shows each outfit as a painted picture.</p></details>
+<details><summary>Can I try it before adding my clothes?</summary>
+<p>Yes. On the last step of the setup, tap <b>Try a sample wardrobe</b>. Swipe through the days to see outfits. <b>Remove the sample</b> takes it away again; anything you changed stays yours.</p></details>
+<details><summary>Do I need an invitation?</summary>
+<p>No. Without one you add items by hand, picking the type and colors yourself, and everything stays on your phone.</p>
+<p>With an invitation link you also get automatic reading of your photos, item pictures and a backup that keeps your devices in step.</p></details>
+<details><summary>How do I use my invitation link?</summary>
+<ol>
+<li>Copy the link you were sent.</li>
+<li>Paste it in the setup's Connect step, or later in Settings → Connection.</li>
+<li>The app checks it and brings in your wardrobe if you already have one.</li>
+</ol></details>
+</div>
+
+<h2>Using the app</h2>
+<div class="card">
+<details><summary>How do I add clothes?</summary>
+<p>Tap Add, then take a photo or choose one. When connected, the photo is read for you; otherwise pick the type and colors yourself. A close-up of the fabric helps the pattern come out right.</p></details>
+<details><summary>Why does the outfit change with the weather?</summary>
+<p>Outfits follow the forecast for your location, for example adding a vest on cooler suit days if you choose. Set the location in Settings → Weather.</p></details>
+<details><summary>Can I swap something I don't want to wear?</summary>
+<p>Yes. Try a swap on Today, or turn the dials. The app keeps your rotation fair.</p></details>
+<details><summary>How do I keep a copy of my wardrobe?</summary>
+<p>When connected, your wardrobe is backed up automatically. You can also save a backup file in Settings → Backup and restore it later from the same place.</p></details>
+</div>
+
+<h2>Privacy and your data</h2>
+<div class="card">
+<details><summary>Who sees my photos?</summary>
+<p>When you are connected and agree, your item photos are read by Anthropic. Only when you tap Generate item pictures is a photo sent to OpenAI. Outfit pictures are painted on your phone. The full details are in the <a href="privacy.html">privacy policy</a>.</p></details>
+<details><summary>How do I delete my data?</summary>
+<p>Open Settings → About → <b>Delete my data</b>. <b>Delete everything</b> removes your wardrobe from this phone and your backup, photos and feedback from the server, and ends your invitation. <b>Delete from this device only</b> keeps the backup.</p></details>
+</div>
+
+<footer>Daily Wardrobe by Marshal Neubauer · <a href="privacy.html">Privacy policy</a></footer>
+</main></body></html>
