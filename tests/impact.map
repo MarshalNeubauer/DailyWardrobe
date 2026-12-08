@@ -1,6 +1,7 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
 # tested	776441e013f3501f2a36
 # tested	ee1e3270a102ca4ae836
+# tested	6e8a80e6c1dd22d2aade
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -1018,7 +1019,7 @@ advicefresh.test.js	add-sheet.js	<loaded>	@servenpsid	page-shown
 advicefresh.test.js	add.js	<loaded>	@document.addEventListenerclick
 advicefresh.test.js	analysis-worker.js	<any>
 advicefresh.test.js	analysis.js	<any>	<loaded>
-advicefresh.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	afterDom	afterScripts	aiKindFor	announce	atomic	busyLabelFor	cap1	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	fitNav	fitNavSoon	focusFind	focusKey	focusOpens	focusSafe	focusWatch	get sel	keepFocus	metaGet	metaPut	put	set sel	set view	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch	workerPostPath
+advicefresh.test.js	app.js	<loaded>	@bserverundefinedaddEventListenerDOMContentLoaded	@constconnRestoreddb.then	addEventListener.once	afterDom	afterScripts	aiKindFor	announce	atomic	busyLabelFor	cap1	cleanStored	cleanStoredSettings	connKeep	connNow	dbLive	dbOpen	dbRetry	fitNav	fitNavSoon	focusActs	focusAt	focusFind	focusKey	focusOpens	focusSafe	focusWatch	get sel	keepFocus	metaGet	metaPut	put	set sel	set view	setEditing	setSel	setView	texSwatches	tx	txFail	txs	window.fetch	workerPostPath
 advicefresh.test.js	asm-cm-job.js	<loaded>	asmCmRoute	asmGapNote	asmWtWants
 advicefresh.test.js	asm-cm-page.js	<loaded>
 advicefresh.test.js	asm-color.js	<loaded>	@{constownokObject.prototype.hasOw}	@{constownokObject.prototype.hasOw}>own	asmCmKind	asmCmPref	asmPileKind
@@ -3428,6 +3429,7 @@ backgesture-item.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 backgesture-item.test.js	tests/fixtures/suit-mink.jpg	<loaded>
 backgesture-item.test.js	tests/webkit.js	<any>
 backgesture-item.test.js	theme.js	<loaded>	applyTheme	barStyle	savedTheme
+backgesture-item.test.js	theme.js	<loaded>	applyTheme
 backgesture-item.test.js	toast.js	<loaded>	toast	undoHere
 backgesture-item.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
 backgesture-item.test.js	today-photofold.js	<loaded>
@@ -8300,6 +8302,7 @@ editorrework.test.js	tests/fixtures/suit-mink.jpg	<loaded>
 editorrework.test.js	tests/side.js	<any>
 editorrework.test.js	tests/webkit.js	<any>
 editorrework.test.js	theme.js	<loaded>	applyTheme	barStyle	savedTheme
+editorrework.test.js	theme.js	<loaded>	applyTheme
 editorrework.test.js	toast.js	<loaded>	toast	undoFab	undoHere	undoOff
 editorrework.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
 editorrework.test.js	today-photofold.js	<loaded>
@@ -10872,6 +10875,7 @@ invite.test.js	tagging.js	<loaded>
 invite.test.js	tests/fixedplan.js	<any>
 invite.test.js	tests/webkit.js	<any>
 invite.test.js	theme.js	<loaded>	applyTheme	barStyle	savedTheme
+invite.test.js	theme.js	<loaded>	applyTheme
 invite.test.js	toast.js	<loaded>	toast	toastOff
 invite.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold	todayBusy
 invite.test.js	today-photofold.js	<loaded>
@@ -12141,7 +12145,7 @@ masterspeed.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 masterspeed.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 masterspeed.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	handleSync	loadAny	loadSync	syncLiteGet
 masterspeed.test.js	worker/caps.js	<loaded>	handleMe	spend	usedOf	utcDay
-masterspeed.test.js	worker/invites.js	handleInvites	invitesGet
+masterspeed.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
 masterspeed.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	readText	storedVersion	syncVersion
 masterspeed.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 masterspeed.test.js	worker/records.js	<loaded>	getBlob	getRender	renderId
@@ -20465,7 +20469,7 @@ settingsmerge.test.js	weather.js	<loaded>	loadClimate	loadWeather	temp	unit	wxCh
 settingsmerge.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
 settingsmerge.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 settingsmerge.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
-settingsmerge.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	usedOf	utcDay
+settingsmerge.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
 settingsmerge.test.js	worker/invites.js	handleInvites	invitesGet
 settingsmerge.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
 settingsmerge.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
@@ -23084,7 +23088,7 @@ syncwrite.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberR
 syncwrite.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 syncwrite.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 syncwrite.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
-syncwrite.test.js	worker/invites.js	handleInvites	invitesGet
+syncwrite.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
 syncwrite.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
 syncwrite.test.js	worker/people.js	<loaded>	ownerOnly	sameText	sha256Hex	whoIs
 syncwrite.test.js	worker/photostore.js	<loaded>	isPhoto	phCollect	putPhotos	splitPhotos	storePhotos
@@ -23501,7 +23505,7 @@ tagging.test.js	photo-keys.js	<loaded>	comboKey	comboSig	fnv64	jsq	listPaused	lo
 tagging.test.js	photos.js	<loaded>	asmLive	fetchRemoteRender	fixItemBackdrops	lastWorn	missingItemPics	prefetchRenders	remoteHold	remoteList	renderFor	renderItemPicUI	schedulePrefetch
 tagging.test.js	pickscore.js	<loaded>
 tagging.test.js	planner-dials.js	<loaded>	pairSeen
-tagging.test.js	planner-rules.js	<loaded>	favItemSet	favLooks	favRead
+tagging.test.js	planner-rules.js	<loaded>	favItemSet	favLooks	favRead	idsAhead
 tagging.test.js	planner.js	<loaded>
 tagging.test.js	remind.js	<loaded>	remindAny	remindCan	remindCareOn	remindHidden	remindLocal	remindPrefs	remindRefresh	remindSoon	remindStart{}	remindStart{}>@document.addEventListenervisibilitychange	remindStart{}>go	renderRemindUI
 tagging.test.js	safety.js	<loaded>	@forconstkofpointerupclickaddEventListenerk	dbWatch	errSoon	guardUnsaved	pruneTagImgs	safetyStart

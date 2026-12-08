@@ -44,8 +44,16 @@ function layoutNow(){const pr=document.createElement('div');
     portrait:matchMedia('(orientation:portrait)').matches,safe,scrollWidth:doc.scrollWidth,
     main,mainContent:mainIn,nav,header:head,figure:fig,navButtonsInSafe:btns.length>0&&btns.every(inSafe),
     contentInSafe:!!mainIn&&mainIn.left>=safe.left-0.5&&mainIn.right<=W-safe.right+0.5,noSideScroll:doc.scrollWidth<=W+1,resizes:resizes.slice(0,20)}}
+/* the notification service's first answer (see the reminders step): asked once the app has started, while the other steps run */
+const NOTIFY_READY_MS=300000;
+let notifyReady=Promise.resolve({ok:false,why:'not asked',ms:0});
+const notifyAsk=()=>{const LN=window.Capacitor?.Plugins?.LocalNotifications,t=performance.now(),took=()=>Math.round(performance.now()-t);
+  if(!LN)return Promise.resolve({ok:false,why:'no LocalNotifications plugin',ms:0});
+  return Promise.race([Promise.resolve(LN.checkPermissions()).then(()=>({ok:true,ms:took()}),e=>({ok:false,why:errText(e),ms:took()})),
+    sleep(NOTIFY_READY_MS).then(()=>({ok:false,why:'no answer in '+NOTIFY_READY_MS/1000+' s',ms:took()}))])};
 async function run(){
   R.started=await until(()=>window.appReady===true,90000);R.appReadyMs=ms();
+  notifyReady=notifyAsk();
   await step('env',()=>{const C=window.Capacitor;
     return {href:location.href,protocol:location.protocol,origin:location.origin,ua:navigator.userAgent,
       capacitor:!!C,native:!!(C&&C.isNativePlatform&&C.isNativePlatform()),platform:C&&C.getPlatform?C.getPlatform():null,
@@ -108,7 +116,12 @@ async function run(){
   // the system's question would cover the screenshots. The plugin answers (permission state, pending list, the tap listener), the app's
   // schedule for real dates has Date times, and Settings' reminder box shows the switches with no browser or Home Screen words
   await step('reminders',async()=>{const LN=window.Capacitor?.Plugins?.LocalNotifications,H=globalThis.HOOK,o={};if(!LN)return {ok:false,why:'no LocalNotifications plugin'};
-    // each plugin call within 100 s (iOS 27 simulators: checkPermissions took 80 s on the iPhone Duo and over 4 minutes on an iPhone 18 Pro, run 47998732253)
+    // the system's notification service first: on a freshly booted iOS 27 simulator its first answer comes 1-4 minutes after the app
+    // asks (system log, runs 48029952496 and N12's: "Getting notification settings" at launch, "Got notification settings" 66-232 s
+    // later, then every call answers at once). `notifyReady` (asked as the check starts) waits for that first answer up to
+    // NOTIFY_READY_MS; `readyMs` says how long it took. If it never answers, the step fails as before.
+    const rd=await notifyReady;o.readyMs=rd.ms;if(!rd.ok){o.ready='failed: '+rd.why;o.ok=false;return o}
+    // then each plugin call within 100 s, as before
     const tm=(p,what)=>Promise.race([p,sleep(100000).then(()=>{throw new Error(what+': no answer in 100 s')})]);
     try{o.permission=(await tm(LN.checkPermissions(),'checkPermissions')).display}catch(e){o.permission='failed: '+errText(e)}
     try{const r=await tm(LN.getPending(),'getPending');o.pending=Array.isArray(r&&r.notifications)?r.notifications.length:'no list'}catch(e){o.pending='failed: '+errText(e)}

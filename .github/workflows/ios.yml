@@ -75,7 +75,8 @@ jobs:
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.upload)
     continue-on-error: ${{ github.event_name == 'pull_request' }}
     runs-on: xcode-27
-    timeout-minutes: 60
+    # two simulators one after another, each waiting up to 25 minutes for its notification service (native/ci/smoke.sh NOTIFY_WAIT)
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -86,6 +87,14 @@ jobs:
           X=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -n 1)
           if [ -n "$X" ]; then sudo xcode-select -s "$X/Contents/Developer"; fi
           xcodebuild -version
+      # the first simulator boots in the background while the app builds: a new iOS 27 simulator's notification service answers only
+      # about 10 minutes after it is created, and the smoke check starts the app once it does (native/ci/smoke.sh). One at a time:
+      # two booting together (run 48061664838) took 580 s each and one's service never answered while the other ran
+      - name: Boot the simulator (in the background)
+        run: |
+          mkdir -p "$RUNNER_TEMP/smoke"
+          nohup bash native/ci/smoke.sh --boot "$RUNNER_TEMP/smoke" > "$RUNNER_TEMP/smoke/boot.txt" 2>&1 &
+          echo "started"
       - name: Capacitor (native/package-lock.json)
         working-directory: native
         run: npm ci --no-audit --no-fund

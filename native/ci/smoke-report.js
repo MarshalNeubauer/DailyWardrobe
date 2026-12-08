@@ -22,6 +22,10 @@ else {
   if (R.started && R.summary && 'reminders' in R.summary && !R.summary.reminders) bad.push('reminders (N5) failed: ' + JSON.stringify((R.steps || {}).reminders || {}).slice(0, 600));
   // dark by default (2026-12-08): the fresh install starts dark and the status bar plugin answers
   if (R.started && R.summary && 'darkDefault' in R.summary && !R.summary.darkDefault) bad.push('dark default failed: ' + JSON.stringify((R.steps || {}).theme || {}).slice(0, 600));
+  const nr = (read('notify-ready.txt') || '').trim();
+  if (nr) lines.push('Before the app started: ' + nr, '');
+  const rm = (R.steps || {}).reminders || {};
+  if (typeof rm.readyMs === 'number') lines.push('Notification service first answered ' + Math.round(rm.readyMs / 1000) + ' s after the check asked' + (rm.ready ? ' (' + rm.ready + ')' : ''), '');
   lines.push('App started: **' + (R.started ? 'yes' : 'NO') + '** after ' + R.appReadyMs + ' ms; whole check ' + R.totalMs + ' ms', '');
   lines.push('| check | result |', '|---|---|');
   for (const [k, v] of Object.entries(R.summary || {})) lines.push('| ' + k + ' | ' + (v ? 'yes' : '**no**') + ' |');
