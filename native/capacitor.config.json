@@ -8,6 +8,9 @@
     "backgroundColor": "#101820"
   },
   "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    },
     "SplashScreen": {
       "launchAutoHide": true,
       "launchShowDuration": 500,

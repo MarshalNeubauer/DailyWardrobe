@@ -87,7 +87,7 @@
 #### the load model
 - each page script has its own tag, all fetched at once (iOS 16.4 has no modulepreload): merge.js classic `defer` (worker/backup.js imports it), the rest `type="module"`; they run in document order after parsing, before `DOMContentLoaded`
 - so the page draws and takes taps before scripts run, with `document.readyState` `'interactive'`: nothing at load may assume it precedes the first paint (app.js `afterDom` keeps its own flag)
-- before first paint, three head scripts: saved theme (`data-theme` from localStorage `theme`), text size (`--tscale`; `bigtext` class at 1.3+) and the start-up catcher; styles.css is a blocking link; the theme glyph (theme.js), `--navx` (app.js `fitNav`) and body `owner` class come after
+- before first paint, three head scripts: saved theme (`data-theme` from localStorage `theme`; dark unless 'light' or 'auto'), text size (`--tscale`; `bigtext` class at 1.3+) and the start-up catcher; styles.css is a blocking link; the theme glyph (theme.js), `--navx` (app.js `fitNav`) and body `owner` class come after
 - text size follows iPhone Larger Text: `-apple-system-body` size / 17, kept .85–1.5 (the owner's 150% cap), re-measured on `pageshow` and return; 1 elsewhere
 - **all or nothing** (the owner's decision): the entry, an inline module last on the page, imports every page module in tag order, then `if(self.DW_MERGE){window.dwEntry=1;startUp()}`; any page file failing to load, parse, link or run stops it (merge.js via `DW_MERGE`), so start-up never starts; no per-file protection
 - the entry's imports change neither fetches nor run order (each file already ran from its tag)
@@ -2222,7 +2222,10 @@
 
 ### `theme.js`
 
-- `cycleTheme`: first tap goes to the theme the phone isn't showing, then the phone's own, then automatic, each with a toast
+- dark by default (the owner, 2026-12-08, app and website): localStorage `theme` is 'dark', 'light' or 'auto' (follows the phone); no value or an unknown one is dark, so a person who never chose (who followed the phone before) is now dark; index.html's head script sets `data-theme` the same way before first paint (`savedTheme` in theme.js)
+- `cycleTheme`: Dark → Light → the phone's own ('auto', saved, ◐ "Theme: follows the phone") → Dark, each with a toast naming the next tap; the button's markup starts as ☾ "Theme: dark"
+- in the iPhone app `applyTheme` sets the status bar (SystemBars `setStyle`: DARK = light text, LIGHT, DEFAULT on auto); capacitor.config.json starts it `DARK`; the smoke check's `theme` step (`darkDefault`) fails ios.yml if a fresh install isn't dark
+- dark mode's look is unchanged: the CSS pairs (`prefers-color-scheme:dark` and `[data-theme=dark]`) and draw.js `figBg` were not touched; `tests/theme.test.js`
 
 ### `start.js`
 

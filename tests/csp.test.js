@@ -210,7 +210,7 @@ async function run(eng,browser,{ok,url,settle,ROOT,worker}){
   // (side by side; their checks are reported in this order once all three ended)
   const said=[];
   await side([injected,served(['an inline script added to index.html',h=>h.replace('<title>','<script>window.__planted=1</script><title>')]),
-    served(['the theme script changed without its hash',h=>h.replace('if(t==="light"||t==="dark")','window.__planted=1;if(t==="light"||t==="dark")')])],async(f,i)=>{said[i]=await f()});
+    served(['the theme script changed without its hash',h=>h.replace('if(t!=="light"&&t!=="auto")','window.__planted=1;if(t!=="light"&&t!=="auto")')])],async(f,i)=>{said[i]=await f()});
   for(const s of said)s();
 }
 const {side}=require('./side');

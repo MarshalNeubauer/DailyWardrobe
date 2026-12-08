@@ -212,7 +212,8 @@ module.exports=async({ok,chromium,url,settle,ROOT})=>{
 
     // ---- sizes and no sideways scroll, 320 / 390 / 626px, light and dark
     for(const scheme of ['light','dark'])for(const w of [320,390,626]){
-      const c=await browser.newContext({viewport:{width:w,height:800},colorScheme:scheme,isMobile:true,hasTouch:true});const q=await c.newPage();
+      // (the theme chosen to match the device: with no saved choice the app is dark, 2026-12-08)
+      const c=await browser.newContext({viewport:{width:w,height:800},colorScheme:scheme,isMobile:true,hasTouch:true});await c.addInitScript(`try{localStorage.setItem('theme','${scheme}')}catch(e){}`);const q=await c.newPage();
       await q.goto(url);await q.waitForFunction(()=>window.appReady);await q.evaluate(()=>{HOOK.CK_OPEN['*']=true});
       await q.evaluate(()=>{const I=(id,type,primaryColor,added,x={})=>({id,type,primaryColor,pattern:'solid',added,...x});
         HOOK.items=[I('su1','suit','navy',5,{name:'The very long name of a suit that was bought for a wedding in May',brand:'Halden',material:'wool',notes:'n'}),I('sh1','shirt','white',4),I('ti1','tie','burgundy',3),I('sx1','shoes','black',11,{leather:'calf'})];
