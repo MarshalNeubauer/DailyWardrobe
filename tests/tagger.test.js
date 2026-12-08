@@ -61,7 +61,7 @@ const claude=async({ok,chromium,url,ROOT})=>{
     await ctx.route('https://w.test/**',async route=>{const q=route.request();const res=await worker.fetch(new Request(q.url(),{method:q.method(),headers:q.headers(),body:q.postData()}),{APP_TOKEN:'t',ANTHROPIC_API_KEY:'k'});
       await route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()})});
     await p.evaluate(`(async()=>{await HOOK.addFiles([await ${pic}])})()`);
-    ok((await p.textContent('#queue')).includes('Tagged by Claude.')&&!/claude-|Cloudflare AI/.test(await p.textContent('#queue')),'each photo card says Claude tagged it, without the model\'s name (audit 2026-11-15)');
+    ok((await p.textContent('#queue')).includes('Tagged automatically.')&&!/claude-|Cloudflare AI/.test(await p.textContent('#queue')),'each photo card says it was tagged automatically, without a product or model name (audit 2026-11-15, the consent: neutral words)');
     ok(!/claude-/.test(await p.textContent('#note'))&&/read automatically/.test(await p.textContent('#note')),`the Add screen names no model ("${await p.textContent('#note')}")`);
     await b.close();
     // freeColors (the colour picker's Ask Claude): Claude's own colour names and shades, outside the list, tidied

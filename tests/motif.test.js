@@ -65,7 +65,7 @@ const motif=async({ok,chromium,url,ROOT})=>{
     const T=d=>+d.match(/width="([\d.]+)"/)[1];
     ok(T(m.fig)<T(m.def)&&T(m.fig)>2,`on the figure the tile is sized so about 9 cells fit across the tie (tile ${T(m.fig)} vs swatch ${T(m.def)})`);
     ok(m.key1!==m.key2,'a different motif reading makes a different outfit photo key (no stale photo)');
-    ok(/2 figures on a diagonal grid, read by Claude/.test(m.sum),'the summary names the motif');
+    ok(/2 figures on a diagonal grid, read with the colors from the photo/.test(m.sum),'the summary names the motif');
 
     // an older band reading of the same tie is ignored: no plaid drawn
     const old=await p.evaluate(()=>{const it={id:'t2',type:'tie',primaryColor:'purple',secondaryColor:'navy',tertiaryColor:'white',pattern:'foulard',sett:{v:2,a:-45,bands:[['#6c5584',.5],['#463a64',.5]],cross:null,cr:3,tr:4,src:'claude+pixels'}};
@@ -77,7 +77,7 @@ const motif=async({ok,chromium,url,ROOT})=>{
     await p.evaluate(async()=>{const b=await (await fetch('tests/fixtures/tie-neat-closeup.jpg')).blob();await HOOK.addTexture(0,new File([b],'c.jpg',{type:'image/jpeg'}))});
     await p.waitForFunction(()=>HOOK.queue[0].sett&&HOOK.queue[0].sett.motif,null,{timeout:20000});
     const card=await p.evaluate(()=>document.querySelector('#queue').textContent);
-    ok(calls.length===1&&calls[0].closeup&&calls[0].type==='tie'&&/2 figures on a diagonal grid, read by Claude/.test(card),'a foulard tie\'s close-up asks Claude for the pattern, and the card shows the motif');
+    ok(calls.length===1&&calls[0].closeup&&calls[0].type==='tie'&&/2 figures on a diagonal grid, read with the colors from the photo/.test(card),'a foulard tie\'s close-up asks Claude for the pattern, and the card shows the motif');
     await p.evaluate(()=>HOOK.save(0));
     const sv=await p.evaluate(async()=>{const it=HOOK.items[0];return {motif:!!(it.sett&&it.sett.motif),spec:!!it.patternSpec}});
     ok(sv.motif&&sv.spec,'the saved tie keeps the motif and Claude\'s reading');
@@ -149,7 +149,7 @@ const figuremotif=async({ok,chromium,url,ROOT})=>{
     await p.evaluate(async()=>{HOOK.items=[];HOOK.show('add');const b=await (await fetch('tests/fixtures/shirt-chevron-closeup.png')).blob();await HOOK.addFiles([new File([b],'s.png',{type:'image/png'})])});
     await p.evaluate(async()=>{const b=await (await fetch('tests/fixtures/shirt-chevron-closeup.png')).blob();await HOOK.addTexture(0,new File([b],'c.png',{type:'image/png'}))});
     await p.waitForFunction(()=>HOOK.queue[0]&&HOOK.queue[0].sett&&HOOK.queue[0].sett.motif,null,{timeout:20000});
-    ok(calls.length===1&&calls[0].type==='shirt'&&/read by Claude/.test(await p.textContent('#queue')),'a dobby shirt\'s close-up asks Claude for the pattern on the Add card');
+    ok(calls.length===1&&calls[0].type==='shirt'&&/read (with the colors )?from the photo/.test(await p.textContent('#queue')),'a dobby shirt\'s close-up asks Claude for the pattern on the Add card');
     await p.evaluate(()=>HOOK.save(0));
     const sv=await p.evaluate(async()=>{const it=HOOK.items[0];
       return {motif:!!(it.sett&&it.sett.motif),pool:HOOK.asmCmGaps().filter(x=>x.i.id===it.id).length}});

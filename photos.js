@@ -2,10 +2,10 @@
    since the restructure S3b, 2026-11-26)
    (An ES module since 2026-11-23, loaded in index.html's order like the other scripts; split out of app.js on 2026-11-14.) */
 import {runHooks} from './bus.js';   // the Wardrobe's redraw: itemsheet.js, loaded after this file, pins renderWardrobe for 'wardrobe-changed'
-import {$,COLORS,colName,dayRecs,isCargo,items,key,keyDate,nm,patLabel,patName,primaryCol,settingsOpen,shoeStyle,sockPatterned,sockToe,todayDate,trouserKind,watchText} from './core.js';
+import {$,COLORS,colName,dayRecs,isCargo,items,key,keyDate,nm,patLabel,patName,primaryCol,settingsOpen,shoeStyle,sockPatterned,sockToe,todayDate,trouserKind,watchText,aiOff} from './core.js';
 import {comboKey,comboSig,fnv64,keepRender,listPaused,picsDrawn,renders,shareRender,srcOk,workerBase,workerList} from './photo-keys.js';
 import {hasOutfit,planFor,planMonth} from './today-plan.js';
-import {editing,sel,view} from './app.js';
+import {aiGate,editing,sel,view} from './app.js';
 import {acts} from './act.js';
 import {askConfirm,needConn,plainErr} from './ui.js';
 import {toast} from './toast.js';
@@ -149,6 +149,7 @@ async function fetchItemPic(i,sure){const W=workerBase(),k=itemKey(i);if(!W||ren
 function wardRefresh(){if(settingsOpen()||editing)syncRedraw('wardrobe');else runHooks('wardrobe-changed')}
 async function renderItemPic(i){
   const W=workerBase();if(!W)throw new Error('Connect in ⚙ Settings first.');
+  if(!await aiGate('pics')){const e=/** @type {Error & {stop?: boolean}} */(new Error('Item pictures are off (Settings → Privacy).'));e.stop=true;throw e}   // nothing goes to OpenAI without the consent
   const r=await fetch(W.url,{method:'POST',headers:{'content-type':'application/json','x-app-token':W.tok},body:JSON.stringify({mode:'item',item:itemDesc(i),key:itemKey(i),...(i.photo?{ref:i.photo}:{})})});   // the item's own photo, when there is one, is the model to copy
   const j=await r.json().catch(()=>({}));
   // a refusal stops the batch (stop): the server's limits, its saves used up, no key; the next picture would only be refused too
@@ -178,9 +179,11 @@ function itemPicLimitText(n){const m=acct.me;const cap=m&&m.caps&&+m.caps.item;i
 const itemPicsUsedUp=()=>{const m=acct.me;const cap=m&&m.caps&&+m.caps.item;return cap&&itemPicsUsed(m)>=cap?cap:0};
 let itemBatch=false;
 function renderItemPicUI(){const b=$('#itempic-btn');if(!b||itemBatch)return;const n=missingItemPics().length;
-  b.textContent=n?`Generate ${n} item picture${n===1?'':'s'}`:'Every shoe, belt, sock, pants, coat and watch has a picture';b.disabled=!n;needConn(b)}
+  b.textContent=n?`Generate ${n} item picture${n===1?'':'s'}`:'Every shoe, belt, sock, pants, coat and watch has a picture';b.disabled=!n;needConn(b);
+  const g=b.closest('.sgroup');if(g)/** @type {HTMLElement} */(g).hidden=aiOff('pics')}   // item pictures switched off in Settings → Privacy: the button is hidden
 async function startItemPics(){if(itemBatch)return;const todo=missingItemPics();if(!todo.length)return;
   {const cap=itemPicsUsedUp();if(cap){const st=$('#itempic-status');const t=`Today’s ${cap} item pictures are used up. They start again at midnight UTC.`;if(st)st.textContent=t;else toast(t);return}}
+  if(!await aiGate('pics')){renderItemPicUI();return}   // not asked yet: the consent sheet first; Not now hides the button
   if(!await askConfirm(`Generate ${todo.length} product picture${todo.length===1?'':'s'}?\n\nFor your shoes, belts, socks, pants, coats and watches.${showCost()?` About $${(todo.length*.05).toFixed(2)} at roughly 5¢ each.`:''}${itemPicLimitText(todo.length)}`,{ok:'Generate'}))return;
   itemBatch=true;const st=$('#itempic-status'),b=$('#itempic-btn');let done=0,fail=0,err='',kept=false;
   await shareLocalPics();

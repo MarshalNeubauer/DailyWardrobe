@@ -94,7 +94,7 @@ module.exports=async({ok,chromium,url,ROOT})=>{
     await p.evaluate(async()=>{const b=await (await fetch('tests/fixtures/blazer-windowpane-closeup.jpg')).blob();await HOOK.addTexture(0,new File([b],'c.jpg',{type:'image/jpeg'}))});
     await p.waitForFunction(()=>HOOK.queue[0].sett&&HOOK.queue[0].sett.src==='claude+pixels',null,{timeout:20000});
     const card=await p.evaluate(()=>({txt:document.querySelector('#queue').textContent}));
-    ok(calls.length===1&&calls[0].closeup&&calls[0].type==='blazer'&&/read by Claude with the colors from the photo/.test(card.txt),'adding the close-up asks Claude for the pattern, and the card says so');
+    ok(calls.length===1&&calls[0].closeup&&calls[0].type==='blazer'&&/read with the colors from the photo/.test(card.txt),'adding the close-up asks Claude for the pattern, and the card says so');
     await p.evaluate(()=>HOOK.save(0));
     const sv=await p.evaluate(()=>({spec:!!HOOK.items[0].patternSpec,text:HOOK.items[0].patternText}));
     ok(sv.spec&&/Large windowpane on sand khaki linen/.test(sv.text),'the item keeps Claude\'s reading and its description');

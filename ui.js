@@ -10,7 +10,7 @@ import {ask,need,served,serve} from './bus.js';   // (the restructure S6f: what 
 import {ACTS,acts} from './act.js';
 import {toast} from './toast.js';
 import {backBorrow,backOn,backReturn,backSettled} from './back.js';
-import {$,MONTH_EASE,MONTH_MS,hasInviteHash,inviteOver,isConnected,items,settingsOpen} from './core.js';
+import {$,MONTH_EASE,MONTH_MS,hasInviteHash,inviteOver,isConnected,items,settingsOpen,aiOk,aiPref,aiSet,readLive} from './core.js';
 import {acct,acctRole,applyRole,isTester} from './who.js';
 /* the person asked for less motion, or the browser can't animate (moved here from item-view.js, the restructure S3d: the pages, sheets
    and cards all ask it) */
@@ -160,6 +160,64 @@ function askConfirm(message,opt){const o={...ASK_NONE,...(opt||{})};if(asking)as
 <div class="ask-btns">${o.cancel?`<button type="button" id="ask-cancel" data-act="askNoTap">${uiEsc(o.cancel)}</button>`:''}<button type="button" id="ask-ok" class="${o.danger?'ask-danger':'pri'}" data-act="askYesTap">${uiEsc(o.ok)}</button></div>`;
   return new Promise(done=>{asking={done,last:document.activeElement,at:performance.now(),was:backBorrow('ask')};b.classList.add('on');s.classList.add('on');
     const f=/** @type {HTMLElement} */(s.querySelector(o.danger&&o.cancel?'#ask-cancel':'#ask-ok'));if(f)f.focus({preventScroll:true})})}
+/* ---- the AI-sharing consent (App Store guideline 5.1.2(i); the owner's option B, 2026-12-08, mockup
+   C:\code\appstore\consent\option-B-consent.png): a full sheet before the first photo or description goes out, on every device (web and
+   the iOS app alike), saying who gets what: Anthropic reads item photos, close-ups and descriptions; OpenAI only on a tap of Generate item
+   pictures; the backup; no ads, no tracking. Allow turns both on, Not now both off (Add then works by hand, as with no connection); both
+   are kept per device (core.js aiSet) and changed in Settings → Privacy. A swipe down, a tap outside, Escape or Back close it without an
+   answer: nothing is sent, and it asks again at the next photo. app.js aiGate opens it (socket 'ai-consent') and waits ---- */
+const AIC_ICON={
+  read:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+  pics:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>',
+  cloud:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'};
+const aicIc=k=>`<span class="sicw"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true">${AIC_ICON[k]}</svg></span>`;
+const AIC_ROWS=[['read','Anthropic reads your photos','Each item’s photo, fabric close-up and description, to fill in its type, color and pattern. Every time you add an item or ask for a new reading.'],
+  ['pics','OpenAI, only when you tap','When you tap Generate item pictures, that item’s photo and description go to OpenAI to make its product picture. Never on its own.'],
+  ['cloud','Your backup','Your photos and wardrobe are kept on the server run by the person who invited you. Delete my data removes them.'],
+  ['lock','No ads, no tracking','Daily Wardrobe shows no ads and doesn’t track you.']];
+let aicOpen=null;   // the sheet on screen: {done, p (its promise), last (what had the focus), was (whose Back entry it borrowed), at}
+function aicEls(){let b=/** @type {HTMLElement} */(document.querySelector('#aic-backdrop')),s=/** @type {HTMLElement} */(document.querySelector('#aic-sheet'));
+  if(!s){b=document.createElement('div');b.id='aic-backdrop';b.onclick=e=>{if(e.isTrusted&&aicOpen&&performance.now()-aicOpen.at<ASK_SETTLE)return;aicAnswer(null)};
+    s=document.createElement('div');s.id='aic-sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-labelledby','aic-title');s.setAttribute('aria-describedby','aic-sub');s.tabIndex=-1;
+    s.innerHTML=`<div class="aic-head"><span class="aic-grab" aria-hidden="true"></span>${aicIc('shield')}<div class="aic-ht"><h2 id="aic-title">Let AI read your photos?</h2><small id="aic-sub">Who sees your photos, and what is kept</small></div></div>
+<div class="aic-body"><p class="aic-intro">Daily Wardrobe can fill in each item from its photo. That means sharing it with these services. Nothing is sent until you choose.</p>
+<ul class="aic-rows">${AIC_ROWS.map(([k,t,h])=>`<li>${aicIc(k)}<span><b>${t}</b><small>${h}</small></span></li>`).join('')}</ul></div>
+<div class="aic-bar"><button type="button" class="pri" id="aic-allow" data-act="aicAllowTap">Allow</button><button type="button" id="aic-not" data-act="aicNotTap">Not now</button><p class="aic-foot">Not now: add items by hand. Change this in Settings → Privacy.</p></div>`;
+    document.body.append(b,s);
+    sheetSwipe(s,{head:'.aic-head',body:()=>/** @type {HTMLElement} */(s.querySelector('.aic-body')),backdrop:()=>b,live:()=>!!aicOpen,close:()=>aicAnswer(null)})}
+  return {b,s}}
+/* -> a promise kept when the sheet closes (answered or not); a second ask while it is up gets the same one */
+function aiConsentSheet(){if(aicOpen)return aicOpen.p;const {b,s}=aicEls();let done;const p=new Promise(r=>{done=r});
+  aicOpen={done,p,last:document.activeElement,was:backBorrow('aic'),at:performance.now()};b.classList.add('on');s.classList.add('on');layerInert();
+  const body=s.querySelector('.aic-body');if(body)body.scrollTop=0;
+  try{/** @type {HTMLElement} */(s.querySelector('#aic-allow')).focus({preventScroll:true})}catch{}
+  return p}
+/* v: true Allow, false Not now, null closed without an answer (nothing kept: asked again at the next photo); fromBack: the phone's Back */
+function aicAnswer(v,fromBack){const a=aicOpen;if(!a)return;aicOpen=null;if(v!==null){aiSet('read',v);aiSet('pics',v)}
+  const {b,s}=aicEls();b.classList.remove('on');s.classList.remove('on');s.style.transform='';layerInert();
+  backReturn('aic',a.was,fromBack);
+  try{if(a.last&&a.last.isConnected&&!a.last.closest('[inert]'))a.last.focus({preventScroll:true})}catch{}
+  if(settingsOpen())try{renderPrivacyUI()}catch(e){console.warn(e)}
+  addGate();
+  const w=backSettled();if(w)w.then(()=>a.done(v));else a.done(v)}
+backOn('aic',()=>{if(aicOpen)aicAnswer(null,true)});
+function aicAllowTap(){aicAnswer(true)}
+function aicNotTap(){aicAnswer(false)}
+/* Settings → Privacy: a switch for each (the mockup's option B): Anthropic reading photos, OpenAI making item pictures. Off: reading,
+   Add works by hand as with no connection; item pictures, the Generate item pictures button is hidden */
+const PRIV_SW=[['read','Anthropic reads my photos','Anthropic fills in type, color and pattern from your photos, close-ups and notes. Off: you fill in items yourself.'],
+  ['pics','OpenAI makes item pictures','When you tap Generate item pictures, that item’s photo and description go to OpenAI. Off: the button is hidden.']];
+function privSummary(){return aiPref('read')===null&&aiPref('pics')===null?'Asked at your first photo':`Anthropic ${aiOk('read')?'on':'off'} · OpenAI ${aiOk('pics')?'on':'off'}`}
+function renderPrivacyUI(){const el=document.querySelector('#privacy-box');if(!el)return;
+  el.innerHTML=`<div class="slabel">Sharing with AI</div>`+PRIV_SW.map(([k,l,h])=>{const on=aiOk(/** @type {'read'|'pics'} */(k));
+    return `<div class="dress-row"><span class="dress-txt"><b id="priv-l-${k}">${l}</b><small id="priv-h-${k}">${h}</small></span><button type="button" class="dress-sw${on?' on':''}" id="priv-${k}" role="switch" aria-checked="${on}" aria-labelledby="priv-l-${k}" aria-describedby="priv-h-${k}" data-act="privSwTap" data-k="${k}"><i></i></button></div>`}).join('');
+  const sum=document.querySelector('#sum-privacy');if(sum)sum.textContent=privSummary()}
+/* a switch (act.js): kept at once on this device; Settings' other parts (Generate item pictures) and Add's "Several items" redrawn */
+function privSwTap(el){const k=el.dataset.k;if(k!=='read'&&k!=='pics')return;aiSet(k,!aiOk(k));renderPrivacyUI();addGate();
+  if(served('settings-extras'))try{need('settings-extras')}catch(e){console.warn(e)}
+  try{/** @type {HTMLElement} */(document.querySelector('#priv-'+k)).focus({preventScroll:true})}catch{}}
 /* ---- the close-up chooser (2026-11-15, closeup-chooser-mockups variant A, the owner's choice): a close-up button went straight to the
    phone's own picture picker, with no clear way back out. On a touch screen it now opens a sheet from the bottom in the questions' style:
    the cloth-and-white-paper drawing, Take close-up (the camera: capture="environment"), Choose from photos, Remove close-up (a quiet red
@@ -174,7 +232,7 @@ function askConfirm(message,opt){const o={...ASK_NONE,...(opt||{})};if(asking)as
    is short ---- */
 const CU_COPY={add:['Fabric close-up','Hold the camera close so the weave fills the frame.'],
   replace:['Replace close-up','The new close-up takes the place of the one you have.'],
-  read:['Close-up for Claude','Claude reads the color and the weave from it. Hold the camera close so the weave fills the frame.'],
+  read:['Close-up to read','The color and the weave are read from it. Hold the camera close so the weave fills the frame.'],
   retake:['Retake close-up','Lay white paper along one edge this time, so the colors come out true.']};
 const CU_CAM='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>';
 const CU_LIB='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.7"/><path d="M20.5 16l-5-5L6 19.5"/></svg>';
@@ -229,7 +287,7 @@ const layerFrom=new Map();   // dialog -> what had the focus when it opened
 const layerFromId=new Map();   // dialog -> that control's id: a redraw while the dialog was up (What to buy redraws Insights) replaces it, and closing finds the new one
 /* the open layers, top one first: listed by z-index (a question, the close-up chooser, the tour and import sheet, the reading sheet, the
    color sheet, "Add without a photo", the picker, What to buy), then Settings, then the item sheet; read in this order, not the page's */
-const LAYER_Q=['#ask-sheet.on','#cu-sheet.on','#kitsheet.on','#rd-sheet.on','#col-sheet.on','#nps-sheet.on','#pick-sheet.on','#shop-sheet.on'];
+const LAYER_Q=['#ask-sheet.on','#aic-sheet.on','#cu-sheet.on','#kitsheet.on','#rd-sheet.on','#col-sheet.on','#nps-sheet.on','#pick-sheet.on','#shop-sheet.on'];
 function layerUp(){const l=LAYER_Q.map(q=>document.querySelector(q)).filter(Boolean);if(settingsOpen())l.push(document.querySelector('#settings-modal'));
   const iv=document.querySelector('#item-view.on');if(iv)l.push(iv);return l}
 function layerInert(){const up=layerUp(),on=up.length>0||!!document.querySelector('#setup.on,#nostore'),npsTop=!!up[0]&&up[0].id==='nps-sheet';
@@ -253,7 +311,8 @@ window.addEventListener('keydown',e=>{if(e.key!=='Tab'&&e.key!=='Escape')return;
   if(e.key==='Escape'){if(e.defaultPrevented)return;
     if(top.id==='settings-modal'){e.preventDefault();e.stopPropagation();need('settings-close')}
     else if(top.id==='pick-sheet'){e.preventDefault();e.stopPropagation();need('picker-close')}
-    else if(top.id==='nps-sheet'){e.preventDefault();e.stopPropagation();if(!ask('nps-asking'))ask('nps-cancel')}   // (here, not on the sheet: with the focus on <body> the sheet's own listener never heard it)
+    else if(top.id==='nps-sheet'){e.preventDefault();e.stopPropagation();if(!ask('nps-asking'))ask('nps-cancel')}
+    else if(top.id==='aic-sheet'){e.preventDefault();e.stopPropagation();aicAnswer(null)}   // the consent sheet: closed with no answer   // (here, not on the sheet: with the focus on <body> the sheet's own listener never heard it)
     return}   // What to buy, the item sheet and the tour close on their own listeners
   const f=layerFocusables(top);if(!f.length){e.preventDefault();return}
   const at=f.indexOf(document.activeElement);
@@ -267,8 +326,11 @@ const ownerHere=()=>acctRole()==='owner';
    "NetworkError…") -> a plain sentence for everyone, or null (2026-11-15, the audit: "Backup failed: Load failed", "4 failed (Load failed)") */
 const NET_RE=/^(TypeError: )?(Load failed|Failed to fetch|NetworkError when attempting to fetch resource\.?|Network request failed|The network connection was lost\.?|The Internet connection appears to be offline\.?)$/i;
 const netErr=m=>NET_RE.test(String(m==null?'':m).trim())?(navigator.onLine===false?'you’re offline. Try again when you’re back online':'the server couldn’t be reached. Try again in a moment'):null;
+/* a server sentence naming the reading service by its product name ("Claude couldn't read…") in neutral words for everyone but the owner */
+const aiWords=m=>{const r=m.replace(/\bClaude API\b/g,'the reading service').replace(/\bClaude[’']s\b/g,'the reading’s').replace(/\bClaude\b/g,'the reading service');return r!==m&&/^[A-Z]/.test(m)?r.charAt(0).toUpperCase()+r.slice(1):r};
 function plainErr(m){m=String(m==null?'':m);const n=netErr(m);if(n)return n;
-  if(!(TECH_RE.test(m)||TECH_NAMES.test(m))||ownerHere())return m;
+  if(ownerHere())return m;
+  if(!(TECH_RE.test(m)||TECH_NAMES.test(m)))return aiWords(m);
   if(/ANTHROPIC|Claude|Several items|pattern|\bAI\b|tagg/i.test(m))return 'Reading photos isn’t available on this server yet.';
   if(/OPENAI|photo|render|image|picture/i.test(m))return 'Outfit pictures aren’t available on this server yet.';
   if(/KV|WARDROBE|backup|sync/i.test(m))return 'Backups aren’t available on this server yet.';
@@ -313,11 +375,11 @@ function goConnect(){const c=document.querySelector('#sc-connection');if(c&&!c.c
   setTimeout(()=>{const f=/** @type {HTMLElement} */(document.querySelector('#conn-link'));if(f){f.scrollIntoView({block:'center',behavior:'smooth'});f.focus({preventScroll:true})}},350)}
 /* the Add tab: "Several items" finds the items in one photo on the server, so it is switched off (with the reason) while not connected */
 const ADD_GROUP_SUB='One photo of a rail, a pile or a few on hangers';
-function addGate(){const l=document.querySelector('#add-group'),s=document.querySelector('#add-group-sub'),inp=l&&l.querySelector('input');if(!l||!s||!inp)return;const off=!isConnected();
+function addGate(){const l=document.querySelector('#add-group'),s=document.querySelector('#add-group-sub'),inp=l&&l.querySelector('input');if(!l||!s||!inp)return;const off=!readLive(),noRead=isConnected()&&off;
   l.classList.toggle('connhide',off);l.classList.remove('needconn');l.removeAttribute('aria-disabled');inp.disabled=off;s.textContent=ADD_GROUP_SUB;   // not connected: the card is not shown
   // ...and a line says why, before any photo is picked (audit 2026-11-13: a new user found out only after picking one)
   let n=/** @type {HTMLElement} */(document.querySelector('#add-group-off'));if(!n&&off){n=document.createElement('p');n.id='add-group-off';n.className='mut addoff';l.parentElement.after(n)}
-  if(n){n.hidden=!off;n.innerHTML=off?'Several items in one photo are found by the server, so that needs a connection. <button type="button" class="linkbtn" data-act="addConnTap">Connect</button>':''}}
+  if(n){n.hidden=!off;n.innerHTML=!off?'':noRead?'Several items in one photo are found by reading the photo, which is off. <button type="button" class="linkbtn" data-act="addPrivTap">Turn it on</button>':'Several items in one photo are found by the server, so that needs a connection. <button type="button" class="linkbtn" data-act="addConnTap">Connect</button>'}}
 async function connPaste(){const inp=/** @type {HTMLInputElement} */(document.querySelector('#conn-link')),t=(inp&&inp.value||'').trim();if(!t||connBusy)return;
   connBusy=true;connMsg='';renderConnUI();let ok=false;
   try{ok=served('connect-link')&&!!(await ask('connect-link',t))}catch(e){ok=false}
@@ -339,8 +401,10 @@ function connLinkKey(el,ev){if(ev.key==='Enter'){ev.preventDefault();connPaste()
 function connGoTap(){connPaste()}
 function connOffTap(){goConnect()}
 function addConnTap(){need('settings-open','connection');goConnect()}
+function addPrivTap(){need('settings-open','privacy')}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,closeupClose,get connBusy(){return connBusy},get connMsg(){return connMsg},set connMsg(v){connMsg=v},askAnswer,get asking(){return asking},closeupPick,get cuOpen(){return cuOpen},cuTouch,renderConnUI,NEED_CONN,askConfirm,plainErr,tell};
-export {noMotion,asking,askAnswer,askConfirm,cuTouch,cuOpen,closeupBtn,cuGot,closeupPick,closeupClose,tell,layerFrom,layerInert,layerOpen,layerClose,netErr,plainErr,NEED_CONN,needConn,connSummary,connMsg,connBusy,renderConnUI,addGate,advClose,itemGoneTell,boxUnfold,foldEdge,boxFold,revealNeed,pageScroll,monthBelow,keepInView,foldQuiet,setFoldQuiet,sheetSwipe,BOX_LIFT,boxStop};
-acts({advTap,askNoTap,askYesTap,cuBtnTap,connOwnTap,connLinkKey,connGoTap,connOffTap,addConnTap});
+export {noMotion,asking,askAnswer,askConfirm,cuTouch,cuOpen,closeupBtn,cuGot,closeupPick,closeupClose,tell,layerFrom,layerInert,layerOpen,layerClose,netErr,plainErr,NEED_CONN,needConn,connSummary,connMsg,connBusy,renderConnUI,addGate,advClose,itemGoneTell,aiConsentSheet,renderPrivacyUI,privSummary,boxUnfold,foldEdge,boxFold,revealNeed,pageScroll,monthBelow,keepInView,foldQuiet,setFoldQuiet,sheetSwipe,BOX_LIFT,boxStop};
+acts({advTap,askNoTap,askYesTap,cuBtnTap,connOwnTap,connLinkKey,connGoTap,connOffTap,addConnTap,addPrivTap,aicAllowTap,aicNotTap,privSwTap});
+serve('ai-consent',aiConsentSheet);   // app.js aiGate: the consent sheet before the first AI request
 serve('tell',tell);   // the restructure S6f: app.js, which loads before this file, tells of an ended invitation

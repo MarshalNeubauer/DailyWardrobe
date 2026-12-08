@@ -455,6 +455,7 @@ const GLOBALS={
   ASM_CM_SIZE:'a test\'s size for the painted masters (asm-cm-job.js, asm-cm-page.js): tests/asmcolor.test.js, the labs',
   ASM_NO_WORKER:'a test paints on the page, not in the painting worker (assemble.js)',
   ASM_TEST_OFF:'a test turns the painter off (assemble.js)',
+  AI_TEST_OK:'a test page counts the AI-sharing consent as given until it is answered (core.js aiPref; tests/run.js, the replay phones)',
   DW_ANDROID:'a test says the phone is an Android one (core.js homeAndroid)',
   DW_BROWSER:'a test names the browser (core.js homeBrowser)',
   DW_IOS:'a test says the phone is an iPhone (core.js homeIOS)',

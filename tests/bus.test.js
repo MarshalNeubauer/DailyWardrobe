@@ -70,6 +70,7 @@ const SOCKETS={
   'nps-cancel':{serve:'add-sheet.js',ask:['ui.js'],what:"that sheet closes (npsCancel) (the restructure S6f)"},
   'cat-toggle':{serve:'settings.js',ask:['ui.js'],what:"a Settings category folds or unfolds (toggleCat) (the restructure S6f)"},
   'settings-extras':{serve:'settings.js',ask:['ui.js'],what:"Settings' parts drawn again (renderSettingsExtras) (the restructure S6f)"},
+  'ai-consent':{serve:'ui.js',ask:['app.js'],what:"the AI-sharing consent sheet before the first photo is sent (app.js aiGate; rule 1)"},
   'settings-open':{serve:'settings.js',ask:['ui.js'],what:"Settings opens, on a part (openSettings) (the restructure S6f)"},
 };
 

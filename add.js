@@ -10,14 +10,14 @@
    they never call renderAdd (the restructure S3c, 2026-11-26) */
 import {on,serve} from './bus.js';
 import {aiSignals,applyWb,closeRead,measureCard,measureCloth,nearestCols,wbGains} from './measure.js';
-import {aiError,aiModel,ask,cardAt,cardIx,cardOf,fill,generateSwatch,imgOf,keepFocus,loadImg,normTag,queue,setAiError,setAiModel,shrink} from './app.js';
+import {aiError,aiModel,ask,cardAt,cardIx,cardOf,fill,generateSwatch,imgOf,keepFocus,loadImg,normTag,queue,setAiError,setAiModel,shrink,aiGate} from './app.js';
 import {aiFields,customForTag,tagFixes} from './tag-request.js';
 import {cardReading,needType,readAbort} from './add-ids.js';
 import {toast} from './toast.js';
 import {npsDraw,npsId,renderAddFor} from './add-sheet.js';
 import {addKeep,addKeepSoon,addRestoreState,addWatch} from './add-keep.js';
 import {refineFromCloseup,takeExtras} from './tagging.js';
-import {$,CLOSE_MAX,COLORS,PAIR_TYPES,PH_MAX,TAG_MAX,TAG_Q,TEX_MAX,TEX_MIN_PX,TYPES,hasInviteHash,inviteOver,isConnected,tagNetText,tagTypesNow,watchOpts} from './core.js';
+import {$,CLOSE_MAX,COLORS,PAIR_TYPES,PH_MAX,TAG_MAX,TAG_Q,TEX_MAX,TEX_MIN_PX,TYPES,hasInviteHash,inviteOver,isConnected,tagNetText,tagTypesNow,watchOpts,aiOff} from './core.js';
 import {addGate,noMotion,plainErr} from './ui.js';
 import {cardReady,saveAll,saveAllOn} from './add-save.js';
 import {busyCard,cardSafe,errCard,formCard,multiErrCard,typeCard} from './add-card.js';
@@ -143,6 +143,7 @@ const oddWord=list=>[...new Set(list.map(it=>String(it.type||'').toLowerCase().r
 async function addMulti(f,agg,again){
   const w=localStorage.getItem('worker_url'),tok=localStorage.getItem('app_token')||'';
   if(!w||inviteOver()){multiMsg('Connect in ⚙ Settings first: finding several items in one photo needs the server.');return}
+  if(!again&&!await aiGate('read')){multiMsg('Photo reading is off, so several items can’t be found in one photo: add them one at a time, by hand.');renderAdd();return}   // the consent first (app.js aiGate): nothing is sent before it
   // the photo's card while it is read: it has Cancel, and if the reading fails it stays with the reason, Try again and Dismiss (the
   // photo was dropped: it had to be picked again)
   const holder=again||{id:crypto.randomUUID()};Object.assign(holder,{busy:1,multiBusy:1,file:f});delete holder.multiErr;delete holder.multiNet;delete holder.multiCut;if(!again){queue.unshift(holder);addShowCard(holder.id)}
@@ -180,6 +181,7 @@ function multiAgain(id){const q=queue.find(x=>x.id===id);if(!q||!q.file||q.busy)
 
 /* Add's note while not connected: an invitation still being checked (or waiting to be, offline) is not "won't be read" */
 function addNoteText(){const workerSet=isConnected();   // (an ended invitation reads nothing: ui.js)
+  if(workerSet&&aiOff('read'))return 'Photo reading is off: add items by hand, or turn it on in Settings → Privacy.';
   // (no model name: a tester read "Last photo read by Claude (claude-…)")
   if(workerSet)return aiError||'Photos are read automatically: the type, colors and pattern are filled in for you.';
   if(inviteChecking)return 'Checking your invitation… Photos you add meanwhile can be read once it’s done.';
@@ -191,7 +193,7 @@ function addNoteText(){const workerSet=isConnected();   // (an ended invitation 
 function renderAdd(){
   if($('#note')) $('#note').textContent = addNoteText();
   renderAddFor();
-  const ready=queue.filter(cardReady).length,reading=queue.some(cardReading);if($('#save-all'))$('#save-all').innerHTML=ready>1?`<button class="btn pri" data-act="saveAllTap"${reading||saveAllOn?` disabled title="${saveAllOn?'Saving…':'Claude is still reading a card'}"`:''}>${saveAllOn?'Saving…':`Save all ${ready} items`}</button>`:'';
+  const ready=queue.filter(cardReady).length,reading=queue.some(cardReading);if($('#save-all'))$('#save-all').innerHTML=ready>1?`<button class="btn pri" data-act="saveAllTap"${reading||saveAllOn?` disabled title="${saveAllOn?'Saving…':'A card is still being read'}"`:''}>${saveAllOn?'Saving…':`Save all ${ready} items`}</button>`:'';
   addGate();
   addKeepSoon();
   if($('#queue')){keepFocus($('#queue'),()=>{$('#queue').innerHTML=queue.map((q,i)=>q.id===npsId?'':cardSafe(q,i,()=>q.busy?busyCard(q):q.multiErr?multiErrCard(q):q.err?errCard(q):needType(q)?typeCard(q,i):formCard(q,i))).join('')});   // (the field changed keeps the keyboard: W2-19-01)

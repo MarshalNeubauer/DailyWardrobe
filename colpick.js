@@ -5,7 +5,7 @@
    saves it (setq on the Add card, sete in the editor). */
 /* a card changed: add.js redraws Add on it (bus.js 'card-changed'; the restructure S3c, 2026-11-26: this file loads before add.js) */
 import {emit,runHooks} from './bus.js';
-import {$,COLORS,COLOR_OPTS,COLS_BY,CUSTOM_COL,CUSTOM_PAT,DIAL_COLS,PATS_BY,TEXTURE_TYPES,TYPES,accentsFor,accentsOf,colBaseFor,colName,colsFor,dE00,hexRgb,isConnected,items,labOf,normPat,ownColFind,ownNameClean,ownNameShort,ownPatFind,patBase,patName,patNameTaken,patOf,primaryCol,rgbLab,shadeHex,shadeName,sockPatterned,sockToeKey,soleStyle,strapBand,esc} from './core.js';
+import {$,COLORS,COLOR_OPTS,COLS_BY,CUSTOM_COL,CUSTOM_PAT,DIAL_COLS,PATS_BY,TEXTURE_TYPES,TYPES,accentsFor,accentsOf,colBaseFor,colName,colsFor,dE00,hexRgb,isConnected,items,labOf,normPat,ownColFind,ownNameClean,ownNameShort,ownPatFind,patBase,patName,patNameTaken,patOf,primaryCol,rgbLab,shadeHex,shadeName,sockPatterned,sockToeKey,soleStyle,strapBand,esc,aiOff,readLive,READ_OFF} from './core.js';
 import {srcOk} from './photo-keys.js';
 import {ask,cap1,cardOf,imgOf,keepFocus,put,queue,refreshSwatch} from './app.js';
 import {addKeep} from './add-keep.js';
@@ -206,14 +206,14 @@ async function colAskImgs(it,src){
     m.parts=measureParts(it,m);if(m.parts)m.groundNear=nearestCols(it.type,m.parts[0].lab,m.ref,{kL:measKL(m),skip:it.id});measured=measHint(m)}catch(e){}
   const sharp=src==='e'?await tagImgOf(it.id,it):null;
   return {img:sharp||it.tagImg||it.photo||it.texture,closeup:await sharpCloseOf(it),measured}}
-async function colAskRun(){const it=colTarget();if(!it||!it.texture)return;if(!isConnected()){tell(NEED_CONN);return}
+async function colAskRun(){const it=colTarget();if(!it||!it.texture)return;if(!isConnected()){tell(NEED_CONN);return}if(aiOff('read')){tell(READ_OFF);return}
   // one of Claude's own readings per request: asked for both, the answer's schema is more than the API compiles ("compiled grammar
   // is too large", found on the live worker 2026-11-13), so a colour sheet asks for its colours and the pattern sheet for its pattern
   const src=colPick.src,pat=colPick.k==='pattern',key=it.id+(pat?'|p':'|c');colAsk[key]={busy:true};renderColPick(true);let ai=null;const out={};
   try{const x=await colAskImgs(it,src);ai=await ask(x.img,{closeup:x.closeup,measured:x.measured,skipId:it.id,freeColors:!pat,freePattern:pat,forType:it.type,out})}catch(e){console.warn('color ask failed',e)}   // forType: fitted to this item's type (CR-2-04); out: this call's own reason (CR-2-07)
   colAsk[key]=ai&&ai.type?{primaryColor:ai.primaryColor,secondaryColor:ai.secondaryColor||'none',tertiaryColor:ai.tertiaryColor||'none',altColor:ai.altColor,conf:ai.conf,newColor:ai.newColor,own:ai.ownColors||null,
       pattern:normPat(it.type,ai.pattern),altPattern:ai.altPattern?normPat(it.type,ai.altPattern):null,newPattern:ai.newPattern,ownPattern:ai.ownPattern||null}
-    :{err:(out.err&&out.err.note)||(pat?'Claude couldn’t read the pattern this time.':'Claude couldn’t read the colors this time.')};
+    :{err:(out.err&&out.err.note)||(pat?'The pattern couldn’t be read this time.':'The colors couldn’t be read this time.')};
   if(!colPick||colTarget()!==it)return;   // closed meanwhile: the answer shows when it is opened again
   const v=colAsk[key][colPick.k];if(colPick.k==='pattern'?v&&patChoices(it).includes(v):v&&(v==='none'||COLORS[v]))colPick.sel=v;renderColPick(true)}
 /* a colour Claude named that the app doesn't have (ownColors, asked with freeColors): offered as a "New" chip in the shade Claude
@@ -226,7 +226,7 @@ function colNewFor(it,k){const a=it&&colAsk[it.id+'|c'],o=a&&a.own&&a.own[k];if(
   if(ownColFind(o.name)||Object.keys(COLORS).some(c=>colName(c).toLowerCase()===o.name||c===o.name.replace(/\s/g,'')))return null;
   if(a[k]&&COLORS[a[k]]&&dE00(rgbLab(...hexRgb(o.hex)),labOf(a[k]))<2)return null;
   return o}
-async function colAddNew(it,k,nc){if(!nc)throw new Error('Ask Claude again: its color was not kept.');const key=ownColFind(nc.name);
+async function colAddNew(it,k,nc){if(!nc)throw new Error('Look it up again: its color was not kept.');const key=ownColFind(nc.name);
   if(!key){const n=cap1(ownNameClean(nc.name,24)),added=await addCustomColor({name:n,hex:nc.hex,base:colBaseFor(nc.hex,it.type,k!=='primaryColor'),types:groupOf(it.type),accent:k!=='primaryColor'});toast(`${n} added to your colors.`);return added}
   return key}
 /* what "Use all" sets in each colour field: Claude's own colour where the app doesn't have it yet (a New chip; colNewFor), else
@@ -242,31 +242,31 @@ async function colAskUseAll(){const it=colTarget(),a=it&&colAsk[it.id+'|c'];if(!
   const offs=[];for(const f of ch)if(w[f]&&CUSTOM_COL[w[f]]){const o=await ownColOffer(w[f],it.type,f!=='primaryColor');if(o)offs.push(o.msg)}   // an own colour of another kind: offered for this one too
   if(src==='q'){for(const f of ch)setq(ref,f,w[f]||'none');if(offs.length)toast(offs.join(' '),4000);return}
   for(const f of ch)it[f]=w[f];delete it.color;
-  if(ch.includes('primaryColor')&&it.swSrc==='tex')await refreshSwatch(it);await put(it);planDirty();runHooks('wardrobe-changed');toast(['Saved Claude’s colors.',...offs].join(' '),offs.length?4000:2500)}
+  if(ch.includes('primaryColor')&&it.swSrc==='tex')await refreshSwatch(it);await put(it);planDirty();runHooks('wardrobe-changed');toast(['Saved the suggested colors.',...offs].join(' '),offs.length?4000:2500)}
 /* "Not sure? Add a close-up": in the item sheet the close-up is added from Pictures, the last section (folded; the checklist redesign
    moved the photos there, so "under the photos" pointed nowhere: picker audit 2026-11-17 #3); the link closes the picker, opens
    Pictures and brings its Close-up button into view. On the Add card the close-up button is on the card itself. */
 function cpAskHint(what){const e=colPick&&colPick.src==='e'&&$('#item-view.on .ivpics .pt-closeup');
-  return `<div class="cpask cpaskhint"><div class="cpasktx"><b>Not sure?</b> <small>${e?`Add a close-up in <button type="button" class="linkbtn cpgopics" data-act="cpPicsTap">Pictures, at the bottom</button>`:'Add a close-up'} and Claude can ${what}.</small></div></div>`}
+  return `<div class="cpask cpaskhint"><div class="cpasktx"><b>Not sure?</b> <small>${e?`Add a close-up in <button type="button" class="linkbtn cpgopics" data-act="cpPicsTap">Pictures, at the bottom</button>`:'Add a close-up'} and it can ${what}.</small></div></div>`}
 function cpGoPics(){closeColPick();const s=$('#item-view.on .ivpics');if(!s)return;const h=s.querySelector('.ckh');if(h&&!s.classList.contains('open'))ckToggle(h,true);
   const b=s.querySelector('.pt-closeup')||s;try{b.scrollIntoView({block:'center',behavior:'smooth'})}catch{b.scrollIntoView()}try{(s.querySelector('button.pt-closeup')||s.querySelector('.pt-closeup input')||h).focus({preventScroll:true})}catch{}}
 function colAskHtml(it,k,tile,name){const a=colAsk[it.id+'|c'];
   if(!it.texture&&!TEXTURE_TYPES.includes(it.type))return '';   // shoes, belts, watches, socks, coats, clips, links have no close-up: no dead-end hint (2026-11-15)
   if(!it.texture)return cpAskHint('read the colors');
-  if(!a){const cents=Math.max(1,Math.round(benchEstimate(1)*100)),on=isConnected();
-    return `<div class="cpask"><div class="cpasktx"><b>Not sure? Ask Claude</b><small>${on?`Claude looks at the close-up again and says which colors it is. About ${cents}¢.`:NEED_CONN}</small></div><button type="button" class="cpaskbtn" data-act="cpAskTap"${on?'':' disabled'}>Ask Claude</button></div>`}
-  if(a.busy)return `<div class="cpask"><span class="spin" aria-hidden="true"></span><div class="cpasktx"><b>Claude is looking at the close-up…</b><small>This takes a few seconds.</small></div></div>`;
-  if(a.err)return `<div class="cpask"><div class="cpasktx"><b>Claude couldn’t answer</b><small>${esc(a.err)}</small></div><button type="button" class="cpaskbtn" data-act="cpAskTap">Try again</button></div>`;
+  if(!a){const cents=Math.max(1,Math.round(benchEstimate(1)*100)),on=readLive();
+    return `<div class="cpask"><div class="cpasktx"><b>Not sure? Look it up</b><small>${on?`The close-up is read again to say which colors it is. About ${cents}¢.`:aiOff('read')&&isConnected()?READ_OFF:NEED_CONN}</small></div><button type="button" class="cpaskbtn" data-act="cpAskTap"${on?'':' disabled'}>Look it up</button></div>`}
+  if(a.busy)return `<div class="cpask"><span class="spin" aria-hidden="true"></span><div class="cpasktx"><b>Reading the close-up…</b><small>This takes a few seconds.</small></div></div>`;
+  if(a.err)return `<div class="cpask"><div class="cpasktx"><b>No answer this time</b><small>${esc(a.err)}</small></div><button type="button" class="cpaskbtn" data-act="cpAskTap">Try again</button></div>`;
   const cf=a.conf&&a.conf.primaryColor,fs=COL_FIELDS(it);
   // in Claude's own words where it gave them ("mushroom"), else the listed names
   const said=fs.map(f=>a.own&&a.own[f]?a.own[f].name:a[f]&&a[f]!=='none'?colName(a[f]):null).filter(Boolean).map(s=>`<b>${esc(cap1(s))}</b>`);
   const nc=colNewFor(it,k),pick=[a[k]].concat(k==='primaryColor'&&a.altColor&&a.altColor!==a[k]?[a.altColor]:[]).filter(c=>c==='none'||COLORS[c]);
   // Claude's own name is one of the owner's colours (made for another kind, say: its listed pick is then only the nearest built-in): that one first
   const ow=a.own&&a.own[k]&&a.own[k].name?ownColFind(a.own[k].name):null,had=ow&&COLORS[ow]&&!pick.includes(ow)?ow:null;
-  const tiles=(nc?[tile(NEW_COL,`<small class="cpd cpaid">New · Claude’s exact</small>`)]:had?[tile(had,`<small class="cpd cpaid">Your color</small>`)]:[]).concat(pick.map((c,j)=>tile(c,`<small class="cpd cpaid">${j?'Claude’s 2nd':nc?'Closest you have':'Claude’s pick'}</small>`)));
+  const tiles=(nc?[tile(NEW_COL,`<small class="cpd cpaid">New · exact</small>`)]:had?[tile(had,`<small class="cpd cpaid">Your color</small>`)]:[]).concat(pick.map((c,j)=>tile(c,`<small class="cpd cpaid">${j?'2nd choice':nc?'Closest you have':'Suggested'}</small>`)));
   // more than one colour named: one tap takes them all (offered while any field would change, the one open included)
   const all=said.length>1&&colAllDiff(it,a).length>0;
-  return `<div class="cpask done"><div class="cpasktx"><b>Claude reads it as ${said.length>1?said.slice(0,-1).join(', ')+' and '+said[said.length-1]:said[0]}</b>${cf&&k==='primaryColor'?`<small>${cap1(cf)} confidence on the main color.</small>`:''}${a.newColor?`<small>None of the listed colors quite fit: Claude calls it ${esc(a.newColor.name)}${a.newColor.why?`, ${esc(a.newColor.why)}`:''}.</small>`:''}</div>
+  return `<div class="cpask done"><div class="cpasktx"><b>Reads as ${said.length>1?said.slice(0,-1).join(', ')+' and '+said[said.length-1]:said[0]}</b>${cf&&k==='primaryColor'?`<small>${cap1(cf)} confidence on the main color.</small>`:''}${a.newColor?`<small>None of the listed colors quite fit: it reads as ${esc(a.newColor.name)}${a.newColor.why?`, ${esc(a.newColor.why)}`:''}.</small>`:''}</div>
 ${nc?`<small class="cpnewtx">${esc(cap1(nc.name))} isn’t one of your colors yet: pick it and it is added to the app (it then behaves like ${esc(colName(colBaseFor(nc.hex,it.type,k!=='primaryColor')))} in your outfits).</small>`:''}
 <div class="cpgrid cpai">${tiles.join('')}</div>
 <div class="cpaskbtns">${all?`<button type="button" class="cpaskbtn cpall" data-act="cpAskAllTap">${said.length===2?'Use both colors':`Use all ${said.length} colors`}</button>`:''}<button type="button" class="cpaskbtn ghost" data-act="cpAskTap">Ask again</button></div></div>`}
@@ -290,7 +290,7 @@ function patNewFor(it){const a=it&&colAsk[it.id+'|p'],o=a&&a.ownPattern;if(!o||o
   if(ownPatFind(o.name)||patNameTaken(o.name)||Object.values(PATS_BY).some(l=>l.some(p=>patName(p).toLowerCase()===o.name)))return null;
   return o}
 const patNewBase=it=>{const a=colAsk[it.id+'|p'];const b=a&&a.pattern?patBase(a.pattern):'solid';return (PATS_BY[it.type]||[]).includes(b)?b:'solid'};
-async function patAddNew(it,o){if(!o)throw new Error('Ask Claude again: its pattern was not kept.');const key=ownPatFind(o.name);
+async function patAddNew(it,o){if(!o)throw new Error('Look it up again: its pattern was not kept.');const key=ownPatFind(o.name);
   if(!key){const g=['suit','blazer','pants'].includes(it.type)?['suit','blazer','pants']:[it.type],n=cap1(ownNameClean(o.name,24));
     const added=await addCustomPattern({name:n,desc:o.description||'',base:patNewBase(it),types:g});toast(`${n} added to your patterns.`);return added}
   return key}
@@ -322,14 +322,14 @@ ${sugH}${ownH}${groups}${newH}
 function patAskHtml(it,tile,name,np){const a=colAsk[it.id+'|p'];
   if(!it.texture&&!TEXTURE_TYPES.includes(it.type))return '';   // socks, pocket squares and the casual types have no close-up: no dead-end hint (as the colors, picker audit 2026-11-17 #2)
   if(!it.texture)return cpAskHint('name the pattern');
-  if(!a){const cents=Math.max(1,Math.round(benchEstimate(1)*100)),on=isConnected();
-    return `<div class="cpask"><div class="cpasktx"><b>Not sure? Ask Claude</b><small>${on?`Claude looks at the close-up and names the pattern, even one the app doesn’t have yet. About ${cents}¢.`:NEED_CONN}</small></div><button type="button" class="cpaskbtn" data-act="cpAskTap"${on?'':' disabled'}>Ask Claude</button></div>`}
-  if(a.busy)return `<div class="cpask"><span class="spin" aria-hidden="true"></span><div class="cpasktx"><b>Claude is looking at the close-up…</b><small>This takes a few seconds.</small></div></div>`;
-  if(a.err)return `<div class="cpask"><div class="cpasktx"><b>Claude couldn’t answer</b><small>${esc(a.err)}</small></div><button type="button" class="cpaskbtn" data-act="cpAskTap">Try again</button></div>`;
+  if(!a){const cents=Math.max(1,Math.round(benchEstimate(1)*100)),on=readLive();
+    return `<div class="cpask"><div class="cpasktx"><b>Not sure? Look it up</b><small>${on?`The close-up is read to name the pattern, even one the app doesn’t have yet. About ${cents}¢.`:aiOff('read')&&isConnected()?READ_OFF:NEED_CONN}</small></div><button type="button" class="cpaskbtn" data-act="cpAskTap"${on?'':' disabled'}>Look it up</button></div>`}
+  if(a.busy)return `<div class="cpask"><span class="spin" aria-hidden="true"></span><div class="cpasktx"><b>Reading the close-up…</b><small>This takes a few seconds.</small></div></div>`;
+  if(a.err)return `<div class="cpask"><div class="cpasktx"><b>No answer this time</b><small>${esc(a.err)}</small></div><button type="button" class="cpaskbtn" data-act="cpAskTap">Try again</button></div>`;
   const o=a.ownPattern,cf=a.conf&&a.conf.pattern,ch=patChoices(it);
   const pick=[a.pattern].concat(a.altPattern&&a.altPattern!==a.pattern?[a.altPattern]:[]).filter(p=>p&&ch.includes(p));
-  const tiles=(np?[tile(NEW_COL,`<small class="cpd cpaid">New · Claude’s name</small>`)]:[]).concat(pick.map((p,j)=>tile(p,`<small class="cpd cpaid">${j?'Claude’s 2nd':np?'Closest you have':'Claude’s pick'}</small>`)));
-  return `<div class="cpask done"><div class="cpasktx"><b>Claude sees ${esc(o?o.name:patName(a.pattern))}</b>${o&&o.description?`<small>${esc(o.description)}</small>`:''}${cf?`<small>${cap1(cf)} confidence.</small>`:''}</div>
+  const tiles=(np?[tile(NEW_COL,`<small class="cpd cpaid">New · its name</small>`)]:[]).concat(pick.map((p,j)=>tile(p,`<small class="cpd cpaid">${j?'2nd choice':np?'Closest you have':'Suggested'}</small>`)));
+  return `<div class="cpask done"><div class="cpasktx"><b>Reads as ${esc(o?o.name:patName(a.pattern))}</b>${o&&o.description?`<small>${esc(o.description)}</small>`:''}${cf?`<small>${cap1(cf)} confidence.</small>`:''}</div>
 ${np?`<small class="cpnewtx">${esc(cap1(np.name))} isn’t one of your patterns yet: pick it and it is added to the app (drawn and planned like ${esc(patName(patNewBase(it)))}; your close-up shows the real thing).</small>`:''}
 <div class="cpgrid cpai">${tiles.join('')}</div>
 <div class="cpaskbtns"><button type="button" class="cpaskbtn ghost" data-act="cpAskTap">Ask again</button></div></div>`}

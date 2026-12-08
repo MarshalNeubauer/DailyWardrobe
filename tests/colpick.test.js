@@ -71,8 +71,8 @@ module.exports=async({ok,chromium,url})=>{
     await p.click('#item-view .colbtn[data-k="primaryColor"]');
     ok(await p.evaluate(()=>/About \d+¢/.test(document.querySelector('#col-sheet .cpask').textContent)),'with a close-up the sheet offers to ask Claude, with the cost');
     await p.click('#col-sheet .cpaskbtn');
-    ok(await p.evaluate(()=>/looking at the close-up/.test(document.querySelector('#col-sheet .cpask').textContent)),'it says Claude is looking while it waits');
-    await p.waitForFunction(()=>/reads it as/.test(document.querySelector('#col-sheet .cpask').textContent));
+    ok(await p.evaluate(()=>/Reading the close-up/.test(document.querySelector('#col-sheet .cpask').textContent)),'it says Claude is looking while it waits');
+    await p.waitForFunction(()=>/Reads as/.test(document.querySelector('#col-sheet .cpask').textContent));
     const e=await p.evaluate(()=>({txt:document.querySelector('#col-sheet .cpask').textContent,ai:[...document.querySelectorAll('#col-sheet .cpai .cptile')].map(b=>b.dataset.c),sel:HOOK.colPick.sel,big:document.querySelector('#col-sheet .cpbig figcaption').textContent,all:!!document.querySelector('#col-sheet .cpask .cpaskbtn:not(.ghost)'),cur:HOOK.items[0].primaryColor}));
     ok(asked.length===1&&!!asked[0].closeup&&!!asked[0].measured&&asked[0].measured.src==='closeup','the request carries the close-up and its measurement');
     ok(/Burgundy and Navy/.test(e.txt)&&/Medium confidence/.test(e.txt)&&e.ai.join()==='burgundy,wine'&&e.sel==='burgundy'&&e.big==='Burgundy',`Claude's pick and runner-up are shown, its pick beside the close-up (${e.txt})`);
@@ -80,7 +80,7 @@ module.exports=async({ok,chromium,url})=>{
     await p.click('#col-sheet .cpask .cpaskbtn:not(.ghost)');await p.waitForTimeout(200);
     ok(await p.evaluate(()=>HOOK.items[0].primaryColor==='burgundy'&&HOOK.items[0].secondaryColor==='navy'&&!document.querySelector('#col-sheet').classList.contains('on')),'"Use both colors" saves both');
     await p.click('#item-view .colbtn[data-k="secondaryColor"]');
-    ok(await p.evaluate(()=>/reads it as/.test(document.querySelector('#col-sheet .cpask').textContent)&&HOOK.colPick.sel==='navy')&&asked.length===1,'the second color shows the same answer without asking again');
+    ok(await p.evaluate(()=>/Reads as/.test(document.querySelector('#col-sheet .cpask').textContent)&&HOOK.colPick.sel==='navy')&&asked.length===1,'the second color shows the same answer without asking again');
     await p.keyboard.press('Escape');
     // a colour Claude names that the app lacks: a New chip in Claude's shade; picking it adds it to the owner's colours and uses it
     // (unrouteAll waits for a handler still running: the one above answers after 300 ms, and a plain unroute let a busy machine
@@ -90,7 +90,7 @@ module.exports=async({ok,chromium,url})=>{
       confidence:{type:'high',primaryColor:'low',pattern:'high'},altColor:'olive',altPattern:'none',newColor:{name:'bottle green',why:'darker and bluer than green'},newPattern:null,
       ownColors:{primary:{name:'bottle green',hex:'#1f4a3a'},secondary:{name:'navy',hex:'#1b2a4a'},tertiary:null}})}})});
     await p.evaluate(()=>{delete HOOK.colAsk['t1|c']});await p.click('#item-view .colbtn[data-k="primaryColor"]');await p.click('#col-sheet .cpaskbtn');
-    await p.waitForFunction(()=>/reads it as/.test(document.querySelector('#col-sheet .cpask').textContent));
+    await p.waitForFunction(()=>/Reads as/.test(document.querySelector('#col-sheet .cpask').textContent));
     const n=await p.evaluate(()=>({flag:true,said:document.querySelector('#col-sheet .cpask b').textContent,tiles:[...document.querySelectorAll('#col-sheet .cpai .cptile')].map(b=>b.dataset.c+':'+b.textContent),
       sw:document.querySelector('#col-sheet .cptile[data-c="+new"] .cpsw').style.background,note:(document.querySelector('#col-sheet .cpnewtx')||{}).textContent||''}));
     ok(asked.at(-1).freeColors===true&&!asked.at(-1).freePattern,'a color sheet asks for Claude\'s own colors only');
@@ -110,7 +110,7 @@ module.exports=async({ok,chromium,url})=>{
       confidence:{type:'high',primaryColor:'medium',pattern:'high'},altColor:'none',altPattern:'none',newColor:{name:'smoky plum',why:'grayer than purple'},newPattern:null,
       ownColors:{primary:{name:'smoky plum',hex:'#5a3f55'},secondary:{name:'mushroom',hex:'#a39383'},tertiary:{name:'navy',hex:'#1b2a4a'}}})}})});
     await p.evaluate(()=>{delete HOOK.colAsk['t1|c']});await p.click('#item-view .colbtn[data-k="secondaryColor"]');await p.click('#col-sheet .cpaskbtn');
-    await p.waitForFunction(()=>/reads it as/.test(document.querySelector('#col-sheet .cpask').textContent));
+    await p.waitForFunction(()=>/Reads as/.test(document.querySelector('#col-sheet .cpask').textContent));
     ok(await p.evaluate(()=>(document.querySelector('#col-sheet .cpall')||{}).textContent==='Use all 3 colors'),'three colors named: "Use all 3 colors" is offered');
     await p.click('#col-sheet .cpall');await p.waitForTimeout(300);
     const m=await p.evaluate(()=>{const t=HOOK.items.find(x=>x.id==='t1');return {c:[t.primaryColor,t.secondaryColor,t.tertiaryColor].join(),own:(HOOK.settings.custom.colors||[]).map(x=>x.key).join(),open:document.querySelector('#col-sheet').classList.contains('on'),
@@ -129,12 +129,12 @@ module.exports=async({ok,chromium,url})=>{
     const pb=await p.evaluate(()=>{const b=document.querySelector('#item-view .patbtn');return {txt:b&&b.textContent,svg:!!(b&&b.querySelector('svg')),sel:!!document.querySelector('#item-view select[onchange*="\'pattern\'"],#item-view select[data-f="pattern"]')}});
     ok(pb.txt==='Other'&&pb.svg&&!pb.sel,'the pattern field is a drawn swatch and a name, not a dropdown');
     await p.click('#item-view .patbtn');
-    const ps=await p.evaluate(()=>({title:document.querySelector('#col-title').textContent,big:!!document.querySelector('#col-sheet .cppatbig svg'),tiles:document.querySelectorAll('#col-sheet .cpgrid .cptile').length,ask:/names the pattern/.test(document.querySelector('#col-sheet .cpask').textContent)}));
+    const ps=await p.evaluate(()=>({title:document.querySelector('#col-title').textContent,big:!!document.querySelector('#col-sheet .cppatbig svg'),tiles:document.querySelectorAll('#col-sheet .cpgrid .cptile').length,ask:/name the pattern/.test(document.querySelector('#col-sheet .cpask').textContent)}));
     ok(ps.title==='Choose the pattern'&&ps.big&&ps.tiles>=12&&ps.ask,`the sheet draws each pattern and offers to ask Claude (${ps.tiles} patterns)`);
-    await p.click('#col-sheet .cpaskbtn');await p.waitForFunction(()=>/Claude sees/.test(document.querySelector('#col-sheet .cpask').textContent));
+    await p.click('#col-sheet .cpaskbtn');await p.waitForFunction(()=>/Reads as/.test(document.querySelector('#col-sheet .cpask').textContent));
     const pa=await p.evaluate(()=>({req:window.__lastReq,txt:document.querySelector('#col-sheet .cpask').textContent,tiles:[...document.querySelectorAll('#col-sheet .cpai .cptile')].map(b=>b.dataset.c),sel:HOOK.colPick.sel}));
     ok(asked.at(-1).freePattern===true&&!asked.at(-1).freeColors,'the pattern sheet asks for Claude\'s own pattern name only (both at once is more than the API compiles)');
-    ok(/Claude sees broken twill/.test(pa.txt)&&/ribs reverse/.test(pa.txt)&&pa.tiles.join()==='+new,twill,windowpane'&&pa.sel==='twill',`Claude's own name is a New chip, then its listed pick (selected) and second choice (${pa.tiles})`);
+    ok(/Reads as broken twill/.test(pa.txt)&&/ribs reverse/.test(pa.txt)&&pa.tiles.join()==='+new,twill,windowpane'&&pa.sel==='twill',`Claude's own name is a New chip, then its listed pick (selected) and second choice (${pa.tiles})`);
     await p.click('#col-sheet .cptile[data-c="+new"]');
     ok(await p.evaluate(()=>document.querySelector('#col-sheet .cpbar button').textContent==='Add Broken twill to your patterns and use it'),'picked, the button says it will be added');
     await p.click('#col-sheet .cpbar button');await p.waitForTimeout(250);

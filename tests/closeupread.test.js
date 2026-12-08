@@ -107,13 +107,13 @@ async function run(eng,browser,{ok,url,settle}){
   // ---- one half failing: the other still shows
   S.reply=HALF;await p.click('#iv-read');await result();
   e=await p.evaluate(()=>({pat:document.querySelector('#rd-pat').textContent,col:!!document.querySelector('#rd-cuse'),both:document.querySelector('#rd-both').textContent}));
-  ok(/Claude couldn’t read the weave this time/.test(e.pat)&&e.col&&e.both==='Use Mink brown',T+`the pattern half failed: its card says so, the color card stays usable (${e.both})`);
+  ok(/The weave couldn’t be read this time/.test(e.pat)&&e.col&&e.both==='Use Mink brown',T+`the pattern half failed: its card says so, the color card stays usable (${e.both})`);
   await p.click('#rdx, #rd-sheet .rdx');await closed();
   // ---- an item with no close-up: the chooser first, then the reading
   S.reply=NEW;await p.evaluate(()=>HOOK.openItem('m2'));await settle(p,400);
   S.sent=[];await p.click('#iv-read');await p.waitForSelector('#cu-sheet.on');
   e=await p.evaluate(()=>({t:document.querySelector('#cu-title').textContent,s:document.querySelector('#cu-sub').textContent,rd:!!document.querySelector('#rd-sheet.on')}));
-  ok(e.t==='Close-up for Claude'&&/reads the color and the weave/.test(e.s)&&!e.rd&&!S.sent.length,T+`no close-up: the close-up chooser comes first ("${e.t}"), nothing asked yet`);
+  ok(e.t==='Close-up to read'&&/color and the weave are read/.test(e.s)&&!e.rd&&!S.sent.length,T+`no close-up: the close-up chooser comes first ("${e.t}"), nothing asked yet`);
   await (await p.$('#cu-lib')).setInputFiles(file('paper.jpg',F.paper));await result();
   e=await p.evaluate(()=>({tex:!!HOOK.items.find(x=>x.id==='m2').texture,paper:(document.querySelector('#rd-paper')||{}).textContent}));
   ok(e.tex&&S.sent.length===1&&S.sent[0].wb===true&&/White paper found/.test(e.paper),T+`the close-up is kept and read at once, white-balanced from its paper (wb true; ${e.paper})`);
@@ -140,7 +140,7 @@ async function run(eng,browser,{ok,url,settle}){
     ok(e.h.every(x=>x>=44)&&e.r[0]===e.r[1]&&e.bg[1]!==e.ink&&e.bg[0]!==e.bg[1],T+`${theme}: both 44 px or taller, the same shape, the read one filled and Add close-up plain (${e.h.join('/')}, ${e.r.join('/')})`)}
   await p.evaluate(()=>{delete document.documentElement.dataset.theme});
   S.sent=[];S.other=[];await p.click('#nps-q [data-ck="tex"] .ckreadadd');await p.waitForSelector('#cu-sheet.on');
-  ok(await p.evaluate(()=>document.querySelector('#cu-title').textContent==='Close-up for Claude'),T+'the Add card\'s read button opens the chooser first');
+  ok(await p.evaluate(()=>document.querySelector('#cu-title').textContent==='Close-up to read'),T+'the Add card\'s read button opens the chooser first');
   await (await p.$('#cu-take')).setInputFiles(file('add.jpg',F.paper));await result();
   e=await p.evaluate(()=>({tex:!!HOOK.queue[0].texture,refining:!!HOOK.queue[0].refining}));
   ok(e.tex&&!e.refining&&S.sent.length===1&&!S.other.length,T+`the close-up is added and read, with no automatic re-tag (other requests: ${S.other.join(',')||'none'})`);

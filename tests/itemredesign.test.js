@@ -124,7 +124,7 @@ async function run(eng,browser,{ok,url,settle,w,h,scheme,PH,TX}){
   ok(e.order&&e.text==='Add close-up and read color, texture & material'&&/^About \d+¢$/.test(e.cost)&&e.btext==='Add close-up',T+`two buttons: "Add close-up and read color, texture & material · ${e.cost}" on top, "Add close-up" under it`);
   ok(e.pri&&e.out&&e.steps&&e.h,T+'the first in the primary style (as Confirm), the second outlined; True color in 3 steps above them; both 44 px or taller');
   e=await ev(()=>[...document.querySelectorAll('#queue [data-ck="pattern"] .ckpt')].map(t=>t.querySelector('b').textContent+'/'+t.querySelector('small').textContent+'/'+t.getAttribute('aria-checked')+'/'+!!t.querySelector('svg')).join('|'));
-  ok(e==='Pinstripe/Claude’s pick/true/true|Chalk stripe/Claude’s 2nd/false/true',T+`Pattern shows Claude's pick and its second choice as drawn tiles (${e})`);
+  ok(e==='Pinstripe/Suggested/true/true|Chalk stripe/2nd choice/false/true',T+`Pattern shows Claude's pick and its second choice as drawn tiles (${e})`);
   ok((await card()).conf===false&&/^4 left to check · you can still confirm$/.test((await card()).left),T+'Confirm is not blocked by unchecked parts: "4 left to check · you can still confirm"');
   // Looks right: the section checked and folded, the next unchecked one opens; the count follows
   await tap('#queue [data-ck="pattern"] .cklr');e=await card();

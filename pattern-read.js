@@ -3,10 +3,10 @@
 /* a card changed: add.js redraws Add on it (bus.js 'card-changed'; the restructure S3c, 2026-11-26: this file loads before add.js) */
 import {emit,askFor,runHooks} from './bus.js';
 import {CAMO_TR,STRIPE_PATS,claudeOnly,motifPat,readable,settFromCanvas,settable} from './detect.js';
-import {PATS_BY,camoPat,dE00,hexRgb,inviteOver,items,labHex,patBase,patName,rgbLab,settingsOpen,esc} from './core.js';
+import {PATS_BY,camoPat,dE00,hexRgb,inviteOver,items,labHex,patBase,patName,rgbLab,settingsOpen,esc,aiOff} from './core.js';
 import {BLUR_SHARP,applyMeasured,applyWb,closeRead,measureCard,sharpness,wbRead} from './measure.js';
 import {linSrgb8,srgbLin8} from './srgb.js';
-import {cardAt,cardIx,imgOf,put,queue} from './app.js';
+import {cardAt,cardIx,imgOf,put,queue,aiGate} from './app.js';
 import {sharpCloseOf,tagImgOf} from './tag-request.js';
 import {planDirty} from './today-plan.js';
 import {closeTagImg,readBegin,readEnd} from './add-ids.js';
@@ -90,9 +90,9 @@ function missedPattern(q){if(!q||!q.raw||!q.raw.tex||(patBase(q.pattern)||'solid
       if(p&&!(PATS_BY[q.type]||[]).includes(p))p=null}}
   q.missed={c:q.raw.tex,p};return p}
 function toggleSett(i){const q=queue[i];q.settOff=!q.settOff;readSett(q);if(q.meas)measureAndApply(q);emit('card-changed')}
-const settSummary=s=>!s?'generic':s.camo?`camouflage in its tagged colors${s.src==='claude+pixels'?', laid out as Claude and the photo read it':s.src==='pixels'?', laid out as the photo shows it':''}`:s.tex?`a ${TEX_WORDS[s.tex.kind]||'woven texture'} (${s.tex.grid[0].length}×${s.tex.grid.length} repeat), read by Claude with the contrast from the close-up`:s.motif?`${s.motif.figs.length===1?'one figure':s.motif.figs.length+' figures'} on a ${s.motif.grid} grid, read by Claude with the colors from the photo`:s.src==='claude+pixels'?`${s.bands.length} band${s.bands.length===1?'':'s'}${s.cross?' and lines the other way':''}, read by Claude with the colors from the photo`:`${s.bands.length} color band${s.bands.length===1?'':'s'}${s.cross?' with lines crossing the other way':''}, read from ${s.src==='photo'?'the photo':s.src==='closeup'?'the close-up':s.src==='photo+closeup'?'the photo and the close-up':'Claude\'s description'}`;
+const settSummary=s=>!s?'generic':s.camo?`camouflage in its tagged colors${s.src==='claude+pixels'?', laid out as the reading and the photo show it':s.src==='pixels'?', laid out as the photo shows it':''}`:s.tex?`a ${TEX_WORDS[s.tex.kind]||'woven texture'} (${s.tex.grid[0].length}×${s.tex.grid.length} repeat), read from the photo with the contrast from the close-up`:s.motif?`${s.motif.figs.length===1?'one figure':s.motif.figs.length+' figures'} on a ${s.motif.grid} grid, read with the colors from the photo`:s.src==='claude+pixels'?`${s.bands.length} band${s.bands.length===1?'':'s'}${s.cross?' and lines the other way':''}, read with the colors from the photo`:`${s.bands.length} color band${s.bands.length===1?'':'s'}${s.cross?' with lines crossing the other way':''}, read from ${s.src==='photo'?'the photo':s.src==='closeup'?'the close-up':s.src==='photo+closeup'?'the photo and the close-up':'its description'}`;
 function settNote(q){if(!readable(q.type,q.pattern,q.weave))return '';
-  if(q.patternReading)return '<p class="tagnote mut"><small><span class="spin" aria-hidden="true"></span>Claude is reading the pattern…</small></p>';
+  if(q.patternReading)return '<p class="tagnote mut"><small><span class="spin" aria-hidden="true"></span>Reading the pattern…</small></p>';
   if(q.settOff)return `<p class="tagnote mut"><small>Drawn with the simple ${esc(patName(q.pattern))} pattern.</small><button type="button" class="chipbtn" data-act="settTap" ${cardAt(q)}>Use the pattern from the photo</button></p>`;
   if(q.settReject)return `<p class="tagnote settrej"><small>The pattern reader saw ${q.settReject==='cross'?'lines crossing the stripes':'level bands'}, which isn't ${esc(patName(q.pattern).toLowerCase())}: drawn with the simple pattern.</small></p>`;
   return q.sett?`<p class="tagnote"><small>Pattern: ${settSummary(q.sett)}.</small><button type="button" class="chipbtn" data-act="settTap" ${cardAt(q)}>Use the simple pattern</button></p>`:''}
@@ -100,12 +100,12 @@ function settNote(q){if(!readable(q.type,q.pattern,q.weave))return '';
 /** @param {*} id */ async function rereadSett(id){const it=items.find(x=>x.id===id);if(!it)return;
   const toCanvas=async src=>{if(!src)return null;try{const im=await imgOf(src),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);return c}catch{return null}};
   const full=it.pbox?await toCanvas(await tagImgOf(it.id,it)):null,tex=await toCanvas(it.texture);
-  let spec=null;const img=await tagImgOf(it.id,it)||it.photo;if(localStorage.getItem('worker_url')&&img){toast('Claude is reading the pattern…');spec=await claudePattern({image:img,closeup:await sharpCloseOf(it),type:it.type})}
+  let spec=null;const img=await tagImgOf(it.id,it)||it.photo;if(localStorage.getItem('worker_url')&&img&&!aiOff('read')){toast('Reading the pattern…');spec=await claudePattern({image:img,closeup:await sharpCloseOf(it),type:it.type})}
   const full2=full||(it.photo?await toCanvas(it.photo):null);
   const s=specSett(spec,{full:full2,box:it.pbox,tex,type:it.type})||(camoPat(it.pattern)?camoFromPixels({full:full2,box:it.pbox,tex}):claudeOnly(it.type,it.pattern)?null:settFrom({full,box:it.pbox,tex,weave:it.weave,wb:null,type:it.type}));   // the kept copy is already white-balanced
   if(spec){it.patternSpec=spec;if(spec.description)it.patternText=spec.description}
   const chk=settCheck(it.type,it.pattern,s);if(chk.reject){toast(`The reading showed ${chk.reject==='cross'?'lines crossing the stripes':'level bands'}, which isn't ${patName(it.pattern).toLowerCase()}: the pattern stays as it was.`);return}
-  if(!chk.s){toast(spec===null&&patternFail?'Claude couldn’t read the pattern right now (the server had a problem). Try again later.':'No clear pattern found. Add a fabric close-up (or a sharper photo) and try again.',6000);return}
+  if(!chk.s){toast(spec===null&&patternFail?'The pattern couldn’t be read right now (the server had a problem). Try again later.':'No clear pattern found. Add a fabric close-up (or a sharper photo) and try again.',6000);return}
   // drawn again at once, the open sheet included (it shows the reading); with Settings opened while Claude read it waits for Settings to
   // close (renderWardrobe closes Settings: the 2026-11-24 review's R1 N1)
   it.sett=chk.s;delete it.stripes;await put(it);planDirty();if(settingsOpen())askFor('sync-redraw','wardrobe');else runHooks('wardrobe-changed');toast(`Pattern read: ${settSummary(s)}.`)}
@@ -121,6 +121,7 @@ function settNote(q){if(!readable(q.type,q.pattern,q.weave))return '';
 let patternFail=false;
 /** @param {{image: any, closeup: any, type: any, wb?: any, signal?: AbortSignal}} o */
 async function claudePattern({image,closeup,type,wb,signal}){const w=localStorage.getItem('worker_url');patternFail=false;if(!w||!image||inviteOver())return null;
+  if(!await aiGate('read'))return null;   // photo reading not allowed on this phone: the pixel reader alone, as with no connection
   try{const r=await fetch(new URL('pattern',w.replace(/\/*$/,'/')).href,{method:'POST',headers:{'content-type':'application/json','x-app-token':localStorage.getItem('app_token')||''},
       body:JSON.stringify({image,...(closeup?{closeup}:{}),type,...(typeof wb==='boolean'?{wb}:{})}),...(signal?{signal}:{})});   // wb: both pictures white-balanced (worker.js); signal: Skip or a newer close-up calls it off (readBegin)
     const j=await r.json().catch(()=>({}));if(r.status>=500||r.status===401||r.status===403)patternFail=true;if(r.status===429&&j.message)askFor('limit-note',j.message);   // today's limit on pattern readings: say so (the pixel reader takes over)

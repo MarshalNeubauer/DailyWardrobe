@@ -21,6 +21,8 @@ export interface Sockets {
   'toast': typeof import('../toast.js').toast;
   /** a file that failed once the app is running: the toast with Reload (toast.js loadFailed; all or nothing, A1), for assemble.js, a painting-worker file, which imports only the painter's (toast.js) */
   'load-failed': typeof import('../toast.js').loadFailed;
+  /** the AI-sharing consent sheet before the first photo is sent (app.js aiGate; rule 1) (ui.js) */
+  'ai-consent': typeof import('../ui.js').aiConsentSheet;
   /** a plain notice (ui.js tell), for app.js, which loads before it (the restructure S6f) (ui.js) */
   'tell': typeof import('../ui.js').tell;
   /** whether the Look beta is on (lookOn), for what a tag request names (core.js tagTypesNow; the restructure S6f) (look-base.js) */

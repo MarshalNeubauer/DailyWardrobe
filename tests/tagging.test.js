@@ -51,7 +51,7 @@ module.exports=async({ok,chromium,url,ROOT,settle})=>{
     ok(/color: medium confidence · pattern: low confidence/.test(card.txt)&&/or deep taupe/.test(card.txt)&&/or twill/.test(card.txt),'the card shows how sure Claude was and its runner-ups');
     ok(card.q.meas&&card.q.meas.src==='photo'&&/Measured in the photo: closest/.test(card.txt),`the cloth color is measured inside the box Claude pointed at (${card.q.meas&&card.q.meas.hex})`);
     ok(Math.abs(card.q.meas.lab[0]-50.5)<4,`… and comes out at the suit's color (L* ${card.q.meas.lab[0]})`);
-    ok(/None of your colors quite fit: Claude calls it mushroom/.test(card.txt),'when nothing fits, the card offers to add the color Claude names');
+    ok(/None of your colors quite fit: it reads as mushroom/.test(card.txt),'when nothing fits, the card offers to add the color Claude names');
     await p.click('#queue .chipbtn:has-text("or deep taupe")');
     ok(await p.evaluate(()=>HOOK.queue[0].primaryColor==='deeptaupe'&&HOOK.queue[0].edited.primaryColor),'one tap takes the runner-up (and counts as your choice)');
     // the close-up, with a corner of white paper under warm light: its own reference sets white balance and exposure

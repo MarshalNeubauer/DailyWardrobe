@@ -33,7 +33,9 @@ const path=require('path'),fs=require('fs');
 const R=require('./paths.js'),NET=require('./net.js');
 const PW=require('playwright');
 const ROOT=R.SCRATCH;
-async function openPhone({profile='phone',fresh=false,timezoneId='Asia/Kuwait',locale='en-US',geolocation,colorScheme='light',offline=false,time}={}){
+/* aiAsk: the phone starts with the AI-sharing consent unanswered, as a real one (otherwise it counts as given until answered:
+   window.AI_TEST_OK, core.js aiPref, so the replays written before the consent sheet still read their photos) */
+async function openPhone({profile='phone',fresh=false,timezoneId='Asia/Kuwait',locale='en-US',geolocation,colorScheme='light',offline=false,time,aiAsk=false}={}){
   const dir=path.join(ROOT,'profiles',profile);if(fresh)fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});
   fs.mkdirSync(path.join(ROOT,'shots'),{recursive:true});
   const dev=PW.devices['iPhone 17 Pro'];
@@ -46,6 +48,7 @@ async function openPhone({profile='phone',fresh=false,timezoneId='Asia/Kuwait',l
     await NET.guardContext(ph.ctx);
     if(ph.offset!=null)await ph.ctx.clock.install({time:Date.now()+ph.offset});
     await ph.ctx.addInitScript(()=>{try{Object.defineProperty(Navigator.prototype,'webdriver',{get:()=>false,configurable:true})}catch{}});
+    if(!aiAsk)await ph.ctx.addInitScript(()=>{window.AI_TEST_OK=true});
     ph.page=ph.ctx.pages()[0]||await ph.ctx.newPage();watch(ph.page);ph.ctx.on('page',watch);return ph.page};
   ph.now=()=>Date.now()+(ph.offset||0);
   ph.setTime=async t=>{const ms=new Date(t).getTime();if(ph.offset==null){ph.offset=ms-Date.now();await ph.ctx.clock.install({time:ms})}else{ph.offset=ms-Date.now();await ph.ctx.clock.setSystemTime(ms)}};

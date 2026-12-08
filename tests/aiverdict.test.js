@@ -39,7 +39,7 @@ module.exports=async({ok,chromium,url})=>{
       hq.measV=HOOK.colourVerdicts(hq);HOOK.applyMeasured(hq);HOOK.renderAdd();out.hand={col:hq.primaryColor,notes:!!document.querySelector('#nps-q .measauto,#nps-q .measalt')};
       out.k={AI_LOW_AUTO:HOOK.AI_LOW_AUTO,AI_HIGH_FLAG:HOOK.AI_HIGH_FLAG,MEAS_AUTO:HOOK.MEAS_AUTO};HOOK.queue.length=0;HOOK.items=keep;HOOK.renderAdd();return out});
     ok(r.none.mode==='flag'&&r.none.col==='navy'&&r.none.conf>=r.k.AI_LOW_AUTO&&r.none.conf<r.k.MEAS_AUTO,`without Claude's signals a ${r.none.conf} measurement only asks, as before`);
-    ok(r.low.col==='charcoal'&&/Changed navy → charcoal \(measured from your close-up; Claude wasn’t sure\)Undo/.test(r.low.auto),`Claude unsure of navy, its runner-up charcoal = measured: changed by itself: "${r.low.auto}"`);
+    ok(r.low.col==='charcoal'&&/Changed navy → charcoal \(measured from your close-up; the reading wasn’t sure\)Undo/.test(r.low.auto),`Claude unsure of navy, its runner-up charcoal = measured: changed by itself: "${r.low.auto}"`);
     ok(r.undo.col==='navy'&&r.undo.edited&&r.undo.again==='navy','Undo puts navy back, and it is not changed again');
     ok(r.lowOther.col==='navy'&&r.lowOther.mode==='flag'&&/Measured: charcoal\?/.test(r.lowOther.flag),'Claude unsure but its runner-up is a third colour: only asks');
     ok(r.medium.col==='navy'&&r.medium.mode==='flag','Claude medium: as before (asks below MEAS_AUTO)');

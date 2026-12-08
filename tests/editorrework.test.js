@@ -58,7 +58,7 @@ async function size(eng,browser,{ok,url,settle},w,h){
         const kids=[...s.children],i=el=>kids.indexOf(el),ownH=[...s.querySelectorAll('h4.cph')].find(x=>x.textContent===own),first=s.querySelector('h4.cph');
         return {seg:!!seg&&seg.textContent,afterTop:top&&top.nextElementSibling===ask,btn:ask&&(ask.querySelector('.cpaskbtn')||{}).textContent,ownNext:!!ownH&&i(ask)<i(ownH),firstHead:first&&first.textContent,
           help:i(s.querySelector('.cphelp'))>i(ask)&&i(s.querySelector('.cphelp'))<i(ownH)}},own);
-      ok(r.seg==='Close-upWhole photoDrawing'&&r.afterTop&&r.btn==='Ask Claude'&&r.ownNext&&r.firstHead===own&&r.help,T+`the ${k==='pattern'?'pattern':'color'} sheet: Ask Claude comes right under the Close-up / Whole photo / Drawing buttons, then ${own} (${JSON.stringify(r)})`);
+      ok(r.seg==='Close-upWhole photoDrawing'&&r.afterTop&&r.btn==='Look it up'&&r.ownNext&&r.firstHead===own&&r.help,T+`the ${k==='pattern'?'pattern':'color'} sheet: Ask Claude comes right under the Close-up / Whole photo / Drawing buttons, then ${own} (${JSON.stringify(r)})`);
       await ev(()=>HOOK.closeColPick());await settle(p,300)}
 
     // ---- 2. the color / pattern sheet, New color and the reading sheet swipe down

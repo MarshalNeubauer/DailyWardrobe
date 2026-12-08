@@ -46,7 +46,7 @@ module.exports=async({ok,chromium,url,ROOT,settle})=>{
     const file=(name,u)=>({name,mimeType:'image/jpeg',buffer:Buffer.from(u.split(',')[1],'base64')});
     const card=()=>p.evaluate(()=>{const q=HOOK.queue[0],el=document.querySelector('#queue .card'),t=el?el.textContent:'',b=document.querySelector('#qconf-0');
       return q?{reading:!!(q.refining||q.patternReading),replace:/Replace close-up/.test(t),retake:/Retake close-up/.test(t),remove:!!document.querySelector('#queue .ckrm'),read:!!document.querySelector('#queue .ckread'),
-        wait:/You can replace the close-up once Claude has read it/.test(t),confirmOff:b?b.disabled||b.getAttribute('aria-disabled')==='true':'none',c:q.primaryColor,type:q.type,offer:q.refineType||null,note:q.refineNote||'',p:q.pattern,sett:q.sett||null}:null});
+        wait:/You can replace the close-up once it has been read/.test(t),confirmOff:b?b.disabled||b.getAttribute('aria-disabled')==='true':'none',c:q.primaryColor,type:q.type,offer:q.refineType||null,note:q.refineNote||'',p:q.pattern,sett:q.sett||null}:null});
     const addPhoto=async(answer)=>{S.tags.push({body:answer});await p.evaluate(()=>{HOOK.queue.length=0;HOOK.openAdd()});await settle(p,300);
       await (await p.$('#add-one input[type=file]')).setInputFiles(file('item.jpg',F.photo));
       await p.waitForFunction(()=>HOOK.queue[0]&&!HOOK.queue[0].busy&&document.querySelector('#queue .card'));await settle(p,300)};
@@ -112,7 +112,7 @@ module.exports=async({ok,chromium,url,ROOT,settle})=>{
 
     // ---- CR-2-09: the busy pill during "Read color and texture"
     const lab=await p.evaluate(()=>[HOOK.busyLabelFor('https://w.test/describe',{method:'POST',body:JSON.stringify({what:'both',type:'suit'})}),HOOK.busyLabelFor('https://w.test/describe',{method:'POST',body:JSON.stringify({what:'pattern'})})]);
-    ok(lab[0]==='Claude is reading the color and texture…'&&lab[1]==='Claude is working out the weave…',`the busy pill names the reading (${lab.join(' / ')})`);
+    ok(lab[0]==='Reading the color and texture…'&&lab[1]==='Working out the weave…',`the busy pill names the reading (${lab.join(' / ')})`);
 
     // ---- CR-2-12: the black-backdrop fix within the day's remakes, done once nothing is left
     const bb=await p.evaluate(async()=>{const c=document.createElement('canvas');c.width=c.height=120;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,120,120);x.fillStyle='#e8e4dc';x.fillRect(30,30,60,60);

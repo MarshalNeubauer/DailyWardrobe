@@ -79,7 +79,7 @@ const addcards=async({ok,chromium,url})=>{
     mode='ok';const n0=posts;await p.evaluate(()=>dispatchEvent(new Event('online')));
     await p.waitForFunction(()=>HOOK.queue[0]&&HOOK.queue[0].ai&&!HOOK.queue[0].busy,null,{timeout:8000}).catch(()=>{});
     ok(await p.evaluate(()=>HOOK.queue[0].ai&&HOOK.queue[0].type==='shirt'&&!/offline|couldn’t be reached/.test(document.querySelector('#add').textContent))&&posts===n0+1,'back online, the photo is read by itself and "offline" goes');
-    ok(await p.evaluate(()=>/Tagged by Claude\./.test(document.querySelector('#queue').textContent)&&!/claude-test-model/.test(document.querySelector('#add').textContent)),'the card and the page name no model');
+    ok(await p.evaluate(()=>/Tagged automatically\./.test(document.querySelector('#queue').textContent)&&!/Claude/.test(document.querySelector('#add').textContent)&&!/claude-test-model/.test(document.querySelector('#add').textContent)),'the card and the page name no model');
     // a photo added before the connection: "Read it now"
     await p.evaluate(()=>{localStorage.removeItem('worker_url');HOOK.queue=[]});
     await p.evaluate(`(async()=>{await HOOK.addFiles([await ${pic(300,300)}])})()`);

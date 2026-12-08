@@ -9,9 +9,9 @@ import {runHooks} from './bus.js';   // the Wardrobe's redraw: itemsheet.js, loa
 import {addTexture,renderAdd} from './add.js';
 import {RD_LOOKUPS,SOCK_THIRD,SW_GRAB,closeColPick,cnHex,cnLeft,colHas,colNear,colPick,colPickSel,colTarget,lookShadeOk,openColForm,openColNew,openColPick,openPatForm,openPatNew,patChoices,patVar,rdCost,rdOff,renderColPick,useColPick} from './colpick.js';
 import {addOwnMaterial,groupOf,matOffer,newColHex,removeOwnMaterial,renderOwnMatUI} from './own-lists.js';
-import {announce,cap1,cardAt,cardIx,editing,generateSwatch,put,qAt,queue,refreshSwatch} from './app.js';
+import {announce,cap1,cardAt,cardIx,editing,generateSwatch,put,qAt,queue,refreshSwatch,aiGate} from './app.js';
 import {saveUserSettings,showCost} from './settings.js';
-import {$,COLORS,CUSTOM_COL,DIAL_COLS,FABRIC,MATERIALS_BY,METAL,METAL_TONES,OWN_MAT_MAX,PATS_BY,SHADE_MAX,TYPES,clipMetal,colName,colsFor,isConnected,items,leatherWord,leathersFor,matTypeWord,matsFor,metalWord,normPat,ownMatName,paperCloth,patBase,patName,primaryCol,settings,shadeHex,shadeName,sockPatterned,sockToeKey,soleStyle,strapBand,watchOpts,esc} from './core.js';
+import {$,COLORS,CUSTOM_COL,DIAL_COLS,FABRIC,MATERIALS_BY,METAL,METAL_TONES,OWN_MAT_MAX,PATS_BY,SHADE_MAX,TYPES,clipMetal,colName,colsFor,isConnected,items,leatherWord,leathersFor,matTypeWord,matsFor,metalWord,normPat,ownMatName,paperCloth,patBase,patName,primaryCol,settings,shadeHex,shadeName,sockPatterned,sockToeKey,soleStyle,strapBand,watchOpts,esc,aiOff,readLive} from './core.js';
 import {colourVerdicts,paperCopy,paperOf,undoMeasured} from './measure.js';
 import {ckLr,matGuessOf,matNewOf,setq} from './add-card.js';
 import {jsq} from './photo-keys.js';
@@ -121,31 +121,31 @@ function lookChips(src,it){const out={col:[],pat:[],mat:[]};if(it.type==='tiecli
   if(src==='q'){const q=it;if(q.manual||(q.checked&&q.checked.lk))return out;
     const mv=q.meas?colourVerdicts(q):[],fl=mv.find(v=>v.f==='primaryColor'&&v.mode==='flag'&&!(q.edited&&q.edited.primaryColor)&&!(q.auto&&q.auto.primaryColor)),m=fl&&lookColOk(q,fl.to)?fl.to:null;
     const a=lookColOk(q,q.altColor)?q.altColor:null,rk=q.refineKept&&lookColOk(q,q.refineKept.c)?q.refineKept.c:null;
-    if(a&&a===m)out.col.push({lab:'Claude & measured',v:a,f:'primaryColor'});else{if(a)out.col.push({lab:'Claude',v:a,f:'primaryColor'});if(m)out.col.push({lab:'Measured',v:m,f:'primaryColor'})}
-    if(rk&&rk!==a&&rk!==m)out.col.push({lab:'Claude, from the close-up',v:rk,f:'primaryColor'});
-    if(q.newColor&&q.newColor.name)out.col.push({lab:'Claude',add:'col',name:q.newColor.name});
-    const pl=PATS_BY[q.type]||[],ap=q.altPattern&&pl.includes(q.altPattern)&&q.altPattern!==q.pattern?q.altPattern:null;if(ap)out.pat.push({lab:'Claude',or:1,v:ap,f:'pattern'});
+    if(a&&a===m)out.col.push({lab:'Suggested & measured',v:a,f:'primaryColor'});else{if(a)out.col.push({lab:'Suggested',v:a,f:'primaryColor'});if(m)out.col.push({lab:'Measured',v:m,f:'primaryColor'})}
+    if(rk&&rk!==a&&rk!==m)out.col.push({lab:'From the close-up',v:rk,f:'primaryColor'});
+    if(q.newColor&&q.newColor.name)out.col.push({lab:'Suggested',add:'col',name:q.newColor.name});
+    const pl=PATS_BY[q.type]||[],ap=q.altPattern&&pl.includes(q.altPattern)&&q.altPattern!==q.pattern?q.altPattern:null;if(ap)out.pat.push({lab:'Suggested',or:1,v:ap,f:'pattern'});
     const mp=q.missed&&q.raw&&q.missed.c===q.raw.tex?q.missed.p:null;if(mp&&mp!==ap&&lookPatOf(q)==='solid'&&!(q.edited&&q.edited.pattern))out.pat.push({lab:'Measured',v:mp,f:'pattern'});
-    if(q.newPattern&&q.newPattern.name)out.pat.push({lab:'Claude',add:'pat',name:q.newPattern.name});
+    if(q.newPattern&&q.newPattern.name)out.pat.push({lab:'Suggested',add:'pat',name:q.newPattern.name});
     const kind=lookMatKind(q.type);
-    if(kind==='fabric'){const g=matGuessOf(q),nm=matNewOf(q);if(g)out.mat.push({lab:'Claude’s guess',v:lookFiber(q,g.key),f:'material',why:g.why});if(nm)out.mat.push({lab:'Claude',add:'mat',name:nm.key,why:nm.why})}
-    const h=q.lookHint&&q.lookHint.mat;if(h&&kind!=='fabric'&&h.key)out.mat.push({lab:'Claude’s guess',v:h.key,f:kind==='leather'?'leather':'metal'});
+    if(kind==='fabric'){const g=matGuessOf(q),nm=matNewOf(q);if(g)out.mat.push({lab:'Best guess',v:lookFiber(q,g.key),f:'material',why:g.why});if(nm)out.mat.push({lab:'Suggested',add:'mat',name:nm.key,why:nm.why})}
+    const h=q.lookHint&&q.lookHint.mat;if(h&&kind!=='fabric'&&h.key)out.mat.push({lab:'Best guess',v:h.key,f:kind==='leather'?'leather':'metal'});
     return out}
   if(it.lookOk)return out;const h=it.lookHint||{},ai=it.tagAI||{},had=it.lookHint!==undefined;
   const a=lookColOk(it,h.c)?h.c:!had&&ai.col&&ai.col===primaryCol(it)&&lookColOk(it,ai.alt)?ai.alt:null,m=lookColOk(it,h.m)?h.m:null;
-  if(a&&a===m)out.col.push({lab:'Claude & measured',v:a,f:'primaryColor',hk:'c'});else{if(a)out.col.push({lab:'Claude',v:a,f:'primaryColor',hk:'c'});if(m)out.col.push({lab:'Measured',v:m,f:'primaryColor',hk:'m'})}
-  if(h.nc&&h.nc.name)out.col.push({lab:'Claude',add:'col',name:h.nc.name,hk:'nc'});
+  if(a&&a===m)out.col.push({lab:'Suggested & measured',v:a,f:'primaryColor',hk:'c'});else{if(a)out.col.push({lab:'Suggested',v:a,f:'primaryColor',hk:'c'});if(m)out.col.push({lab:'Measured',v:m,f:'primaryColor',hk:'m'})}
+  if(h.nc&&h.nc.name)out.col.push({lab:'Suggested',add:'col',name:h.nc.name,hk:'nc'});
   const pl=PATS_BY[it.type]||[],cp=normPat(it.type,it.pattern),ap=h.p&&pl.includes(h.p)&&h.p!==cp?h.p:!had&&ai.altPat&&pl.includes(ai.altPat)&&ai.altPat!==cp?ai.altPat:null;
-  if(ap)out.pat.push({lab:'Claude',or:1,v:ap,f:'pattern',hk:'p'});
-  if(h.np&&h.np.name)out.pat.push({lab:'Claude',add:'pat',name:h.np.name,hk:'np'});
+  if(ap)out.pat.push({lab:'Suggested',or:1,v:ap,f:'pattern',hk:'p'});
+  if(h.np&&h.np.name)out.pat.push({lab:'Suggested',add:'pat',name:h.np.name,hk:'np'});
   if(h.mat&&h.mat.key){const kind=lookMatKind(it.type),f=kind==='fabric'?'material':kind==='leather'?'leather':'metal',cur=lookVal(it,f).v;
-    if(h.mat.isNew)out.mat.push({lab:'Claude',add:'mat',name:h.mat.key,why:h.mat.why,hk:'mat'});else if(h.mat.key!==cur)out.mat.push({lab:'Claude',v:h.mat.key,f,why:h.mat.why,hk:'mat'})}
+    if(h.mat.isNew)out.mat.push({lab:'Suggested',add:'mat',name:h.mat.key,why:h.mat.why,hk:'mat'});else if(h.mat.key!==cur)out.mat.push({lab:'Suggested',v:h.mat.key,f,why:h.mat.why,hk:'mat'})}
   return out}
 /* a shirt's material as a fiber (poplin is cotton) */
 const lookFiber=(it,k)=>it.type==='shirt'&&LOOK_SHIRT_AS[k]?LOOK_SHIRT_AS[k]:k;
 /* the hints kept on a card saved in the beta (its runner-ups, for the item sheet until used or checked) */
 function lookHintOf(q){const c=lookChips('q',q),h={};
-  for(const x of c.col){if(x.add)h.nc={name:x.name,hex:newColHex(q)};else if(x.lab==='Measured')h.m=x.v;else if(!h.c)h.c=x.v;if(x.lab==='Claude & measured')h.m=x.v}
+  for(const x of c.col){if(x.add)h.nc={name:x.name,hex:newColHex(q)};else if(x.lab==='Measured')h.m=x.v;else if(!h.c)h.c=x.v;if(x.lab==='Suggested & measured')h.m=x.v}
   for(const x of c.pat){if(x.add)h.np={name:x.name,desc:q.newPattern&&q.newPattern.why||''};else if(!h.p)h.p=x.v}
   for(const x of c.mat){h.mat=x.add?{key:x.name,why:x.why||'',isNew:1}:{key:x.v,why:x.why||''};break}
   return Object.keys(h).length?h:null}
@@ -240,10 +240,10 @@ function lookMatGroups(it,k){const t=it.type,l=lookBuiltins(it,k);
   return t==='cufflinks'&&k==='metal'?[['Metals',l.filter(x=>x!=='silk')],['Not metal',['silk']]]:[['Metals',l]]}
 function lookPickTitle(it,k){return k==='material'?(it.type==='shirt'?'Choose the fiber':'Choose the material'):k==='leather'?'Choose the leather':k==='buckle'?'Choose the buckle':'Choose the metal'}
 function lookSugMat(it,k){const out=[],src=colPick?colPick.src:'e';
-  if(src==='q'){if(k==='material'){if(it.matAI&&it.matAI.key)out.push([lookFiber(it,it.matAI.key),'Claude']);const g=matGuessOf(it);if(g)out.push([lookFiber(it,g.key),'Claude’s guess'])}
-    else if(it.lookHint&&it.lookHint.mat&&!it.lookHint.mat.isNew)out.push([it.lookHint.mat.key,'Claude’s guess'])}
-  else{const h=it.lookHint&&it.lookHint.mat;if(h&&!h.isNew&&h.key)out.push([lookFiber(it,h.key),'Claude'])}
-  const rb=LOOK_RD[src+'|'+it.id];if(rb&&rb.by&&rb.by.mat){const v=lookVal(it,k).v;if(!out.some(x=>x[0]===v))out.push([v,'Read by Claude'])}
+  if(src==='q'){if(k==='material'){if(it.matAI&&it.matAI.key)out.push([lookFiber(it,it.matAI.key),'Suggested']);const g=matGuessOf(it);if(g)out.push([lookFiber(it,g.key),'Best guess'])}
+    else if(it.lookHint&&it.lookHint.mat&&!it.lookHint.mat.isNew)out.push([it.lookHint.mat.key,'Best guess'])}
+  else{const h=it.lookHint&&it.lookHint.mat;if(h&&!h.isNew&&h.key)out.push([lookFiber(it,h.key),'Suggested'])}
+  const rb=LOOK_RD[src+'|'+it.id];if(rb&&rb.by&&rb.by.mat){const v=lookVal(it,k).v;if(!out.some(x=>x[0]===v))out.push([v,'Read'])}
   return out.filter((x,j,a)=>a.findIndex(y=>y[0]===x[0])===j)}
 /** @param {*} keep */ function renderLookPick(keep){const el=$('#col-sheet'),it=colTarget();if(!el||!it||!colPick)return;const {k,sel,cur}=colPick,y=el.scrollTop,kind=lookPkKind(it,k),hex=COLORS[primaryCol(it)]||'#8b8f96';
   const nm=v=>lookName(it,k,v);
@@ -282,19 +282,19 @@ function lookShadeHtml(){if(!colPick)return '';const s=colPick.shade||0;
   return `<div class="lkshade" role="group" aria-label="Shade"><button type="button" data-d="-1" data-act="lkShade"${s<=-SHADE_MAX?' disabled':''} aria-label="Darker">− Darker</button><output id="lk-shade">${s?esc(shadeName(s)):'As the color'}</output><button type="button" data-d="1" data-act="lkShade"${s>=SHADE_MAX?' disabled':''} aria-label="Lighter">Lighter +</button></div>`}
 function lookShadeStep(d){if(!colPick)return;colPick.shade=Math.max(-SHADE_MAX,Math.min(SHADE_MAX,(colPick.shade||0)+d));renderColPick(true)}
 /** @param {*} it @param {*} k */ function lookSugCols(it,k){if(k!=='primaryColor'||!colPick)return [];const src=colPick.src,ch=lookChips(src==='s'?'e':src,it).col.filter(x=>!x.add),out=ch.map(x=>[x.v,x.lab]);
-  const ai=src==='q'?it.aiTag&&it.aiTag.primaryColor:it.tagAI&&it.tagAI.col;if(ai&&COLORS[ai]&&!out.some(x=>x[0]===ai))out.unshift([ai,'Claude’s pick']);
+  const ai=src==='q'?it.aiTag&&it.aiTag.primaryColor:it.tagAI&&it.tagAI.col;if(ai&&COLORS[ai]&&!out.some(x=>x[0]===ai))out.unshift([ai,'Suggested']);
   const near=colNear(it,k);if(near.length&&!out.some(x=>x[0]===near[0].c))out.push([near[0].c,'Measured']);
-  const rb=LOOK_RD[src+'|'+it.id];if(rb&&rb.by&&rb.by.col&&!out.some(x=>x[0]===primaryCol(it)))out.push([primaryCol(it),'Read by Claude']);
+  const rb=LOOK_RD[src+'|'+it.id];if(rb&&rb.by&&rb.by.col&&!out.some(x=>x[0]===primaryCol(it)))out.push([primaryCol(it),'Read']);
   return out.filter(x=>COLORS[x[0]])}
 /** @param {*} it */ function lookSugPats(it){if(!colPick)return [];const src=colPick.src==='s'?'e':colPick.src,out=lookChips(src,it).pat.filter(x=>!x.add).map(x=>[x.v,x.lab]),ch=patChoices(it);
-  const ai=src==='q'?it.aiTag&&it.aiTag.pattern:null;if(ai&&ch.includes(ai)&&!out.some(x=>x[0]===ai))out.unshift([ai,'Claude’s pick']);
-  const rb=LOOK_RD[src+'|'+it.id];if(rb&&rb.by&&rb.by.pat){const p=normPat(it.type,it.pattern);if(!out.some(x=>x[0]===p))out.push([p,'Read by Claude'])}
+  const ai=src==='q'?it.aiTag&&it.aiTag.pattern:null;if(ai&&ch.includes(ai)&&!out.some(x=>x[0]===ai))out.unshift([ai,'Suggested']);
+  const rb=LOOK_RD[src+'|'+it.id];if(rb&&rb.by&&rb.by.pat){const p=normPat(it.type,it.pattern);if(!out.some(x=>x[0]===p))out.push([p,'Read'])}
   return out.filter(x=>ch.includes(x[0]))}
 /* the beta's pattern groups: heather with the plain ones, the knits together, a pocket square's border with the figures */
 
 /* ---- the Look section (both surfaces): {mark, title, sum, body} ---- */
 const LOOK_CHEV='<svg class="lkchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-const lookAi=(src,it,f)=>{const rb=LOOK_RD[src+'|'+it.id];return rb&&rb.by&&rb.by[f]?'<span class="lkai">✦ Claude</span>':''};
+const lookAi=(src,it,f)=>{const rb=LOOK_RD[src+'|'+it.id];return rb&&rb.by&&rb.by[f]?'<span class="lkai">✦ Read</span>':''};
 function lookRow(src,it,o){const r=`'${src}','${jsq(it.id)}'`;
   return `<button type="button" class="lkrow${o.sub?' sub':''}" data-k="${o.k}" data-src="${src}" data-id="${esc(it.id)}" data-k2="${esc(o.k)}" data-act="lkRow" aria-haspopup="dialog" aria-label="${esc(o.lab)}: ${esc(o.name)}"><span class="lksw">${o.sw}</span><span class="lktx"><small>${esc(o.lab)}${o.hint?` · ${esc(o.hint)}`:''}</small><b>${esc(o.name)}</b>${o.note?`<small class="lknote">${esc(o.note)}</small>`:''}</span>${o.ai||''}${LOOK_CHEV}</button>`}
 const lookChipSw=c=>c&&COLORS[c]?`<i class="lkcol" style="background:${COLORS[c]}"></i>`:'<i class="lkcol none"></i>';
@@ -320,7 +320,7 @@ function lookPatRow(src,it){const t=it.type;
 function lookMatRows(src,it){const t=it.type,kind=lookMatKind(t),hex=COLORS[primaryCol(it)],f=kind==='fabric'?'material':kind;
   const lab=kind==='fabric'?(t==='shirt'?'Material · Fiber':'Material · Fabric'):kind==='leather'?'Material · Leather':t==='watch'?(strapBand(it)?'Material · Metal (case)':'Material · Metal'):'Material · Metal';
   const v=lookVal(it,f);let h=lookRow(src,it,{k:f,lab,name:v.name,note:v.note,sw:lookMatSw(kind,v.v,hex),ai:lookAi(src,it,'mat')});
-  const sug=src==='q'&&kind==='fabric'&&it.matAI&&it.matAI.key&&it.material===it.matAI.key?`<p class="lkauto"><small>Suggested by Claude (${esc(it.matAI.conf||'medium')} confidence). Change it if it’s wrong.</small></p>`:'';
+  const sug=src==='q'&&kind==='fabric'&&it.matAI&&it.matAI.key&&it.material===it.matAI.key?`<p class="lkauto"><small>Suggested automatically (${esc(it.matAI.conf||'medium')} confidence). Change it if it’s wrong.</small></p>`:'';
   const added=src==='q'&&it.matAdded&&it.material===it.matAdded?`<p class="lkauto"><small>Now one of your materials, on all your devices.</small></p>`:'';
   h+=sug+added+lookChipsHtml(src,it,lookChips(src,it).mat);
   if(t==='belt'){const b=lookVal(it,'buckle');h+=lookRow(src,it,{k:'buckle',lab:'Buckle · Metal',name:b.name,sw:lookMatSw('metal',b.v,hex),sub:1})}
@@ -329,25 +329,25 @@ function lookMatRows(src,it){const t=it.type,kind=lookMatKind(t),hex=COLORS[prim
    one, else the photo; the price as the other Claude actions say it (rdCost: the owner's cents, a tester's lookups) */
 const LOOK_RD={};   // in memory: 'q|id' / 'e|id' -> {busy, err, by:{col,pat,mat}, ac}
 /* the price: the owner's cents (readEstimate); a tester "counts as 2 lookups" and what is left today (no cents for testers) */
-function lookReadCost(){if(!isConnected())return 'connect in ⚙ Settings first';if(showCost())return rdCost();const l=cnLeft();return `counts as ${RD_LOOKUPS} lookups${l?` · ${l.left} of ${l.cap} left today`:''}`}
+function lookReadCost(){if(!isConnected())return 'connect in ⚙ Settings first';if(aiOff('read'))return 'photo reading is off (Settings → Privacy)';if(showCost())return rdCost();const l=cnLeft();return `counts as ${RD_LOOKUPS} lookups${l?` · ${l.left} of ${l.cap} left today`:''}`}
 function lookReadBox(src,it){const k=src+'|'+it.id,me=LOOK_RD[k]||{},r=`'${src}','${jsq(it.id)}'`,from=it.texture?'from your close-up':'from the photo';
   const what=LOOK_NOPAT.includes(it.type)?`Color and ${lookMatKind(it.type)==='leather'?'leather':'metal'} at once`:'Color, pattern and material at once';
-  if(me.busy)return `<div class="lkrd busy" role="status"><span class="spin" aria-hidden="true"></span><div class="lkrdtx"><b>Claude is reading ${LOOK_NOPAT.includes(it.type)?'color and '+(lookMatKind(it.type)==='leather'?'leather':'metal'):'color, pattern and material'}…</b><small>${from}</small></div><button type="button" class="lkrdstop" data-src="${src}" data-id="${esc(it.id)}" data-act="lkStop">Stop</button></div>`;
-  const pic=!!(it.texture||it.photo||it.tagImg),off=!pic?'Add a photo first: Claude reads the look from it.':rdOff(),reading=src==='q'&&cardReading(it);
+  if(me.busy)return `<div class="lkrd busy" role="status"><span class="spin" aria-hidden="true"></span><div class="lkrdtx"><b>Reading ${LOOK_NOPAT.includes(it.type)?'color and '+(lookMatKind(it.type)==='leather'?'leather':'metal'):'color, pattern and material'}…</b><small>${from}</small></div><button type="button" class="lkrdstop" data-src="${src}" data-id="${esc(it.id)}" data-act="lkStop">Stop</button></div>`;
+  const pic=!!(it.texture||it.photo||it.tagImg),off=!pic?'Add a photo first: the look is read from it.':rdOff(),reading=src==='q'&&cardReading(it);
   const cu=!it.texture&&lookCu(it.type)?`<span class="lkrdcu">${closeupBtn({label:'Add a close-up for a truer color',cls:'linkbtn lkcuadd',mode:'add',aria:'Add fabric close-up',act:src==='q'?` data-act-change="lkCuFileQ" ${cardAt(it)}`:` data-act-change="photoCuFile" data-id="${esc(it.id)}"`,cloth:paperCloth(it)})}</span>`:'';
-  return `<div class="lkrd"><div class="lkrdtx"><b><span class="lkstar" aria-hidden="true">✦</span> Read with Claude</b><small>${what}, ${from} · <span class="lkcost">${esc(pic?lookReadCost():'needs a photo')}</span></small>${me.err?`<small class="lkerr" role="alert">${esc(me.err)}</small>`:''}${cu}</div><button type="button" class="pri lkrdbtn" id="lk-read-${esc(src)}" data-src="${src}" data-id="${esc(it.id)}" data-act="lkRead"${off||reading?' aria-disabled="true"':''}>${me.by?'Read again':'Read'}</button></div>`}
+  return `<div class="lkrd"><div class="lkrdtx"><b><span class="lkstar" aria-hidden="true">✦</span> Read the photo</b><small>${what}, ${from} · <span class="lkcost">${esc(pic?lookReadCost():'needs a photo')}</span></small>${me.err?`<small class="lkerr" role="alert">${esc(me.err)}</small>`:''}${cu}</div><button type="button" class="pri lkrdbtn" id="lk-read-${esc(src)}" data-src="${src}" data-id="${esc(it.id)}" data-act="lkRead"${off||reading?' aria-disabled="true"':''}>${me.by?'Read again':'Read'}</button></div>`}
 function lookSum(src,it,ch){const t=it.type,en=t==='tieclip'?lookCur(it,'enamel'):null,c=t==='watch'?watchOpts(it).dial:t==='tieclip'?(en==='none'?lookClipMetal(it):it.primaryColor):src==='e'?primaryCol(it):it.primaryColor;
   const kind=lookMatKind(t),mv=lookVal(it,kind==='fabric'?'material':kind),bits=[en==='none'?'No enamel':`<span class="ckcn">${ckChip(c)}${esc(cap1(colName(c)||'')+(t==='watch'?' dial':''))}</span>`];
   if(!LOOK_NOPAT.includes(t)&&lookHasPat(t))bits.push(esc(cap1(patName(normPat(t,it.pattern)))));
   bits.push(esc(mv.v==='none'?`no ${kind==='fabric'?'material':kind} yet`:mv.name));
-  return bits.join(' · ')+(ch?' · Claude has a suggestion':'')}
+  return bits.join(' · ')+(ch?' · has a suggestion':'')}
 /** @param {*} src @param {*} it @param {*} [i] */ function lookSection(src,it,i){const ch=lookChips(src,it),any=ch.col.length+ch.pat.length+ch.mat.length>0,ok=src==='q'?!!(it.checked&&it.checked.lk):!!it.lookOk;
   const lr=src==='q'?ckLr(it,i,'lk'):`<button type="button" class="cklr" aria-pressed="${ok}" data-id="${esc(it.id)}" data-act="lkCheck">${ok?'<span aria-hidden="true">✓ </span>Checked':'Looks right'}</button>`;
   const body=`<div class="lkbody">${lookReadBox(src,it)}${lookColRows(src,it)}${accRow(src,it.id,it)}${lookPatRow(src,it)}${src==='e'?lookPatExtras(it):''}${lookMatRows(src,it)}</div>${lr}`;
   return {mark:ok?'good':any?'warn':'todo',title:'Look',sum:lookSum(src,it,any&&!ok),body,warn:any&&!ok}}
 /* the item sheet's pattern reading (Pattern layout, Read pattern from photo) and the outfit pictures' note stay under the Pattern row */
 function lookPatExtras(i){const id=i.id,fab=FABRIC.includes(i.type);
-  const layout=fab&&(DETECT_PATS.includes(patBase(i.pattern))||settable(i.type,i.pattern,i.weave)||claudeOnly(i.type,i.pattern)||i.sett)?`<div class="ivpat"><p class="shelp">Pattern layout: ${patSummary(i)}</p><div class="btns">${!i.photo&&!i.texture?'<p class="shelp nopatpic">Add a photo above to read its pattern from it.</p>':claudeOnly(i.type,i.pattern)&&!isConnected()?'':`<button id="readpat-btn" data-id="${esc(id)}" data-how="${i.texture||i.pbox||claudeOnly(i.type,i.pattern)?'reread':'detect'}" data-act="lkReread">Read pattern from photo</button>`}${i.stripes||i.sett?`<button data-id="${esc(id)}" data-act="lkClearStripes">Use generic</button>`:''}</div></div>`:'';
+  const layout=fab&&(DETECT_PATS.includes(patBase(i.pattern))||settable(i.type,i.pattern,i.weave)||claudeOnly(i.type,i.pattern)||i.sett)?`<div class="ivpat"><p class="shelp">Pattern layout: ${patSummary(i)}</p><div class="btns">${!i.photo&&!i.texture?'<p class="shelp nopatpic">Add a photo above to read its pattern from it.</p>':claudeOnly(i.type,i.pattern)&&!readLive()?'':`<button id="readpat-btn" data-id="${esc(id)}" data-how="${i.texture||i.pbox||claudeOnly(i.type,i.pattern)?'reread':'detect'}" data-act="lkReread">Read pattern from photo</button>`}${i.stripes||i.sett?`<button data-id="${esc(id)}" data-act="lkClearStripes">Use generic</button>`:''}</div></div>`:'';
   return layout+asmGapNote(i)}
 /* the item sheet's "Looks right": kept on the item (lookOk, synced); a later edit leaves it (the owner's question 4: it stays) */
 async function lookCheck(id){const it=items.find(x=>x.id===id);if(!it){itemGoneTell(id);return}if(it.lookOk)delete it.lookOk;else it.lookOk=1;await put(it);runHooks('wardrobe-changed')}
@@ -367,14 +367,16 @@ function lookSave(q,it){if(!lookOn())return;const t=q.type;
 function lookRedraw(src,id){if(src==='q')renderAdd();else if(editing===id)runHooks('wardrobe-changed')}
 function lookReadStop(src,id){const me=LOOK_RD[src+'|'+id];if(me&&me.ac)try{me.ac.abort()}catch{}delete LOOK_RD[src+'|'+id];lookRedraw(src,id)}
 async function lookRead(src,id){const it=lookItem(src,id);if(!it)return;const key=src+'|'+id;if(LOOK_RD[key]&&LOOK_RD[key].busy)return;
-  if(src==='q'&&cardReading(it)){tell('Claude is still reading this card.');return}
+  if(src==='q'&&cardReading(it)){tell('This card is still being read.');return}
   const off=rdOff();if(off){tell(off);return}
+  if(!await aiGate('read'))return;   // the consent first (app.js aiGate): nothing is sent before it
+  if(LOOK_RD[key]&&LOOK_RD[key].busy)return;
   const pats=!LOOK_NOPAT.includes(it.type)&&!!PATS_BY[it.type];
   const me=LOOK_RD[key]={busy:true,err:'',by:(LOOK_RD[key]||{}).by,ac:typeof AbortController==='function'?new AbortController():null};lookRedraw(src,id);
   let img=null,wb,from='photo';
   try{if(it.texture){await paperOf(it);const cp=await paperCopy(it);img=cp.closeup;wb=cp.wb;from='closeup'}else img=src==='q'?(it.tagImg||it.photo):((await tagImgOf(id,it))||it.photo)}catch{img=it.texture||it.photo||null}
   if(LOOK_RD[key]!==me)return;
-  if(!img){delete LOOK_RD[key];lookRedraw(src,id);tell('Add a photo first: Claude reads the look from it.');return}
+  if(!img){delete LOOK_RD[key];lookRedraw(src,id);tell('Add a photo first: the look is read from it.');return}
   const body={what:'both',look:true,src:from,type:it.type,colours:{main:primaryCol(it),second:it.secondaryColor||null,third:it.tertiaryColor||null},pattern:pats?normPat(it.type,it.pattern):'solid',custom:settings.custom||{},closeup:img};
   if(typeof wb==='boolean')body.wb=wb;const om=lookOwnMats(it,'material');if(om.length&&MATERIALS_BY[it.type])body.ownMaterials={[it.type]:om};
   const w=localStorage.getItem('worker_url')||'';let r=null,j={};
@@ -383,7 +385,7 @@ async function lookRead(src,id){const it=lookItem(src,id);if(!it)return;const ke
   me.busy=false;delete me.ac;
   {const me=acct.me;if(r&&r.ok&&me&&me.caps&&me.used)me.used.describe=(+me.used.describe||0)+(j.lookups!=null?+j.lookups||0:RD_LOOKUPS)}
   if(r&&r.status===429){me.err=j.message||'Today’s readings are used up. They start again at midnight UTC.';lookRedraw(src,id);return}
-  if(!r||!r.ok||!j.colour){me.err=r&&!r.ok&&showCost()&&(j.detail||j.message)?`Claude couldn’t read it this time (${j.detail||j.message}).`:'Claude couldn’t read it this time. Try again.';lookRedraw(src,id);return}
+  if(!r||!r.ok||!j.colour){me.err=r&&!r.ok&&showCost()&&(j.detail||j.message)?`It couldn’t be read this time (${j.detail||j.message}).`:'It couldn’t be read this time. Try again.';lookRedraw(src,id);return}
   me.err='';await lookApplyRead(src,id,j,me)}
 /* the answer onto the item: each part set as a pick would set it (listed colours, patterns and materials only); a new colour, pattern or
    material Claude named, and a material it is unsure of, become chips on their rows; one toast says what it read, with Undo for all */
@@ -414,7 +416,7 @@ async function lookApplyRead(src,id,j,me){const it=lookItem(src,id);if(!it)retur
   if(src==='q'){if(normPat(t,it.pattern)!==pat0)try{readSett(it)}catch{}if(it.primaryColor!==pc0&&it.texCanvas)try{generateSwatch(it)}catch{}queueMicrotask(addKeep);renderAdd()}
   else{if(it.sample)it.sampleMine=1;if(it.primaryColor!==pc0&&it.swSrc==='tex')await refreshSwatch(it);await put(it);planDirty();runHooks('wardrobe-changed')}
   const words=said.filter(Boolean).map(s=>String(s).toLowerCase());
-  toast(words.length?`Claude read it: ${words.join(', ')}.${changed?'':' Nothing changed.'}`:'Claude couldn’t tell this time: nothing changed.',8000,changed?{label:'Undo',fn:async()=>{await lookRestore(src,id,snap);const x=LOOK_RD[src+'|'+id];if(x)delete x.by;lookRedraw(src,id)}}:undefined)}
+  toast(words.length?`Read: ${words.join(', ')}.${changed?'':' Nothing changed.'}`:'Nothing clear came back this time: nothing changed.',8000,changed?{label:'Undo',fn:async()=>{await lookRestore(src,id,snap);const x=LOOK_RD[src+'|'+id];if(x)delete x.by;lookRedraw(src,id)}}:undefined)}
 
 /* ---- what the beta's controls do (act.js: data-act names the handler, its arguments are the element's data-*) ---- */
 const lkSI=el=>[el.dataset.src,el.dataset.id];

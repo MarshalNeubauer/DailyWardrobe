@@ -1,7 +1,7 @@
 /* Daily Wardrobe: the color sheet's "+ New color" and "+ New pattern or texture" states (split from colpick.js, R2-b, 2026-11-30: code moved unchanged; colpick.js imports it last and re-exports its names, so no importer changed) */
-import {$,COLORS,COLS_BY,CUSTOM_COL,CUSTOM_PAT,LUMS,PATS_BY,TYPES,colBaseFor,colName,colsFor,hexRgb,isConnected,normPat,ownColFind,paperCloth,patBase,patName,primaryCol,settings,esc} from './core.js';
+import {$,COLORS,COLS_BY,CUSTOM_COL,CUSTOM_PAT,LUMS,PATS_BY,TYPES,colBaseFor,colName,colsFor,hexRgb,isConnected,normPat,ownColFind,paperCloth,patBase,patName,primaryCol,settings,esc,aiOff,readLive,READ_OFF} from './core.js';
 import {srcOk} from './photo-keys.js';
-import {cap1,cardOf} from './app.js';
+import {cap1,cardOf,aiGate} from './app.js';
 import {paperCopy,paperNow,paperOf} from './measure.js';
 import {NEED_CONN,closeupBtn,cuGot,tell} from './ui.js';
 import {toast} from './toast.js';
@@ -39,7 +39,7 @@ const cnColBase=(it,nc)=>nc.base&&COLORS[nc.base]&&!CUSTOM_COL[nc.base]?nc.base:
 const cnPatBase=(it,nc)=>{const l=(PATS_BY[it.type]||['solid']).filter(p=>!CUSTOM_PAT[p]),b=nc.base||(nc.res&&nc.res.plansAs)||patBase(normPat(it.type,it.pattern))||'solid';return l.includes(b)?b:'solid'};
 /* what a lookup costs: the owner sees cents (describeEstimate), a tester the lookups left today (no costs for testers: showCost) */
 function cnLeft(){const m=acct.me;return m&&m.caps&&m.caps.describe!=null?{left:Math.max(0,m.caps.describe-(+(m.used&&m.used.describe)||0)),cap:m.caps.describe}:null}
-function cnCost(kind,close){if(!isConnected())return NEED_CONN;
+function cnCost(kind,close){if(!isConnected())return NEED_CONN;if(aiOff('read'))return READ_OFF;
   if(!showCost()){const l=cnLeft();return l?`${l.left} of ${l.cap} lookup${l.cap===1?'':'s'} left today`:'Counts toward today’s lookups'}
   return `About ${Math.max(1,Math.round(describeEstimate(kind,close)*100))}¢${close?' with the close-up':''}`}
 function openColNew(o={}){if(!colPick)return;const it=colTarget();if(!it)return;
@@ -58,12 +58,12 @@ async function cnRetake(f){const nc=colPick&&colPick.newc;if(!nc||colPick.src!==
   if(!colPick||colPick.newc!==nc)return;nc.closeSet=false;await paperOf(colTarget());if(!colPick||colPick.newc!==nc)return;cnPaperDefault(nc);renderColPick(true)}
 function cnPaperLine(kind){const it=colTarget();if(!cnHasClose(it))return '';const r=paperNow(it);if(!r)return '';
   const ok=t=>`<p class="wbst ok" id="cn-paper"><span class="ic" aria-hidden="true">✓</span><span class="tx">${t}</span></p>`,no=t=>`<p class="wbst no" id="cn-paper"><span class="ic" aria-hidden="true">!</span><span class="tx">${t}</span></p>`;
-  if(kind==='pattern')return r.ref?ok('White paper found: Claude sees the true colors.'):no('No white paper: the weave reads fine, the colors may be off.');
-  return r.ref?ok('White paper found: Claude sees the true color.'):no((r.warm?'No white paper, and the light looks warm: Claude may see it yellower.':'No white paper in this close-up: the color may be off.')+cnRetakeHtml())}
+  if(kind==='pattern')return r.ref?ok('White paper found: the colors read true.'):no('No white paper: the weave reads fine, the colors may be off.');
+  return r.ref?ok('White paper found: the color reads true.'):no((r.warm?'No white paper, and the light looks warm: it may read yellower.':'No white paper in this close-up: the color may be off.')+cnRetakeHtml())}
 /* on Claude's colour: what the light did to the close-up it was shown (nc.sent, set when asked) */
 function cnLightNote(nc){const s=nc.sent;if(!s||s.wb!==false)return '';
   return s.warm?`<div class="cnwarm" id="cn-warm" role="note"><span aria-hidden="true">☀︎</span><span>Taken in warm light — the color may be yellower than the cloth; add white paper for a truer color.${cnRetakeHtml()?'<br>'+cnRetakeHtml():''}</span></div>`
-    :`<p class="cnwhy cnnopaper" id="cn-warm">No white paper in the close-up, so this shade is Claude’s best guess from the photo as taken.</p>`}
+    :`<p class="cnwhy cnnopaper" id="cn-warm">No white paper in the close-up, so this shade is a best guess from the photo as taken.</p>`}
 function openPatNew(o={}){if(!colPick)return;const it=colTarget();if(!it)return;
   colPick.newc={kind:'pattern',from:o.from||'pick',name:o.name?cap1(o.name):'',desc:o.desc||'',state:'idle',res:null,base:o.base||null,look:null,types:CN_SUITING.includes(it.type)?CN_SUITING.slice():[it.type],closeOn:false,err:''};
   cnPaperDefault(colPick.newc);renderColPick();const el=$('#col-sheet');if(el)el.scrollTop=0;const b=$('#col-sheet .cnback');if(b)b.focus({preventScroll:true})}
@@ -113,7 +113,7 @@ function cnName(v){const nc=colPick&&colPick.newc;if(!nc)return;nc.name=v;const 
   const how=$('#cn-how');if(how)how.hidden=!(nc.res||n||colPick.src==='s')}
 function cnToggleType(t){const nc=colPick&&colPick.newc;if(!nc)return;nc.types=nc.types.includes(t)?nc.types.filter(x=>x!==t):[...nc.types,t];renderColPick(true)}
 /* ask Claude (POST /describe): the words, the item's kind and colours, the owner's own colours and patterns, the close-up when asked */
-async function describeAsk(){const nc=colPick&&colPick.newc,it=colTarget();if(!nc||!it||nc.state==='busy')return;if(!isConnected()){tell(NEED_CONN);return}
+async function describeAsk(){const nc=colPick&&colPick.newc,it=colTarget();if(!nc||!it||nc.state==='busy')return;if(!isConnected()){tell(NEED_CONN);return}if(aiOff('read')){tell(READ_OFF);return}
   const ta=$('#cn-text');if(ta)nc.desc=ta.value;const text=String(nc.desc||'').replace(/[<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,CN_DESC_MAX);
   if(!text){nc.err='Describe it first, in a few words.';renderColPick(true);return}
   const pat=nc.kind==='pattern',body={what:pat?'pattern':'colour',text,type:it.type,field:!pat&&nc.accent?'accent':'primary',
@@ -122,6 +122,7 @@ async function describeAsk(){const nc=colPick&&colPick.newc,it=colTarget();if(!n
   // the close-up when ticked, white-balanced from its paper (wb true) or as taken (wb false); no close-up, no wb (paperCopy, measure.js)
   let sent=null;if(nc.closeOn&&cnHasClose(it)){const c=await paperCopy(it),r=paperNow(it);body.closeup=c.closeup;body.wb=c.wb;sent={wb:c.wb,warm:!c.wb&&!!(r&&r.warm)}}
   if(!colPick||colPick.newc!==nc)return;
+  if(!await aiGate('read')){if(colPick&&colPick.newc===nc){nc.state='idle';renderColPick(true)}return}   // the consent first: nothing is sent before it
   const w=localStorage.getItem('worker_url')||'';let r=null,j={};
   try{r=await fetch(new URL('describe',w.replace(/\/*$/,'/')).href,{method:'POST',headers:{'content-type':'application/json','x-app-token':localStorage.getItem('app_token')||''},body:JSON.stringify(body)});j=await r.json().catch(()=>({}))}catch(e){r=null}
   if(!colPick||colPick.newc!==nc)return;   // closed meanwhile
@@ -134,20 +135,20 @@ async function describeAsk(){const nc=colPick&&colPick.newc,it=colTarget();if(!n
   else{nc.state='kind';nc.answer=j.kind;nc.ask=j.ask||'';nc.res=null}
   renderColPick(true)}
 /* "Describe it to Claude": the box, the cost or what is left, Ask; the limit and connection notes */
-function cnAskBox(nc,kind,hint,ph){const on=isConnected(),busy=nc.state==='busy',l=!showCost()?cnLeft():null,spent=l&&l.left<=0;
+function cnAskBox(nc,kind,hint,ph){const on=readLive(),busy=nc.state==='busy',l=!showCost()?cnLeft():null,spent=l&&l.left<=0;
   const lim=nc.state==='limit'||spent?`<div class="cnlim" role="status"><span aria-hidden="true">⏳</span><span><b>${esc(nc.state==='limit'?nc.limit:`Today’s limit of ${l.cap} color and pattern lookups is used up.`)}</b>${nc.state==='limit'?'':'It starts again at midnight UTC. '}You can still ${kind==='pattern'?'set it yourself':'pick the shade yourself'} below.</span></div>`:'';
-  const close=cnHasClose(colTarget())?`<button type="button" class="cnchk" id="${kind==='pattern'?'pn':'cn'}-close" role="checkbox" aria-checked="${!!nc.closeOn}" data-act="cnCloseupTap"${busy?' disabled':''}><i class="${nc.closeOn?'on':''}" aria-hidden="true"></i><span>Also show Claude my close-up</span></button>${cnPaperLine(kind)}`:'';
-  const row=busy?`<div class="cnaskrow" role="status"><span class="spin" aria-hidden="true"></span><small><b class="cnbusy">${kind==='pattern'?'Claude is working out the weave…':'Claude is finding the shade…'}</b><br>A few seconds.</small></div>`
-    :`<div class="cnaskrow"><small id="cn-cost">${esc(cnCost(kind,!!nc.closeOn&&!!close))}</small><button type="button" class="cpaskbtn${nc.res?' ghost':''}" id="cn-ask" data-act="cnAskTap"${on&&nc.state!=='limit'&&!spent?'':' disabled'}>${nc.res?'Ask again':'Ask Claude'}</button></div>`;
-  return `<div class="cpask cnask"><div class="cpasktx"><b>Describe it to Claude</b><small>${hint}</small></div>
-<textarea class="cntext" id="cn-text" dir="auto" rows="2" maxlength="${CN_DESC_MAX}" aria-label="Describe it to Claude" placeholder="${ph}"${nc.state==='limit'||spent||busy?' disabled':''} data-act-input="cnDescType" data-act-keydown="cnDescKey">${esc(nc.desc||'')}</textarea>${close}${row}${lim}</div>`}
+  const close=cnHasClose(colTarget())?`<button type="button" class="cnchk" id="${kind==='pattern'?'pn':'cn'}-close" role="checkbox" aria-checked="${!!nc.closeOn}" data-act="cnCloseupTap"${busy?' disabled':''}><i class="${nc.closeOn?'on':''}" aria-hidden="true"></i><span>Also send my close-up</span></button>${cnPaperLine(kind)}`:'';
+  const row=busy?`<div class="cnaskrow" role="status"><span class="spin" aria-hidden="true"></span><small><b class="cnbusy">${kind==='pattern'?'Working out the weave…':'Finding the shade…'}</b><br>A few seconds.</small></div>`
+    :`<div class="cnaskrow"><small id="cn-cost">${esc(cnCost(kind,!!nc.closeOn&&!!close))}</small><button type="button" class="cpaskbtn${nc.res?' ghost':''}" id="cn-ask" data-act="cnAskTap"${on&&nc.state!=='limit'&&!spent?'':' disabled'}>${nc.res?'Ask again':'Look it up'}</button></div>`;
+  return `<div class="cpask cnask"><div class="cpasktx"><b>Describe it</b><small>${hint}</small></div>
+<textarea class="cntext" id="cn-text" dir="auto" rows="2" maxlength="${CN_DESC_MAX}" aria-label="Describe it" placeholder="${ph}"${nc.state==='limit'||spent||busy?' disabled':''} data-act-input="cnDescType" data-act-keydown="cnDescKey">${esc(nc.desc||'')}</textarea>${close}${row}${lim}</div>`}
 /* an answer that isn't what this sheet adds (a pattern described on the colour sheet, a material, unclear words) */
 function cnKindCard(nc){const k=nc.answer,other=k==='pattern'&&nc.kind==='colour'?'patterns':k==='colour'&&nc.kind==='pattern'?'colors':'';
   const head=k==='pattern'?'That sounds like a pattern':k==='colour'?'That sounds like a color':k==='material'?'That sounds like a material':nc.kind==='pattern'?'That isn’t a pattern yet':'That isn’t a color yet';
   return `<div class="cnres warn" id="cn-kind"><div class="cpasktx"><b>${head}</b><small>${esc(nc.ask||'')}</small></div>${other&&colPick.src!=='s'?`<div class="cnbtns"><button type="button" class="cpaskbtn ghost" data-act="cnKindTap">Open ${other}</button></div>`:''}</div>`}
 function cnSwitch(){const nc=colPick&&colPick.newc;if(!nc)return;const {src,ref}=colPick,desc=nc.desc;closeColPick();
   if(nc.kind==='colour'){openColPick(src,ref,'pattern');openPatNew({from:'add',desc})}else{openColPick(src,ref,'primaryColor');openColNew({from:'add',desc})}}
-const cnErrCard=(nc,what)=>`<div class="cnres cnerr" id="cn-err"><div class="cpasktx"><b>Claude couldn’t answer</b><small>The ${what==='colour'?'color':what} couldn’t be looked up just now. Try again later, or ${what==='colour'?'pick the shade':'set it'} yourself below.${nc.detail?` (${esc(nc.detail)})`:''}</small></div><div class="cnbtns"><button type="button" class="cpaskbtn" data-act="cnAskTap">Try again</button></div></div>`;
+const cnErrCard=(nc,what)=>`<div class="cnres cnerr" id="cn-err"><div class="cpasktx"><b>No answer this time</b><small>The ${what==='colour'?'color':what} couldn’t be looked up just now. Try again later, or ${what==='colour'?'pick the shade':'set it'} yourself below.${nc.detail?` (${esc(nc.detail)})`:''}</small></div><div class="cnbtns"><button type="button" class="cpaskbtn" data-act="cnAskTap">Try again</button></div></div>`;
 function renderColNew(keep){const el=$('#col-sheet'),it=colTarget(),nc=colPick&&colPick.newc;if(!el||!it||!nc)return;const y=el.scrollTop,src=colPick.src,hex=nc.hex,r=nc.res;
   const ex=r&&r.existing&&COLORS[r.existing]?r.existing:null,exName=ex?cap1(colName(ex)):'',name=cap1(String(nc.name||'').trim());
   const prefer=ex&&(nc.state==='dup'||(nc.state==='result'&&+r.dE<=6&&r.match==='existing'))?'existing':'new',base=cnColBase(it,nc);
@@ -157,7 +158,7 @@ function renderColNew(keep){const el=$('#col-sheet'),it=colTarget(),nc=colPick&&
   if((nc.state==='result'||nc.state==='dup')&&r){const d=+r.dE||0;
     res=nc.state==='dup'?`<div class="cnres" id="cn-res"><div class="cnreshd"><span class="cnresw" style="background:${COLORS[ex]}"></span><span><span class="cneyebrow">You already have it</span><b>That’s your ${esc(colName(ex))}</b><small>${esc(cap1(r.name||'It'))} is ${d.toFixed(1)} ΔE from ${esc(colName(ex))}: ${cnDWord(d)}.</small></span></div>${cnLightNote(nc)}
 ${r.why?`<p class="cnwhy">“${esc(r.why)}”</p>`:''}<div class="cnbtns"><button type="button" class="cpaskbtn ghost" id="cn-anyway" data-act="cnAddTap"${name?'':' disabled'}>Add ${esc(name||'it')} anyway</button></div></div>`
-    :`<div class="cnres" id="cn-res"><div class="cnreshd"><span class="cnresw" style="background:${r.hex}"></span><span><span class="cneyebrow">Claude’s color</span><b>${esc(cap1(r.name||'')||r.hex.toUpperCase())}</b><small>${r.hex.toUpperCase()} · ${esc(r.confidence||'medium')} confidence</small></span></div>
+    :`<div class="cnres" id="cn-res"><div class="cnreshd"><span class="cnresw" style="background:${r.hex}"></span><span><span class="cneyebrow">Suggested color</span><b>${esc(cap1(r.name||'')||r.hex.toUpperCase())}</b><small>${r.hex.toUpperCase()} · ${esc(r.confidence||'medium')} confidence</small></span></div>
 <ul class="cnfacts"><li><span>In outfits</span><span class="cnch" style="background:${COLORS[r.plansAs]||'transparent'}"></span><span>behaves like <b>${esc(colName(r.plansAs))}</b></span></li>
 ${ex?`<li><span>Nearest yours</span><span class="cnch" style="background:${COLORS[ex]}"></span><span>${esc(exName)}</span><span class="cnde">${cnDWord(d)} · ΔE ${d.toFixed(1)}</span></li>`:''}</ul>${cnLightNote(nc)}
 ${r.fitsType===false?`<p class="cnwhy">Unusual for ${esc((TYPES[it.type]||'this item').toLowerCase())}, but you can still add it.</p>`:''}${r.why?`<p class="cnwhy">“${esc(r.why)}”</p>`:''}${r.ask?`<p class="cnwhy">${esc(r.ask)}</p>`:''}
@@ -175,7 +176,7 @@ ${ex?`<div class="cnbtns">${prefer==='existing'?`<button type="button" class="cp
   el.innerHTML=`<div class="cptop">${SW_GRAB}<div class="pick-head"><button type="button" class="cnback" data-act="cnBackTap" aria-label="${nc.from==='pick'?'Back to colors':'Close'}">‹</button><b id="col-title">New color</b><button class="pick-x" data-act="cpCloseTap" aria-label="Close">×</button></div>
 <div class="cpcmp"><figure class="cpph${pic?'':' cpfig'}">${fig}<figcaption>${pic?'Your close-up':`Your ${esc((TYPES[it.type]||'item').toLowerCase())}, drawn`}</figcaption></figure><figure class="cpbig" style="background:${hex}"><figcaption>${esc(name||hex.toUpperCase())}</figcaption></figure></div></div>
 ${src==='s'?`<label class="cnfld cnfor">For<select id="cn-for" data-act-change="cnForPick">${Object.keys(COLS_BY).map(t=>`<option value="${t}"${t===it.type?' selected':''}>${esc(TYPES[t])}</option>`).join('')}</select></label>`:''}
-${cnAskBox(nc,'colour','Say it as you’d tell a tailor. Claude finds the shade and checks it against your colors.','e.g. faded burgundy like old wine')}
+${cnAskBox(nc,'colour','Say it as you’d tell a tailor. The shade is found and checked against your colors.','e.g. faded burgundy like old wine')}
 ${res}
 <div class="cnsec"><b>${r?'Fine-tune the shade':'Or pick the shade'}</b>
 <div class="cnsq" id="cn-sq" style="--h:${Math.round(nc.h)}" tabindex="0" role="slider" aria-label="Shade: saturation across, brightness down" aria-valuetext="${hex.toUpperCase()}" data-act-pointerdown="cnSqPress" data-act-keydown="cnSqKey" data-act-keyup="cnSlideUp"><i class="cnthumb" style="left:${nc.s.toFixed(1)}%;top:${(100-nc.v).toFixed(1)}%;background:${hex}"></i></div>
@@ -203,9 +204,9 @@ function renderPatNew(keep){const el=$('#col-sheet'),it=colTarget(),nc=colPick&&
   let res='';
   if((nc.state==='result'||nc.state==='reuse')&&r){const lk=nc.look,g=lk&&lk.tex&&lk.tex.grid,ex=r.existing;
     const plain=[...STRIPE_PATS,...CHECK_PATS,...MOTIF_PATS,'houndstooth','paisley','tonal-check'].includes(base)?'counts as a pattern':'counts as plain';
-    const from=!lk?`the ${esc(patName(base))} drawing`:g?`Claude’s weave map (${g[0].length} × ${g.length})`:lk.motif?'Claude’s figure, in your colors':lk.layout==='stripes'?'Claude’s stripes, in your colors':'Claude’s check, in your colors';
+    const from=!lk?`the ${esc(patName(base))} drawing`:g?`a weave map (${g[0].length} × ${g.length})`:lk.motif?'its figure, in your colors':lk.layout==='stripes'?'its stripes, in your colors':'its check, in your colors';
     const bmp=g?`<span class="cnbmp" aria-hidden="true" style="grid-template-columns:repeat(${g[0].length},7px)">${g.join('').split('').map(c=>`<i class="${c==='1'?'on':''}"></i>`).join('')}</span>`:'';
-    res=`<div class="cnres" id="cn-res"><div class="cnreshd"><span class="cnresw cnresp">${sw()}</span><span><span class="cneyebrow">Claude’s pattern</span><b>${esc(cap1(r.name||patName(base)))}</b>${r.description?`<small>${esc(r.description)}</small>`:''}</span></div>
+    res=`<div class="cnres" id="cn-res"><div class="cnreshd"><span class="cnresw cnresp">${sw()}</span><span><span class="cneyebrow">Suggested pattern</span><b>${esc(cap1(r.name||patName(base)))}</b>${r.description?`<small>${esc(r.description)}</small>`:''}</span></div>
 <ul class="cnfacts"><li><span>In outfits</span><span>plans like <b>${esc(patName(base))}</b> <span class="cntag">${plain}</span></span></li>
 <li><span>Drawn from</span><span>${from}</span>${bmp?`<span class="cnde">${bmp}</span>`:''}</li>
 ${ex?`<li><span>Nearest yours</span><span>${esc(cap1(patName(ex)))}</span><span class="cnde">${r.match==='existing'?'names it already':ex===base?'drawn like it':'a different pattern'}</span></li>`:''}</ul>
@@ -222,7 +223,7 @@ ${ex&&patChoices(it).includes(ex)?`<div class="cnbtns">${nc.state==='reuse'?`<bu
   el.innerHTML=`<div class="cptop">${SW_GRAB}<div class="pick-head"><button type="button" class="cnback" data-act="cnBackTap" aria-label="${nc.from==='pick'?'Back to patterns':'Close'}">‹</button><b id="col-title">New pattern or texture</b><button class="pick-x" data-act="cpCloseTap" aria-label="Close">×</button></div>
 <div class="cpcmp"><figure class="cpph${pic?'':' cpfig'}">${pic?`<img src="${srcOk(pic)}" alt="Your close-up">`:`<div class="cpdraw">${draw(false)}</div>`}<figcaption>${pic?'Your close-up':`Your ${esc((TYPES[it.type]||'item').toLowerCase())}, drawn`}</figcaption></figure><figure class="cpbig cppatbig"><div class="cpdraw">${draw(true)}</div><figcaption>${esc(name||'Not set yet')}</figcaption></figure></div></div>
 ${src==='s'?`<label class="cnfld cnfor">For<select id="cn-for" data-act-change="cnForPick">${Object.keys(PATS_BY).filter(t=>lookOn()||!LOOK_COATS.includes(t)).map(t=>`<option value="${t}"${t===it.type?' selected':''}>${esc(TYPES[t])}</option>`).join('')}</select></label>`:''}
-${cnAskBox(nc,'pattern','The weave or pattern in your words. Claude names it, picks how the app plans it, and maps the weave so it can be drawn.','e.g. a small basketweave like a hopsack')}
+${cnAskBox(nc,'pattern','The weave or pattern in your words. It is named, planned like the nearest pattern, and its weave mapped so it can be drawn.','e.g. a small basketweave like a hopsack')}
 ${res}
 ${details}
 <div class="cpbar">${nc.err?`<p class="formerr cnbarerr" id="cn-error" role="alert">${esc(nc.err)}</p>`:''}${bar}</div>`;   /* the error sits in the sticky bar, over its button (W2-16-05: above the bar it was cut through by the bar's top edge) */

@@ -9,7 +9,7 @@
    and pictures-switched on the notice board, N2, 2026-11-27), in the order the hooks ran (the files' load order). */
 import {on,serve} from './bus.js';
 import {$,DAY_NAMES,MATERIALS_BY,applyCustom,dayRecs,inviteOver,isConnected,isoKey,key,keyDate,keySettings,mergeSettings,occOf,ownMats,setWardrobe,settings,settingsOpen,stampSettings,todayDate,wearsJacket,wearsTie} from './core.js';
-import {advClose,connSummary,layerClose,layerOpen,renderConnUI,tell} from './ui.js';
+import {advClose,connSummary,layerClose,layerOpen,privSummary,renderConnUI,renderPrivacyUI,tell} from './ui.js';
 import {backDrop,backKind,backPush} from './back.js';
 import {pagesOn,settingsClosed,subShown} from './nav.js';
 import {toast} from './toast.js';
@@ -52,7 +52,7 @@ import {renderAbout} from './about.js';
 function callEach(...fns){let err,bad=false;for(const fn of fns){try{fn()}catch(e){if(!bad){bad=true;err=e}}}if(bad)throw err}
 /* settings management */
 /* Settings: a full-screen page of categories that unfold like Today's cards; openSettings('weather') opens one directly */
-const SET_CATS=['laundry','schedule','daysoff','calendar','weather','care','photos','tagging','backup','connection','about'];
+const SET_CATS=['laundry','schedule','daysoff','calendar','weather','care','photos','tagging','backup','connection','privacy','about'];
 function setCatOpen(key,open,instant){const el=$('#sc-'+key);if(!el)return;el.classList.toggle('instant',!!instant);if(!instant){el.classList.remove('instant');void el.offsetHeight}
   el.classList.toggle('open',open);const b=el.querySelector('.scat-head');if(b)b.setAttribute('aria-expanded',open);
   // a category opened: Backup reads the daily backups list (snapshots.js), About draws itself only as it opens (CR-7-06: its header ran
@@ -99,7 +99,7 @@ function settingsSummaries(){const set=(k,t)=>{const e=$('#sum-'+k);if(e)e.textC
   const om=Object.keys(MATERIALS_BY).reduce((n,t)=>n+ownMats(t).length,0);   // (own materials, 2026-11-16)
   set('tagging',`${own?own+' color'+(own===1?'':'s')+' & patterns of your own':'Your own colors & patterns'}${om?` · ${om} material${om===1?'':'s'}`:''}`);
   const w=localStorage.getItem('worker_url');
-  set('backup',backupSummary(w));set('connection',connSummary())}
+  set('backup',backupSummary(w));set('connection',connSummary());set('privacy',privSummary())}
 /* the week's first day: the first workday (Sunday first) whose day before isn't one, so Sun–Thu starts on Sunday and Mon–Fri on Monday;
    the Schedule summary and the month's grid (month.js) both start there */
 const weekFirst=(l=settings.workdays)=>{const has=new Set(l||[]);return [0,1,2,3,4,5,6].find(d=>has.has(d)&&!has.has((d+6)%7))||0};
@@ -196,7 +196,7 @@ const showCost=()=>!isTester();
    limits, cost.js the cleaning costs); then what this file draws, then the summaries, then the parts drawn last */
 function renderSettingsExtras(){
   renderItemPicUI();renderReplanUI();
-  callEach(renderConnUI,()=>{renderFormalUI();renderDaysOffUI()},()=>{renderWxLoc();if($('#cfg-units'))$('#cfg-units').value=unit()},renderDressUI,()=>{renderCustomUI();renderOwnMatUI()},renderCareUI,cpwSettingsUI);
+  callEach(renderConnUI,renderPrivacyUI,()=>{renderFormalUI();renderDaysOffUI()},()=>{renderWxLoc();if($('#cfg-units'))$('#cfg-units').value=unit()},renderDressUI,()=>{renderCustomUI();renderOwnMatUI()},renderCareUI,cpwSettingsUI);
   renderPicturesUI();renderAsmUI();if(asmLive())asmSync();
   const tog=(id,list)=>{const el=$(id);if(el)el.innerHTML=DAY_NAMES.map((n,i)=>`<button type="button" class="dtog ${list.includes(i)?'on':''}" data-act="dayTap" data-list="${id}" data-i="${i}" aria-pressed="${list.includes(i)}">${n.slice(0,3)}</button>`).join('')};
   tog('#cfg-workdays',settings.workdays);tog('#cfg-blazer',settings.blazerDays.filter(d=>settings.workdays.includes(d)));
