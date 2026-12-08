@@ -5,7 +5,7 @@
    chain), ui.js and the rest, about.js last.
    (An ES module, at its place in index.html's order; split out of app.js on 2026-11-14.) */
 import {serve,askFor,need,runHooks} from './bus.js';   // the Wardrobe's redraw: itemsheet.js pins renderWardrobe for 'wardrobe-changed'
-import {$,ACCENT_MAX,BELT_MATS,COLORS,FABRIC,LEATHERS,MATERIALS_BY,METAL,PATS_BY,SHOE_NAP,SHOE_STYLES,SHOE_TEXTILES,TAG_Q,TEXTURE_TYPES,TYPES,accentsFor,cleanDay,cleanRecord,cleanSettings,colOf,hexRgb,itemFields,items,labHex,matsFor,nextStamp,normCol,normColFor,normPat,ownMatName,rgbLab,settingsOpen,watchOpts,esc,inviteOver} from './core.js';
+import {$,ACCENT_MAX,BELT_MATS,COLORS,FABRIC,LEATHERS,MATERIALS_BY,METAL,PATS_BY,SHOE_NAP,SHOE_STYLES,SHOE_TEXTILES,TAG_Q,TEXTURE_TYPES,TYPES,accentsFor,cleanDay,cleanRecord,cleanSettings,colOf,hexRgb,itemFields,items,labHex,matsFor,nextStamp,normCol,normColFor,normPat,ownMatName,rgbLab,settingsOpen,watchOpts,esc,inviteOver,isNative,appVer,withAppVer,toServer} from './core.js';
 import {tagExtras} from './tag-request.js';
 import {isTester} from './who.js';
 import {planDirty} from './today-plan.js';
@@ -192,6 +192,9 @@ function busyLabelFor(u,o){if(!o||String(o.method||'GET').toUpperCase()!=='POST'
   return null}
 if(typeof window!=='undefined'&&window.fetch&&!/** @type {any} */(window.fetch).busy){const f0=window.fetch.bind(window);
   window.fetch=function(u,o){const l=busyLabelFor(typeof u==='string'?u:u&&/** @type {Request} */(u).url,o);if(!l)return f0(u,o);const end=busyStart(l);const r=f0(u,o);r.then(end,end);return r};/** @type {any} */(window.fetch).busy=1}
+/* the iOS app: every request to the server carries x-app-version (core.js appVer, withAppVer, toServer); the web's requests are as before */
+if(isNative()&&typeof window!=='undefined'&&window.fetch&&!/** @type {any} */(window.fetch).ver){const f1=window.fetch,own=window.fetch.bind(window);
+  window.fetch=function(u,o){if(!toServer(u,o))return f1(u,o);return appVer(own).then(v=>f1(u,withAppVer(u,o,v)))};/** @type {any} */(window.fetch).ver=1;/** @type {any} */(window.fetch).busy=1}
 function renderBusy(){let el=document.getElementById('busy');if(!el){if(!document.body)return;el=document.createElement('div');el.id='busy';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}
   const live=[...busyJobs.values()];
   document.body.classList.toggle('busy-on',!!live.length);if(!live.length){el.classList.remove('on');return}

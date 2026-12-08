@@ -1,7 +1,7 @@
 /* Daily Wardrobe: Settings → About. The app's version and updates, feedback, deleting one's data, the privacy note.
    Loaded last (index.html's final file before startUp); an ES module since 2026-11-23. */
 import {serve} from './bus.js';
-import {$,inviteOver,isConnected,noBidi} from './core.js';
+import {$,inviteOver,isConnected,isNative,noBidi} from './core.js';
 import {toast} from './toast.js';
 import {ENDED,connKeep,connRestored,db,dbConn,dbUnhold,endedAnswer,inviteEnded,queue,setConnReady,setDbConn,setDbCur,setDbWiping} from './app.js';
 import {acts} from './act.js';
@@ -26,10 +26,15 @@ let aboutLast=0;          // when the last check started
 let aboutChecking=null;   // the check in flight
 let aboutUpdating=false;
 let aboutMsg='';
+/* the iOS app (PLAN.md N2): its files come with the app and change only with an App Store update, so it looks for no newer version and shows
+   no Update; About says the version and the build (native-build.json, written by native/copy-web.js: <version>.<run number>) */
+let aboutBuild='';
+const aboutVerText=()=>aboutVer?'Version '+aboutVer+(aboutBuild?' (build '+aboutBuild+')':''):'Version';
 const swVersionOf=t=>{const m=/CACHE\s*=\s*['"]dw-v(\d+)['"]/.exec(String(t||''));return m?+m[1]:null};
 function appVersion(){return aboutVer}
 async function aboutReadVersion(){
   try{const r=await fetch('sw.js',{cache:'no-cache'});if(r.ok){const v=swVersionOf(await r.text());if(v)aboutVer=v}}catch{}
+  if(isNative())try{const r=await fetch('native-build.json');if(r.ok){const j=await r.json();if(j&&j.build)aboutBuild=String(j.build)}}catch{}
   aboutShow();return aboutVer}
 /* the newest version on the server: sw.js past every cache (the service worker leaves no-store requests alone) */
 async function aboutLatest(){
@@ -74,6 +79,7 @@ async function aboutSwGuard(){if(aboutSwBusy||aboutSwTimer)return;aboutSwBusy=tr
   finally{aboutSwBusy=false}}
 function aboutShow(){
   const v=$('#about-ver'),s=$('#sum-about'),u=$('#about-update'),st=$('#about-status'),ready=aboutNew&&aboutVer&&aboutNew>aboutVer;
+  if(isNative()){if(v)v.textContent=aboutVerText();if(s)s.textContent=(aboutVer?'Version '+aboutVer:'Version')+' · feedback · your data';if(u)u.hidden=true;if($('#about-check'))$('#about-check').hidden=true;if($('#about-policy'))$('#about-policy').hidden=false;if(st)st.textContent='';return}
   if(v)v.textContent=aboutVer?'Version '+aboutVer:'Version';
   if(s)s.textContent=(aboutVer?'Version '+aboutVer:'Version')+(ready?' · update ready':'')+' · feedback · your data';
   if(u)u.hidden=!ready;
@@ -81,6 +87,7 @@ function aboutShow(){
 /* Is there a newer version? At start-up, when the app comes back to the foreground, every 30 minutes, and from the button.
    It only ever tells (a toast with Update, once per version, and the About page): nothing reloads without a tap. */
 function checkForUpdate(manual){
+  if(isNative())return Promise.resolve(null);
   if(aboutChecking)return aboutChecking;
   aboutLast=Date.now();if(manual){aboutMsg='Checking…';aboutShow()}
   aboutChecking=(async()=>{
@@ -309,6 +316,7 @@ function aboutStart(){
   if(aboutStarted)return;aboutStarted=true;
   try{const n=sessionStorage.getItem(ABOUT_NOTE);if(n){sessionStorage.removeItem(ABOUT_NOTE);toast(n,8000)}}catch{}
   try{if(localStorage.getItem('del_pending'))connRestored.then(aboutResumeDelete)}catch{}
+  if(isNative()){aboutReadVersion();return}   // no service worker and no newer version to look for
   aboutReadVersion().then(()=>{checkForUpdate();aboutTidy();aboutSwGuard()});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-aboutLast>ABOUT_FRONT_MS){checkForUpdate();aboutSwGuard()}});
   setInterval(()=>{if(document.visibilityState==='visible')checkForUpdate()},ABOUT_CHECK_MS)}

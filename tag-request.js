@@ -2,7 +2,7 @@
    photo, the fabric close-up, the owner's own colours, patterns and materials, the corrections the owner made before), the sharp copies
    kept on this device, what the tagger learns from the corrections, and what one tagging call costs. */
 
-import {CLOSE_MAX,COLORS,MATERIALS_BY,TAGIMG_CACHE,TAG_MAX,TAG_TYPES,TYPES,colName,ownMats,patName,settings,tagTypesNow,texSig,esc} from './core.js';
+import {CLOSE_MAX,COLORS,MATERIALS_BY,TAGIMG_CACHE,TAG_MAX,TAG_TYPES,TYPES,colName,keepKey,ownMats,patName,settings,tagTypesNow,texSig,esc} from './core.js';
 /* the colours and patterns the owner added, when there are any (the worker adds them to what the tagger may answer) */
 const customForTag=()=>{const c=settings.custom||{};return (c.colors||[]).length||(c.patterns||[]).length?{colors:c.colors||[],patterns:c.patterns||[]}:undefined};
 /* the latest corrections (another item's only: the benchmark must not hand an item its own answer) */
@@ -16,16 +16,16 @@ const tagExtras=(x={})=>({types:x.freeColors||x.freePattern?TAG_TYPES.filter(t=>
    sent the old picture. Replace and Rotate keep a new copy (keepPhotoCopy in app.js); a crop or an upgrade of the same picture signs the
    copy again (resignTagImg). tagImgOf(id) without the item (the crop's own similarity test) takes any copy. */
 async function keepTagImg(id,url,photo){try{if(!url||!self.caches)return;const c=await caches.open(TAGIMG_CACHE);
-  await c.put(new Request('tagimg/'+id),new Response(await (await fetch(url)).blob(),{headers:{'content-type':'image/jpeg',...(photo?{'x-ph':texSig(photo)}:{})}}))}catch(e){console.warn('tag copy not kept',e)}}
-async function tagImgOf(id,it){try{if(!self.caches)return null;const c=await caches.open(TAGIMG_CACHE),r=await c.match(new Request('tagimg/'+id));if(!r)return null;
+  await c.put(new Request(keepKey('tagimg/'+id)),new Response(await (await fetch(url)).blob(),{headers:{'content-type':'image/jpeg',...(photo?{'x-ph':texSig(photo)}:{})}}))}catch(e){console.warn('tag copy not kept',e)}}
+async function tagImgOf(id,it){try{if(!self.caches)return null;const c=await caches.open(TAGIMG_CACHE),r=await c.match(new Request(keepKey('tagimg/'+id)));if(!r)return null;
   const sig=r.headers.get('x-ph');if(it&&sig&&sig!==texSig(it.photo||''))return null;   // a copy of another picture than the item's photo now
   const b=await r.blob();return await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>ok(null);f.readAsDataURL(b)})}catch{return null}}
 async function resignTagImg(id,photo){try{const u=await tagImgOf(id);if(u)await keepTagImg(id,u,photo)}catch{}}
 
 async function keepCloseImg(id,url,tex){try{if(!url||!tex||!self.caches)return;const c=await caches.open(TAGIMG_CACHE);
-  await c.put(new Request('closeimg/'+id),new Response(await (await fetch(url)).blob(),{headers:{'content-type':'image/jpeg','x-tex':texSig(tex)}}))}catch(e){console.warn('sharp close-up not kept',e)}}
+  await c.put(new Request(keepKey('closeimg/'+id)),new Response(await (await fetch(url)).blob(),{headers:{'content-type':'image/jpeg','x-tex':texSig(tex)}}))}catch(e){console.warn('sharp close-up not kept',e)}}
 async function sharpCloseOf(it){if(!it||!it.texture)return null;
-  try{if(self.caches){const c=await caches.open(TAGIMG_CACHE),r=await c.match(new Request('closeimg/'+it.id));
+  try{if(self.caches){const c=await caches.open(TAGIMG_CACHE),r=await c.match(new Request(keepKey('closeimg/'+it.id)));
     if(r&&r.headers.get('x-tex')===texSig(it.texture)){const b=await r.blob();const u=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>ok(null);f.readAsDataURL(b)});if(u)return u}}}catch{}
   return it.texture}
 

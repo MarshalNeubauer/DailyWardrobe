@@ -464,6 +464,8 @@ const GLOBALS={
   SYNC_OLD:'a test makes this phone an older app for the backup (sync.js)',
   SYNC_SEND_TEST:'a test watches what a backup sends (sync.js)',
   TEST_PLAN:'a test holds the planner\'s simulation (history, month, pickscore, scorecard, stats, today-plan)',
+  // the iOS app's bridge (native/): Capacitor puts it on the page before any script; core.js isNative and the start-up catcher read it
+  Capacitor:'the iOS app\'s bridge, on the page before any script (core.js isNative, nativePlugin; index.html\'s start-up card): a test stands one in',
   // the tests' access point: every module adds its names; the app never reads it (hookCheck)
   HOOK:'the tests\' access point (tests/hook.js): written by each module, read only by the tests',
 };

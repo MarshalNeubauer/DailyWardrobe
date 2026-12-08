@@ -4,6 +4,7 @@
 declare var ASM_CM_SIZE: any;
 declare var ASM_NO_WORKER: any;
 declare var ASM_TEST_OFF: any;
+declare var Capacitor: any;
 declare var DW_ANDROID: any;
 declare var DW_BROWSER: any;
 declare var DW_IOS: any;

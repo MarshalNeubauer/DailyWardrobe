@@ -1,6 +1,6 @@
 /* Daily Wardrobe: the spreadsheet import (kitImportOpen) (from kit.js, R2c 2026-11-30: the code moved unchanged; kit.js imports this file last and re-exports its names, so no importer changed).
    It uses kit.js's sheet (kit, kitEl, kitClose, kitStore …) only inside functions: its import of kit.js is a cycle's way back (load contract rule 1). */
-import {$,COLORS,CUSTOM_COL,CUSTOM_PAT,MATERIALS_BY,METAL_TYPES,PATS_BY,PAT_ALIAS,SEASON_TYPES,SHIRT_WEAVE_MAT,TYPES,accentsFor,colName,colsFor,fitCol,hasPat,inviteOver,itemName,itemTitle,items,leatherWord,leathersFor,matAlias,metalWord,normCol,patLabel,patName,sentence,settings,shortDesc,syncUrl,typeWord,esc} from './core.js';
+import {$,COLORS,CUSTOM_COL,CUSTOM_PAT,MATERIALS_BY,METAL_TYPES,PATS_BY,PAT_ALIAS,SEASON_TYPES,SHIRT_WEAVE_MAT,TYPES,accentsFor,colName,colsFor,fitCol,hasPat,inviteOver,isNative,itemName,itemTitle,items,leatherWord,leathersFor,matAlias,metalWord,nativeSaveFile,normCol,patLabel,patName,sentence,settings,shortDesc,syncUrl,typeWord,esc} from './core.js';
 import {askConfirm,noMotion,sheetSwipe} from './ui.js';
 import {todayDirty} from './settings.js';
 import {toast} from './toast.js';
@@ -240,7 +240,9 @@ function kitRead(text){const rows=kitSplit(text);if(!rows.length)return {err:'No
 const KIT_TEMPLATE='Type,Color,Second color,Pattern,Name,Brand,Material,Notes,Vest\nSuit,Navy,,Pinstripe,Navy pinstripe,,Wool,,Yes\nDress shirt,Light blue,,Solid,,,Poplin,,\nTie,Burgundy,Navy,Stripe,,,Silk,Repp stripe,\nShoes,Black,,,Black oxfords,,Calf,,\nPants,Mid gray,,Solid,,,Flannel,,\n';
 /* the template as a data link: nothing to revoke (a blob link revoked a second after the tap can fail on an iPhone, where Safari first
    asks whether to download) */
-function kitTemplate(){const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(KIT_TEMPLATE);a.download='wardrobe-template.csv';document.body.appendChild(a);a.click();a.remove()}
+function kitTemplate(){if(isNative()){kitTemplateNative();return}const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(KIT_TEMPLATE);a.download='wardrobe-template.csv';document.body.appendChild(a);a.click();a.remove()}
+/* the iOS app (PLAN.md N2): through the share sheet ("Save to Files"), as a download link does nothing there */
+async function kitTemplateNative(){try{await nativeSaveFile('wardrobe-template.csv',KIT_TEMPLATE,'Wardrobe template')}catch(e){console.warn('template not saved',e);toast('The template couldn’t be saved. Try again.',4000)}}
 /* a file's text: UTF-8 (with or without its mark), UTF-16 (Excel's "Unicode text"), else Windows-1252 (Excel's "CSV (Comma delimited)") */
 function kitDecode(buf){const b=new Uint8Array(buf);
   if(b[0]===0xFF&&b[1]===0xFE)return new TextDecoder('utf-16le').decode(b);if(b[0]===0xFE&&b[1]===0xFF)return new TextDecoder('utf-16be').decode(b);

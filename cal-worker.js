@@ -12,7 +12,8 @@
      {op:'forget'}                                         -> {} (the kept copies gone) */
 import { calEvents, calHash, isoAdd } from './calparse.js';
 const KEEP = 'dw-keep-cal';
-const keyOf = url => new URL('cal-kept/' + calHash('feed|' + String(url)), self.location.href).href;
+// (the iOS app runs on capacitor://, whose keys Cache Storage refuses: there the key is under the published app's address, as core.js keepKey)
+const keyOf = url => new URL('cal-kept/' + calHash('feed|' + String(url)), /^https?:$/.test(self.location.protocol) ? self.location.href : 'https://marshalneubauer.github.io/DailyWardrobe/').href;
 async function kept(url) {
   try { const c = await caches.open(KEEP), r = await c.match(keyOf(url)); if (!r) return null;
     return { r, etag: r.headers.get('x-etag') || '', lm: r.headers.get('x-lm') || '', tk: r.headers.get('x-tk') || '' }; }

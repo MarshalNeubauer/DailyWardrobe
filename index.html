@@ -3,7 +3,7 @@
 <!-- The security policy (2026-11-28): only this app's own files run, plus the four inline scripts below by their sha256 (change one and
      its hash here too: tests/csp.test.js says the new one). connect-src is any https address because the server address is typed in
      Settings > Connection > Advanced, and a photo link may be on any site; loopback http is for a server run on this computer. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-imPZ+F1nECTkTdAO411vmbsYvjCEUrBQNuney85ZRMg=' 'sha256-d4twQfS0ErxBIFkSptmQAXyV43vk7Bp9VaQ1C9dolXY=' 'sha256-Ulso43umrVpTWoOWbp7fyJY1iBjhtacMS6/pOH4qL90=' 'sha256-/ZB/rqyuk1R53nhtZZU6aLkkKT22roQmms7nNVe7+WE='; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https: data: blob: http://localhost:* http://127.0.0.1:*; font-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-imPZ+F1nECTkTdAO411vmbsYvjCEUrBQNuney85ZRMg=' 'sha256-d4twQfS0ErxBIFkSptmQAXyV43vk7Bp9VaQ1C9dolXY=' 'sha256-1/8SS7jC0/jjUbUrTU/1sVpE/VUvLrCyUjq/j38auwk=' 'sha256-/ZB/rqyuk1R53nhtZZU6aLkkKT22roQmms7nNVe7+WE='; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https: data: blob: http://localhost:* http://127.0.0.1:*; font-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101820">
 <!-- The app has its own dark theme; tell dark-mode extensions not to recolor it (they invert the mannequin's colors). -->
@@ -60,7 +60,8 @@ function diagnose(){if(diag)return diag;return diag=new Promise(function(done){v
 function card(){timer=0;var t=document.getElementById("today");if(!t||w.appReady||going||t.firstChild||document.getElementById("nostore"))return;
   if(w.startBusy&&waited<14){waited++;soon(WAIT);return}   /* start-up is reading the stored wardrobe (start.js): a slow start is not a failed one; a minute at most */
   var d=document.createElement("div");d.className="mbox";d.id="start-fail";d.setAttribute("role","alert");
-  d.innerHTML='<p><b>The app couldn’t start.</b></p><p class="shelp">Your wardrobe is safe on this phone: nothing was deleted. Check your connection, then try again.</p><div class="sactions"><button type="button">Try again</button></div>';
+  var C=w.Capacitor,app=!!(C&&C.isNativePlatform&&C.isNativePlatform());   /* the iOS app: its files come with it, so a failure is a broken build, not a download (PLAN.md N2) */
+  d.innerHTML='<p><b>The app couldn’t start.</b></p><p class="shelp">'+(app?'Something in this version is broken. Update the app from the App Store, or reinstall it. Your wardrobe is safe on this phone.':'Your wardrobe is safe on this phone: nothing was deleted. Check your connection, then try again.')+'</p><div class="sactions"><button type="button">Try again</button></div>';
   d.querySelector("button").addEventListener("click",function(){go("",0)});t.hidden=false;t.appendChild(d);note("Start-up: the app didn’t start: ")}
 function soon(ms){if(!timer&&!w.appReady&&!going)timer=setTimeout(card,ms)}
 function heard(m,f){if(w.appReady)return;if(m){m=(f?f+": ":"")+String(m).slice(0,80);if(why.length<4&&why.indexOf(m)<0)why.push(m)}if(document.readyState==="complete")soon(WAIT)}
@@ -247,7 +248,8 @@ addEventListener("load",function(){if(why.length||failed.length)soon(WAIT)})})()
 <p>The photos of your items are sent to Anthropic to be read (type, color, pattern). Outfit pictures are drawn or painted by the app itself and never go to OpenAI; only when you tap Generate item pictures are an item's photo and description sent to OpenAI to make its product picture.</p>
 <p>Your weather location (the city you search for, or your phone’s position if you use it) is sent to Open-Meteo for the forecast. Public holidays come from Nager.Date, or Google’s holiday calendars for some countries; only the country is sent.</p>
 <p>If you connect a calendar, its link is kept in your settings and backup like a password. The server uses it to read that calendar from its provider (such as Apple, Google or Microsoft), keeps nothing, and sends back only the next 60 days’ dates, titles and places.</p>
-<p>Nothing else leaves your phone. Delete my data, above, removes it from the server too.</p></details></div>
+<p>Nothing else leaves your phone. Delete my data, above, removes it from the server too.</p>
+<p id="about-policy" hidden><a href="https://marshalneubauer.github.io/DailyWardrobe/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p></details></div>
 </div></div></section>
 
 <div class="sactions setup-again"><button type="button" id="setup-again" data-act="setupAgainTap">Run setup again</button><button type="button" id="tour-again" data-act="tourAgainTap">Take the tour</button><button type="button" id="home-again" hidden data-act="homeAgainTap">Add to Home Screen</button></div>
