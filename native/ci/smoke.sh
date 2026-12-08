@@ -7,15 +7,13 @@ set -uo pipefail
 APP="$1"; OUT="$2"; BUNDLE=io.github.marshalneubauer.dailywardrobe; WAIT=${SMOKE_WAIT:-240}
 mkdir -p "$OUT"
 
-# the newest iOS runtime, and an iPhone on it (a Pro if there is one)
-RT=$(xcrun simctl list runtimes available -j | node -e 'const r=JSON.parse(require("fs").readFileSync(0)).runtimes.filter(r=>r.platform==="iOS"||/iOS/.test(r.name)).sort((a,b)=>a.version.localeCompare(b.version,undefined,{numeric:true}));const x=r.pop();if(!x)process.exit(1);console.log(x.identifier)')
-[ -n "$RT" ] || { echo "no iOS simulator runtime"; xcrun simctl list runtimes; exit 1; }
+# an iPhone (the newest Pro), or the device type SMOKE_DEVICE names (the workflow's second run: "iPhone Duo"), on the newest iOS runtime
+# that runs it (Xcode 27 adds a runtime made for the Duo alone, iOS-27-2-iPhone19-4, which other iPhones can't use)
 DT=$(xcrun simctl list devicetypes -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devicetypes.filter(d=>/^iPhone \d+/.test(d.name)&&!/(Plus|Max|mini|Air|e)$/.test(d.name.trim()));d.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));const pro=d.filter(x=>/Pro$/.test(x.name));console.log((pro.pop()||d.pop()).identifier)')
-# SMOKE_DEVICE names another device type (the workflow's second run: "iPhone Duo"), on the newest runtime that has it
 if [ -n "${SMOKE_DEVICE:-}" ]; then
   DT=$(xcrun simctl list devicetypes -j | SMOKE_DEVICE="$SMOKE_DEVICE" node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devicetypes.find(d=>d.name===process.env.SMOKE_DEVICE);if(!d)process.exit(1);console.log(d.identifier)') || { echo "no device type named $SMOKE_DEVICE"; exit 1; }
-  RT=$(xcrun simctl list runtimes available -j | DT="$DT" node -e 'const r=JSON.parse(require("fs").readFileSync(0)).runtimes.filter(r=>r.platform==="iOS"&&(r.supportedDeviceTypes||[]).some(t=>t.identifier===process.env.DT)).sort((a,b)=>a.version.localeCompare(b.version,undefined,{numeric:true}));const x=r.pop();if(!x)process.exit(1);console.log(x.identifier)') || { echo "no runtime for $SMOKE_DEVICE"; exit 1; }
 fi
+RT=$(xcrun simctl list runtimes available -j | DT="$DT" node -e 'const r=JSON.parse(require("fs").readFileSync(0)).runtimes.filter(r=>r.platform==="iOS"&&(r.supportedDeviceTypes||[]).some(t=>t.identifier===process.env.DT)).sort((a,b)=>a.version.localeCompare(b.version,undefined,{numeric:true}));const x=r.pop();if(!x)process.exit(1);console.log(x.identifier)') || { echo "no iOS runtime for $DT"; xcrun simctl list runtimes; exit 1; }
 echo "runtime $RT, device type $DT"
 UDID=$(xcrun simctl create dw-smoke "$DT" "$RT") || exit 1
 echo "simulator $UDID"
@@ -26,9 +24,10 @@ xcrun simctl list devices | grep "$UDID" | tee "$OUT/device.txt"
 xcrun simctl io "$UDID" enumerate > "$OUT/displays.txt" 2>&1 || true
 { xcrun simctl help; echo "== simctl help ui"; xcrun simctl help ui; echo "== simctl help io"; xcrun simctl help io; } > "$OUT/simctl-help.txt" 2>&1 || true
 
-# a screenshot; a device with two screens (the iPhone Duo) may need a display named: each one tried, errors kept in shots.txt
-shot(){ xcrun simctl io "$UDID" screenshot "$1" >> "$OUT/shots.txt" 2>&1 && return 0
-  for D in internal external; do xcrun simctl io "$UDID" screenshot --display="$D" "${1%.png}-$D.png" >> "$OUT/shots.txt" 2>&1; done; true; }
+# a screenshot; the iPhone Duo has two screens and simctl asks which ("Cannot choose between 2 displays": --display=1 the outer
+# 1398x2034, --display=3 the inner 2007x2853 in Xcode 27.2): then one per display, named <shot>-display<N>.png; errors in shots.txt
+shot(){ local e; e=$(xcrun simctl io "$UDID" screenshot "$1" 2>&1) && return 0; echo "$e" >> "$OUT/shots.txt"
+  for N in $(echo "$e" | sed -n 's/.*--display=\([0-9][0-9]*\).*/\1/p'); do xcrun simctl io "$UDID" screenshot --display="$N" "${1%.png}-display$N.png" >> "$OUT/shots.txt" 2>&1; done; true; }
 xcrun simctl install "$UDID" "$APP" || exit 1
 # what the installed app says about itself (the usage strings must be there: the camera crashes the app without its string)
 /usr/libexec/PlistBuddy -c Print "$APP/Info.plist" > "$OUT/Info.plist.txt" 2>&1 || true
