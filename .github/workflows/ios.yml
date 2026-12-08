@@ -85,7 +85,10 @@ jobs:
           bash native/ci/smoke.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/smoke"
       - name: The smoke check's results
         if: always()
-        run: node native/ci/smoke-report.js "$RUNNER_TEMP/smoke" | tee -a "$GITHUB_STEP_SUMMARY"
+        # (pipefail: without it tee's exit code hid the report's failure, and run 47980586376 passed with a failed reminders step)
+        run: |
+          set -o pipefail
+          node native/ci/smoke-report.js "$RUNNER_TEMP/smoke" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

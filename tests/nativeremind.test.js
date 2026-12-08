@@ -23,7 +23,10 @@ const NATIVE=()=>{const log=window.__ln=[],store='__pend',get=()=>new Map(JSON.p
       for(const n of o.notifications){if(!(n.schedule&&n.schedule.at instanceof Date))throw new Error('schedule.at is not a Date');if(!Number.isInteger(n.id))throw new Error('id not an integer');
         m.set(n.id,{...n,at:n.schedule.at.getTime()})}put(m);return {notifications:o.notifications.map(n=>({id:n.id}))}},
     addListener:async(ev,fn)=>{window.__lis[ev]=fn;return {remove:async()=>{}}}};
-  window.Capacitor={isNativePlatform:()=>true,Plugins:{LocalNotifications:LN}};localStorage.setItem('tour_seen','1')};
+  window.Capacitor={isNativePlatform:()=>true,Plugins:{LocalNotifications:LN}};localStorage.setItem('tour_seen','1');
+  // as in WKWebView (native/smoke, run 47897030708): no Notification or PushManager (the browsers here have them, which hid a bug the
+  // simulator found: the app's box said "This browser can’t show reminders")
+  try{delete window.PushManager;delete window.Notification}catch(e){}};
 const shown=(p,sel)=>p.evaluate(s=>{const e=document.querySelector(s);return !!e&&e.getBoundingClientRect().height>0&&getComputedStyle(e).display!=='none'},sel);
 async function run(eng,browser,{ok,url,settle}){
   const T=eng+': ';
@@ -64,6 +67,7 @@ async function run(eng,browser,{ok,url,settle}){
   await p.evaluate(()=>HOOK.openSettings('schedule'));await p.waitForSelector('#remind-sw');await settle(p,500);
   const box=await p.textContent('#remind-box');
   ok(await shown(p,'#remind-sw')&&/Morning reminder/.test(box)&&/Remind me/.test(box)&&/Cleaning reminders/.test(box),T+'not connected, the app still shows the reminder switches (they need no server)');
+  ok(await p.evaluate(()=>!('PushManager' in window)&&!('Notification' in window)),T+'the stand-in app has no Notification or PushManager, as WKWebView');
   ok(!/browser|Home Screen|Safari/i.test(box),T+`no "This browser can’t…" and no Home Screen line in the app ("${box.replace(/\s+/g,' ').slice(0,120)}")`);
 
   // ---- a refused permission: asked once, stays off, says where to allow it

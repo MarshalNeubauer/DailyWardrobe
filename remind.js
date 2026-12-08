@@ -113,7 +113,7 @@ function renderRemindUI(){const el=document.querySelector('#remind-box');if(!el)
   el.classList.toggle('conn-only',!local);   // (the app's notifications need no connection)
   let body;
   if(!local&&ios)body=`<p class="shelp">On an iPhone, reminders come to the app on your Home Screen: add it there (${homeShareShort()}), open it and switch this on.</p>`;
-  else if(!remindCan())body='<p class="shelp">This browser can’t show reminders from the app.</p>';
+  else if(!local&&!remindCan())body='<p class="shelp">This browser can’t show reminders from the app.</p>';
   else body=`<div class="dress-row"><span class="dress-txt"><b id="remind-l">Remind me</b><small id="remind-h">A notification with the day’s outfit, on workdays</small></span><button type="button" class="dress-sw${p.on?' on':''}" id="remind-sw" role="switch" aria-checked="${p.on}" aria-labelledby="remind-l" aria-describedby="remind-h"${remindBusy?' disabled':''} data-act="remindSwTap"><i></i></button></div>
     <div class="dress-row"><span class="dress-txt"><b id="care-rem-l">Cleaning reminders</b><small id="care-rem-h">A notification when a suit or blazer is on its last wear or due for the cleaner</small></span><button type="button" class="dress-sw${care?' on':''}" id="care-rem-sw" role="switch" aria-checked="${care}" aria-labelledby="care-rem-l" aria-describedby="care-rem-h"${remindBusy?' disabled':''} data-act="careRemSwTap"><i></i></button></div>
     <label class="srow">Time <input type="time" id="remind-time" value="${p.time}" data-act-change="remindTimePick"></label>`;

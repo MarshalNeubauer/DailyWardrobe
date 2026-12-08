@@ -2125,7 +2125,8 @@
 - `localNotes(lines, care, time, now)`: one a date of either kind within `REMIND_DAYS` (14) from today, at the chosen time, id = YYYYMMDD as a number, worded as sw.js's push ("Due for cleaning" alone, else "Today’s outfit" with the care line under); a time already gone is left out
 - in the app: a switch turned on asks permission (`localAllow`; refused: stays off, "Notifications are off for this app…"); `remindRefresh` (start-up, `remindSoon`, a new time) schedules again; permission gone: `remindLost`; going to the background schedules at once (`remindHidden`)
 - in the app the box is not `.conn-only` (shown unconnected) and has no Safari/Home Screen or "This browser can’t…" line; a tapped notification (`localNotificationActionPerformed`, `remindOpened`) clicks the Today tab (`#n-today`, today.js `todayTabTap`; no import of today.js) once `appReady`
-- `tests/nativeremind.test.js` (both engines, a stand-in plugin): `localNotes`, the switches by taps, a new time, a workday off, start-up, a tap to Today, off cancels all, permission refused and lost; the browser's box as before; native/smoke `reminders` checks the real plugin (no schedule: it would prompt)
+- ios.yml's results step runs with `set -o pipefail`: piped into tee, smoke-report.js's exit 1 was lost and a failed step passed the run (47980586376)
+- `tests/nativeremind.test.js` (both engines, a stand-in plugin, Notification and PushManager deleted as in WKWebView): `localNotes`, the switches by taps, a new time, a workday off, start-up, a tap to Today, off cancels all, permission refused and lost; the browser's box as before; native/smoke `reminders` checks the real plugin (no schedule: it would prompt)
 
 ### `snapshots.js`
 
