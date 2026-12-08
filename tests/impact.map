@@ -1,5 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	db321a159364234c7a75
+# tested	bd0e451152be1b8f19a2
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -433,7 +433,7 @@ accounts.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 accounts.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 accounts.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 accounts.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole	setAcct
-accounts.test.js	worker.js	<loaded>	corsFor	fetch	queue	serve
+accounts.test.js	worker.js	<loaded>	corsFor	fetch	queue	serve	tooOld
 accounts.test.js	worker/account.js	<loaded>	dropPrev	dropPush	dropTesterExtras	handleAccount	runWipe	wipeSome
 accounts.test.js	worker/backup.js	<loaded>	arrOf	dropParts	handleSync	keepSnapshots	listSnapshots	loadAny	lockStale	nextRevs	nextSaved	putStored	putWhole	rollMeta	saveLock	storedResponse	writeBudget
 accounts.test.js	worker/caps.js	<loaded>	allCaps	capOf	cleanCaps	countWrites	firstWeek	handleMe	limitBody	spend	spendEach	spendUpTo	unspend	useCount	usedOf	utcDay
@@ -663,6 +663,7 @@ actsindex.test.js	sync.js	<any>	<loaded>	afterPull	pulledYet	scheduleSync	setSyn
 actsindex.test.js	tag-request.js	<any>	<loaded>	tagStatsCard
 actsindex.test.js	tagging.js	<any>	<loaded>	tagNotes
 actsindex.test.js	tests/fixedplan.js	<any>
+actsindex.test.js	tests/webkit.js	<any>
 actsindex.test.js	theme.js	<any>	<loaded>	applyTheme	cycleTheme	themeTap
 actsindex.test.js	toast.js	<any>	<loaded>	toast	toastDrop	toastOff	undoOff
 actsindex.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup
@@ -1221,6 +1222,19 @@ aiverdict.test.js	uniform.js	<loaded>
 aiverdict.test.js	wardrobe.js	<loaded>	@afterScripts	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 aiverdict.test.js	weather.js	<loaded>	loadWeather
 aiverdict.test.js	who.js	<loaded>	acctRole	applyRole	isTester
+appversion.test.js	merge.js	<loaded>	mergeList	mergeStateBy	stamp	stateSig	tombWins
+appversion.test.js	worker.js	<loaded>	appVersionOf	corsFor	fetch	serve	tooOld
+appversion.test.js	worker/account.js	<loaded>	dropPush	handleAccount	wipeSome
+appversion.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	handleSync	keepSnapshots	liteSig	loadAny	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
+appversion.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendEach	spendUpTo	usedOf	utcDay
+appversion.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
+appversion.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
+appversion.test.js	worker/links.js	<loaded>	readCapped	readJson
+appversion.test.js	worker/people.js	<loaded>	handleFeedback	hubLog	logAdd	logItems	ownerOnly	sameText	sha256Hex	smallBody	whoIs
+appversion.test.js	worker/photostore.js	<loaded>	isPhoto	phCollect	putPhotos	splitPhotos	storePhotos
+appversion.test.js	worker/records.js	<loaded>	colOk	itemWrong	recCheck
+appversion.test.js	worker/render.js	<loaded>	RenderHub	fetch	hubCall	hubOf	logHub	logOp	serial	sget	sput
+appversion.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
 asmahead.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 asmahead.test.js	account.js	<loaded>	acctStart
 asmahead.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once
@@ -3083,7 +3097,7 @@ assemble.test.js	uniform.js	<loaded>
 assemble.test.js	wardrobe.js	<loaded>	@afterScripts	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 assemble.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 assemble.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-assemble.test.js	worker.js	<loaded>	corsFor	fetch	queue	serve
+assemble.test.js	worker.js	<loaded>	corsFor	fetch	queue	serve	tooOld
 assemble.test.js	worker/links.js	<loaded>	readCapped	readJson
 assemble.test.js	worker/people.js	<loaded>	sameText	sha256Hex	whoIs
 assemble.test.js	worker/records.js	renderTtl
@@ -3641,6 +3655,7 @@ backup-storage.test.js	tests/fixedplan.js	<any>
 backup-storage.test.js	tests/fixtures/blazer-windowpane-closeup.jpg	<loaded>
 backup-storage.test.js	tests/fixtures/old-worker/worker-036c1d6.js	<any>
 backup-storage.test.js	tests/fixtures/old-worker/worker-ef18d06.js	<any>
+backup-storage.test.js	tests/webkit.js	<any>
 backup-storage.test.js	theme.js	<loaded>	applyTheme
 backup-storage.test.js	toast.js	<loaded>	toast	toastOff
 backup-storage.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>todayTouch	@{constroot$today}	todayBusy
@@ -3653,7 +3668,7 @@ backup-storage.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 backup-storage.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 backup-storage.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 backup-storage.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
-backup-storage.test.js	worker.js	<loaded>	corsFor	fetch	queue	scheduled	serve
+backup-storage.test.js	worker.js	<loaded>	corsFor	fetch	queue	scheduled	serve	tooOld
 backup-storage.test.js	worker/account.js	<any>	<loaded>	dropPrev	dropPush	dropTesterExtras	handleAccount	resetDelay	runWipe	wipeSome
 backup-storage.test.js	worker/backup.js	<any>	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	isPhotoOld	keepSnapshots	kseOver	listSnapshots	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putParted	putStored	putWhole	readHead	readLite	rollMeta	sampleOnly	saveLock	storedResponse	syncLiteGet	syncLitePost	syncLiteSave	syncPhotos	writeBudget
 backup-storage.test.js	worker/calendar.js	<any>	<loaded>
@@ -4400,6 +4415,7 @@ calendar.test.js	tagging.js	<loaded>
 calendar.test.js	tests/fixedplan.js	<any>
 calendar.test.js	tests/fixtures/calendar/outlook.ics	<any>
 calendar.test.js	tests/fixtures/calendar/personal.ics	<any>
+calendar.test.js	tests/webkit.js	<any>
 calendar.test.js	theme.js	<loaded>	@apreferscolorschemedark.addEventListenerchange	applyTheme
 calendar.test.js	toast.js	<loaded>	toast	toastOff
 calendar.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>cancelHold
@@ -4412,7 +4428,7 @@ calendar.test.js	uniform.js	<loaded>
 calendar.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	start-safety	wardFlush	wardPendingSoon
 calendar.test.js	weather.js	<loaded>	loadClimate	loadWeather	locCC	renderWxLoc	temp	unit	unitCC	wxChip	wxIcon
 calendar.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-calendar.test.js	worker.js	<loaded>	corsFor	fetch	serve
+calendar.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 calendar.test.js	worker/calendar.js	<loaded>	calHead	calLead	calReset	calTicket	calUrl	handleCalFeed	handleCalendar
 calendar.test.js	worker/caps.js	<loaded>	cleanCaps	firstWeek	handleMe	usedOf	utcDay
 calendar.test.js	worker/invites.js	<loaded>	handleInvites	invitesPost	newCode
@@ -4520,6 +4536,7 @@ calfeed.test.js	tests/fixedplan.js	<any>
 calfeed.test.js	tests/fixtures/calendar/main-calendar.js	<any>
 calfeed.test.js	tests/fixtures/calendar/outlook.ics	<any>
 calfeed.test.js	tests/fixtures/calendar/personal.ics	<any>
+calfeed.test.js	tests/webkit.js	<any>
 calfeed.test.js	theme.js	<loaded>	applyTheme
 calfeed.test.js	toast.js	<loaded>
 calfeed.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -4532,7 +4549,7 @@ calfeed.test.js	uniform.js	<loaded>
 calfeed.test.js	wardrobe.js	<loaded>	@afterScripts	@document.addEventListenervisibilitychange	start-safety	wardPendingSoon
 calfeed.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 calfeed.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-calfeed.test.js	worker.js	<loaded>	corsFor	fetch	serve
+calfeed.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 calfeed.test.js	worker/calendar.js	<any>	<loaded>	calHead	calLead	calReset	calTicket	calUrl	handleCalFeed	handleCalendar
 calfeed.test.js	worker/caps.js	<loaded>	cleanCaps	firstWeek
 calfeed.test.js	worker/invites.js	<loaded>	handleInvites	invitesPost	newCode
@@ -4646,7 +4663,7 @@ camouflage.test.js	uniform.js	<loaded>
 camouflage.test.js	wardrobe.js	<loaded>	@afterScripts	giNote	giTag	ivOn	matMigrate	matOnItem	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 camouflage.test.js	weather.js	<loaded>	loadWeather
 camouflage.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-camouflage.test.js	worker.js	<loaded>	corsFor	fetch	serve
+camouflage.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 camouflage.test.js	worker/caps.js	<loaded>	spend	utcDay
 camouflage.test.js	worker/links.js	<loaded>	readCapped	readJson
 camouflage.test.js	worker/pattern.js	<loaded>	cleanPattern	handlePattern
@@ -4966,6 +4983,7 @@ care.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	clockFix
 care.test.js	tag-request.js	<loaded>
 care.test.js	tagging.js	<loaded>
 care.test.js	tests/fixedplan.js	<any>
+care.test.js	tests/webkit.js	<any>
 care.test.js	theme.js	<loaded>	applyTheme
 care.test.js	toast.js	<loaded>	toast	toastOff	undoHere
 care.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold	todayBusy
@@ -4978,7 +4996,7 @@ care.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 care.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	itemFieldNow	ivOn	matMigrate	matOnItem	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsEnd	wardFieldsTop	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardSynced	wardView
 care.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 care.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
-care.test.js	worker.js	<loaded>	corsFor	fetch	serve
+care.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 care.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 care.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
 care.test.js	worker/invites.js	handleInvites	invitesGet
@@ -5095,7 +5113,7 @@ casual.test.js	uniform.js	<loaded>
 casual.test.js	wardrobe.js	<loaded>	@afterScripts	giNote	giTag	ivOn	matMigrate	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsEnd	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 casual.test.js	weather.js	<loaded>	loadWeather
 casual.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-casual.test.js	worker.js	<loaded>	corsFor	fetch	serve
+casual.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 casual.test.js	worker/caps.js	<loaded>	spend	utcDay
 casual.test.js	worker/links.js	<loaded>	readCapped	readJson
 casual.test.js	worker/people.js	<loaded>	sameText	sha256Hex	whoIs
@@ -5212,7 +5230,7 @@ claudepattern.test.js	uniform.js	<loaded>
 claudepattern.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	itemFieldNow	ivOn	matMigrate	matOnItem	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 claudepattern.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 claudepattern.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-claudepattern.test.js	worker.js	<loaded>	corsFor	fetch	serve
+claudepattern.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 claudepattern.test.js	worker/caps.js	<loaded>	spend	utcDay
 claudepattern.test.js	worker/links.js	<loaded>	readCapped	readJson
 claudepattern.test.js	worker/pattern.js	<loaded>	cleanPattern	handlePattern
@@ -5327,7 +5345,7 @@ clock.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 clock.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 clock.test.js	weather.js	<loaded>	loadWeather
 clock.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-clock.test.js	worker.js	<loaded>	corsFor	fetch	serve
+clock.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 clock.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsClamp	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 clock.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
 clock.test.js	worker/invites.js	handleInvites	invitesGet
@@ -6465,7 +6483,7 @@ colors.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 colors.test.js	wardrobe.js	<loaded>	@afterScripts	giNote	giTag	ivOn	matMigrate	matOnItem	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 colors.test.js	weather.js	<loaded>	loadWeather
 colors.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-colors.test.js	worker.js	<any>	<loaded>	corsFor	fetch	serve
+colors.test.js	worker.js	<any>	<loaded>	corsFor	fetch	serve	tooOld
 colors.test.js	worker/account.js	<any>	<loaded>
 colors.test.js	worker/backup.js	<any>	<loaded>
 colors.test.js	worker/calendar.js	<any>	<loaded>
@@ -7236,6 +7254,7 @@ costwear.test.js	tag-request.js	<loaded>	tagStatsCard
 costwear.test.js	tagging.js	<loaded>	tagNotes
 costwear.test.js	tests/appsrc.js	<any>
 costwear.test.js	tests/fixedplan.js	<any>
+costwear.test.js	tests/webkit.js	<any>
 costwear.test.js	theme.js	<loaded>	applyTheme
 costwear.test.js	toast.js	<loaded>	toast	toastDrop	undoHere	undoOff
 costwear.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>todayTouch	@{constroot$today}	todayBusy
@@ -7248,7 +7267,7 @@ costwear.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 costwear.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	ivOn	matMigrate	matOnItem	matRenameTo	setItemField	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardRefresh	wardSort	wardSynced	wardView
 costwear.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 costwear.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
-costwear.test.js	worker.js	<loaded>	corsFor	fetch	serve
+costwear.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 costwear.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 costwear.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
 costwear.test.js	worker/invites.js	handleInvites	invitesGet
@@ -7439,7 +7458,7 @@ csp.test.js	watch/suit.png	<loaded>
 csp.test.js	watch/vest.png	<loaded>
 csp.test.js	weather.js	<any>	<loaded>	cityEnglish	cityKey	cityLang	cityList	cityPick	findCity	loadClimate	loadWeather	locCC	renderWxLoc	setLocation	temp	unit	unitCC	wxChip	wxIcon
 csp.test.js	who.js	<any>	<loaded>	acctRole	applyRole	isTester	rememberRole
-csp.test.js	worker.js	<loaded>	corsFor	fetch	serve
+csp.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 csp.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	handleSync	keepSnapshots	kseOver	listSnapshots	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 csp.test.js	worker/calendar.js	<loaded>	calHead	calLead	calTicket	calUrl	handleCalFeed
 csp.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendEach	spendUpTo	unspend	usedOf	utcDay
@@ -7560,7 +7579,7 @@ daysoff.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 daysoff.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 daysoff.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 daysoff.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-daysoff.test.js	worker.js	<loaded>	corsFor	fetch	serve
+daysoff.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 daysoff.test.js	worker/backup.js	<loaded>	handleSync
 daysoff.test.js	worker/caps.js	<loaded>	handleMe	usedOf	utcDay
 daysoff.test.js	worker/holidays.js	<loaded>	handleHolidays	holOf	parseHolidayIcs
@@ -7708,7 +7727,7 @@ deps.test.js	wardrobe.js	<any>
 deps.test.js	weather.js	<any>
 deps.test.js	who.js	<any>
 describe.test.js	tools/describe-eval.js	<any>
-describe.test.js	worker.js	<loaded>	corsFor	fetch	serve
+describe.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 describe.test.js	worker/caps.js	<loaded>	allCaps	capOf	cleanCaps	firstWeek	handleMe	limitBody	spend	unspend	useCount	usedOf	utcDay
 describe.test.js	worker/colormath.js	<any>	<loaded>	dE00	hexLab	hexRgb	rgbLab
 describe.test.js	worker/describe.js	<loaded>	askOf	bandsOf	baseFor	cleanDesc	cleanDescribeColour	cleanDescribePattern	cleanLook	colWord	colourSchema	descTables	describeBoth	guessBase	handleDescribe	lookPhoto	num	ownLists	ownerText	patternSchema	patternSchemaOf	perCall	say
@@ -7839,7 +7858,7 @@ drawnonly.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 drawnonly.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 drawnonly.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 drawnonly.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
-drawnonly.test.js	worker.js	<loaded>	corsFor	fetch	serve
+drawnonly.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 drawnonly.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 drawnonly.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	usedOf	utcDay
 drawnonly.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
@@ -7956,7 +7975,7 @@ dress.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 dress.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	itemFieldNow	ivOn	matMigrate	matOnItem	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsEnd	wardFieldsTop	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardSynced	wardView
 dress.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 dress.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
-dress.test.js	worker.js	<loaded>	corsFor	fetch	serve
+dress.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 dress.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 dress.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	usedOf	utcDay
 dress.test.js	worker/invites.js	handleInvites	invitesGet
@@ -8391,6 +8410,7 @@ errreport.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	clo
 errreport.test.js	tag-request.js	<loaded>
 errreport.test.js	tagging.js	<loaded>
 errreport.test.js	tests/fixedplan.js	<any>
+errreport.test.js	tests/webkit.js	<any>
 errreport.test.js	theme.js	<loaded>	applyTheme
 errreport.test.js	toast.js	<loaded>
 errreport.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
@@ -8403,7 +8423,7 @@ errreport.test.js	uniform.js	<loaded>
 errreport.test.js	wardrobe.js	<loaded>	@afterScripts	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 errreport.test.js	weather.js	<loaded>	loadWeather
 errreport.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-errreport.test.js	worker.js	<loaded>	corsFor	fetch	serve
+errreport.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 errreport.test.js	worker/account.js	<loaded>	dropPrev	dropPush	dropTesterExtras	wipeSome
 errreport.test.js	worker/caps.js	<loaded>	allCaps	capOf	cleanCaps	firstWeek	limitBody	spend	spendEach	useCount	usedOf	utcDay
 errreport.test.js	worker/invites.js	<loaded>	handleInvites	invitesDelete	invitesGet	invitesPost	newCode
@@ -8634,7 +8654,7 @@ favplan.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 favplan.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 favplan.test.js	weather.js	<loaded>	loadWeather
 favplan.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-favplan.test.js	worker.js	<loaded>	corsFor	fetch	serve
+favplan.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 favplan.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 favplan.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
 favplan.test.js	worker/invites.js	handleInvites	invitesGet
@@ -8752,7 +8772,7 @@ fieldmerge.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 fieldmerge.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	ivOn	matMigrate	matOnItem	matRenameTo	setItemField	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardDeleteNow	wardFieldsEnd	wardFieldsTop	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardSynced	wardView
 fieldmerge.test.js	weather.js	<loaded>	loadWeather
 fieldmerge.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-fieldmerge.test.js	worker.js	<loaded>	corsFor	fetch	serve
+fieldmerge.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 fieldmerge.test.js	worker/account.js	<loaded>	dropPush	handleAccount	wipeSome
 fieldmerge.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsClamp	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 fieldmerge.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
@@ -10650,7 +10670,7 @@ invite.test.js	uniform.js	<loaded>
 invite.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 invite.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 invite.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole	setAcct
-invite.test.js	worker.js	<loaded>	corsFor	fetch	serve
+invite.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 invite.test.js	worker/account.js	<loaded>	dropPrev	dropPush	dropTesterExtras	wipeSome
 invite.test.js	worker/backup.js	<loaded>	arrOf	dropParts	handleSync	keepSnapshots	lockStale	nextRevs	nextSaved	putStored	putWhole	rollMeta	saveLock	storedResponse	writeBudget
 invite.test.js	worker/caps.js	<loaded>	allCaps	capOf	cleanCaps	countWrites	firstWeek	handleMe	spend	spendUpTo	useCount	usedOf	utcDay
@@ -10769,7 +10789,7 @@ itempics.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 itempics.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	itemFieldNow	ivOn	matMigrate	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardSynced	wardView
 itempics.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 itempics.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-itempics.test.js	worker.js	<loaded>	corsFor	fetch	serve
+itempics.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 itempics.test.js	worker/caps.js	<loaded>	handleMe	spend	spendEach	usedOf	utcDay
 itempics.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
 itempics.test.js	worker/items.js	<loaded>	ITEM_BG	ITEM_PROMPT	dataUrlToBlob	itemPhoto	kvIsFull	renderItem
@@ -11212,7 +11232,7 @@ keptphotos.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 keptphotos.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 keptphotos.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 keptphotos.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-keptphotos.test.js	worker.js	<loaded>	corsFor	fetch	serve
+keptphotos.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 keptphotos.test.js	worker/backup.js	handleSync
 keptphotos.test.js	worker/caps.js	<loaded>	handleMe	spend	spendEach	usedOf	utcDay
 keptphotos.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
@@ -11667,7 +11687,7 @@ lookplan.test.js	uniform.js	<loaded>
 lookplan.test.js	wardrobe.js	<loaded>	@afterScripts	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 lookplan.test.js	weather.js	<loaded>	loadWeather
 lookplan.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-lookworker.test.js	worker.js	<loaded>	corsFor	fetch	serve
+lookworker.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 lookworker.test.js	worker/caps.js	<loaded>	spend	unspend	utcDay
 lookworker.test.js	worker/colormath.js	<loaded>	dE00	hexLab	hexRgb	rgbLab
 lookworker.test.js	worker/describe.js	<loaded>	baseFor	cleanDesc	cleanDescribeColour	cleanDescribePattern	cleanFinish	cleanLook	colWord	colourSchema	descTables	describeBoth	finishRules	finishSchema	handleDescribe	lookPhoto	num	ownLists	ownerText	patternSchema	patternSchemaOf	perCall	say
@@ -11905,7 +11925,7 @@ masterspeed.test.js	uniform.js	<loaded>
 masterspeed.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 masterspeed.test.js	weather.js	<loaded>	loadWeather
 masterspeed.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-masterspeed.test.js	worker.js	<loaded>	corsFor	fetch	serve
+masterspeed.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 masterspeed.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	handleSync	loadAny	loadSync	syncLiteGet
 masterspeed.test.js	worker/caps.js	<loaded>	handleMe	spend	usedOf	utcDay
 masterspeed.test.js	worker/invites.js	handleInvites	invitesGet
@@ -12135,7 +12155,7 @@ measure.test.js	uniform.js	<loaded>
 measure.test.js	wardrobe.js	<loaded>	@afterScripts	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 measure.test.js	weather.js	<loaded>	loadWeather
 measure.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-measure.test.js	worker.js	<any>	<loaded>	corsFor	fetch	serve
+measure.test.js	worker.js	<any>	<loaded>	corsFor	fetch	serve	tooOld
 measure.test.js	worker/account.js	<any>	<loaded>
 measure.test.js	worker/backup.js	<any>	<loaded>
 measure.test.js	worker/calendar.js	<any>	<loaded>
@@ -12891,6 +12911,7 @@ month.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	backedU
 month.test.js	tag-request.js	<loaded>
 month.test.js	tagging.js	<loaded>
 month.test.js	tests/fixedplan.js	<any>
+month.test.js	tests/webkit.js	<any>
 month.test.js	theme.js	<loaded>	applyTheme
 month.test.js	toast.js	<loaded>
 month.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchmove	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchmove	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	@{constroot$today}>start	flyGo	todayBusy	todayFree
@@ -12903,7 +12924,7 @@ month.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 month.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 month.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 month.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-month.test.js	worker.js	<loaded>	corsFor	fetch	serve
+month.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 month.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 month.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	usedOf	utcDay
 month.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
@@ -13024,7 +13045,7 @@ motif.test.js	uniform.js	<loaded>
 motif.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 motif.test.js	weather.js	<loaded>	loadWeather
 motif.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-motif.test.js	worker.js	<any>	<loaded>	corsFor	fetch	serve
+motif.test.js	worker.js	<any>	<loaded>	corsFor	fetch	serve	tooOld
 motif.test.js	worker/account.js	<any>	<loaded>
 motif.test.js	worker/backup.js	<any>	<loaded>
 motif.test.js	worker/calendar.js	<any>	<loaded>
@@ -13372,7 +13393,7 @@ multi.test.js	uniform.js	<loaded>
 multi.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 multi.test.js	weather.js	<loaded>	loadWeather
 multi.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-multi.test.js	worker.js	<loaded>	corsFor	fetch	serve
+multi.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 multi.test.js	worker/backup.js	<loaded>	handleSync
 multi.test.js	worker/caps.js	<loaded>	handleMe	spend	usedOf	utcDay
 multi.test.js	worker/links.js	<loaded>	readCapped	readJson
@@ -13703,7 +13724,7 @@ occasions.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 occasions.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 occasions.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 occasions.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-occasions.test.js	worker.js	<loaded>	corsFor	fetch	serve
+occasions.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 occasions.test.js	worker/backup.js	<loaded>	handleSync
 occasions.test.js	worker/caps.js	<loaded>	handleMe	usedOf	utcDay
 occasions.test.js	worker/invites.js	<loaded>	handleInvites
@@ -15200,7 +15221,7 @@ paste.test.js	uniform.js	<loaded>
 paste.test.js	wardrobe.js	<loaded>	@afterScripts	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 paste.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 paste.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-paste.test.js	worker.js	<loaded>	corsFor	fetch	serve
+paste.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 paste.test.js	worker/caps.js	<loaded>	handleMe	spend	usedOf	utcDay
 paste.test.js	worker/invites.js	<loaded>	handleInvites
 paste.test.js	worker/links.js	<loaded>	fetchLinked	handleFetchImage	publicHost	readCapped	readJson
@@ -16394,7 +16415,7 @@ records.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 records.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	ivOn	matMigrate	matOnItem	matRenameTo	setItemField	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsEnd	wardFieldsTop	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOpenTap	wardOrder	wardPendingRestore	wardPendingSoon	wardRefresh	wardSort	wardSynced	wardView
 records.test.js	weather.js	<loaded>	loadWeather
 records.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-records.test.js	worker.js	<loaded>	corsFor	fetch	serve
+records.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 records.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	putWhole	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 records.test.js	worker/caps.js	<loaded>	countWrites	spend	spendEach	spendUpTo	unspend	utcDay
 records.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
@@ -16512,7 +16533,7 @@ remind.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 remind.test.js	wardrobe.js	<loaded>	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	sockToeMigrate	start-safety	wardPendingRestore	wardPendingSoon
 remind.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 remind.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
-remind.test.js	worker.js	<loaded>	corsFor	fetch	scheduled	serve
+remind.test.js	worker.js	<loaded>	corsFor	fetch	scheduled	serve	tooOld
 remind.test.js	worker/account.js	<loaded>	dropPrev	dropPush	dropTesterExtras	handleAccount	wipeSome
 remind.test.js	worker/caps.js	<loaded>	allCaps	capOf	cleanCaps	firstWeek	spend	spendEach	useCount	utcDay
 remind.test.js	worker/invites.js	<loaded>	handleInvites	invitesPost	newCode
@@ -16976,7 +16997,7 @@ rollback.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 rollback.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	itemFieldNow	itemFieldSoon	matMigrate	matRenameTo	setItemField	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendSet	wardPendingRestore	wardPendingSoon	wardRefresh	wardSynced
 rollback.test.js	weather.js	<loaded>	loadClimate	loadWeather	locCC	renderWxLoc	temp	unit	unitCC	wxChip	wxIcon
 rollback.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
-rollback.test.js	worker.js	<loaded>	corsFor	fetch	serve
+rollback.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 rollback.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	copyStored	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	listSnapshots	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	partedStream	putParted	putStored	putWhole	rollMeta	sampleOnly	saveLock	storedResponse	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 rollback.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
 rollback.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
@@ -17093,7 +17114,7 @@ rotation-pause.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 rotation-pause.test.js	wardrobe.js	<loaded>	@afterScripts	giNote	giTag	ivOn	matMigrate	matOnItem	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsEnd	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 rotation-pause.test.js	weather.js	<loaded>	loadWeather
 rotation-pause.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-run.js: Cloudflare worker (mocked bindings)	worker.js	<loaded>	corsFor	fetch	serve
+run.js: Cloudflare worker (mocked bindings)	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 run.js: Cloudflare worker (mocked bindings)	worker/caps.js	<loaded>	spend	utcDay
 run.js: Cloudflare worker (mocked bindings)	worker/links.js	<loaded>	readCapped	readJson
 run.js: Cloudflare worker (mocked bindings)	worker/people.js	<loaded>	sameText	sha256Hex	whoIs
@@ -18900,7 +18921,7 @@ safetysync.test.js	uniform.js	<loaded>
 safetysync.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 safetysync.test.js	weather.js	<loaded>	loadClimate	loadWeather	locCC	temp	unit	unitCC	wxChip	wxIcon
 safetysync.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-safetysync.test.js	worker.js	<loaded>	corsFor	fetch	serve
+safetysync.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 safetysync.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 safetysync.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	usedOf	utcDay
 safetysync.test.js	worker/invites.js	handleInvites	invitesGet
@@ -19017,7 +19038,7 @@ sample.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 sample.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	ivOn	matMigrate	matOnItem	matRenameTo	setItemField	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsTop	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardRefresh	wardSort	wardSynced	wardView
 sample.test.js	weather.js	<loaded>	loadWeather	locCC	unit	unitCC
 sample.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-sample.test.js	worker.js	<loaded>	corsFor	fetch	serve
+sample.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 sample.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	putWhole	rollMeta	sampleOnly	saveLock	storedResponse	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 sample.test.js	worker/caps.js	<loaded>	countWrites	spend	spendUpTo	utcDay
 sample.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
@@ -19026,7 +19047,7 @@ sample.test.js	worker/photostore.js	<loaded>	isPhoto	nsOf	phCollect	putPhotos	pv
 sample.test.js	worker/records.js	<loaded>	colOk	dayWrong	freeOk	itemWrong	recCheck
 sample.test.js	worker/render.js	<loaded>	hubOf
 savelease.test.js	merge.js	<loaded>	mergeList	mergeStateBy	stamp	stateSig	tombWins
-savelease.test.js	worker.js	<loaded>	corsFor	fetch	serve
+savelease.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 savelease.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	conflictBody	dropFuture	dropParts	fsOver	handleSync	keepSnapshots	leaseLost	liteSig	loadAny	lockStale	mergeLite	nap	nextRevs	nextSaved	now	over	putStored	putWhole	rollMeta	sampleOnly	saveLock	storedResponse	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 savelease.test.js	worker/caps.js	<loaded>	countWrites	spend	spendUpTo	unspend	utcDay
 savelease.test.js	worker/kvstore.js	<loaded>	isParted	isPv	kvMeta	phKey	pvMeta	pvText	readPv	readText	refsIn	refsOf	storedVersion	syncVersion
@@ -19035,7 +19056,8 @@ savelease.test.js	worker/photostore.js	<loaded>	gcKey	isPhoto	nsOf	phCollect	phH
 savelease.test.js	worker/records.js	<loaded>	colOk	itemWrong	recCheck
 savelease.test.js	worker/render.js	<loaded>	RenderHub	fetch	hubCall	hubOf
 savelock.test.js	merge.js	<loaded>	mergeList	mergeStateBy	stamp	stateSig	tombWins
-savelock.test.js	worker.js	<loaded>	corsFor	fetch	serve
+savelock.test.js	tests/webkit.js	<any>
+savelock.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 savelock.test.js	worker/account.js	<loaded>	dropPush	handleAccount	wipeSome
 savelock.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	conflictBody	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	liteSig	loadAny	lockStale	mergeLite	nap	nextRevs	nextSaved	now	over	putStored	putWhole	rollMeta	sampleOnly	saveLock	storedResponse	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 savelock.test.js	worker/caps.js	<loaded>	allCaps	capOf	cleanCaps	countWrites	firstWeek	nextUtcDay	spend	spendUpTo	unspend	useCount	utcDay
@@ -19468,6 +19490,7 @@ server-limits.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged
 server-limits.test.js	tag-request.js	<loaded>
 server-limits.test.js	tagging.js	<loaded>
 server-limits.test.js	tests/fixedplan.js	<any>
+server-limits.test.js	tests/webkit.js	<any>
 server-limits.test.js	theme.js	<loaded>	applyTheme
 server-limits.test.js	toast.js	<loaded>	toast
 server-limits.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold	todayBusy
@@ -19480,7 +19503,7 @@ server-limits.test.js	uniform.js	<loaded>
 server-limits.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 server-limits.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 server-limits.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole	setAcct
-server-limits.test.js	worker.js	<loaded>	corsFor	fetch	serve
+server-limits.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 server-limits.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	listSnapshots	liteSig	loadAny	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	putWhole	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 server-limits.test.js	worker/caps.js	<loaded>	allCaps	capOf	cleanCaps	countWrites	firstWeek	handleMe	nextUtcDay	spend	spendEach	spendUpTo	unspend	useCount	usedOf	utcDay
 server-limits.test.js	worker/holidays.js	<loaded>	builtinHolidays	handleHolidays	holOf
@@ -19494,7 +19517,7 @@ server-limits.test.js	worker/records.js	<loaded>	colOk	dayWrong	freeOk	getRender
 server-limits.test.js	worker/render.js	<loaded>	RenderHub	fetch	handleRender	hubCall	hubOf	sget	sput
 server-limits.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	colorText	correctionsText	customText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
 serverchecks.test.js	merge.js	<loaded>	mergeList	mergeStateBy	stamp	stateSig	tombWins
-serverchecks.test.js	worker.js	<any>	<loaded>	corsFor	fetch	scheduled	serve
+serverchecks.test.js	worker.js	<any>	<loaded>	corsFor	fetch	scheduled	serve	tooOld
 serverchecks.test.js	worker/account.js	<any>	<loaded>	dropPrev	dropPush	dropTesterExtras	handleAccount	wipeSome
 serverchecks.test.js	worker/backup.js	<any>	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	handleSync	keepSnapshots	liteSig	lockStale	mergeLite	nextRevs	nextSaved	now	over	putParted	putStored	rollMeta	sampleOnly	saveLock	syncLitePost	syncLiteSave	writeBudget
 serverchecks.test.js	worker/calendar.js	<any>	<loaded>
@@ -19517,7 +19540,7 @@ serverchecks.test.js	worker/render.js	<any>	<loaded>	RenderHub	fetch	handleRende
 serverchecks.test.js	worker/tag-lists.js	<any>	<loaded>
 serverchecks.test.js	worker/tag.js	<any>	<loaded>	accOpts	colorText	knownOf	knowsCoat	knowsCombat	knowsSock	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	readAiBody	tagRules	tagTypes
 servercost.test.js	merge.js	<loaded>	mergeList	mergeStateBy	stamp	stateSig	tombWins
-servercost.test.js	worker.js	<loaded>	corsFor	fetch	serve
+servercost.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 servercost.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	liteSig	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLitePost	syncLiteSave	writeBudget
 servercost.test.js	worker/caps.js	<loaded>	allCaps	busyBody	capOf	cleanCaps	countWrites	firstWeek	handleMe	spend	spendEach	spendUpTo	unspend	useCount	usedOf	utcDay
 servercost.test.js	worker/describe.js	<loaded>	cleanDesc	cleanDescribePattern	cleanLook	colWord	descTables	handleDescribe	num	ownLists	ownerText	patternSchema	patternSchemaOf	perCall	say
@@ -19662,6 +19685,7 @@ sett.test.js	tests/fixedplan.js	<any>
 sett.test.js	tests/fixtures/blazer-windowpane-closeup.jpg	<loaded>
 sett.test.js	tests/fixtures/blazer-windowpane.jpg	<loaded>
 sett.test.js	tests/fixtures/tie-plaid.jpg	<loaded>
+sett.test.js	tests/webkit.js	<any>
 sett.test.js	theme.js	<loaded>	applyTheme
 sett.test.js	toast.js	<loaded>	toast	toastDrop	toastOff	undoHere	undoOff
 sett.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -19674,7 +19698,7 @@ sett.test.js	uniform.js	<loaded>
 sett.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	itemFieldNow	ivOn	matMigrate	matOnItem	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsEnd	wardFieldsTop	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardSynced	wardView
 sett.test.js	weather.js	<loaded>	loadWeather
 sett.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-sett.test.js	worker.js	<loaded>	corsFor	fetch	serve
+sett.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 sett.test.js	worker/caps.js	<loaded>	spend	utcDay
 sett.test.js	worker/links.js	<loaded>	readCapped	readJson
 sett.test.js	worker/people.js	<loaded>	sameText	sha256Hex	whoIs
@@ -20004,7 +20028,7 @@ settingsmerge.test.js	uniform.js	<loaded>
 settingsmerge.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 settingsmerge.test.js	weather.js	<loaded>	loadClimate	loadWeather	temp	unit	wxChip	wxIcon
 settingsmerge.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-settingsmerge.test.js	worker.js	<loaded>	corsFor	fetch	serve
+settingsmerge.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 settingsmerge.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 settingsmerge.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	usedOf	utcDay
 settingsmerge.test.js	worker/invites.js	handleInvites	invitesGet
@@ -20690,7 +20714,7 @@ sharedmasters.test.js	watch/leather.jpg	<loaded>
 sharedmasters.test.js	watch/suit.png	<loaded>
 sharedmasters.test.js	weather.js	<loaded>	loadWeather
 sharedmasters.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-sharedmasters.test.js	worker.js	<loaded>	corsFor	fetch	serve
+sharedmasters.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 sharedmasters.test.js	worker/backup.js	<loaded>	arrOf	conflictBody	dropParts	handleSync	keepSnapshots	listSnapshots	lockStale	nextRevs	nextSaved	putStored	putWhole	rollMeta	saveLock	storedResponse	writeBudget
 sharedmasters.test.js	worker/caps.js	<loaded>	allCaps	capOf	cleanCaps	countWrites	firstWeek	handleMe	spend	spendEach	spendUpTo	unspend	useCount	usedOf	utcDay
 sharedmasters.test.js	worker/invites.js	<loaded>	handleInvites	invitesPost	newCode
@@ -21025,7 +21049,7 @@ shirtweave.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 shirtweave.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	itemFieldNow	matMigrate	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 shirtweave.test.js	weather.js	<loaded>	loadWeather
 shirtweave.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-shirtweave.test.js	worker.js	<loaded>	corsFor	fetch	serve
+shirtweave.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 shirtweave.test.js	worker/caps.js	<loaded>	spend	utcDay
 shirtweave.test.js	worker/links.js	<loaded>	readCapped	readJson
 shirtweave.test.js	worker/pattern.js	<loaded>	cleanPattern	handlePattern
@@ -21573,7 +21597,7 @@ socktoe.test.js	uniform.js	<loaded>
 socktoe.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	itemFieldNow	ivOn	matMigrate	matOnItem	sockToeMigrate	start-safety	wardFieldsEnd	wardFieldsTop	wardFlush	wardPendingRestore	wardPendingSoon
 socktoe.test.js	weather.js	<loaded>	loadWeather
 socktoe.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-socktoe.test.js	worker.js	<any>	<loaded>	corsFor	fetch	serve
+socktoe.test.js	worker.js	<any>	<loaded>	corsFor	fetch	serve	tooOld
 socktoe.test.js	worker/account.js	<any>	<loaded>
 socktoe.test.js	worker/backup.js	<any>	<loaded>	arrOf	clampStamps	handleSync	loadAny	loadSync	syncLiteGet
 socktoe.test.js	worker/calendar.js	<any>	<loaded>
@@ -21595,7 +21619,7 @@ socktoe.test.js	worker/remind.js	<any>	<loaded>
 socktoe.test.js	worker/render.js	<any>	<loaded>	handleRender
 socktoe.test.js	worker/tag-lists.js	<any>	<loaded>
 socktoe.test.js	worker/tag.js	<any>	<loaded>	accOpts	colorText	knownOf	knowsCoat	knowsCombat	knowsSock	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	readAiBody	tagRules	tagTypes
-sockworker.test.js	worker.js	<loaded>	corsFor	fetch	serve
+sockworker.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 sockworker.test.js	worker/caps.js	<loaded>	spend	utcDay
 sockworker.test.js	worker/links.js	<loaded>	readCapped	readJson
 sockworker.test.js	worker/people.js	<loaded>	sameText	sha256Hex	whoIs
@@ -21926,7 +21950,7 @@ staledevice.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 staledevice.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	itemFieldNow	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardSynced	wardView
 staledevice.test.js	weather.js	<loaded>	loadWeather
 staledevice.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-staledevice.test.js	worker.js	<loaded>	corsFor	fetch	serve
+staledevice.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 staledevice.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	isPhotoOld	keepSnapshots	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	syncPhotos	writeBudget
 staledevice.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	usedOf	utcDay
 staledevice.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
@@ -22501,7 +22525,7 @@ sync.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 sync.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	giNote	giTag	itemFieldNow	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFlt	wardFlush	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardSynced	wardView
 sync.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 sync.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole	setAcct
-sync.test.js	worker.js	<loaded>	corsFor	fetch	serve
+sync.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 sync.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	listSnapshots	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	putWhole	rollMeta	sampleOnly	saveLock	storedResponse	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 sync.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
 sync.test.js	worker/invites.js	<loaded>	handleInvites	invitesGet
@@ -22618,7 +22642,7 @@ syncwrite.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 syncwrite.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 syncwrite.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 syncwrite.test.js	who.js	<loaded>	acctRole	applyRole	get acct	isTester	rememberRole	set acct	setAcct
-syncwrite.test.js	worker.js	<loaded>	corsFor	fetch	serve
+syncwrite.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 syncwrite.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 syncwrite.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
 syncwrite.test.js	worker/invites.js	handleInvites	invitesGet
@@ -22953,7 +22977,7 @@ tagger.test.js	uniform.js	<loaded>
 tagger.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 tagger.test.js	weather.js	<loaded>	loadWeather
 tagger.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-tagger.test.js	worker.js	<loaded>	corsFor	fetch	serve
+tagger.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 tagger.test.js	worker/backup.js	handleSync
 tagger.test.js	worker/caps.js	<loaded>	spend	unspend	utcDay
 tagger.test.js	worker/colormath.js	<loaded>	dE00	hexLab	hexRgb	rgbLab
@@ -23069,7 +23093,7 @@ tagging.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 tagging.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	itemFieldNow	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon
 tagging.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 tagging.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-tagging.test.js	worker.js	<loaded>	corsFor	fetch	serve
+tagging.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 tagging.test.js	worker/backup.js	<loaded>	handleSync
 tagging.test.js	worker/caps.js	<loaded>	handleMe	spend	usedOf	utcDay
 tagging.test.js	worker/invites.js	<loaded>	handleInvites
@@ -23175,6 +23199,7 @@ tagreads.test.js	tagging.js	<loaded>	confTxt	refineApply	refineContradicts	refin
 tagreads.test.js	tests/fixedplan.js	<any>
 tagreads.test.js	tests/fixtures/suit-mink-closeup.png	<loaded>
 tagreads.test.js	tests/fixtures/suit-mink.jpg	<loaded>
+tagreads.test.js	tests/webkit.js	<any>
 tagreads.test.js	theme.js	<loaded>	applyTheme
 tagreads.test.js	toast.js	<loaded>
 tagreads.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constroot$today}
@@ -23187,13 +23212,13 @@ tagreads.test.js	uniform.js	<loaded>
 tagreads.test.js	wardrobe.js	<loaded>	@afterScripts	start-safety	wardPendingSoon
 tagreads.test.js	weather.js	<loaded>	loadWeather
 tagreads.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-tagreads.test.js	worker.js	<loaded>	corsFor	fetch	serve
+tagreads.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 tagreads.test.js	worker/caps.js	<loaded>	spend	utcDay
 tagreads.test.js	worker/links.js	<loaded>	readCapped	readJson
 tagreads.test.js	worker/pattern.js	<loaded>	cleanPattern	handlePattern
 tagreads.test.js	worker/people.js	<loaded>	sameText	sha256Hex	whoIs
 tagreads.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	colorText	knownOf	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	multiPrompt	orNull	promptFor	promptOf	readAiBody	tagRules	tagTypes	tagWithClaude	txt	wbOf
-tagroutes.test.js	worker.js	<loaded>	corsFor	fetch	serve
+tagroutes.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 tagroutes.test.js	worker/caps.js	<loaded>	spend	unspend	utcDay
 tagroutes.test.js	worker/links.js	<loaded>	readCapped	readJson
 tagroutes.test.js	worker/pattern.js	<loaded>	cleanPattern	handlePattern
@@ -25070,7 +25095,7 @@ uniformsync.test.js	uniform.js	<loaded>	bot	shirt	shoes	top	uniBack	uniBtn	uniDa
 uniformsync.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	matRenameTo	sockLegacy	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 uniformsync.test.js	weather.js	<loaded>	loadWeather	locCC	temp	unit	unitCC
 uniformsync.test.js	who.js	<loaded>	acctRole	applyRole	rememberRole
-uniformsync.test.js	worker.js	<loaded>	corsFor	fetch	serve
+uniformsync.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 uniformsync.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 uniformsync.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	unspend	usedOf	utcDay
 uniformsync.test.js	worker/invites.js	handleInvites	invitesGet
@@ -25394,6 +25419,7 @@ wardrobe.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	cloc
 wardrobe.test.js	tag-request.js	<loaded>	describeEstimate	readEstimate	visTok
 wardrobe.test.js	tagging.js	<loaded>	tagNotes
 wardrobe.test.js	tests/fixedplan.js	<any>
+wardrobe.test.js	tests/webkit.js	<any>
 wardrobe.test.js	theme.js	<loaded>	applyTheme
 wardrobe.test.js	toast.js	<loaded>	toast	toastDrop	toastOff	undoFab	undoHere	undoOff
 wardrobe.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold	todayBusy
@@ -25406,7 +25432,7 @@ wardrobe.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 wardrobe.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	get wardQ	giNote	giTag	itemFieldDone	itemFieldNow	itemFieldSoon	itemFieldType	ivOn	matItemPick	matMigrate	matOnItem	matRenameTo	matSyn	setItemField	setWardSort	sockLegacy	sockToeMigrate	start-safety	wardAllTap	wardBack	wardBar	wardClear	wardClearTap	wardCount	wardDelete	wardDeleteNow	wardFam	wardFieldsEnd	wardFieldsTop	wardFlt	wardFlush	wardFresh	wardGrid	wardHay	wardKeep	wardMatch	wardNoCol	wardNorm	wardOnce	wardOrder	wardPendSet	wardPendingRestore	wardPendingSoon	wardRefresh	wardSearch	wardSearchKey	wardSearchType	wardSort	wardSortPick	wardSynced	wardUndelete	wardView	wardWear
 wardrobe.test.js	weather.js	<loaded>	loadWeather
 wardrobe.test.js	who.js	<loaded>	acctRole	applyRole	isTester	rememberRole
-wardrobe.test.js	worker.js	<loaded>	corsFor	fetch	serve
+wardrobe.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 wardrobe.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 wardrobe.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	usedOf	utcDay
 wardrobe.test.js	worker/invites.js	handleInvites	invitesGet
@@ -25740,7 +25766,7 @@ watchmatch.test.js	uniform.js	<loaded>
 watchmatch.test.js	wardrobe.js	<loaded>	@afterScripts	giNote	giTag	ivOn	matMigrate	sockToeMigrate	start-safety	wardBack	wardBar	wardCount	wardFieldsEnd	wardFieldsTop	wardFlt	wardFresh	wardGrid	wardKeep	wardNorm	wardOrder	wardPendingRestore	wardPendingSoon	wardSort	wardView
 watchmatch.test.js	weather.js	<loaded>	loadWeather
 watchmatch.test.js	who.js	<loaded>	acctRole	applyRole	isTester
-watchmatch.test.js	worker.js	<loaded>	corsFor	fetch	queue	serve
+watchmatch.test.js	worker.js	<loaded>	corsFor	fetch	queue	serve	tooOld
 watchmatch.test.js	worker/caps.js	<loaded>	spend	spendEach	utcDay
 watchmatch.test.js	worker/items.js	<loaded>	ITEM_BG	ITEM_PROMPT	ITEM_REF_PROMPT	dataUrlToBlob	itemPhoto	kvIsFull	renderItem
 watchmatch.test.js	worker/links.js	<loaded>	readCapped	readJson
@@ -26074,7 +26100,7 @@ weeklockdays.test.js	weather.js	<loaded>	loadWeather
 weeklockdays.test.js	who.js	<loaded>	acctRole	applyRole	isTester
 workerfix.test.js	.github/workflows/deploy-worker.yml	<any>
 workerfix.test.js	merge.js	<loaded>	mergeList	mergeStateBy	stamp	stateSig	tombWins
-workerfix.test.js	worker.js	<loaded>	corsFor	fetch	queue	scheduled	serve
+workerfix.test.js	worker.js	<loaded>	corsFor	fetch	queue	scheduled	serve	tooOld
 workerfix.test.js	worker/account.js	<loaded>	runWipe	wipeSome
 workerfix.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	fsOver	handleSync	isPhotoOld	keepSnapshots	liteSig	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	sampleOnly	saveLock	syncLitePost	syncLiteSave	writeBudget
 workerfix.test.js	worker/caps.js	<loaded>	allCaps	capOf	cleanCaps	countWrites	firstWeek	handleMe	limitBody	nextUtcDay	spend	spendEach	spendUpTo	unspend	useCount	usedOf	utcDay
@@ -26371,7 +26397,7 @@ workon.test.js	uniform.js	<loaded>	uniBtn	uniDay	uniOn
 workon.test.js	wardrobe.js	<loaded>	@addEventListenerpagehide	@afterScripts	@document.addEventListenervisibilitychange	matMigrate	sockToeMigrate	start-safety	wardFlush	wardPendingRestore	wardPendingSoon	wardSynced
 workon.test.js	weather.js	<loaded>	loadWeather	locCC	renderWxLoc	unit	unitCC
 workon.test.js	who.js	<loaded>	acctRole	applyRole	rememberRole	setAcct
-workon.test.js	worker.js	<loaded>	corsFor	fetch	serve
+workon.test.js	worker.js	<loaded>	corsFor	fetch	serve	tooOld
 workon.test.js	worker/backup.js	<loaded>	arrOf	clampStamps	dropFuture	dropParts	give	handleSync	hold	keepSnapshots	kseOver	liteSig	loadAny	loadSync	lockStale	mergeLite	nextRevs	nextSaved	now	over	putStored	rollMeta	saveLock	syncLiteGet	syncLitePost	syncLiteSave	writeBudget
 workon.test.js	worker/caps.js	<loaded>	countWrites	handleMe	spend	spendUpTo	usedOf	utcDay
 workon.test.js	worker/invites.js	handleInvites	invitesGet
