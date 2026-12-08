@@ -8,6 +8,10 @@ name: iOS app
 #              tag ios-v* or "Run workflow" with upload checked, and only with the secrets ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 and the
 #              variable APPLE_TEAM_ID (PLAN.md, owner to-do 6): without them it says so and ends successfully, doing nothing.
 # Runs on pull requests that touch native/ or this file, never on every push; it deploys nothing to GitHub Pages or the worker.
+# A pull request's run never fails on GitHub (the owner: "stop GitHub from emailing me when a test fails"; GitHub emails whoever
+# started a failed run, and agents use his token): `devices` and `simulator` have continue-on-error on pull_request, so the run ends
+# successful while the failed job keeps its own red X and the summary its report (agents read the job's conclusion, not the run's).
+# "Run workflow" and ios-v* tags still fail (and email) as before.
 # Build number: <CACHE number>.<run number> (593.14: which web version is inside); version: native/version.json "marketing".
 on:
   workflow_dispatch:
@@ -32,6 +36,7 @@ jobs:
   # what each installed Xcode offers (SDKs, simulator runtimes, device types): the summary says which iPhones the smoke check could use
   devices:
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.upload)
+    continue-on-error: ${{ github.event_name == 'pull_request' }}
     strategy:
       fail-fast: false
       matrix:
@@ -68,6 +73,7 @@ jobs:
 
   simulator:
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.upload)
+    continue-on-error: ${{ github.event_name == 'pull_request' }}
     runs-on: xcode-27
     # two simulators one after another, each waiting up to 20 minutes for its notification service (native/ci/smoke.sh NOTIFY_WAIT)
     timeout-minutes: 80
