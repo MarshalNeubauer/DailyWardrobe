@@ -29,6 +29,45 @@ concurrency:
 env:
   BUNDLE_ID: io.github.marshalneubauer.dailywardrobe
 jobs:
+  # what each installed Xcode offers (SDKs, simulator runtimes, device types): the summary says which iPhones the smoke check could use
+  devices:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.upload)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - name: Xcodes, SDKs, runtimes and device types
+        run: |
+          {
+            echo "## ${{ matrix.os }}"; sw_vers | sed 's/^/    /'
+            for X in $(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V); do
+              [ -L "$X" ] && continue
+              echo "### $X"
+              DEVELOPER_DIR="$X/Contents/Developer" xcodebuild -version 2>&1 | sed 's/^/    /'
+              DEVELOPER_DIR="$X/Contents/Developer" xcodebuild -showsdks 2>&1 | grep -iE 'ios|iphone' | sed 's/^/    /'
+            done
+            echo "### simulator runtimes"; xcrun simctl list runtimes 2>&1 | sed 's/^/    /'
+            echo "### iPhone device types"; xcrun simctl list devicetypes 2>&1 | grep -i iphone | sed 's/^/    /'
+            echo "### foldable / Duo device types (any)"; xcrun simctl list devicetypes 2>&1 | grep -iE 'duo|fold|flip' | sed 's/^/    /' || echo "    none"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          xcrun simctl list devicetypes -j > devicetypes.json; xcrun simctl list runtimes -j > runtimes.json
+      - name: The Duo device type's screen, if any
+        run: |
+          for P in /Library/Developer/CoreSimulator/Profiles/DeviceTypes "$(xcode-select -p)/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/DeviceTypes"; do
+            ls "$P" 2>/dev/null | grep -iE 'duo|fold' | while read -r D; do
+              echo "### $D" | tee -a "$GITHUB_STEP_SUMMARY"
+              find "$P/$D" -name '*.plist' -maxdepth 3 | while read -r F; do echo "#### $F"; plutil -p "$F"; done | sed 's/^/    /' | head -n 300 | tee -a "$GITHUB_STEP_SUMMARY"
+            done
+          done; true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: devices-${{ matrix.os }}
+          path: '*.json'
+          retention-days: 14
+
   simulator:
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.upload)
     runs-on: macos-15
