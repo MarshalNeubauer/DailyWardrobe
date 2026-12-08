@@ -108,9 +108,11 @@ async function run(){
   // the system's question would cover the screenshots. The plugin answers (permission state, pending list, the tap listener), the app's
   // schedule for real dates has Date times, and Settings' reminder box shows the switches with no browser or Home Screen words
   await step('reminders',async()=>{const LN=window.Capacitor?.Plugins?.LocalNotifications,H=globalThis.HOOK,o={};if(!LN)return {ok:false,why:'no LocalNotifications plugin'};
-    try{o.permission=(await LN.checkPermissions()).display}catch(e){o.permission='failed: '+errText(e)}
-    try{const r=await LN.getPending();o.pending=Array.isArray(r&&r.notifications)?r.notifications.length:'no list'}catch(e){o.pending='failed: '+errText(e)}
-    try{const h=await LN.addListener('localNotificationActionPerformed',()=>{});o.listener=!!h;if(h&&h.remove)await h.remove()}catch(e){o.listener='failed: '+errText(e)}
+    // each plugin call within 100 s (iOS 27 simulators: checkPermissions took 80 s on the iPhone Duo and over 4 minutes on an iPhone 18 Pro, run 47998732253)
+    const tm=(p,what)=>Promise.race([p,sleep(100000).then(()=>{throw new Error(what+': no answer in 100 s')})]);
+    try{o.permission=(await tm(LN.checkPermissions(),'checkPermissions')).display}catch(e){o.permission='failed: '+errText(e)}
+    try{const r=await tm(LN.getPending(),'getPending');o.pending=Array.isArray(r&&r.notifications)?r.notifications.length:'no list'}catch(e){o.pending='failed: '+errText(e)}
+    try{const h=await tm(LN.addListener('localNotificationActionPerformed',()=>{}),'addListener');o.listener=!!h;if(h&&h.remove)await h.remove()}catch(e){o.listener='failed: '+errText(e)}
     const now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
     const n=H&&H.localNotes?H.localNotes({[k]:'Navy suit · white shirt · navy tie'},{},'07:00'):[];o.notes=n.length;o.at=n[0]?n[0].schedule.at instanceof Date:false;
     try{H.renderRemindUI();const b=document.querySelector('#remind-box');o.box=b?b.textContent.replace(/\s+/g,' ').slice(0,160):null;o.switch=!!document.querySelector('#remind-sw');o.connOnly=!!b&&b.classList.contains('conn-only')}catch(e){o.box='failed: '+errText(e)}

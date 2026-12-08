@@ -24,8 +24,11 @@ xcrun simctl bootstatus "$UDID" -b || true
 xcrun simctl list devices | grep "$UDID" | tee "$OUT/device.txt"
 # the device's displays as the simulator reports them (the Duo has two), and the simctl commands on offer (a fold or posture command?)
 xcrun simctl io "$UDID" enumerate > "$OUT/displays.txt" 2>&1 || true
-xcrun simctl help > "$OUT/simctl-help.txt" 2>&1 || true
+{ xcrun simctl help; echo "== simctl help ui"; xcrun simctl help ui; echo "== simctl help io"; xcrun simctl help io; } > "$OUT/simctl-help.txt" 2>&1 || true
 
+# a screenshot; a device with two screens (the iPhone Duo) may need a display named: each one tried, errors kept in shots.txt
+shot(){ xcrun simctl io "$UDID" screenshot "$1" >> "$OUT/shots.txt" 2>&1 && return 0
+  for D in internal external; do xcrun simctl io "$UDID" screenshot --display="$D" "${1%.png}-$D.png" >> "$OUT/shots.txt" 2>&1; done; true; }
 xcrun simctl install "$UDID" "$APP" || exit 1
 # what the installed app says about itself (the usage strings must be there: the camera crashes the app without its string)
 /usr/libexec/PlistBuddy -c Print "$APP/Info.plist" > "$OUT/Info.plist.txt" 2>&1 || true
@@ -46,9 +49,9 @@ while [ $(( $(date +%s) - T0 )) -lt "$WAIT" ]; do
 done
 echo "results after $(( $(date +%s) - T0 )) s: $got"
 # the app as it is (Today), before the page lays its results over it 8 s later
-xcrun simctl io "$UDID" screenshot "$OUT/screen-0-app.png" || true
+shot "$OUT/screen-0-app.png"
 sleep 10
-xcrun simctl io "$UDID" screenshot "$OUT/screen-1-results.png" || true
+shot "$OUT/screen-1-results.png"
 if [ "$got" = 1 ]; then cp "$RES" "$OUT/dw-smoke.json"; fi
 # the smoke check lays a camera input under the whole screen after its results: a real tap (idb, when the workflow could install it)
 # shows what opens, the simulator having no camera
@@ -58,7 +61,7 @@ if command -v idb >/dev/null 2>&1; then
 else echo "no idb: not tapped" > "$OUT/tap.txt"; fi
 cat "$OUT/tap.txt"
 sleep 5
-xcrun simctl io "$UDID" screenshot "$OUT/screen-2-camera.png" || true
+shot "$OUT/screen-2-camera.png"
 sleep 2
 # the app's storage after the run (what WebKit keeps where, for the native-mode work)
 ( cd "$DATA" && find . -maxdepth 6 | head -n 200 ) > "$OUT/container.txt" 2>&1 || true
