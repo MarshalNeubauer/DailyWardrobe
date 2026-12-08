@@ -2121,6 +2121,12 @@
 - subscription checked ~twice a day (`GET /push?endpoint=`, `REMIND_CHECK_MS` 12 h), resent if the server lost it; otherwise no KV write
 - subscription gone: both reminders switch off with "Reminders stopped on this phone…" (`remindLost`); `tests/remind.test.js`
 - sw.js `push` shows "Today’s outfit"; `notificationclick` opens the app; keep the title UTF-8
+- in the iOS app (`remindLocal()`: core.js `nativePlugin('LocalNotifications')`; App Store run N5) no Web Push and no server: `remindKeep` schedules the kept lines as local notifications instead of writing Cache Storage (`localSchedule`: pending canceled, then the new ones; none = all canceled)
+- `localNotes(lines, care, time, now)`: one a date of either kind within `REMIND_DAYS` (14) from today, at the chosen time, id = YYYYMMDD as a number, worded as sw.js's push ("Due for cleaning" alone, else "Today’s outfit" with the care line under); a time already gone is left out
+- in the app: a switch turned on asks permission (`localAllow`; refused: stays off, "Notifications are off for this app…"); `remindRefresh` (start-up, `remindSoon`, a new time) schedules again; permission gone: `remindLost`; going to the background schedules at once (`remindHidden`)
+- in the app the box is not `.conn-only` (shown unconnected) and has no Safari/Home Screen or "This browser can’t…" line; a tapped notification (`localNotificationActionPerformed`, `remindOpened`) clicks the Today tab (`#n-today`, today.js `todayTabTap`; no import of today.js) once `appReady`
+- ios.yml's results step runs with `set -o pipefail`: piped into tee, smoke-report.js's exit 1 was lost and a failed step passed the run (47980586376)
+- `tests/nativeremind.test.js` (both engines, a stand-in plugin, Notification and PushManager deleted as in WKWebView): `localNotes`, the switches by taps, a new time, a workday off, start-up, a tap to Today, off cancels all, permission refused and lost; the browser's box as before; native/smoke `reminders` checks the real plugin (no schedule: it would prompt)
 
 ### `snapshots.js`
 

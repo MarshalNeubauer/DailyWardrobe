@@ -86,6 +86,18 @@ async function run(){
     const ab=s=>document.querySelector(s);o.about={ver:ab('#about-ver')?.textContent,check:!!ab('#about-check')&&!ab('#about-check').hidden,update:!!ab('#about-update')&&!ab('#about-update').hidden,policy:!!ab('#about-policy')&&!ab('#about-policy').hidden};
     o.ok=o.isNative&&!o.homeNeeded&&!o.iosInSafari&&o.appBase==='https://marshalneubauer.github.io/DailyWardrobe/'&&/^https:/.test(o.keepKey)&&o.keptCopy===true&&o.calKept===true&&o.cacheWrite===true&&o.sharePlugin&&o.geoPlugin&&!o.about.check&&!o.about.update&&o.about.policy;
     return o});
+  // reminders (N5): local notifications instead of Web Push. Nothing is scheduled here: the first schedule asks for permission, and
+  // the system's question would cover the screenshots. The plugin answers (permission state, pending list, the tap listener), the app's
+  // schedule for real dates has Date times, and Settings' reminder box shows the switches with no browser or Home Screen words
+  await step('reminders',async()=>{const LN=window.Capacitor?.Plugins?.LocalNotifications,H=globalThis.HOOK,o={};if(!LN)return {ok:false,why:'no LocalNotifications plugin'};
+    try{o.permission=(await LN.checkPermissions()).display}catch(e){o.permission='failed: '+errText(e)}
+    try{const r=await LN.getPending();o.pending=Array.isArray(r&&r.notifications)?r.notifications.length:'no list'}catch(e){o.pending='failed: '+errText(e)}
+    try{const h=await LN.addListener('localNotificationActionPerformed',()=>{});o.listener=!!h;if(h&&h.remove)await h.remove()}catch(e){o.listener='failed: '+errText(e)}
+    const now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const n=H&&H.localNotes?H.localNotes({[k]:'Navy suit · white shirt · navy tie'},{},'07:00'):[];o.notes=n.length;o.at=n[0]?n[0].schedule.at instanceof Date:false;
+    try{H.renderRemindUI();const b=document.querySelector('#remind-box');o.box=b?b.textContent.replace(/\s+/g,' ').slice(0,160):null;o.switch=!!document.querySelector('#remind-sw');o.connOnly=!!b&&b.classList.contains('conn-only')}catch(e){o.box='failed: '+errText(e)}
+    o.ok=['prompt','granted','denied'].includes(o.permission)&&typeof o.pending==='number'&&o.listener===true&&o.notes===1&&o.at&&o.switch&&!o.connOnly&&!/browser|Home Screen/i.test(o.box||'');
+    return o});
   // a photo through Add's "One item" file input, as a picked photo arrives: the card gets its picture (not connected: no reading is asked)
   await step('fileInput',async()=>{const tab=document.querySelector('[data-act="tabTap"][data-page="add"]');if(tab)tab.click();await sleep(400);
     const input=/** @type {HTMLInputElement} */(document.querySelector('#add-one input[type=file]'));if(!input)return {ok:false,why:'no #add-one input'};
@@ -97,7 +109,7 @@ async function run(){
   R.pageErrors=pageErrors.slice(0,20);R.errLogAfter=localStorage.getItem('err_log');R.totalMs=ms();
   const s=R.steps;R.summary={appReady:R.started,asmWorker:!!s.asmWorker?.ok,asmWorkerGl:!!s.asmWorker?.answer?.gl,analysisWorker:!!s.analysisWorker?.ok,calWorker:!!s.calWorker?.ok,
     workerWebgl2:!!s.smokeWorker?.answer?.webgl2?.ok,pageWebgl2:!!s.pageWebgl2?.ok,cachesRelative:s.caches?.relative===true,cachesHttps:s.caches?.https===true,
-    indexedDB:!!s.indexedDB?.ok,indexedDBBlob:s.indexedDB?.blob===true,fileInput:!!s.fileInput?.ok,noServiceWorker:!s.env?.serviceWorker,plugins:(s.env?.plugins||[]).includes('Filesystem'),nativeMode:!!s.nativeMode?.ok};
+    indexedDB:!!s.indexedDB?.ok,indexedDBBlob:s.indexedDB?.blob===true,fileInput:!!s.fileInput?.ok,noServiceWorker:!s.env?.serviceWorker,plugins:(s.env?.plugins||[]).includes('Filesystem'),nativeMode:!!s.nativeMode?.ok,reminders:!!s.reminders?.ok};
   const text=JSON.stringify(R);console.log('DW-SMOKE '+text);
   const C=window.Capacitor,FS=C&&C.Plugins&&C.Plugins.Filesystem;
   try{if(FS)await FS.writeFile({path:'dw-smoke.json',data:text,directory:'DOCUMENTS',encoding:'utf8'});R.wrote=!!FS}catch(e){console.log('DW-SMOKE write failed '+errText(e))}
