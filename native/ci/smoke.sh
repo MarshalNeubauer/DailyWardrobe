@@ -11,12 +11,20 @@ mkdir -p "$OUT"
 RT=$(xcrun simctl list runtimes available -j | node -e 'const r=JSON.parse(require("fs").readFileSync(0)).runtimes.filter(r=>r.platform==="iOS"||/iOS/.test(r.name)).sort((a,b)=>a.version.localeCompare(b.version,undefined,{numeric:true}));const x=r.pop();if(!x)process.exit(1);console.log(x.identifier)')
 [ -n "$RT" ] || { echo "no iOS simulator runtime"; xcrun simctl list runtimes; exit 1; }
 DT=$(xcrun simctl list devicetypes -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devicetypes.filter(d=>/^iPhone \d+/.test(d.name)&&!/(Plus|Max|mini|Air|e)$/.test(d.name.trim()));d.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));const pro=d.filter(x=>/Pro$/.test(x.name));console.log((pro.pop()||d.pop()).identifier)')
+# SMOKE_DEVICE names another device type (the workflow's second run: "iPhone Duo"), on the newest runtime that has it
+if [ -n "${SMOKE_DEVICE:-}" ]; then
+  DT=$(xcrun simctl list devicetypes -j | SMOKE_DEVICE="$SMOKE_DEVICE" node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devicetypes.find(d=>d.name===process.env.SMOKE_DEVICE);if(!d)process.exit(1);console.log(d.identifier)') || { echo "no device type named $SMOKE_DEVICE"; exit 1; }
+  RT=$(xcrun simctl list runtimes available -j | DT="$DT" node -e 'const r=JSON.parse(require("fs").readFileSync(0)).runtimes.filter(r=>r.platform==="iOS"&&(r.supportedDeviceTypes||[]).some(t=>t.identifier===process.env.DT)).sort((a,b)=>a.version.localeCompare(b.version,undefined,{numeric:true}));const x=r.pop();if(!x)process.exit(1);console.log(x.identifier)') || { echo "no runtime for $SMOKE_DEVICE"; exit 1; }
+fi
 echo "runtime $RT, device type $DT"
 UDID=$(xcrun simctl create dw-smoke "$DT" "$RT") || exit 1
 echo "simulator $UDID"
 xcrun simctl boot "$UDID" || exit 1
 xcrun simctl bootstatus "$UDID" -b || true
 xcrun simctl list devices | grep "$UDID" | tee "$OUT/device.txt"
+# the device's displays as the simulator reports them (the Duo has two), and the simctl commands on offer (a fold or posture command?)
+xcrun simctl io "$UDID" enumerate > "$OUT/displays.txt" 2>&1 || true
+xcrun simctl help > "$OUT/simctl-help.txt" 2>&1 || true
 
 xcrun simctl install "$UDID" "$APP" || exit 1
 # what the installed app says about itself (the usage strings must be there: the camera crashes the app without its string)
@@ -37,6 +45,9 @@ while [ $(( $(date +%s) - T0 )) -lt "$WAIT" ]; do
   sleep 2
 done
 echo "results after $(( $(date +%s) - T0 )) s: $got"
+# the app as it is (Today), before the page lays its results over it 8 s later
+xcrun simctl io "$UDID" screenshot "$OUT/screen-0-app.png" || true
+sleep 10
 xcrun simctl io "$UDID" screenshot "$OUT/screen-1-results.png" || true
 if [ "$got" = 1 ]; then cp "$RES" "$OUT/dw-smoke.json"; fi
 # the smoke check lays a camera input under the whole screen after its results: a real tap (idb, when the workflow could install it)

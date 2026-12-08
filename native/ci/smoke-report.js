@@ -4,7 +4,7 @@
    a finding, reported whether it passed or not, except native mode (N2: smoke.js nativeMode) and the reminders (N5: smoke.js reminders), which fail it too. */
 const fs = require('fs'), path = require('path');
 const out = process.argv[2] || '.', read = f => { try { return fs.readFileSync(path.join(out, f), 'utf8'); } catch (e) { return null; } };
-const lines = ['## iOS smoke check (simulator)', ''], bad = [];
+const lines = ['## iOS smoke check (simulator' + (process.argv[3] ? ': ' + process.argv[3] : '') + ')', ''], bad = [];
 const plist = read('Info.plist.txt') || '';
 const KEYS = ['NSCameraUsageDescription', 'NSPhotoLibraryUsageDescription', 'NSPhotoLibraryAddUsageDescription', 'NSLocationWhenInUseUsageDescription', 'ITSAppUsesNonExemptEncryption'];
 for (const k of KEYS) if (!plist.includes(k)) bad.push('Info.plist has no ' + k);
@@ -23,6 +23,12 @@ else {
   lines.push('App started: **' + (R.started ? 'yes' : 'NO') + '** after ' + R.appReadyMs + ' ms; whole check ' + R.totalMs + ' ms', '');
   lines.push('| check | result |', '|---|---|');
   for (const [k, v] of Object.entries(R.summary || {})) lines.push('| ' + k + ' | ' + (v ? 'yes' : '**no**') + ' |');
+  // the screen as the page saw it on Today (viewport in CSS px, scale, safe-area insets): a finding, not a failure
+  const L = (R.steps || {}).layoutToday;
+  if (L && L.viewport) lines.push('', 'Screen: viewport ' + L.viewport.join('x') + ' CSS px, screen ' + (L.screen || []).join('x') + ' at ' + L.dpr + 'x, ' + (L.portrait ? 'portrait' : 'landscape') +
+    '; safe areas top ' + L.safe.top + ', right ' + L.safe.right + ', bottom ' + L.safe.bottom + ', left ' + L.safe.left + '; content column ' + JSON.stringify(L.mainContent) + ', tab bar ' + JSON.stringify(L.nav));
+  const displays = read('displays.txt');
+  if (displays) lines.push('', '<details><summary>Displays (simctl io enumerate)</summary>', '', '```', displays.slice(0, 4000), '```', '</details>');
   lines.push('', '<details><summary>Every step</summary>', '', '```json', JSON.stringify(R, null, 1).slice(0, 60000), '```', '</details>');
 }
 lines.push('', 'Info.plist usage strings: ' + (KEYS.every(k => plist.includes(k)) ? 'all present' : '**missing some**'));

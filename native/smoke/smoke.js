@@ -29,6 +29,21 @@ const idb=(name,val)=>new Promise((res,rej)=>{const q=indexedDB.open(name,1);q.o
 const jpeg=(w,h)=>new Promise(res=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
   x.fillStyle='#1c2a44';x.fillRect(0,0,w,h);x.fillStyle='#c9c2b4';for(let i=0;i<w;i+=24)x.fillRect(i,0,6,h);c.toBlob(b=>res(b),'image/jpeg',.9)});
 
+const resizes=[];addEventListener('resize',()=>resizes.push([ms(),innerWidth,innerHeight]));
+function layoutNow(){const pr=document.createElement('div');
+  pr.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+  document.body.appendChild(pr);const cs=getComputedStyle(pr),px=s=>Math.round(parseFloat(s)*10)/10;
+  const safe={top:px(cs.paddingTop),right:px(cs.paddingRight),bottom:px(cs.paddingBottom),left:px(cs.paddingLeft)};pr.remove();
+  const box=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)]};
+  const W=innerWidth,H=innerHeight,doc=document.documentElement,vv=window.visualViewport;
+  const main=box('main'),nav=box('body>nav'),head=box('header'),fig=box('#today .fig');
+  // the tab bar's buttons and the visible content column must stay out of the safe-area insets
+  const btns=[...document.querySelectorAll('body>nav button')].map(b=>b.getBoundingClientRect()),inSafe=r=>r.left>=safe.left-0.5&&r.right<=W-safe.right+0.5;
+  const mainIn=document.querySelector('main')?(()=>{const m=document.querySelector('main'),c=getComputedStyle(m),r=m.getBoundingClientRect();return {left:Math.round(r.left+parseFloat(c.paddingLeft)),right:Math.round(r.right-parseFloat(c.paddingRight))}})():null;
+  return {viewport:[W,H],screen:[screen.width,screen.height],dpr:devicePixelRatio,visual:vv?[Math.round(vv.width),Math.round(vv.height)]:null,
+    portrait:matchMedia('(orientation:portrait)').matches,safe,scrollWidth:doc.scrollWidth,
+    main,mainContent:mainIn,nav,header:head,figure:fig,navButtonsInSafe:btns.length>0&&btns.every(inSafe),
+    contentInSafe:!!mainIn&&mainIn.left>=safe.left-0.5&&mainIn.right<=W-safe.right+0.5,noSideScroll:doc.scrollWidth<=W+1,resizes:resizes.slice(0,20)}}
 async function run(){
   R.started=await until(()=>window.appReady===true,90000);R.appReadyMs=ms();
   await step('env',()=>{const C=window.Capacitor;
@@ -39,6 +54,9 @@ async function run(){
       dwEntry:!!window.dwEntry,startFailCard:!!document.querySelector('#start-fail'),todayChars:(document.querySelector('#today')||{}).textContent?.length||0,
       title:document.title,errLog:localStorage.getItem('err_log'),screen:[screen.width,screen.height,devicePixelRatio],
       inner:[innerWidth,innerHeight],safeTop:getComputedStyle(document.documentElement).getPropertyValue('padding-top')}});
+  // the screen as the page sees it (N12, the iPhone Duo): viewport, scale, safe areas (env() read through a probe), and whether the app
+  // fits: nothing wider than the viewport, the content column and the tab bar inside the safe area; every resize while the check runs
+  await step('layout',()=>layoutNow());
   await step('features',()=>({OffscreenCanvas:typeof OffscreenCanvas!=='undefined',createImageBitmap:typeof createImageBitmap!=='undefined',
     share:typeof navigator.share==='function',clipboardWrite:!!(navigator.clipboard&&navigator.clipboard.writeText),clipboardRead:!!(navigator.clipboard&&navigator.clipboard.readText),
     Notification:typeof Notification!=='undefined',PushManager:typeof PushManager!=='undefined',geolocation:!!navigator.geolocation,
@@ -106,13 +124,17 @@ async function run(){
     const ok=await until(()=>H&&H.queue&&H.queue[0]&&!H.queue[0].busy,20000),q=H&&H.queue&&H.queue[0];
     return {ok:ok&&!!q&&!q.err,accept:input.accept,capture:input.getAttribute('capture'),card:q?Object.keys(q).filter(k=>!/^_/.test(k)).sort():null,err:q&&q.err||null,
       photo:!!(q&&(q.photo||q.img||q.dataUrl)),cards:document.querySelectorAll('#add .card').length}});
+  // back to Today for the clean screenshot (smoke.sh takes screen-0-app.png as soon as the results are written; the overlay waits)
+  await step('layoutToday',async()=>{const H=globalThis.HOOK;try{H.show('today')}catch(e){}scrollTo(0,0);await sleep(1500);return layoutNow()});
   R.pageErrors=pageErrors.slice(0,20);R.errLogAfter=localStorage.getItem('err_log');R.totalMs=ms();
   const s=R.steps;R.summary={appReady:R.started,asmWorker:!!s.asmWorker?.ok,asmWorkerGl:!!s.asmWorker?.answer?.gl,analysisWorker:!!s.analysisWorker?.ok,calWorker:!!s.calWorker?.ok,
     workerWebgl2:!!s.smokeWorker?.answer?.webgl2?.ok,pageWebgl2:!!s.pageWebgl2?.ok,cachesRelative:s.caches?.relative===true,cachesHttps:s.caches?.https===true,
-    indexedDB:!!s.indexedDB?.ok,indexedDBBlob:s.indexedDB?.blob===true,fileInput:!!s.fileInput?.ok,noServiceWorker:!s.env?.serviceWorker,plugins:(s.env?.plugins||[]).includes('Filesystem'),nativeMode:!!s.nativeMode?.ok,reminders:!!s.reminders?.ok};
+    indexedDB:!!s.indexedDB?.ok,indexedDBBlob:s.indexedDB?.blob===true,fileInput:!!s.fileInput?.ok,noServiceWorker:!s.env?.serviceWorker,plugins:(s.env?.plugins||[]).includes('Filesystem'),nativeMode:!!s.nativeMode?.ok,reminders:!!s.reminders?.ok,
+    layoutFits:!!(s.layoutToday?.noSideScroll&&s.layoutToday?.contentInSafe&&s.layoutToday?.navButtonsInSafe)};
   const text=JSON.stringify(R);console.log('DW-SMOKE '+text);
   const C=window.Capacitor,FS=C&&C.Plugins&&C.Plugins.Filesystem;
   try{if(FS)await FS.writeFile({path:'dw-smoke.json',data:text,directory:'DOCUMENTS',encoding:'utf8'});R.wrote=!!FS}catch(e){console.log('DW-SMOKE write failed '+errText(e))}
+  await sleep(8000);
   const box=document.createElement('pre');box.id='dw-smoke';
   box.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;margin:0;padding:60px 10px 10px;background:rgba(0,0,0,.85);color:#7f7;font:11px/1.35 ui-monospace,monospace;white-space:pre-wrap;pointer-events:none';
   box.textContent='DW SMOKE '+ms()+' ms\n'+Object.entries(R.summary).map(([k,v])=>(v?'PASS ':'FAIL ')+k).join('\n')+(pageErrors.length?'\nerrors: '+pageErrors.slice(0,3).join(' | '):'');
