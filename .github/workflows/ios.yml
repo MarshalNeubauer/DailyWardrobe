@@ -75,7 +75,7 @@ jobs:
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.upload)
     continue-on-error: ${{ github.event_name == 'pull_request' }}
     runs-on: xcode-27
-    # two simulators one after another, each waiting up to 20 minutes for its notification service (native/ci/smoke.sh NOTIFY_WAIT)
+    # two simulators one after another, each waiting up to 25 minutes for its notification service (native/ci/smoke.sh NOTIFY_WAIT)
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@v5
