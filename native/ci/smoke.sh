@@ -36,6 +36,9 @@ RT=$(xcrun simctl list runtimes available -j | DT="$DT" node -e 'const r=JSON.pa
   # the notification service apart (usernotificationsd and its subsystem; the app starts once it answers), at info level
   nohup xcrun simctl spawn "$UDID" log stream --level info --style compact --predicate 'process == "usernotificationsd" OR subsystem == "com.apple.UserNotifications"' > "$OUT/notify.log" 2>&1 &
   echo $! > "$OUT/notify.pid"
+  # SpringBoard's own log until the app starts (what it is busy with while its notification service doesn't answer), at most 30 MB
+  nohup sh -c "xcrun simctl spawn '$UDID' log stream --style compact --predicate 'process == \"SpringBoard\"' | head -c 30000000" > "$OUT/springboard.log" 2>&1 &
+  echo $! > "$OUT/springboard.pid"
   date +%s > "$OUT/booted.txt"
   echo "booted after $(( $(cat "$OUT/booted.txt") - $(cat "$OUT/created.txt") )) s"
   [ "$BOOT" = 1 ] && exit 0
@@ -47,11 +50,14 @@ else
   UDID=$(cat "$OUT/udid.txt"); echo "simulator $UDID (booted in the background $(( $(date +%s) - $(cat "$OUT/booted.txt") )) s ago)"
 fi
 # the notification service answering before the app starts (see the top); a service that never answers still fails the reminders step
-C0=$(cat "$OUT/created.txt"); up=0
+C0=$(cat "$OUT/created.txt"); up=0; L0=0
 while [ $(( $(date +%s) - C0 )) -lt "$NOTIFY_WAIT" ]; do
   if grep -Eq "$NOTIFY_UP" "$OUT/notify.log" 2>/dev/null; then up=1; break; fi
+  # the host's busiest processes once a minute while waiting (load.txt)
+  if [ $(( $(date +%s) - L0 )) -ge 60 ]; then L0=$(date +%s); { echo "== $(date -u +%H:%M:%S) $(( L0 - C0 )) s"; top -l 2 -s 1 -n 12 -o cpu -stats pid,command,cpu,mem 2>&1 | tail -n 20; } >> "$OUT/load.txt"; fi
   sleep 5
 done
+kill $(cat "$OUT/springboard.pid" 2>/dev/null) 2>/dev/null || true
 if [ "$up" = 1 ]; then echo "notification service answering $(( $(date +%s) - C0 )) s after the simulator was created" | tee "$OUT/notify-ready.txt"
 else echo "notification service NOT answering $(( $(date +%s) - C0 )) s after the simulator was created" | tee "$OUT/notify-ready.txt"; fi
 xcrun simctl list devices | grep "$UDID" | tee "$OUT/device.txt"
