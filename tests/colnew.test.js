@@ -34,7 +34,7 @@ const colnew=async({ok,chromium,url,settle})=>{
     ok(e.first==='Your colors'&&e.tile,'the color picker starts with "Your colors" and its "+ New color" (a slim line while there are none of your own) ('+e.heads.slice(0,3)+')');
     await p.click('#cn-open');
     let s=await sheet();
-    ok(s.title==='New color'&&/Describe it to Claude/.test(s.text)&&/Or pick the shade/.test(s.text)&&s.disabled&&s.bar==='Add color','"+ New color" opens the sheet: describe box, the shade picker, the Add button off until it has a name');
+    ok(s.title==='New color'&&/Describe it/.test(s.text)&&/Or pick the shade/.test(s.text)&&s.disabled&&s.bar==='Add color','"+ New color" opens the sheet: describe box, the shade picker, the Add button off until it has a name');
     ok(await p.evaluate(()=>/About \d+¢/.test(document.querySelector('#cn-cost').textContent)),'the owner sees the lookup\'s cost');
     // the square, the hue bar and the hex field in step
     await p.fill('#cn-hex','#336699');await p.dispatchEvent('#cn-hex','change');
@@ -52,12 +52,12 @@ const colnew=async({ok,chromium,url,settle})=>{
     // ask Claude: busy, then the answer
     let release;hold=new Promise(r=>{release=r});reply=()=>[200,COL];
     await p.fill('#cn-text','  faded <burgundy> like old wine');const asked=p.click('#cn-ask');await p.waitForSelector('#col-sheet .cnbusy');
-    ok(/Claude is finding the shade/.test(await p.textContent('#col-sheet .cnbusy')),'Ask shows that Claude is finding the shade');
+    ok(/Finding the shade/.test(await p.textContent('#col-sheet .cnbusy')),'Ask shows that Claude is finding the shade');
     release();hold=null;await asked;await p.waitForSelector('#cn-res');
     const b0=bodies.at(-1);
     ok(b0.what==='colour'&&b0.type==='tie'&&b0.field==='primary'&&/faded\s+burgundy like old wine/.test(b0.text)&&!/[<>]/.test(b0.text)&&b0.colours.main==='navy'&&typeof b0.custom==='object','the request: what, the words (no < or >), the item\'s kind and color, the owner\'s colors');
     s=await sheet();
-    ok(/Claude’s color/.test(s.text)&&/Faded burgundy/.test(s.text)&&/behaves like wine/.test(s.text)&&/a slight difference · ΔE 5\.7/.test(s.text)&&/Use Wine instead/.test(s.text)&&s.bar==='Add Faded burgundy and use it'&&!s.disabled,'the answer: Claude\'s color, what it behaves like, the nearest you have; a new color (ΔE 3-6, "new") is the default');
+    ok(/Suggested color/.test(s.text)&&/Faded burgundy/.test(s.text)&&/behaves like wine/.test(s.text)&&/a slight difference · ΔE 5\.7/.test(s.text)&&/Use Wine instead/.test(s.text)&&s.bar==='Add Faded burgundy and use it'&&!s.disabled,'the answer: Claude\'s color, what it behaves like, the nearest you have; a new color (ΔE 3-6, "new") is the default');
     ok(await p.evaluate(()=>HOOK.colPick.newc.hex==='#7a3b47'&&document.querySelector('#cn-hex').value==='#7A3B47'&&document.querySelector('#cn-name').value==='Faded burgundy'&&document.querySelector('#cn-base').value==='wine'),'the answer fills the shade, the name and "behaves like"');
     await p.click('#cn-use');await settle(p,100);
     ok(await p.evaluate(()=>HOOK.items.find(x=>x.id==='t1').primaryColor==='wine'&&!document.querySelector('#col-sheet').classList.contains('on')),'"Use Wine instead" sets wine');
@@ -80,7 +80,7 @@ const colnew=async({ok,chromium,url,settle})=>{
     s=await sheet();ok(s.bar==='Use Lavender'&&/Add Smoky lavender anyway/.test(s.text),'ΔE 3-6 with Claude\'s "existing": the one you have first, the new one offered');
     // an error, an unclear answer, a pattern described here
     reply=()=>[502,{error:'ai',detail:'Claude API: overloaded'}];await p.click('#cn-ask');await p.waitForSelector('#cn-err');
-    ok(/Claude couldn’t answer/.test(await p.textContent('#cn-err'))&&!!(await p.$('#cn-err button')),'an error shows its card with Try again');
+    ok(/No answer this time/.test(await p.textContent('#cn-err'))&&!!(await p.$('#cn-err button')),'an error shows its card with Try again');
     reply=()=>[200,{kind:'unclear',ask:'Try something like “silver gray”.'}];await p.click('#cn-err button');await p.waitForSelector('#cn-kind');
     ok(/That isn’t a color yet/.test(await p.textContent('#cn-kind'))&&/silver gray/.test(await p.textContent('#cn-kind')),'an unclear description says so, with Claude\'s example');
     reply=()=>[200,{kind:'pattern',ask:'That sounds like a pattern: add it under the pattern.'}];await p.fill('#cn-text','herringbone');await p.click('#cn-ask');await p.waitForSelector('#cn-kind button');
@@ -108,7 +108,7 @@ const colnew=async({ok,chromium,url,settle})=>{
     ok(await p.evaluate(()=>[...document.querySelectorAll('#col-sheet .cph')].some(h=>h.textContent==='Your patterns')&&!!document.querySelector('#col-sheet .cnown #pn-open')),'the pattern picker has "Your patterns" with a "+ New pattern or texture" tile');
     await p.click('#pn-open');reply=()=>[200,HOP];await p.fill('#cn-text','a small basketweave like a hopsack');await p.click('#cn-ask');await p.waitForSelector('#cn-res');
     s=await sheet();
-    ok(s.title==='New pattern or texture'&&/Claude’s pattern/.test(s.text)&&/plans like nailhead/.test(s.text)&&/counts as plain/.test(s.text)&&/Claude’s weave map \(4 × 4\)/.test(s.text)&&s.bar==='Add Hopsack and use it','the pattern answer: plans like nailhead, drawn from Claude\'s 4 × 4 weave map');
+    ok(s.title==='New pattern or texture'&&/Suggested pattern/.test(s.text)&&/plans like nailhead/.test(s.text)&&/counts as plain/.test(s.text)&&/a weave map \(4 × 4\)/.test(s.text)&&s.bar==='Add Hopsack and use it','the pattern answer: plans like nailhead, drawn from Claude\'s 4 × 4 weave map');
     ok(bodies.at(-1).what==='pattern'&&bodies.at(-1).type==='blazer'&&!bodies.at(-1).closeup,'the pattern request (no close-up for an item without one)');
     ok(await p.evaluate(()=>document.querySelectorAll('#col-sheet .cnbmp i').length===16&&/<image/.test(document.querySelector('#col-sheet .cppatbig').innerHTML)),'the weave map is shown and the blazer is drawn with its texture');
     await p.click('#cn-add');await p.waitForFunction(()=>HOOK.items.find(x=>x.id==='b1').pattern==='own-hopsack');
@@ -146,7 +146,7 @@ const colnew=async({ok,chromium,url,settle})=>{
     const pbox=()=>p.evaluate(()=>{const b=document.querySelector('#cn-close,#pn-close'),l=document.querySelector('#cn-paper');return {on:b&&b.getAttribute('aria-checked')==='true',line:l&&l.textContent,cls:l&&l.className,retake:!!(l&&l.querySelector('.wbretake input[type=file]')),cost:document.querySelector('#cn-cost').textContent}});
     const askCol=async(words,res=COL)=>{reply=()=>[200,res];const n=bodies.length;await p.fill('#cn-text',words);await p.click('#cn-ask');await p.waitForFunction(n=>HOOK.colPick.newc&&HOOK.colPick.newc.state!=='busy'&&!!document.querySelector('#cn-res'),n);return bodies.at(-1)};
     await colSheet('mp');e=await pbox();
-    ok(e.on&&/\bok\b/.test(e.cls)&&e.line==='✓White paper found: Claude sees the true color.'&&/with the close-up/.test(e.cost),`a close-up with paper: the New colour sheet's "Also show Claude my close-up" starts ticked, "White paper found" under it (${JSON.stringify(e)})`);
+    ok(e.on&&/\bok\b/.test(e.cls)&&e.line==='✓White paper found: the color reads true.'&&/with the close-up/.test(e.cost),`a close-up with paper: the New colour sheet's "Also show Claude my close-up" starts ticked, "White paper found" under it (${JSON.stringify(e)})`);
     let b=await askCol('mink, a greyish brown');
     ok(/^data:image\/jpeg;base64,/.test(b.closeup||'')&&b.wb===true&&b.what==='colour','the colour request carries the close-up and wb:true');
     ok(await p.evaluate(()=>!document.querySelector('#cn-warm')),'no light note on the answer when the close-up had paper');
@@ -155,7 +155,7 @@ const colnew=async({ok,chromium,url,settle})=>{
       return {same:sent===it.texture,stored:+(await m(it.texture)).toFixed(3),sent:+(await m(sent)).toFixed(3)}},[b.closeup,'mx']);
     ok(b.wb===true&&!e.same&&e.sent>e.stored*1.1,`with paper the copy sent is white-balanced from it (the cloth's blue/red ${e.stored} stored → ${e.sent} sent), not the close-up as stored`);
     await colSheet('mw');e=await pbox();
-    ok(!e.on&&/\bno\b/.test(e.cls)&&/^!No white paper, and the light looks warm: Claude may see it yellower\. Retake close-up$/.test(e.line)&&e.retake&&!/with the close-up/.test(e.cost),`no paper and a warm photo: the box starts unticked, the warm line with Retake close-up (${e.line})`);
+    ok(!e.on&&/\bno\b/.test(e.cls)&&/^!No white paper, and the light looks warm: it may read yellower\. Retake close-up$/.test(e.line)&&e.retake&&!/with the close-up/.test(e.cost),`no paper and a warm photo: the box starts unticked, the warm line with Retake close-up (${e.line})`);
     b=await askCol('mink');
     ok(!('closeup' in b)&&!('wb' in b),'box off: neither closeup nor wb is sent');
     ok(await p.evaluate(()=>!document.querySelector('#cn-warm')),'no light note when the close-up wasn\'t shown');
@@ -166,7 +166,7 @@ const colnew=async({ok,chromium,url,settle})=>{
     await colSheet('mn');e=await pbox();
     ok(!e.on&&/^!No white paper in this close-up: the color may be off\. Retake close-up$/.test(e.line),'no paper, light not warm: the plain "No white paper" line, nothing said about the light');
     await p.click('#cn-close');b=await askCol('mink');
-    ok(b.wb===false&&await p.evaluate(()=>/No white paper in the close-up, so this shade is Claude’s best guess from the photo as taken\./.test(document.querySelector('#cn-warm').textContent)&&!document.querySelector('#cn-res .cnwarm')),'the answer then says the shade is Claude\'s best guess from the photo as taken');
+    ok(b.wb===false&&await p.evaluate(()=>/No white paper in the close-up, so this shade is a best guess from the photo as taken\./.test(document.querySelector('#cn-warm').textContent)&&!document.querySelector('#cn-res .cnwarm')),'the answer then says the shade is Claude\'s best guess from the photo as taken');
     // Retake close-up from the sheet: the new close-up has paper, the box ticks itself and the line turns
     const buf=Buffer.from(F.paper.split(',')[1],'base64');await (await p.$('#cn-paper .wbretake input')).setInputFiles({name:'paper.jpg',mimeType:'image/jpeg',buffer:buf});
     await p.waitForFunction(()=>/White paper found/.test((document.querySelector('#cn-paper')||{}).textContent||''));
@@ -176,7 +176,7 @@ const colnew=async({ok,chromium,url,settle})=>{
     ok(!e.on&&e.line==='!No white paper: the weave reads fine, the colors may be off.','the pattern sheet\'s close-up option shows "No white paper: the weave reads fine, the colors may be off."');
     await p.click('#pn-close');b=await askCol('a fine twill',HOP);ok(/^data:image\//.test(b.closeup||'')&&b.wb===false,'the pattern request sends wb:false with a close-up without paper');
     await p.evaluate(()=>{HOOK.closeColPick();HOOK.openColPick('e','mp','pattern')});await p.click('#pn-open');await p.waitForSelector('#cn-paper');e=await pbox();
-    ok(e.line==='✓White paper found: Claude sees the true colors.','with paper: "White paper found: Claude sees the true colors."');
+    ok(e.line==='✓White paper found: the colors read true.','with paper: "White paper found: Claude sees the true colors."');
     await p.click('#pn-close');b=await askCol('a fine twill',HOP);ok(b.wb===true,'and sends wb:true');
     for(const theme of ['light','dark']){await p.evaluate(t=>{document.documentElement.dataset.theme=t},theme);await colSheet('mw');await p.click('#cn-close');await askCol('mink');
       e=await p.evaluate(()=>{const s=document.querySelector('#col-sheet'),small=[...s.querySelectorAll('button,input:not(.vfile),select,textarea')].filter(b=>b.offsetParent&&b.getBoundingClientRect().height<43.5).map(b=>b.id||b.className||b.tagName);

@@ -3,7 +3,7 @@
    cards that are not a form yet (being read, couldn't be read, asking for the type). */
 /* a card changed: add.js redraws Add on it (bus.js 'card-changed'; the restructure S3c, 2026-11-26: this file loads before add.js) */
 import {emit,runHooks} from './bus.js';
-import {$,BANDS,BEZELS,BLOUSE_TAPE_MAX,COLORS,CUFFS,DIAL_OPTS,FABRIC,MATERIALS_BY,METAL_TYPES,OCP_RANKS,PATS_BY,SEASONS,SEASON_TYPES,SHADE_MAX,SHOE_STYLES,TEXTURE_TYPES,TROUSER_KINDS,TYPES,VESTS,WATCH_STYLES,desc,hasPat,inviteOver,isConnected,items,leatherLabel,leatherWord,leathersFor,matTypeOne,matsFor,metalOptsFor,normColFor,normPat,paperCloth,patName,sentence,shadeName,tapeText,watchOpts,esc} from './core.js';
+import {$,BANDS,BEZELS,BLOUSE_TAPE_MAX,COLORS,CUFFS,DIAL_OPTS,FABRIC,MATERIALS_BY,METAL_TYPES,OCP_RANKS,PATS_BY,SEASONS,SEASON_TYPES,SHADE_MAX,SHOE_STYLES,TEXTURE_TYPES,TROUSER_KINDS,TYPES,VESTS,WATCH_STYLES,desc,hasPat,inviteOver,items,leatherLabel,leatherWord,leathersFor,matTypeOne,matsFor,metalOptsFor,normColFor,normPat,paperCloth,patName,sentence,shadeName,tapeText,watchOpts,esc,readLive} from './core.js';
 import {cardReading,needType,qh,tagFailNote} from './add-ids.js';
 import {S,aiLabel,cap1,cardAt,cardIx,cardOf,generateSwatch,put,qAt,queue,updateSwatchParam} from './app.js';
 import {WARD_FIELDS,WARD_MAX,fldRow,matLabel,matPicked,matRow,matTidy,notesRow,optLab} from './fields.js';
@@ -71,9 +71,9 @@ const matWhy=w=>{const s=String(w||'').replace(/[.\s]+$/,'');return /^[A-Z][a-z]
 function matExtras(q,i){if(!MATERIALS_BY[q.type])return '';let h='';const t=matTypeOne(q.type);
   if(q.matAdded&&q.material===q.matAdded)h+=`<p class="tagnote matadded"><small>Now one of your materials: it’s in the list for every ${esc(t)} you add, on all your devices.</small></p>`;
   const nm=matNewOf(q);
-  if(nm)h+=`<div class="offer matnew"><small>None of the materials fit: Claude calls it <b>${esc(nm.key)}</b>${matWhy(nm.why)?`, ${esc(matWhy(nm.why))}`:''} (${esc(nm.conf)} confidence).</small><button type="button" class="chipbtn" data-act="cardMatOffer" ${cardAt(q)}>Add ${esc(nm.key)} as a material</button></div>`;
+  if(nm)h+=`<div class="offer matnew"><small>None of the materials fit: it reads as <b>${esc(nm.key)}</b>${matWhy(nm.why)?`, ${esc(matWhy(nm.why))}`:''} (${esc(nm.conf)} confidence).</small><button type="button" class="chipbtn" data-act="cardMatOffer" ${cardAt(q)}>Add ${esc(nm.key)} as a material</button></div>`;
   const g=matGuessOf(q);
-  if(g){const w=String(g.why||'').replace(/[.\s]+$/,'');h+=`<p class="tagnote mut matguess"><small>Claude’s guess: <b>${esc(g.key)}</b> · ${w&&w.length<=60?esc(w):'can’t be sure from a photo'}</small><button type="button" class="chipbtn" data-act="cardMatGuess" ${cardAt(q)}>Use ${esc(g.key)}</button></p>`}
+  if(g){const w=String(g.why||'').replace(/[.\s]+$/,'');h+=`<p class="tagnote mut matguess"><small>Best guess: <b>${esc(g.key)}</b> · ${w&&w.length<=60?esc(w):'can’t be sure from a photo'}</small><button type="button" class="chipbtn" data-act="cardMatGuess" ${cardAt(q)}>Use ${esc(g.key)}</button></p>`}
   return h}
 const ckLr=(q,i,k)=>{const on=!!(q.checked&&q.checked[k]);return `<button type="button" class="cklr" aria-pressed="${on}" data-act="cardCheck" ${cardAt(q)} data-sec="${k}">${on?'<span aria-hidden="true">✓ </span>Checked':k==='tex'?'Fine as is':'Looks right'}</button>`};
 /* "Looks right": the section checked (or not again); checked, it folds and the next unchecked one opens */
@@ -90,7 +90,7 @@ function addCkSecs(q,i){const man=!!q.manual||!q.ai,c=q.conf||{},chk=q.checked||
     // while Claude reads the close-up, no Replace, Retake, Remove or Read: one reading per card (CR-2-03: a second close-up paid twice and
     // switched Confirm back on half way)
     const body=hasCu?cmpHtml(q.id,q.texture,cmpDrawn(q),!!(p&&p.ref))+cmpMatchHtml('q',q.id,q,lab)+cmpPaperLine(p,rd?'':pick('Retake close-up','linkbtn wbretake','retake'))+blur+
-        (rd?'<p class="tagnote mut ckcuwait"><small>You can replace the close-up once Claude has read it.</small></p>':`<div class="btns ckcu">${pick('Replace close-up','btn','replace')}${cuTouch()?'':`<button type="button" class="ckrm" data-act="cardCuRemove" ${cardAt(q)}>Remove close-up</button>`}</div>`+
+        (rd?'<p class="tagnote mut ckcuwait"><small>You can replace the close-up once it has been read.</small></p>':`<div class="btns ckcu">${pick('Replace close-up','btn','replace')}${cuTouch()?'':`<button type="button" class="ckrm" data-act="cardCuRemove" ${cardAt(q)}>Remove close-up</button>`}</div>`+
         (L?'':`<div class="ckread">${rdAddBtn(q,'Read color and texture')}${rdCostLine()}</div>`))+`${rdDoneHtml('q',q.id,q)}${ckLr(q,i,'tex')}`   // (the Look beta reads in the Look section)
       :`<p class="shelp">Texture match puts a close-up of the cloth beside the drawing and sets the true color from white paper.${q.photo?'':' The close-up is saved with the item.'}</p>${paperSteps(cloth)}`+
         (L?`<div class="ckadds">${pick('Add close-up','btn ckadd','add')}</div>`:`<div class="ckadds"><button type="button" class="btn pri rdgo ckreadadd" data-act="cardRdStart" ${cardAt(q)}${rdOff()?' aria-disabled="true"':''}><span>Add close-up and read color, texture &amp; material</span><small class="rdcost">${esc(rdCost())}</small></button>${pick('Add close-up','btn ckadd','add')}</div>`+
@@ -110,10 +110,10 @@ function addCkSecs(q,i){const man=!!q.manual||!q.ai,c=q.conf||{},chk=q.checked||
     out.push({k:'colors',n:!!rows,warn:cw,mark:chk.colors?'good':cw?'warn':'todo',title:'Colors',sum:ckColSum(q,q.primaryColor)+(ckSure(c.primaryColor)&&!man?' · '+ckSure(c.primaryColor):''),body:rows+accRow('q',q.id,q)+shade+(rows?ckLr(q,i,'colors'):'')})}
   // Pattern: Claude's pick and its second choice drawn in the item's colors, then every pattern (the picker)
   if(!L&&hasPat(q.type)){const p=normPat(q.type,q.pattern),ai=q.aiTag&&q.aiTag.pattern,alt=q.altPattern&&(PATS_BY[q.type]||[]).includes(q.altPattern)?q.altPattern:null,pw=unsure(c.pattern)||(!man&&!!q.newPattern);
-    const tiles=[];if(!man){const first=ai&&(PATS_BY[q.type]||[]).includes(ai)?ai:p;tiles.push([first,'Claude’s pick']);if(alt&&alt!==first)tiles.push([alt,'Claude’s 2nd']);if(!tiles.some(t=>t[0]===p))tiles.push([p,'Your choice'])}
+    const tiles=[];if(!man){const first=ai&&(PATS_BY[q.type]||[]).includes(ai)?ai:p;tiles.push([first,'Suggested']);if(alt&&alt!==first)tiles.push([alt,'2nd choice']);if(!tiles.some(t=>t[0]===p))tiles.push([p,'Your choice'])}
     const tile=([v,lab])=>`<button type="button" class="ckpt" role="radio" aria-checked="${v===p}" data-act="cardPatTile" ${cardAt(q)} data-v="${esc(v)}"><span class="ckptsw">${swatchSVG(patVar(q,v),true)}</span><b>${esc(cap1(patName(v)))}</b><small>${lab}</small></button>`;
     out.push({k:'pattern',n:true,warn:pw,mark:chk.pattern?'good':pw?'warn':'todo',title:'Pattern',sum:esc(cap1(patName(p)))+(pw&&!chk.pattern?'?':'')+(ckSure(c.pattern)&&!man?' · '+ckSure(c.pattern):''),
-      body:(tiles.length?`<div class="ckpts" role="radiogroup" aria-label="Claude’s patterns">${tiles.map(tile).join('')}</div>`:'')+`<label class="colrow">${tiles.length?'All patterns':'Pattern'} ${patBtn('q',q.id,q)}</label>`+ckLr(q,i,'pattern')})}
+      body:(tiles.length?`<div class="ckpts" role="radiogroup" aria-label="Suggested patterns">${tiles.map(tile).join('')}</div>`:'')+`<label class="colrow">${tiles.length?'All patterns':'Pattern'} ${patBtn('q',q.id,q)}</label>`+ckLr(q,i,'pattern')})}
   // Fabric & fit (Details for the rest): the per-type fields, the material (with Claude's suggestion) and the swatch's patch of cloth
   // (the Look beta: metal, buckle, leather, dial and material are in Look)
   const f=(!L&&METAL_TYPES.includes(q.type)?`<label>${q.type==='belt'?'Buckle':'Metal'} ${S(metalOptsFor(q.type),q.metal,'metal',cardAt(q))}</label>`:'')+
@@ -128,7 +128,7 @@ function addCkSecs(q,i){const man=!!q.manual||!q.ai,c=q.conf||{},chk=q.checked||
   if(f||swb){const sug=!L&&!!(q.matAI&&q.matAI.key&&q.material===q.matAI.key),bits=[!L&&q.material?cap1(matLabel(q.material)):'',SEASON_TYPES.includes(q.type)&&q.season&&q.season!=='all'?optLab(SEASONS,q.season):'',q.type==='suit'?((q.vest||newSuitVest())==='yes'?'matching vest':'no vest'):''].filter(Boolean);
     // (2026-11-16) suits, blazers and pants ask for their material: empty, the section is "!" (worth a look; never blocks Confirm), with Claude's guess in the summary
     const ask=!L&&MAT_ASK.includes(q.type)&&!q.material&&!chk.fabric,g=matGuessOf(q),nm=matNewOf(q);
-    const sum=ask?`Material not set${g?` · Claude’s guess: ${g.key}`:nm?` · Claude calls it ${nm.key}`:''}`:sug&&!chk.fabric?`${bits.join(' · ')} · suggested by Claude`:bits.join(' · ')||'Optional';
+    const sum=ask?`Material not set${g?` · best guess: ${g.key}`:nm?` · reads as ${nm.key}`:''}`:sug&&!chk.fabric?`${bits.join(' · ')} · suggested`:bits.join(' · ')||'Optional';
     out.push({k:'fabric',n:!!f,warn:false,mark:chk.fabric?'good':ask?'warn':sug?'ai':'todo',title:fab?(L?'Fit &amp; details':'Fabric &amp; fit'):'Details',sum:esc(sum),body:f+swb+(f?ckLr(q,i,'fabric'):'')})}
   // More: name, brand, notes, bought and on the way, how many (not counted)
   const on=k=>`${cardAt(q)} data-act-input="cardField" data-f="${k}"`,named=['name','brand','notes'].filter(k=>q[k]&&String(q[k]).trim()),n=qtyOf(q);
@@ -146,22 +146,22 @@ function formCard(q,i,inSheet){const secs=addCkSecs(q,i),{n,M}=addCkCount(q,secs
   return `<div class="card qcard ckcard" data-q="${esc(q.id)}">${inSheet?'':`<button type="button" class="qx" aria-label="Close" title="Close" data-act="cardSkip" ${cardAt(q)}>×</button><div class="ckhd"><small>New item · check and confirm</small><b>${esc(savedTitle(q))}</b></div>`}`+
     `<div class="ckprog"><b>${n} of ${M} checked</b><span class="cktrack" aria-hidden="true"><i style="width:${M?Math.round(n/M*100):0}%"></i></span></div>`+
     `<div class="ckcols"><div class="ckcol">${q.multi?`<p class="multi-h"><b>Item ${q.multi.n} of ${q.multi.of}</b> <span class="conf ${q.multi.confidence}">${q.multi.confidence} confidence</span></p>`:''}${tagFailNote(q)}${unreadNote(q,qh(q))}`+
-    `<div class="ckintro"><div class="rv">${q.photo?photoPair(q.photo,q,'tagsw-q'+i):itemThumb(q)}</div>${wbNote(q,i)??''}<p class="shelp ckhelp">${q.manual||!q.ai?'Set the type and colors, then confirm. A close-up is optional.':'Claude filled these in. Check each part, or fix it.'}</p></div>${tagNotes(q)}${sec('tex')}</div>`+
+    `<div class="ckintro"><div class="rv">${q.photo?photoPair(q.photo,q,'tagsw-q'+i):itemThumb(q)}</div>${wbNote(q,i)??''}<p class="shelp ckhelp">${q.manual||!q.ai?'Set the type and colors, then confirm. A close-up is optional.':'These were filled in automatically. Check each part, or fix it.'}</p></div>${tagNotes(q)}${sec('tex')}</div>`+
     `<div class="ckcol">${sec('type')}${sec('lk')}${sec('colors')}${sec('pattern')}${sec('fabric')}${sec('more')}</div></div>`+
     `${inSheet?'':`<div class="ckfoot">${ckLeftLine(q,secs)}<div class="btns">${confBtn(q,i)}<button data-act="cardSkip" ${cardAt(q)}>${q.manual?'Cancel':'Skip'}</button></div></div>`}${q.manual?'':`<small class="ckai">${aiLabel(q)}</small>`}</div>`}
-const confBtn=(q,i)=>`<button class="pri" id="qconf-${i}" data-act="cardSave" ${cardAt(q)}${cardReading(q)?' disabled title="Claude is still reading this item"':q.saving||saveAllOn?' disabled':''}>${qtyLabel(q)}</button>`;
+const confBtn=(q,i)=>`<button class="pri" id="qconf-${i}" data-act="cardSave" ${cardAt(q)}${cardReading(q)?' disabled title="This item is still being read"':q.saving||saveAllOn?' disabled':''}>${qtyLabel(q)}</button>`;
 /* the cards that are not (yet) a form: being read, a "Several items" photo that couldn't be read, a file that couldn't be opened,
    and a photo nobody read, which asks for its type first */
 const busyCard=q=>`<div class="card" data-q="${esc(q.id)}"><span class="spin" aria-hidden="true"></span>${q.multiBusy?`Finding every item in the photo… (this can take up to a minute) <button type="button" data-act="cardSkip" ${cardAt(q)}>Cancel</button>`:`Reading the photo…${q.abort?` <button type="button" class="stopread" data-act="cardStop" ${cardAt(q)}>Stop</button>`:''}`}</div>`;
 const multiErrCard=q=>`<div class="card" data-q="${esc(q.id)}"><div class="tagfail" role="alert"><p><b>${q.multiCut?'This photo wasn’t read.':'The items in this photo weren’t found.'}</b> ${esc(q.multiErr)}</p></div><div class="btns">${inviteOver()?'':`<button type="button" class="pri" data-act="cardMultiAgain" ${cardAt(q)}>Try again</button>`}<button type="button" data-act="cardSkip" ${cardAt(q)}>Dismiss</button></div></div>`;
 const errCard=q=>`<div class="card" data-q="${esc(q.id)}" role="alert"><p>${q.err==='small'?`This picture is too small to read (${(q.errWh||[]).join('×')} pixels). Use a larger photo of the item.`:'That photo couldn’t be opened. Try a JPEG or PNG, or fill the item in by hand.'}</p><div class="btns"><button type="button" data-act="cardByHand" ${cardAt(q)}>Fill it in by hand</button><button type="button" data-act="cardSkip" ${cardAt(q)}>Dismiss</button></div></div>`;
-function typeCard(q,i){const none=!isConnected();   // (an ended invitation reads nothing either)
+function typeCard(q,i){const none=!readLive();   // (an ended invitation reads nothing either)
   return `<div class="card typeask" data-q="${esc(q.id)}">${tagFailNote(q)}${unreadNote(q,qh(q))}<div class="rv">${q.photo?photoPair(q.photo,q,'tagsw-q'+i):''}</div>
 <p class="typeq">${none&&!q.tagErr?'<b>What is it?</b> Photos aren’t read automatically here: pick the type and the color is measured from the photo.':'<b>What is it?</b> Pick the type, then check the colors.'}</p>
 <label>Type <select data-act-change="cardTypePick" ${cardAt(q)} aria-label="Type"><option value="" selected disabled>Choose…</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
 <div class="btns"><button data-act="cardSkip" ${cardAt(q)}>Skip</button></div></div>`}
 /* a photo added while the app wasn't connected yet (an invitation still being checked): once it is, the card offers the reading */
-const unreadNote=(q,i)=>!q.ai&&!q.manual&&!q.tagErr&&!q.busy&&q.tagImg&&isConnected()?`<div class="tagfail"><p>This photo was added before the app was connected, so it wasn’t read.</p><button type="button" class="tagfail-btn" data-act="cardRetryTag" ${cardAt(q)}>Read it now</button></div>`:'';
+const unreadNote=(q,i)=>!q.ai&&!q.manual&&!q.tagErr&&!q.busy&&q.tagImg&&readLive()?`<div class="tagfail"><p>This photo was added before the app was connected, so it wasn’t read.</p><button type="button" class="tagfail-btn" data-act="cardRetryTag" ${cardAt(q)}>Read it now</button></div>`:'';
 /* the card's name, brand and notes (its More section) and Material (fields.js fldRow, notesRow, matRow): each keystroke is kept on the
    card (nothing is redrawn); i: the card's id or place (moved here from wardrobe.js, the restructure S3c, 2026-11-26) */
 /** @param {*} i @param {*} k @param {*} v */ function setQField(i,k,v){const q=cardOf(i);if(!q||!WARD_FIELDS.includes(k))return;v=String(v??'').slice(0,WARD_MAX[k]);if(v.trim())q[k]=v;else delete q[k];

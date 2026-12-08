@@ -28,7 +28,7 @@ module.exports=async({ok,chromium,url,settle,ROOT})=>{
       ok(await p.evaluate(()=>HOOK.appVersion())===swVer,`appVersion() is the number in sw.js (${swVer})`);
       await about(p);
       ok(await text(p,'#about-ver')==='Version '+swVer&&(await text(p,'#sum-about')).startsWith('Version '+swVer),'About shows "Version '+swVer+'", in its summary too');
-      ok(await p.evaluate(()=>HOOK.SET_CATS[HOOK.SET_CATS.length-1]==='about'&&HOOK.$('#sc-about').classList.contains('open')&&HOOK.$('#sc-connection').nextElementSibling.id==='sc-about'),'About is the last Settings category, after Connection');
+      ok(await p.evaluate(()=>HOOK.SET_CATS[HOOK.SET_CATS.length-1]==='about'&&HOOK.$('#sc-about').classList.contains('open')&&HOOK.$('#sc-privacy').nextElementSibling.id==='sc-about'),'About is the last Settings category, after Privacy');
       await p.click('#about-check');await p.waitForFunction(()=>/latest/.test(HOOK.$('#about-status').textContent));
       ok(await p.evaluate(()=>HOOK.$('#about-update').hidden&&getComputedStyle(HOOK.$('#about-update')).display==='none'&&!/new version/.test(HOOK.$('#toast').textContent)),'Check for updates: "You have the latest version", no Update button, no prompt');
       ok(await p.evaluate(()=>{const b=HOOK.$('#about-check').getBoundingClientRect();return b.height>=44&&document.documentElement.scrollWidth<=innerWidth}),'44px controls, no sideways scroll');

@@ -20,7 +20,7 @@ const CK_OPEN={};   // (CK_OPEN['*'], when set, is the default of every section 
 const ckIsOpen=(scope,k,def)=>{const v=CK_OPEN[scope+'|'+k];return v===undefined?(CK_OPEN['*']===undefined?!!def:!!CK_OPEN['*']):v};
 const CK_ICON={good:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',warn:'<b aria-hidden="true">!</b>',
   ai:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z"/></svg>',opt:'',todo:''};
-const CK_SAY={good:'Done',warn:'Worth a look',ai:'Claude suggests',opt:'Optional',todo:'Not checked yet'};
+const CK_SAY={good:'Done',warn:'Worth a look',ai:'Suggested',opt:'Optional',todo:'Not checked yet'};
 const ckMark=m=>`<span class="ckm ck-${m}" role="img" aria-label="${CK_SAY[m]||''}">${CK_ICON[m]||''}</span>`;
 /* o: {mark, title, sum (HTML), body (HTML), open (the default), id, cls} */
 function ckSec(scope,k,o){const open=ckIsOpen(scope,k,o.open);
@@ -42,7 +42,7 @@ function accRow(src,ref,it){const a=accentsOf(it);if(!a.length&&!lookHasPat(it.t
   return `<div class="accrow" role="group" aria-label="Also has"><span class="acclab">Also has</span><span class="accchips">${a.map(chip).join('')}`+
     `${a.length<ACCENT_MAX?`<button type="button" class="accadd" data-act="accAddTap" ${r} aria-haspopup="dialog">+ Add a color</button>`:''}</span></div>`}
 /* how sure Claude was, in words */
-const ckSure=c=>c==='high'?'Claude is sure':c==='medium'?'Claude is fairly sure':c==='low'?'Claude isn’t sure':'';
+const ckSure=c=>c==='high'?'Sure':c==='medium'?'Fairly sure':c==='low'?'Not sure':'';
 
 /* ---- the close-up beside the drawing ("Look & compare" on the item sheet, "Texture match" on the Add card).
    The close-up on the left, the drawing on the right, the same size and the same crop; "Close-up" top left, "Drawn" top right, "White

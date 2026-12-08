@@ -80,7 +80,7 @@ async function run(eng,browser,{ok,url,settle}){const T=eng+': ';
     // ================= (3) the hint's wording and link =================
     for(const k of ['primaryColor','pattern']){
       await p.evaluate(()=>{HOOK.CK_OPEN['e|pics']=false});const h=await hint('s1',k);
-      ok(!!h&&/Add a close-up in Pictures, at the bottom and Claude can (read the colors|name the pattern)\./.test(h)&&!/under the photos/.test(h),T+`a suit with no close-up, ${k}: the hint points to Pictures, at the bottom (${h})`)}
+      ok(!!h&&/Add a close-up in Pictures, at the bottom and it can (read the colors|name the pattern)\./.test(h)&&!/under the photos/.test(h),T+`a suit with no close-up, ${k}: the hint points to Pictures, at the bottom (${h})`)}
     await p.evaluate(()=>{HOOK.CK_OPEN['e|pics']=false});await openItemPick(p,'s1','pattern',false);
     ok(await p.evaluate(()=>!document.querySelector('#item-view.on .ivpics').classList.contains('open')),T+'(Pictures starts folded)');
     await p.click('#col-sheet .cpgopics');await settle(p,700);
@@ -91,7 +91,7 @@ async function run(eng,browser,{ok,url,settle}){const T=eng+': ';
       return {sheet:document.querySelector('#col-sheet').classList.contains('on'),open:!!(s&&s.classList.contains('open')),seen:!!r&&r.height>0&&r.top>=0&&r.bottom<=innerHeight}});
     ok(!e2.sheet&&e2.open&&e2.seen,T+`the link closes the picker, opens Pictures and shows its Close-up button (${JSON.stringify(e2)})`);
     e2=await p.evaluate(()=>{const c=HOOK.colPick;HOOK.colPick={src:'q'};try{return HOOK.cpAskHint('name the pattern')}finally{HOOK.colPick=c}});
-    ok(/Add a close-up and Claude can name the pattern/.test(e2)&&!/cpgopics|Pictures/.test(e2),T+'on the Add card the hint names no place and has no link');
+    ok(/Add a close-up and it can name the pattern/.test(e2)&&!/cpgopics|Pictures/.test(e2),T+'on the Add card the hint names no place and has no link');
     // ================= (4) cargo pants =================
     await p.evaluate(()=>{HOOK.closeColPick();HOOK.openItem('p1')});await settle(p,150);
     e2=await p.evaluate(()=>{const s=[...document.querySelectorAll('#item-view.on select')].find(x=>x.dataset.f==='trouserKind');

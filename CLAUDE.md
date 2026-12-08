@@ -118,7 +118,7 @@
 
 #### modules and globals
 - a page file reads another's names only by `import {…} from './x.js';` (after its bus.js import) or through bus.js
-- only start.js's `startUp` goes on `globalThis` from a module; `tests/bridge.test.js` `GLOBALS` lists the 22 page globals with reasons: `startUp`, `appReady`, `startBusy`, `dwEntry`, `dwLoad`, `outfitMannequinSvg`, `mqData`, `MQ_RAW`, `DW_MERGE`, test switches (`ASM_CM_SIZE`, `ASM_NO_WORKER`, `ASM_TEST_OFF`, `DW_ANDROID`, `DW_BROWSER`, `DW_IOS`, `DW_STANDALONE`, `SETT_DEBUG`, `SETUP_AUTO`, `SYNC_OLD`, `SYNC_SEND_TEST`, `TEST_PLAN`) and `HOOK`; fails on an unlisted or unused one; merge.js's top-level names are page globals too
+- only start.js's `startUp` goes on `globalThis` from a module; `tests/bridge.test.js` `GLOBALS` lists the 23 page globals with reasons: `startUp`, `appReady`, `startBusy`, `dwEntry`, `dwLoad`, `outfitMannequinSvg`, `mqData`, `MQ_RAW`, `DW_MERGE`, test switches (`AI_TEST_OK`, `ASM_CM_SIZE`, `ASM_NO_WORKER`, `ASM_TEST_OFF`, `DW_ANDROID`, `DW_BROWSER`, `DW_IOS`, `DW_STANDALONE`, `SETT_DEBUG`, `SETUP_AUTO`, `SYNC_OLD`, `SYNC_SEND_TEST`, `TEST_PLAN`) and `HOOK`; fails on an unlisted or unused one; merge.js's top-level names are page globals too
 - `typeof` reads only for globals that may be missing: browser features (`ResizeObserver`, `AbortController`, `OffscreenCanvas` …), `outfitMannequinSvg`, merge.js's names (core.js `setHash`) and the painter's listed functions (their text is the fingerprint)
 - tests and tools reach module names only through `HOOK`: each file's `globalThis.HOOK=` line holds test-only names (getters, setters where a test assigns); the app never reads it; `BARE_READS_CHECK` fails a bare global read; `READS_KEPT` lists test files running an older build
 - an app file never assigns another's top-level name: it calls the owner's setter (`setWardrobe`, `setSel`, `setView`, `setEditing`, `setRestoring`, `setAsmOut`, `setWeather`, `setDbConn` …); imported `let`s are read live
@@ -219,15 +219,15 @@
 - `serve(name, fn)` (last wins; non-functions ignored); `ask(name, ...args)` answers, or `undefined` if unserved; `askFor` is `ask` for files that also use app.js's `ask()` (the server request); `served(name)`; errors reach the caller
 - `need` / `needFn(name)` throw a ReferenceError when unserved (only before the server ran, e.g. a tap while loading); the 10: app.js's `toast` and `tell`, nav.js's `today-draw` (router `today:needFn('today-draw')`), photo-keys.js's `meta-put` and `txs`, ui.js's `settings-close`, `picker-close`, `cat-toggle`, `settings-extras`, `settings-open`
 - each owner serves in one line near its file's end; bus.test `SOCKETS` lists server, askers and purpose, and fails on an unlisted socket, other servers or askers, two servers, or one never asked
-- the 37 sockets and why each isn't an import:
-  - rule 1 (lower layer or later tag): app.js's `toast`, `tell`, `kit-user-edit`; ui.js's of account.js (`invite-checking`, `acct-why`, `connect-link`, `acct-fail-text`), add-sheet.js (`nps-id`, `nps-inert`, `nps-asking`, `nps-cancel`), settings.js and history.js; pattern-read.js's `limit-note`; safety.js's `app-version`; days.js's `remind-soon`; nav.js's `add-draw`, `today-draw`, `item-open`, `item-draw`; toast.js's `item-open`; the painter's `refresh-today`, `plan-on`; sync.js's `today-busy`
+- the 38 sockets and why each isn't an import:
+  - rule 1 (lower layer or later tag): app.js's `toast`, `tell`, `kit-user-edit`; ui.js's `ai-consent` (app.js `aiGate`) and those of account.js (`invite-checking`, `acct-why`, `connect-link`, `acct-fail-text`), add-sheet.js (`nps-id`, `nps-inert`, `nps-asking`, `nps-cancel`), settings.js and history.js; pattern-read.js's `limit-note`; safety.js's `app-version`; days.js's `remind-soon`; nav.js's `add-draw`, `today-draw`, `item-open`, `item-draw`; toast.js's `item-open`; the painter's `refresh-today`, `plan-on`; sync.js's `today-busy`
   - `add-keep` (pattern-read.js, toast.js) and `kit-quiet` (add-keep.js): add-keep.js's import of add.js would stop being a cycle's way back
   - `sync-soon` (app.js, days.js, locks.js), `sync-redraw` (pattern-read.js), `backed-up-words` (ui.js): importing sync.js early would run 40+ files elsewhere
   - care.js's `remind-soon`: remind.js would run before wardrobe.js and the hide-time reminder copy would beat a just-typed name's save
   - checklist.js's `item-open`/`item-draw`: an import would move photos.js and sync.js
   - photo-keys.js's `meta-put`, `txs`, `ended-answer`, `invite-ended`: lab/gl-bench.html runs photo-keys.js without app.js
   - `load-failed` (assemble.js → toast.js): rule 3; `look-on`: optional by design
-- `types/sockets.d.ts` types the registry: `interface Sockets` (37, each the served function's type), `interface Needs` (10), `interface Hooks` (6), `interface Slots`; written by `node tools/sockets-dts.js` (untypable inline arrows in `WRITTEN`; `--check` prints counts); never loaded
+- `types/sockets.d.ts` types the registry: `interface Sockets` (38, each the served function's type), `interface Needs` (10), `interface Hooks` (6), `interface Slots`; written by `node tools/sockets-dts.js` (untypable inline arrows in `WRITTEN`; `--check` prints counts); never loaded
 - bus.js's JSDoc types every call: names `keyof Sockets` / `keyof Needs`, arguments `Args<Sockets[K]>`, answers `ReturnType<…>`; `npm run typecheck` (0 errors) catches wrong names, arguments, answer fields; `Args<F>` turns `any` params into `{}` so a missing argument is caught despite non-strict tsconfig
 - served functions with parameters carry inline `@param` JSDoc (optional where callers pass fewer); a `let` starting null types as `any`
 - to add a socket (only where no import is allowed): export the function, `serve('name', fn)` at the file's end, ask it, add its `SOCKETS` row, run `node tools/sockets-dts.js`, then `npm run typecheck`
@@ -679,7 +679,7 @@
 - without touch: a label around a file input carrying the attributes; on touch (`cuTouch()`: `pointer: coarse`) a button with `data-act="cuBtnTap"`, `data-mode`, `data-cloth`, `data-rm`: `cuBtnTap` reads the names back (`actChange`, `el.dataset.rm`), finds the handlers in `ACTS` and opens `closeupPick`
 - a close-up file handler is function(el, ev, f) and hands the file on with `cuGot` (the chooser's file, or without touch the field's first file, then the field is emptied); the five: add-card.js `cardCuFile`, item-photo.js `photoCuFile`, colpick-new.js `cnRetakeFile`, colpick-read.js `rdRetakeFile`, look.js `lkCuFileQ`
 - `closeupPick(o)` still takes functions (`file`, `remove`): colpick-read.js and tests call it directly
-- `closeupPick` opens `#cu-sheet` (under a question, over the color sheet): cloth-and-paper drawing, `CU_COPY` titles (mode 'read': "Close-up for Claude"), Take close-up (`#cu-take`, `capture="environment"`), Choose from photos (`#cu-lib`), Remove (`#cu-rm`, only with `remove`), Cancel; choices are labels around file inputs (iPhone blocks a click from code); Cancel, outside tap, Escape and Back (`backBorrow('cu')`, `closeupBack`) change nothing; `tests/closeupsheet.test.js`
+- `closeupPick` opens `#cu-sheet` (under a question, over the color sheet): cloth-and-paper drawing, `CU_COPY` titles (mode 'read': "Close-up to read"), Take close-up (`#cu-take`, `capture="environment"`), Choose from photos (`#cu-lib`), Remove (`#cu-rm`, only with `remove`), Cancel; choices are labels around file inputs (iPhone blocks a click from code); Cancel, outside tap, Escape and Back (`backBorrow('cu')`, `closeupBack`) change nothing; `tests/closeupsheet.test.js`
 
 #### Box folds
 - the score box and pieces list fold like the month (`boxUnfold`/`boxFold`, `.bfast`, `.bshut`): laid out once, rows lifted last first (`.blift`, `.bli`, `--bi`, `--bn`, `BOX_LIFT` 20 ms), `box._fa` holds animations (`boxStop`); `tests/folds.test.js`
@@ -726,13 +726,23 @@
 - `ask` with an out object puts that call's own failure in `out.err` ({note, why, net}): the first tag, Try again (safety.js `tagFailed`), tagging again and Ask Claude read their own reason, not the shared `aiError` / `tagWhy` / `tagNetLast` (still set for the Add page's note)
 - `ask` with a signal: an `AbortError` sets no `aiError`
 - `normTag` keeps Claude's `material` (`matTag` -> {key, conf, why}) when on the type's list or the person's own (any confidence), or a new one the worker flagged new at medium or high with a valid name
-- no model name anywhere a tester reads: cards say "Tagged by Claude." (`aiLabel`)
+- no product or model name anywhere a tester reads: cards say "Tagged automatically." (`aiLabel`); only the consent sheet, Settings → Privacy, About's privacy note and privacy.html name Anthropic (and OpenAI for item pictures)
 - dropdown labels start with a capital (`cap1`)
 - the Add card's dropdowns (`S`) write `data-act-change="cardSel"`, the card's `cardAt(q)` and `data-f`; `cardSel` is add-card.js's
 
 #### Ended invitations
 - holds `inviteEnded`, `endedAnswer`, `endedTold`, `ENDED`, `ENDED_NEW`, `ENDED_GONE`: `endedAnswer(status, j)` is 403 'invite off', or 'forbidden token' on a tester's phone; the one-time message names a replaced link or deleted account
 - with an ended code `ask()` sends no photo; tagging.js `claudePattern`, add.js `addMulti`, add-paste.js `fetchPhoto` don't call
+
+#### The AI-sharing consent (option B, the owner's pick)
+- core.js holds it: localStorage `ai_read` (Anthropic reads photos, close-ups, descriptions) and `ai_pics` (OpenAI item pictures), '1' / '0' / unset (`aiPref`, `aiOk`, `aiOff`, `aiSet`); `readLive()` = connected and reading not off; `READ_OFF` is the one "Photo reading is off (Settings → Privacy)." sentence
+- `aiGate(kind)` (app.js) before every sending point: given → true; off → false; unset → asks ui.js's sheet (socket `ai-consent`) and waits; nothing is sent before the answer
+- the `fetch` hook is the backstop: a POST to /, /tag-many, /pattern, /describe ('read') or /render ('pics') without its consent rejects with an Error marked `dwConsent` (`aiKindFor`, `aiRefused`)
+- refused reading behaves as no connection on Add: `ask()` returns null without an error, the card asks for its type; "Several items" says reading is off with "Turn it on" (`addPrivTap`)
+- the sheet (ui.js `aiConsentSheet`, `#aic-sheet`, `aicAnswer`): "Let AI read your photos?", rows Anthropic / OpenAI only on Generate item pictures / your backup / no ads, no tracking; Allow sets both on, Not now both off; Escape, Back or a swipe store nothing
+- Settings → Privacy (`#sc-privacy`, `renderPrivacyUI`, `privSwTap`, `privSummary`): a switch each (`#priv-read`, `#priv-pics`) and the privacy policy link; pictures off hides Generate item pictures (photos.js `renderItemPicUI`)
+- tests count the consent as given while unanswered: `window.AI_TEST_OK` (tests/run.js `AI_OK`, replay phone.js unless `openPhone({aiAsk:true})`); `module.exports.aiConsent=true` leaves it out (`tests/aiconsent.test.js`, both engines); replay CR-8-01 proves nothing reaches Anthropic or OpenAI before the answer or past a switch
+- server sentences naming Claude reach non-owners in neutral words (ui.js `plainErr` → `aiWords`); the worker is unchanged
 
 #### Storage
 - IndexedDB: items, day history, settings; generated photos in `meta` as render:<combination key>
@@ -745,8 +755,8 @@
 
 #### The busy pill
 - every POST to the worker's AI endpoints (/ tagging, /tag-many, /pattern, /describe, /render and item pictures, not mode 'queue') is caught by a `fetch` hook (`busyLabelFor`) showing `#busy`, a spinning pill above the tab bar naming what runs (`busyStart`/`renderBusy`); photos waiting in the background queue show there too
-- /describe shows "Claude is reading the color and texture…" (what 'both'), "Claude is working out the weave…" (pattern) or "Claude is finding the shade…"
-- `.spin` is the ring, also in "Generating photo…", the Add card's busy state and "Claude is reading the pattern…"
+- /describe shows "Reading the color and texture…" (what 'both'), "Working out the weave…" (pattern) or "Finding the shade…"
+- `.spin` is the ring, also in "Generating photo…", the Add card's busy state and "Reading the pattern…"
 
 #### The tab bar
 - compact so picture and tiles fit one screen: 44 px buttons (`nav button`), only `--navpad` (home-indicator inset minus 18 px) below; `--navh` is its height, used by body padding and the toast

@@ -1,8 +1,8 @@
 /* Daily Wardrobe: "Read color and texture from close-up", the reading sheet (split from colpick.js, R2-b, 2026-11-30: code moved unchanged; colpick.js imports it last and re-exports its names, so no importer changed) */
 import {emit,runHooks} from './bus.js';
-import {COLORS,CUSTOM_COL,CUSTOM_PAT,LUMS,TEXTURE_TYPES,TYPES,accentsFor,accentsOf,colName,colNameTaken,isConnected,items,matTypeOne,matTypeWord,matsFor,normPat,ownColFind,ownMatName,ownMats,ownPatFind,paperCloth,patBase,patName,patNameTaken,primaryCol,settings,esc} from './core.js';
+import {COLORS,CUSTOM_COL,CUSTOM_PAT,LUMS,TEXTURE_TYPES,TYPES,accentsFor,accentsOf,colName,colNameTaken,isConnected,items,matTypeOne,matTypeWord,matsFor,normPat,ownColFind,ownMatName,ownMats,ownPatFind,paperCloth,patBase,patName,patNameTaken,primaryCol,settings,esc,aiOff,READ_OFF} from './core.js';
 import {srcOk} from './photo-keys.js';
-import {cap1,editing,generateSwatch,put,queue,refreshSwatch} from './app.js';
+import {cap1,editing,generateSwatch,put,queue,refreshSwatch,aiGate} from './app.js';
 import {addKeep} from './add-keep.js';
 import {planDirty} from './today-plan.js';
 import {paperCopy,paperNow,paperOf} from './measure.js';
@@ -40,10 +40,10 @@ const RD_COLF=['primaryColor','color','shade','newColor'];
 const RD_PATF=['pattern','sett','stripes','patternSpec','weave','newPattern'];
 const rdItem=(src,id)=>src==='q'?queue.find(x=>x&&x.id===id):items.find(x=>x.id===id);
 /* why the button can't read now ('' when it can): no connection, or a tester with fewer than 2 lookups left */
-function rdOff(){if(!isConnected())return NEED_CONN;const l=!showCost()?cnLeft():null;if(!l||l.left>=RD_LOOKUPS)return '';
+function rdOff(){if(!isConnected())return NEED_CONN;if(aiOff('read'))return READ_OFF;const l=!showCost()?cnLeft():null;if(!l||l.left>=RD_LOOKUPS)return '';
   return l.left?'Reading color and texture takes 2 lookups and you have 1 left today. They start again at midnight UTC.':`Today’s ${l.cap} color and pattern lookups are used up. They start again at midnight UTC.`}
 /* the cost: the owner the cents (readEstimate, tag-request.js), a tester "2 lookups · N of M left today" (no cents for testers) */
-function rdCost(){if(!isConnected())return 'Connect in ⚙ Settings first.';
+function rdCost(){if(!isConnected())return 'Connect in ⚙ Settings first.';if(aiOff('read'))return READ_OFF;
   if(!showCost()){const l=cnLeft();return l?`2 lookups · ${l.left} of ${l.cap} left today`:'2 lookups'}
   return `About ${Math.max(1,Math.round(readEstimate()*100))}¢`}
 const rdCostLine=()=>`<small class="rdcost">${esc(rdCost())}</small>`;
@@ -65,7 +65,8 @@ async function rdWithClose(src,id,f){if(!f)return;const was=(rdItem(src,id)||{})
   const it=rdItem(src,id);if(it&&it.texture&&it.texture!==was)rdRun(src,id)}
 function rdRetake(f){const me=rd;if(me)rdWithClose(me.src,me.id,f)}
 /* ask: {what:'both'} with the close-up as the New color sheet sends it (paperCopy: white-balanced from the paper, wb true; as taken, wb false) */
-async function rdRun(src,id){const it=rdItem(src,id);if(!it||!it.texture)return;if(rd&&rd.ac)try{rd.ac.abort()}catch{}
+async function rdRun(src,id){if(!await aiGate('read'))return;   // the consent first (app.js aiGate): nothing is sent, and no sheet opens, before it
+  const it=rdItem(src,id);if(!it||!it.texture)return;if(rd&&rd.ac)try{rd.ac.abort()}catch{}
   const me=rd=/** @type {{src: any, id: any, run: number, state: string, c: any, p: any, sent: any, ac: AbortController, [k: string]: any}} */({src,id,run:Date.now()+Math.random(),state:'busy',c:null,p:null,sent:null,ac:typeof AbortController==='function'?new AbortController():null});
   rdOpen();rdRender();
   const body={what:'both',type:it.type,colours:{main:primaryCol(it),second:it.secondaryColor||null,third:it.tertiaryColor||null},pattern:normPat(it.type,it.pattern),custom:settings.custom||{}};
@@ -143,17 +144,17 @@ const rdPaperHtml=pr=>!pr?'':pr.ref?'<span class="rdpaper ok" id="rd-paper">✓ 
 const rdRetakeHtml=it=>closeupBtn({label:'Retake close-up',cls:'linkbtn wbretake',mode:'retake',act:' data-act-change="rdRetakeFile"',cloth:paperCloth(it)});
 function rdLightNote(it,me){const s=me.sent;if(!s||s.wb!==false)return '';
   return s.warm?`<div class="cnwarm" id="rd-warm" role="note"><span aria-hidden="true">☀︎</span><span>Taken in warm light — the color may be yellower than the cloth; add white paper for a truer color.<br>${rdRetakeHtml(it)}</span></div>`
-    :`<p class="cnwhy cnnopaper" id="rd-warm">No white paper in the close-up, so this shade is Claude’s best guess from the photo as taken. ${rdRetakeHtml(it)}</p>`}
+    :`<p class="cnwhy cnnopaper" id="rd-warm">No white paper in the close-up, so this shade is a best guess from the photo as taken. ${rdRetakeHtml(it)}</p>`}
 function rdNaCard(it,h,x){const what=h==='c'?'color':'weave';
-  if(x.na==='several')return `<div class="rdcard na" id="rd-col"><span class="cneyebrow">Color</span><p class="cnwhy" id="rd-several"><b>This cloth has several colors.</b> Claude didn’t name one main color, so ${esc(cap1(colName(primaryCol(it))))} stays${rd&&rd.a?'; the colors it saw are under Also has':''}.</p></div>`;
-  return `<div class="rdcard na" id="${h==='c'?'rd-col':'rd-pat'}"><span class="cneyebrow">${h==='c'?'Color':'Pattern &amp; texture'}</span><p class="cnwhy">${x.na==='cloth'?`That doesn’t look like a close-up of cloth. ${rdRetakeHtml(it)}`:`Claude couldn’t read the ${what} this time.`}</p></div>`}
+  if(x.na==='several')return `<div class="rdcard na" id="rd-col"><span class="cneyebrow">Color</span><p class="cnwhy" id="rd-several"><b>This cloth has several colors.</b> No one main color was named, so ${esc(cap1(colName(primaryCol(it))))} stays${rd&&rd.a?'; the colors it saw are under Also has':''}.</p></div>`;
+  return `<div class="rdcard na" id="${h==='c'?'rd-col':'rd-pat'}"><span class="cneyebrow">${h==='c'?'Color':'Pattern &amp; texture'}</span><p class="cnwhy">${x.na==='cloth'?`That doesn’t look like a close-up of cloth. ${rdRetakeHtml(it)}`:`The ${what} couldn’t be read this time.`}</p></div>`}
 function rdDoneCard(it,h,x){const id=h==='c'?'rd-col':'rd-pat',cur=h==='c'?cap1(colName(primaryCol(it))):cap1(patName(normPat(it.type,it.pattern)));
   const sw=h==='c'?`<span class="cnresw rdsm" style="background:${COLORS[primaryCol(it)]||'transparent'}"></span>`:`<span class="cnresw cnresp rdsm">${swatchSVG(it,true)}</span>`;
   return `<div class="rdcard done" id="${esc(id)}">${sw}<span class="rddtx"><span class="cneyebrow">${h==='c'?'Color':'Pattern &amp; texture'}</span><b>${x.done==='keep'?`Kept ${esc(cur)}`:`${esc(x.usedName||cur)} set`}</b></span>${x.done==='keep'?`<button type="button" class="rdlink" data-act="rdChangeTap" data-h="${h}">Change</button>`:`<button type="button" class="rdlink" id="${id}-undo" data-act="rdUndoTap" data-h="${h}">Undo</button>`}</div>`}
 function rdColCard(it,me){const x=me.c;if(x.na)return rdNaCard(it,'c',x);if(x.done)return rdDoneCard(it,'c',x);
   const cur=primaryCol(it),curN=cap1(colName(cur)),ex=x.ex,exN=ex?cap1(colName(ex)):'',d=x.d,word=cnDWord(d),r=x.r,why=r.why?`<p class="cnwhy">“${esc(r.why)}”</p>`:'';
   const keep=`<button type="button" class="cpaskbtn ghost" id="rd-ckeep" data-act="rdKeepTap" data-h="c">Keep ${esc(curN)}</button>`;
-  if(x.dup)return `<div class="rdcard" id="rd-col"><div class="cnreshd"><span class="cnresw" style="background:${COLORS[ex]}"></span><span><span class="cneyebrow">Color <span class="rdtag have">You have it</span></span><b>That’s your ${esc(exN)}</b><small>Claude’s ${esc(x.name)} (${x.hex.toUpperCase()}) is ${d.toFixed(1)} ΔE from ${esc(exN)}: ${word}.</small></span></div>
+  if(x.dup)return `<div class="rdcard" id="rd-col"><div class="cnreshd"><span class="cnresw" style="background:${COLORS[ex]}"></span><span><span class="cneyebrow">Color <span class="rdtag have">You have it</span></span><b>That’s your ${esc(exN)}</b><small>${esc(cap1(x.name))} (${x.hex.toUpperCase()}) is ${d.toFixed(1)} ΔE from ${esc(exN)}: ${word}.</small></span></div>
 <ul class="cnfacts"><li><span>Now</span><span class="cnch" style="background:${COLORS[cur]||'transparent'}"></span><span>${esc(curN)}</span></li><li><span>In outfits</span><span class="cnch" style="background:${COLORS[r.plansAs]||COLORS[ex]}"></span><span>behaves like <b>${esc(cap1(colName(COLORS[r.plansAs]?r.plansAs:ex)))}</b></span></li></ul>${rdLightNote(it,me)}${why}
 <div class="rdbtns">${ex===cur?keep:`${keep}<button type="button" class="cpaskbtn" id="rd-cuse" data-act="rdUseTap" data-h="c" data-how="existing">Use ${esc(exN)}</button>`}</div><button type="button" class="rdalt" id="rd-calt" data-act="rdUseTap" data-h="c" data-how="new">Add ${esc(x.name)} as a new color instead</button></div>`;
   return `<div class="rdcard" id="rd-col"><div class="cnreshd"><span class="cnresw" style="background:${x.hex}"></span><span><span class="cneyebrow">Color <span class="rdtag">New</span></span><b>${esc(x.name)}</b><small>${x.hex.toUpperCase()} · ${esc(r.confidence||'medium')} confidence</small></span></div>
@@ -167,7 +168,7 @@ function rdPatCard(it,me){const x=me.p;if(x.na)return rdNaCard(it,'p',x);if(x.do
   const cur=normPat(it.type,it.pattern),curN=cap1(patName(cur)),r=x.r,ex=x.ex,have=x.reuse,base=have?ex:rdPatBase(it,x),col=me.c&&!me.c.na&&!me.c.done?rdPreview(it,{c:me.c}):{};
   const sw=rdDraw(it,{...col,...(have?{pat:ex}:x.look?{look:x.look,base,name:x.name}:{pat:base})},true),g=!have&&x.look&&x.look.tex&&x.look.tex.grid;
   const plain=[...STRIPE_PATS,...CHECK_PATS,...MOTIF_PATS,'houndstooth','paisley','tonal-check'].includes(patBase(base))?'counts as a pattern':'counts as plain';
-  const from=have||!x.look?`the ${esc(patName(base))} drawing, in your colors`:g?'Claude’s weave map, in your colors':x.look.motif?'Claude’s figure, in your colors':x.look.layout==='stripes'?'Claude’s stripes, in your colors':'Claude’s check, in your colors';
+  const from=have||!x.look?`the ${esc(patName(base))} drawing, in your colors`:g?'a weave map, in your colors':x.look.motif?'its figure, in your colors':x.look.layout==='stripes'?'its stripes, in your colors':'its check, in your colors';
   const bmp=g?`<span class="cnde"><span class="cnbmp" aria-hidden="true" style="grid-template-columns:repeat(${g[0].length},7px)">${g.join('').split('').map(c=>`<i class="${c==='1'?'on':''}"></i>`).join('')}</span></span>`:'';
   const keep=`<button type="button" class="cpaskbtn ghost" id="rd-pkeep" data-act="rdKeepTap" data-h="p">Keep ${esc(curN)}</button>`,nm=have?cap1(patName(ex)):x.name;
   const btns=have&&ex===cur?keep:`${keep}<button type="button" class="cpaskbtn" id="rd-puse" data-act="rdUseTap" data-h="p" data-how="${have?'existing':'new'}">Use ${esc(nm)}</button>`;
@@ -182,11 +183,11 @@ function rdMatCard(it,me){const x=me.m;if(!x)return '';
   if(x.done){const cur=String(it.material||'').trim();return `<div class="rdcard done" id="rd-mat"><span class="rddtx"><span class="cneyebrow">Material</span><b>${x.done==='keep'?(cur?`Kept ${esc(cap1(cur))}`:'Left blank'):`${esc(x.name)} set`}</b></span>${x.done==='keep'?`<button type="button" class="rdlink" data-act="rdChangeTap" data-h="m">Change</button>`:`<button type="button" class="rdlink" id="rd-mat-undo" data-act="rdUndoTap" data-h="m">Undo</button>`}</div>`}
   const why=x.r.why?`<p class="cnwhy">“${esc(x.r.why)}”</p>`:'',yours=x.cur?cap1(x.cur):'';
   const keepB=`<button type="button" class="cpaskbtn ghost" id="rd-mkeep" data-act="rdKeepTap" data-h="m">${yours?`Keep ${esc(yours)}`:'Keep blank'}</button>`;
-  if(x.isNew)return `<div class="rdcard rdmatnew" id="rd-mat"><div class="cnreshd"><span><span class="cneyebrow">Material <span class="rdtag">New</span> <span class="rdtag">${esc(x.r.confidence)} confidence</span></span><b>Claude calls it ${esc(x.key)}</b><small>None of the ${esc(matTypeWord(it.type))} materials fit${yours?`; yours is ${esc(yours)}`:''}.</small></span></div>${why}
+  if(x.isNew)return `<div class="rdcard rdmatnew" id="rd-mat"><div class="cnreshd"><span><span class="cneyebrow">Material <span class="rdtag">New</span> <span class="rdtag">${esc(x.r.confidence)} confidence</span></span><b>It reads as ${esc(x.key)}</b><small>None of the ${esc(matTypeWord(it.type))} materials fit${yours?`; yours is ${esc(yours)}`:''}.</small></span></div>${why}
 <div class="rdbtns">${keepB}<button type="button" class="cpaskbtn" id="rd-muse" data-act="rdUseTap" data-h="m" data-how="add">Add ${esc(x.key)} as a material</button></div><p class="rdfoot">Adding puts it in the list for every ${esc(matTypeOne(it.type))} you add, on all your devices. Use all leaves it.</p></div>`;
-  if(x.guess)return `<div class="rdcard rdmatguess" id="rd-mat"><div class="cnreshd"><span><span class="cneyebrow">Material <span class="rdtag">Guess</span></span><b>Claude’s guess: ${esc(x.key)}</b><small>${x.r.why&&String(x.r.why).length<=60?esc(String(x.r.why).replace(/[.\s]+$/,'')):'Can’t be sure from a photo'}. Use all leaves it.</small></span></div>
+  if(x.guess)return `<div class="rdcard rdmatguess" id="rd-mat"><div class="cnreshd"><span><span class="cneyebrow">Material <span class="rdtag">Guess</span></span><b>Best guess: ${esc(x.key)}</b><small>${x.r.why&&String(x.r.why).length<=60?esc(String(x.r.why).replace(/[.\s]+$/,'')):'Can’t be sure from a photo'}. Use all leaves it.</small></span></div>
 <div class="rdbtns">${keepB}<button type="button" class="cpaskbtn" id="rd-muse" data-act="rdUseTap" data-h="m" data-how="use">Use ${esc(x.key)}</button></div></div>`;
-  return `<div class="rdcard" id="rd-mat"><div class="cnreshd"><span><span class="cneyebrow">Material <span class="rdtag">${esc(x.r.confidence)} confidence</span></span><b>${yours?`Yours: ${esc(yours)} · Claude: ${esc(x.name)}`:`Material: ${esc(x.name)}`}</b>${yours?'<small>Use switches it to Claude’s; Use all keeps yours.</small>':''}</span></div>${why}
+  return `<div class="rdcard" id="rd-mat"><div class="cnreshd"><span><span class="cneyebrow">Material <span class="rdtag">${esc(x.r.confidence)} confidence</span></span><b>${yours?`Yours: ${esc(yours)} · Suggested: ${esc(x.name)}`:`Material: ${esc(x.name)}`}</b>${yours?'<small>Use switches it to the suggestion; Use all keeps yours.</small>':''}</span></div>${why}
 <div class="rdbtns"><button type="button" class="cpaskbtn ghost" id="rd-mkeep" data-act="rdKeepTap" data-h="m">${yours?`Keep ${esc(yours)}`:'Keep blank'}</button><button type="button" class="cpaskbtn" id="rd-muse" data-act="rdUseTap" data-h="m" data-how="use">Use ${esc(x.name)}</button></div></div>`}
 /* the colours beyond the three (accents, 2026-11-16: the colour half's accents, the worker's cleaned list): a fourth card "Also has" with
    Keep / Use these; its Use is part of Use all (like the material's, it only adds what the item doesn't say yet). null when Claude saw none,
@@ -196,7 +197,7 @@ function rdAccOf(it,c){if(!c||c.error||!Array.isArray(c.accents))return null;con
 const rdAccWords=l=>l.map(c=>colName(c).toLowerCase()).join(', ');
 function rdAccCard(it,me){const x=me.a;if(!x)return '';
   if(x.done)return `<div class="rdcard done" id="rd-acc"><span class="rddtx"><span class="cneyebrow">Also has</span><b>${x.done==='keep'?(x.cur.length?`Kept ${esc(rdAccWords(x.cur))}`:'Left out'):`Also has ${esc(rdAccWords(x.list))} set`}</b></span>${x.done==='keep'?`<button type="button" class="rdlink" data-act="rdChangeTap" data-h="a">Change</button>`:`<button type="button" class="rdlink" id="rd-acc-undo" data-act="rdUndoTap" data-h="a">Undo</button>`}</div>`;
-  return `<div class="rdcard" id="rd-acc"><div class="cnreshd"><span><span class="cneyebrow">Also has</span><b>${esc(cap1(rdAccWords(x.list)))}</b><small>Further colors Claude sees in the pattern${x.cur.length?`; the item says ${esc(rdAccWords(x.cur))} now`:''}.</small></span></div>
+  return `<div class="rdcard" id="rd-acc"><div class="cnreshd"><span><span class="cneyebrow">Also has</span><b>${esc(cap1(rdAccWords(x.list)))}</b><small>Further colors seen in the pattern${x.cur.length?`; the item says ${esc(rdAccWords(x.cur))} now`:''}.</small></span></div>
 <div class="accchips rdacc">${x.list.map(c=>`<span class="accchip">${ckChip(c)}<span>${esc(cap1(colName(c)))}</span></span>`).join('')}</div>
 <div class="rdbtns"><button type="button" class="cpaskbtn ghost" id="rd-akeep" data-act="rdKeepTap" data-h="a">${x.cur.length?'Keep the item’s':'Leave out'}</button><button type="button" class="cpaskbtn" id="rd-ause" data-act="rdUseTap" data-h="a" data-how="use">Use these</button></div></div>`}
 async function rdSetAcc(src,id,v){if(src==='q'){const i=queue.findIndex(x=>x&&x.id===id);if(i>=0)await accSet('q',i,v)}else await accSet('e',id,v)}
@@ -207,14 +208,14 @@ function rdBar(it,me){const left=RD_HALVES.filter(h=>me[h]&&!me[h].na&&!me[h].do
   return `<div class="rdbar"><button type="button" class="pri" id="rd-both" data-act="rdBothTap"${me.applying?' disabled':''}>${lab}</button>${left.length?'<small>Nothing changes until you tap. You can undo it after.</small>':''}</div>`}
 function rdRender(top){const me=rd;if(!me)return;const {s}=rdEls(),it=rdItem(me.src,me.id);if(!it){rdClose();return}
   const y=s.scrollTop,pr=paperNow(it),res=me.state==='result';
-  const head=`<div class="rdtop"><span class="rdgrab" aria-hidden="true"></span><div class="rdhead"><b id="rd-title">Claude’s reading</b><button type="button" class="rdx" data-act="rdCloseTap" aria-label="Close">×</button></div>
+  const head=`<div class="rdtop"><span class="rdgrab" aria-hidden="true"></span><div class="rdhead"><b id="rd-title">The reading</b><button type="button" class="rdx" data-act="rdCloseTap" aria-label="Close">×</button></div>
 <div class="rdsrc"><figure><img src="${srcOk(it.texture)}" alt="Your close-up"><figcaption>Close-up</figcaption></figure><figure><div class="rddraw">${rdDraw(it,res?rdPreview(it,me):{})}</div><figcaption>${res?'With both':'Now'}</figcaption></figure>
-<div class="rdmeta"><b>${me.state==='busy'?'Reading your close-up':'Read from your close-up'}</b>${me.state==='busy'?'Two lookups side by side: the color and the weave.':me.m?'Claude gives a color, a weave and the material. Pick any of them.':'Claude gives a color and a weave. Pick either, or both.'}<br>${rdPaperHtml(pr)}</div></div></div>`;
+<div class="rdmeta"><b>${me.state==='busy'?'Reading your close-up':'Read from your close-up'}</b>${me.state==='busy'?'Two lookups side by side: the color and the weave.':me.m?'The reading gives a color, a weave and the material. Pick any of them.':'The reading gives a color and a weave. Pick either, or both.'}<br>${rdPaperHtml(pr)}</div></div></div>`;
   let body='';
-  if(me.state==='busy')body=`<div class="rdbusy" role="status"><span class="spin" aria-hidden="true"></span><span><b>Claude is reading the color and the weave…</b><small>About 15 seconds. Nothing changes until you choose.</small></span></div>
+  if(me.state==='busy')body=`<div class="rdbusy" role="status"><span class="spin" aria-hidden="true"></span><span><b>Reading the color and the weave…</b><small>About 15 seconds. Nothing changes until you choose.</small></span></div>
 <div class="rdbar"><button type="button" class="ghost" id="rd-stop" data-act="rdCloseTap">Stop</button><small>Stopping changes nothing. · <span id="rd-cost">${esc(rdCost())}</span></small></div>`;
   else if(me.state==='limit')body=`<div class="cnlim" id="rd-limit" role="status"><span aria-hidden="true">⏳</span><span><b>${esc(me.limit)}</b>You can still set the color and pattern yourself.</span></div><div class="rdbar"><button type="button" class="pri" data-act="rdCloseTap">Close</button></div>`;
-  else if(me.state==='err')body=`<div class="cnres cnerr" id="rd-err"><div class="cpasktx"><b>Claude couldn’t answer</b><small>The color and weave couldn’t be read just now. Try again later, or set them yourself.${me.detail?` (${esc(me.detail)})`:''}</small></div><div class="cnbtns"><button type="button" class="cpaskbtn" data-act="rdAgainTap">Try again</button></div></div><div class="rdbar"><button type="button" class="ghost" data-act="rdCloseTap">Close</button></div>`;
+  else if(me.state==='err')body=`<div class="cnres cnerr" id="rd-err"><div class="cpasktx"><b>No answer this time</b><small>The color and weave couldn’t be read just now. Try again later, or set them yourself.${me.detail?` (${esc(me.detail)})`:''}</small></div><div class="cnbtns"><button type="button" class="cpaskbtn" data-act="rdAgainTap">Try again</button></div></div><div class="rdbar"><button type="button" class="ghost" data-act="rdCloseTap">Close</button></div>`;
   else body=rdColCard(it,me)+rdAccCard(it,me)+rdPatCard(it,me)+rdMatCard(it,me)+rdBar(it,me);
   s.innerHTML=head+body;s.scrollTop=top?0:y}
 function rdKeep(h){const me=rd;if(!me||!me[h])return;me[h].done='keep';rdAfter()}

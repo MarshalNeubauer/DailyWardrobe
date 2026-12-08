@@ -72,13 +72,13 @@ module.exports=async({ok,chromium,url,settle})=>{
     // ---- working on it
     delay=600;
     const busy=()=>p.evaluate(()=>{const b=document.querySelector('#busy');return b&&b.classList.contains('on')?b.textContent:''});
-    const pr=p.evaluate(()=>HOOK.claudePattern({image:'data:image/png;base64,AA',type:'tie'}));await p.waitForFunction(()=>/Claude is reading/.test(document.querySelector('#busy.on')?.textContent||''),null,{timeout:5000}).catch(()=>{});
+    const pr=p.evaluate(()=>HOOK.claudePattern({image:'data:image/png;base64,AA',type:'tie'}));await p.waitForFunction(()=>/Reading the pattern/.test(document.querySelector('#busy.on')?.textContent||''),null,{timeout:5000}).catch(()=>{});
     const during=await busy();await pr;await p.waitForFunction(()=>!document.querySelector('#busy.on'),null,{timeout:5000}).catch(()=>{});
-    ok(/Claude is reading the pattern/.test(during)&&await p.evaluate(()=>!!document.querySelector('#busy .spin')),`a spinning pill shows while Claude works ("${during}")`);
+    ok(/Reading the pattern/.test(during)&&await p.evaluate(()=>!!document.querySelector('#busy .spin')),`a spinning pill shows while Claude works ("${during}")`);
     ok(await busy()==='','it goes away when the answer comes');
-    const tg=p.evaluate(()=>HOOK.ask('data:image/png;base64,AA',{}));await p.waitForFunction(()=>/tagging/.test(document.querySelector('#busy.on')?.textContent||''),null,{timeout:5000}).catch(()=>{});const tagging=await busy();await tg;
+    const tg=p.evaluate(()=>HOOK.ask('data:image/png;base64,AA',{}));await p.waitForFunction(()=>/Reading the photo/.test(document.querySelector('#busy.on')?.textContent||''),null,{timeout:5000}).catch(()=>{});const tagging=await busy();await tg;
     const iq=p.evaluate(()=>fetch('https://w.test/render',{method:'POST',body:JSON.stringify({mode:'item',key:'c2'})}));await p.waitForFunction(()=>/item picture/.test(document.querySelector('#busy.on')?.textContent||''),null,{timeout:5000}).catch(()=>{});const itemPic=await busy();await iq;
-    ok(/tagging/.test(tagging)&&/item picture/.test(itemPic),`tagging and making an item picture each say so ("${tagging}", "${itemPic}")`);
+    ok(/Reading the photo/.test(tagging)&&/item picture/.test(itemPic),`tagging and making an item picture each say so ("${tagging}", "${itemPic}")`);
     const two=[p.evaluate(()=>HOOK.claudePattern({image:'data:image/png;base64,AA',type:'tie'})),p.evaluate(()=>HOOK.ask('data:image/png;base64,AA',{}))];await p.waitForFunction(()=>/\+1/.test(document.querySelector('#busy.on')?.textContent||''),null,{timeout:5000}).catch(()=>{});const both=await busy();await Promise.all(two);
     ok(/\+1/.test(both),`two at once: the latest, with a count of the rest ("${both}")`);
     const qd=p.evaluate(()=>fetch('https://w.test/render',{method:'POST',body:JSON.stringify({image:'x',key:'c3'})}));await p.waitForTimeout(250);const other=await busy();await qd;

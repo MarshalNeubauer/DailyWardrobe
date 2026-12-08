@@ -111,13 +111,13 @@ module.exports=async({ok,chromium,url,settle,ROOT})=>{
     e=await p.evaluate(()=>({t:((document.querySelector('#toast')||{}).textContent||'')+' '+((document.querySelector('#undo-fab.on')||{getAttribute:()=>''}).getAttribute('aria-label')||''),season:HOOK.itemSeason(HOOK.items.find(i=>i.id==='r1'))}));
     ok(/Material updated/.test(e.t)&&e.season==='cold','Use sets it (flannel: cold weather) and the toast says so, with Undo');
     await p.evaluate(()=>HOOK.rdUndoAll());await p.waitForFunction(()=>!('material' in HOOK.items.find(i=>i.id==='r1')));ok(true,'Undo takes the material off again');
-    S.reply=reply({key:'cotton',confidence:'low',why:'maybe'});await read('r1');e=await sheet();ok(e.mat&&/Claude’s guess: cotton/.test(e.mat)&&/Use cotton/.test(e.mat)&&e.both==='Keep as it is','low confidence (2026-11-16): shown as Claude\'s guess with its own Use; the bar never applies it ('+e.both+')');await p.evaluate(()=>HOOK.rdClose());
+    S.reply=reply({key:'cotton',confidence:'low',why:'maybe'});await read('r1');e=await sheet();ok(e.mat&&/Best guess: cotton/.test(e.mat)&&/Use cotton/.test(e.mat)&&e.both==='Keep as it is','low confidence (2026-11-16): shown as Claude\'s guess with its own Use; the bar never applies it ('+e.both+')');await p.evaluate(()=>HOOK.rdClose());
     S.reply=reply({key:'none',confidence:'low',why:''});await read('r1');e=await sheet();ok(!e.mat,'"none": no card');await p.evaluate(()=>HOOK.rdClose());
     S.reply=reply(null);await read('r1');e=await sheet();ok(!e.mat,'an older worker (no material): no card');await p.evaluate(()=>HOOK.rdClose());
     // a material set by hand: "Yours · Claude", Use all leaves it
     S.reply={colour:{...COL,match:'new',existing:'charcoal',dE:9,name:'smoke',hex:'#55585e',plansAs:'charcoal'},pattern:{...PAT,match:'existing',existing:'twill',name:'twill',plansAs:'twill',material:{key:'flannel',confidence:'medium',why:'Soft nap.'}},model:'stub',lookups:2};
     await read('r2');e=await sheet();
-    ok(/Yours: Wool · Claude: Flannel/.test(e.mat)&&/Keep Wool/.test(e.mat)&&/Use Flannel/.test(e.mat)&&/medium confidence/.test(e.mat),'a material set by hand: "Yours: Wool · Claude: Flannel", Keep Wool / Use Flannel: '+e.mat);
+    ok(/Yours: Wool · Suggested: Flannel/.test(e.mat)&&/Keep Wool/.test(e.mat)&&/Use Flannel/.test(e.mat)&&/medium confidence/.test(e.mat),'a material set by hand: "Yours: Wool · Claude: Flannel", Keep Wool / Use Flannel: '+e.mat);
     ok(e.both==='Use both','with the material yours, the bar is "Use both" (color and pattern)');
     await p.click('#rd-both');await p.waitForFunction(()=>!document.querySelector('#rd-sheet.on'));
     e=await p.evaluate(()=>{const i=HOOK.items.find(x=>x.id==='r2');return {m:i.material,p:i.pattern,c:i.primaryColor}});
@@ -140,7 +140,7 @@ module.exports=async({ok,chromium,url,settle,ROOT})=>{
       const q2={type:'suit'};HOOK.takeExtras(q2,tag({key:'linen',confidence:'low',why:''}));const q3={type:'suit',material:'wool'};HOOK.takeExtras(q3,HOOK.normTag({type:'suit',primaryColor:'navy',pattern:'solid',material:{key:'linen',confidence:'high',why:''}},'m'));
       const q4={type:'shirt'};HOOK.takeExtras(q4,HOOK.normTag({type:'shirt',primaryColor:'white',pattern:'solid',material:{key:'oxford',confidence:'high',why:''}},'m'));
       return {r1,r2,r3,low:q2.material||'',hand:q3.material,off:q4.material||''}});
-    ok(e.r1.m==='tweed'&&e.r1.sel==='tweed'&&/Material suggested by Claude \(high confidence\): Flecked, rough wool/.test(e.r1.note),'tagging fills an empty Material with Claude\'s high or medium answer, marked as Claude\'s suggestion and editable: '+e.r1.note);
+    ok(e.r1.m==='tweed'&&e.r1.sel==='tweed'&&/Material suggested automatically \(high confidence\): Flecked, rough wool/.test(e.r1.note),'tagging fills an empty Material with Claude\'s high or medium answer, marked as Claude\'s suggestion and editable: '+e.r1.note);
     ok(e.r2==='flannel'&&e.r3.m==='hopsack'&&!e.r3.note,'tagging again replaces its own suggestion; one chosen by hand stays, and the mark goes');
     ok(e.low===''&&e.hand==='wool'&&e.off==='','a low answer fills nothing; a material already there stays; a name off the type\'s list (and not new) is ignored');
     await p.evaluate(()=>{HOOK.queue.length=0;HOOK.renderAdd()});

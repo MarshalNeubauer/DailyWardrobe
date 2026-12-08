@@ -66,7 +66,7 @@ async function run(eng,browser,{ok,url,settle}){const T=eng+': ',full=eng==='Chr
   // ================= the Look section for every type =================
   {let L=await look(p,'s1');
     ok(L&&L.open&&L.rows.join('|')==='Color|Second color · the stripes|Pattern|Material · Fabric',T+`suit: Color, Second color "the stripes" (pinstripe), Pattern, Material · Fabric; Look open (${L&&L.rows.join('|')})`);
-    ok(/Claude: very dark navy\? Use/.test(L.text)&&/Claude: or chalk stripe\? Use/.test(L.text)&&/ck-warn/.test(L.mark),T+'an item saved before the beta shows Claude\'s runner-ups from tagAI as chips on the rows, the mark "!"');
+    ok(/Suggested: very dark navy\? Use/.test(L.text)&&/Suggested: or chalk stripe\? Use/.test(L.text)&&/ck-warn/.test(L.mark),T+'an item saved before the beta shows Claude\'s runner-ups from tagAI as chips on the rows, the mark "!"');
     L=await look(p,'s2');ok(L.rows.join('|')==='Color|Pattern|Material · Fabric',T+`a solid suit has no second color row (${L.rows.join('|')})`);
     L=await look(p,'sh');ok(L.rows.join('|')==='Color|Second color · the light threads|Pattern|Material · Fiber'&&/Cotton saved as poplin/.test(L.text),T+`shirt: the weave's second color, Material is the fiber, a poplin shirt shown as Cotton without rewriting it (${L.rows.join('|')})`);
     ok(await p.evaluate(()=>HOOK.items.find(x=>x.id==='sh').material==='poplin'),T+'…its stored material is still poplin');
@@ -95,10 +95,10 @@ async function run(eng,browser,{ok,url,settle}){const T=eng+': ',full=eng==='Chr
   // ================= chips on the item sheet: Use, Undo, the hint dropped; Looks right hides them and its ✓ stays after an edit =================
   {await p.evaluate(()=>{const s=HOOK.items.find(x=>x.id==='s1');s.lookHint={c:'darknavy',m:'charcoal',p:'chalk-stripe',mat:{key:'flannel',why:'soft'}};HOOK.openItem('s1')});
     let e=await p.evaluate(()=>[...document.querySelectorAll('#item-view .lkchip')].map(c=>c.textContent.replace(/\s+/g,' ').trim()));
-    ok(e.includes('Claude: very dark navy?Use')&&e.includes('Measured: charcoal?Use')&&e.includes('Claude: or chalk stripe?Use')&&e.some(t=>/Claude: Flannel\?/.test(t)),T+`kept hints show as chips: Claude's and the measured color, the pattern, the material (${e.join(' / ')})`);
+    ok(e.includes('Suggested: very dark navy?Use')&&e.includes('Measured: charcoal?Use')&&e.includes('Suggested: or chalk stripe?Use')&&e.some(t=>/Suggested: Flannel\?/.test(t)),T+`kept hints show as chips: Claude's and the measured color, the pattern, the material (${e.join(' / ')})`);
     await p.evaluate(()=>{const s=HOOK.items.find(x=>x.id==='s1');s.lookHint={c:'charcoal',m:'charcoal'};HOOK.renderWardrobe()});
     e=await p.evaluate(()=>[...document.querySelectorAll('#item-view .lkchip')].map(c=>c.textContent.replace(/\s+/g,' ').trim()));
-    ok(e.length===1&&e[0]==='Claude & measured: charcoal?Use',T+`Claude and the measurement agreeing are one chip (${e.join(' / ')})`);
+    ok(e.length===1&&e[0]==='Suggested & measured: charcoal?Use',T+`Claude and the measurement agreeing are one chip (${e.join(' / ')})`);
     await p.locator('#item-view .lkchip').first().scrollIntoViewIfNeeded();await p.click('#item-view .lkchip');await p.waitForFunction(()=>HOOK.items.find(x=>x.id==='s1').primaryColor==='charcoal'&&!document.querySelector('#item-view .lkchip'),null,{timeout:5000}).catch(()=>{});
     e=await p.evaluate(()=>{const s=HOOK.items.find(x=>x.id==='s1');return {c:s.primaryColor,h:s.lookHint,chips:document.querySelectorAll('#item-view .lkchip').length,undo:!!document.querySelector('#toast.on button,#undo-fab')}});
     ok(e.c==='charcoal'&&!e.h.c&&e.chips===0&&e.undo,T+`a chip's Use sets the color, drops its hint and offers Undo (${JSON.stringify(e)})`);
@@ -159,14 +159,14 @@ async function run(eng,browser,{ok,url,settle}){const T=eng+': ',full=eng==='Chr
   // ================= Read with Claude (the worker mocked): all three filled, one toast with Undo =================
   {sent.length=0;await p.evaluate(()=>{const s=HOOK.items.find(x=>x.id==='s2');Object.assign(s,{primaryColor:'navy',pattern:'solid',material:'wool',photo:HOOK.items.find(x=>x.id==='s1').photo});delete s.shade;HOOK.openItem('s2')});
     let e=await p.evaluate(()=>document.querySelector('#item-view .lkrd').innerText.replace(/\s+/g,' '));
-    ok(/Read with Claude/.test(e)&&/from the photo/.test(e)&&/About \d+¢/.test(e),T+`the owner sees one price on Read with Claude (${e})`);
+    ok(/Read the photo/.test(e)&&/from the photo/.test(e)&&/About \d+¢/.test(e),T+`the owner sees one price on Read with Claude (${e})`);
     e=await p.evaluate(()=>{const was=HOOK.acct.me;HOOK.acct.me={id:'tess',role:'tester',caps:{describe:40},used:{describe:2}};HOOK.renderWardrobe();const t=document.querySelector('#item-view .lkrd').innerText.replace(/\s+/g,' ');HOOK.acct.me=was;HOOK.renderWardrobe();return t});
     ok(/counts as 2 lookups · 38 of 40 left today/.test(e)&&!/¢/.test(e),T+`a tester sees "counts as 2 lookups" and what is left, no cents (${e})`);
-    await p.click('#lk-read-e');await p.waitForFunction(()=>/Claude read it/.test((document.querySelector('#toast')||{}).innerText||''),null,{timeout:5000}).catch(()=>{});
+    await p.click('#lk-read-e');await p.waitForFunction(()=>/Read: /.test((document.querySelector('#toast')||{}).innerText||''),null,{timeout:5000}).catch(()=>{});
     e=await p.evaluate(()=>{const s=HOOK.items.find(x=>x.id==='s2');return {c:s.primaryColor,p:s.pattern,m:s.material,ai:document.querySelectorAll('#item-view .lkai').length,toast:(document.querySelector('#toast')||{}).innerText||''}});
     const b=sent[0]||{};
     ok(b.what==='both'&&b.look===true&&b.src==='photo'&&b.type==='suit'&&/^data:image/.test(b.closeup||''),T+`one /describe call: what both, look true, src photo, the photo (${JSON.stringify({what:b.what,look:b.look,src:b.src})})`);
-    ok(e.c==='charcoal'&&e.p==='glen-check'&&e.m==='flannel'&&e.ai===3&&/Claude read it: charcoal, glen check, flannel/.test(e.toast),T+`it fills color, pattern and material, marks them "✦ Claude" and says so with Undo (${JSON.stringify(e)})`);
+    ok(e.c==='charcoal'&&e.p==='glen-check'&&e.m==='flannel'&&e.ai===3&&/Read: charcoal, glen check, flannel/.test(e.toast),T+`it fills color, pattern and material, marks them "✦ Claude" and says so with Undo (${JSON.stringify(e)})`);
     await p.evaluate(()=>{const b=document.querySelector('#toast.on button');if(b)b.click()});await settle(p,150);
     e=await p.evaluate(()=>{const s=HOOK.items.find(x=>x.id==='s2');return [s.primaryColor,s.pattern,s.material].join()});
     ok(e==='navy,solid,wool',T+`Undo puts all three back (${e})`);

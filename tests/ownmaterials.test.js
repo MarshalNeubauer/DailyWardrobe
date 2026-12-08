@@ -31,7 +31,7 @@ module.exports=async({ok,chromium,url,settle})=>{
           opts:[...f.querySelectorAll('.wmat option')].map(o=>o.value),note:(f.querySelector('.matadded')||{}).textContent||'',guess:(f.querySelector('.matguess')||{}).textContent||'',
           mark:(f.querySelector('.ckm').className.match(/ck-(\w+)/)||[])[1],sum:f.querySelector('.ckt small').textContent,checked:!!(q.checked&&q.checked.fabric),set:!!q.matSet}});
       await card(PH,{key:'cupro',confidence:'medium',why:'Silky, matte drape.',new:true});await settle(p,300);e=await look();
-      ok(e&&/None of the materials fit: Claude calls it cupro, silky, matte drape \(medium confidence\)\./.test(e.offer)&&e.btn==='Add cupro as a material'&&e.sel===''&&e.mat==='',T+`a new material at medium: the dashed offer under Material, Material left None (${e&&e.offer})`);
+      ok(e&&/None of the materials fit: it reads as cupro, silky, matte drape \(medium confidence\)\./.test(e.offer)&&e.btn==='Add cupro as a material'&&e.sel===''&&e.mat==='',T+`a new material at medium: the dashed offer under Material, Material left None (${e&&e.offer})`);
       ok(await ev(()=>getComputedStyle(document.querySelector('#queue .matnew')).borderTopStyle==='dashed'),T+'the offer is the "Add as a new color" dashed box');
       await shot('add-offer-before','#queue .qcard [data-ck="fabric"]');
       for(const [m,why] of [[{key:'cupro',confidence:'low',why:'',new:true},'low confidence'],[{key:'linen',confidence:'medium',why:'Slubs.'},'a material on the list'],[{key:'cupro',confidence:'high',why:''},'an answer without new:true']]){
@@ -55,8 +55,8 @@ module.exports=async({ok,chromium,url,settle})=>{
       // ---- Claude's low-confidence guess, and the "!" on suits, blazers and pants
       e=await ev(()=>{HOOK.openAdd();HOOK.queue.length=0;const q={id:'q1',ai:true,type:'suit',primaryColor:'navy',secondaryColor:null,tertiaryColor:null,pattern:'solid',photo:null,conf:{type:'high',primaryColor:'high',pattern:'high'},aiTag:{pattern:'solid'}};
         HOOK.takeExtras(q,HOOK.normTag({type:'suit',primaryColor:'navy',pattern:'solid',material:{key:'wool',confidence:'low',why:'A smooth worsted look.'}},'claude-x'));HOOK.queue.unshift(q);HOOK.renderAdd();return 1});await settle(p,200);e=await look();
-      ok(e.mat===''&&/Claude’s guess: wool · A smooth worsted look/.test(e.guess)&&/Use wool/.test(e.guess),T+`a low guess is shown with "Use wool", not filled in (${e.guess})`);
-      ok(e.mark==='warn'&&e.sum==='Material not set · Claude’s guess: wool',T+`suit with no material: Fabric & fit is "!" (${e.mark}; ${e.sum})`);
+      ok(e.mat===''&&/Best guess: wool · A smooth worsted look/.test(e.guess)&&/Use wool/.test(e.guess),T+`a low guess is shown with "Use wool", not filled in (${e.guess})`);
+      ok(e.mark==='warn'&&e.sum==='Material not set · best guess: wool',T+`suit with no material: Fabric & fit is "!" (${e.mark}; ${e.sum})`);
       await shot('add-guess','#queue .qcard [data-ck="fabric"]');
       await p.click('#queue .matguess button');await p.waitForFunction(()=>HOOK.queue[0].material==='wool');await settle(p,200);e=await look();
       ok(e.sel==='wool'&&e.set&&e.checked&&e.mark==='good'&&!e.guess,T+'Use sets it as chosen by hand and checks Fabric & fit');
@@ -89,7 +89,7 @@ module.exports=async({ok,chromium,url,settle})=>{
       const read=async()=>{S.sent=[];await ev(()=>HOOK.rdRun('e','r1'));await p.waitForSelector('#rd-sheet.on #rd-both');await settle(p,200)};
       const sheet=()=>ev(()=>{const s=document.querySelector('#rd-sheet'),m=s.querySelector('#rd-mat');return {mat:m&&m.textContent.replace(/\s+/g,' '),both:s.querySelector('#rd-both').textContent}});
       S.reply=reply({key:'cupro',confidence:'medium',why:'Silky drape.',new:true});await read();e=await sheet();
-      ok(e.mat&&/Claude calls it cupro/.test(e.mat)&&/Add cupro as a material/.test(e.mat)&&/Keep blank/.test(e.mat)&&e.both==='Keep as it is',T+`the reader offers a new material with Keep / Add; the bar leaves it (${e.both})`);
+      ok(e.mat&&/reads as cupro/.test(e.mat)&&/Add cupro as a material/.test(e.mat)&&/Keep blank/.test(e.mat)&&e.both==='Keep as it is',T+`the reader offers a new material with Keep / Add; the bar leaves it (${e.both})`);
       await p.click('#rd-both');await p.waitForFunction(()=>!document.querySelector('#rd-sheet.on'));
       ok(await ev(()=>!HOOK.ownMats('shirt').length&&!HOOK.items.find(i=>i.id==='r1').material),T+'"Use all" / the bar never adds a new material');
       await read();await p.click('#rd-muse');await p.waitForFunction(()=>HOOK.ownMats('shirt').includes('cupro')&&HOOK.items.find(i=>i.id==='r1').material==='cupro');

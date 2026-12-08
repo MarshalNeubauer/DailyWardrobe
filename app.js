@@ -4,8 +4,8 @@
    photos.js, settings.js, start.js (the start-up
    chain), ui.js and the rest, about.js last.
    (An ES module, at its place in index.html's order; split out of app.js on 2026-11-14.) */
-import {serve,askFor,need,runHooks} from './bus.js';   // the Wardrobe's redraw: itemsheet.js pins renderWardrobe for 'wardrobe-changed'
-import {$,ACCENT_MAX,BELT_MATS,COLORS,FABRIC,LEATHERS,MATERIALS_BY,METAL,PATS_BY,SHOE_NAP,SHOE_STYLES,SHOE_TEXTILES,TAG_Q,TEXTURE_TYPES,TYPES,accentsFor,cleanDay,cleanRecord,cleanSettings,colOf,hexRgb,itemFields,items,labHex,matsFor,nextStamp,normCol,normColFor,normPat,ownMatName,rgbLab,settingsOpen,watchOpts,esc,inviteOver,isNative,appVer,withAppVer,toServer} from './core.js';
+import {serve,askFor,need,runHooks,served} from './bus.js';   // the Wardrobe's redraw: itemsheet.js pins renderWardrobe for 'wardrobe-changed'
+import {$,ACCENT_MAX,BELT_MATS,COLORS,FABRIC,LEATHERS,MATERIALS_BY,METAL,PATS_BY,SHOE_NAP,SHOE_STYLES,SHOE_TEXTILES,TAG_Q,TEXTURE_TYPES,TYPES,accentsFor,cleanDay,cleanRecord,cleanSettings,colOf,hexRgb,itemFields,items,labHex,matsFor,nextStamp,normCol,normColFor,normPat,ownMatName,rgbLab,settingsOpen,watchOpts,esc,inviteOver,isNative,appVer,withAppVer,toServer,aiOk,aiOff} from './core.js';
 import {tagExtras} from './tag-request.js';
 import {isTester} from './who.js';
 import {planDirty} from './today-plan.js';
@@ -183,15 +183,28 @@ let aiError='',aiModel='';
    to the worker's AI endpoints goes through fetch, so one hook catches them all, including new ones. ---- */
 const busyJobs=new Map();let busySeq=0;
 function busyStart(label){const id=++busySeq;busyJobs.set(id,label);renderBusy();return ()=>{busyJobs.delete(id);renderBusy()}}
-function busyLabelFor(u,o){if(!o||String(o.method||'GET').toUpperCase()!=='POST')return null;const w=localStorage.getItem('worker_url');if(!w)return null;
+/* a POST to the server's own address -> its path ('/', '/tag-many', …), or null */
+function workerPostPath(u,o){if(!o||String(o.method||'GET').toUpperCase()!=='POST')return null;const w=localStorage.getItem('worker_url');if(!w)return null;
   let a,b;try{a=new URL(u,location.href);b=new URL(w.replace(/\/*$/,'/'))}catch{return null}if(a.origin!==b.origin)return null;
-  const p=a.pathname.replace(b.pathname,'/').replace(/\/+$/,'')||'/',body=typeof o.body==='string'?o.body.slice(0,4000):'';
-  if(p==='/')return 'Claude is tagging the photo…';if(p==='/tag-many')return 'Claude is finding the items…';if(p==='/pattern')return 'Claude is reading the pattern…';
-  if(p==='/describe')return /"what":"both"/.test(body)?'Claude is reading the color and texture…':/"what":"pattern"/.test(body)?'Claude is working out the weave…':'Claude is finding the shade…';   // (both: Read color and texture, CR-2-09)
+  return a.pathname.replace(b.pathname,'/').replace(/\/+$/,'')||'/'}
+function busyLabelFor(u,o){const p=workerPostPath(u,o);if(!p)return null;const body=typeof o.body==='string'?o.body.slice(0,4000):'';
+  if(p==='/')return 'Reading the photo…';if(p==='/tag-many')return 'Finding the items…';if(p==='/pattern')return 'Reading the pattern…';
+  if(p==='/describe')return /"what":"both"/.test(body)?'Reading the color and texture…':/"what":"pattern"/.test(body)?'Working out the weave…':'Finding the shade…';   // (both: Read color and texture, CR-2-09)
   if(p==='/render')return /"mode":"item"/.test(body)?'Making the item picture…':null;   // (item pictures: the only thing POST /render makes now)
   return null}
+/* which consent a request needs: the server's AI routes. POST /, /tag-many, /pattern and /describe go to Anthropic ('read'); POST /render
+   (item pictures) to OpenAI ('pics'); anything else none */
+function aiKindFor(u,o){const p=workerPostPath(u,o);return p==='/'||p==='/tag-many'||p==='/pattern'||p==='/describe'?'read':p==='/render'?'pics':null}
+/* the consent gate (the owner's option B): kind 'read' or 'pics' -> true when this device allows it. Not asked yet: the sheet asks first
+   (ui.js serves 'ai-consent'), and nothing is sent before the answer. Every sending point asks it; the fetch hook below asks it again for
+   any AI request that reaches fetch, so nothing goes to Anthropic or OpenAI without the matching consent */
+/** @param {'read'|'pics'} kind @returns {Promise<boolean>} */
+async function aiGate(kind){if(aiOk(kind))return true;if(aiOff(kind)||!served('ai-consent'))return false;await askFor('ai-consent');return aiOk(kind)}
+const aiRefused=()=>Object.assign(new Error('Not sent: sharing with AI is off on this phone (Settings → Privacy).'),{dwConsent:true});
 if(typeof window!=='undefined'&&window.fetch&&!/** @type {any} */(window.fetch).busy){const f0=window.fetch.bind(window);
-  window.fetch=function(u,o){const l=busyLabelFor(typeof u==='string'?u:u&&/** @type {Request} */(u).url,o);if(!l)return f0(u,o);const end=busyStart(l);const r=f0(u,o);r.then(end,end);return r};/** @type {any} */(window.fetch).busy=1}
+  window.fetch=function(u,o){const url=typeof u==='string'?u:u&&/** @type {Request} */(u).url,k=aiKindFor(url,o);
+    const go=()=>{const l=busyLabelFor(url,o);if(!l)return f0(u,o);const end=busyStart(l);const r=f0(u,o);r.then(end,end);return r};
+    if(!k)return go();if(aiOk(k))return go();return aiGate(k).then(ok=>ok?go():Promise.reject(aiRefused()))};/** @type {any} */(window.fetch).busy=1}
 /* the iOS app: every request to the server carries x-app-version (core.js appVer, withAppVer, toServer); the web's requests are as before */
 if(isNative()&&typeof window!=='undefined'&&window.fetch&&!/** @type {any} */(window.fetch).ver){const f1=window.fetch,own=window.fetch.bind(window);
   window.fetch=function(u,o){if(!toServer(u,o))return f1(u,o);return appVer(own).then(v=>f1(u,withAppVer(u,o,v)))};/** @type {any} */(window.fetch).ver=1;/** @type {any} */(window.fetch).busy=1}
@@ -232,7 +245,7 @@ const afterScripts=f=>document.readyState==='complete'?f():addEventListener('loa
 // 'interactive' (it was 'loading' while plain scripts ran), so reading it would run f before the later scripts.
 let domDone=false;addEventListener('DOMContentLoaded',()=>{domDone=true},{once:true});
 /** @param {*} f */ const afterDom=f=>domDone?f():addEventListener('DOMContentLoaded',()=>f(),{once:true});
-const aiLabel=q=>!q.ai?'Not tagged by AI: fill in the details.':/^claude/.test(q.model||'')?'Tagged by Claude.':'Tagged by AI.';   // (no model name: a tester read "Tagged by Claude (claude-mock)")
+const aiLabel=q=>!q.ai?'Not tagged by AI: fill in the details.':'Tagged automatically.';   // (no model or company name: a tester read "Tagged by Claude (claude-mock)"; neutral words, the owner's choice 2026-12-08)
 /* tag one item: its photo (a data URL, or a canvas), plus the close-up, the measurement and the rest (tagExtras in tag-request.js).
    forType: fit the colours and pattern to this type (the card's own, when tagging again or Ask Claude) instead of the one Claude answers
    (CR-2-04). out: an object that gets this call's own failure, out.err = {note, why, net} (CR-2-07: several readings run at once, and the
@@ -244,6 +257,7 @@ async function ask(c,extra){
     const workerUrl=localStorage.getItem('worker_url');
     if(!workerUrl) return null;
     if(inviteOver())return null;   // an ended invitation: the photo isn't sent (it was, and refused; re-audit 2026-11-15)
+    if(!await aiGate('read')){aiError='';return null}   // photo reading not allowed on this phone: as with no connection, filled in by hand
     const dataUrl=typeof c==='string'?c:c.toDataURL('image/jpeg',TAG_Q);
     const res=await fetch(workerUrl,{
       method:'POST',
@@ -443,6 +457,6 @@ let editing=null;
 function setEditing(v){editing=v}
 /* the tests' access point (tests/hook.js): the names only the tests use; the app never reads HOOK */
 globalThis.HOOK={__proto__:globalThis.HOOK||null,busyLabelFor,cropSwatch,fitNav,get sel(){return sel},set sel(v){sel=v},get view(){return view},set view(v){view=v},get flt(){return flt},set flt(v){flt=v},get queue(){return queue},set queue(v){queue=v},addTombstones,S,ask,atomic,deadCanvas,deadPic,del,fill,generateSwatch,imgOf,normTag,putRaw,refreshSwatch,shrink,updateSwatchParam,db,get dbConn(){return dbConn},put,afterDom,connKeep,connRestored,metaGet,metaPut,texSwatches,tx,txs,qAt,cardIx,cardOf,get editing(){return editing},set editing(v){editing=v}};
-export {flt,queue,view,sel,dbCur,dbConn,dbWiping,dbUnhold,db,dbGone,dbRetry,dbMark,txFail,txs,tx,metaGet,metaPut,connReady,connKeep,connRestored,atomic,addTombstones,cleanStored,cleanStoredSettings,putRaw,stillCur,fixupRedraw,put,del,cropSwatch,generateSwatch,refreshSwatch,texSwatches,updateSwatchParam,aiError,aiModel,busyLabelFor,fitNav,fitNavSoon,afterScripts,afterDom,aiLabel,ask,normTag,imgOf,loadImg,DEAD_MSG,deadCanvas,deadPic,shrink,fill,cap1,S,announce,keepFocus,setSel,setView,setFlt,setAiError,setAiModel,setConnReady,setDbConn,setDbCur,setDbWiping,ENDED,inviteEnded,endedAnswer,storeFailure,storeFailText,cardOf,qAt,cardAt,cardIx,editing,ENDED_NEW,ENDED_GONE,endedTold,storeErr,storeFull,setEditing};
+export {flt,queue,view,sel,aiGate,aiKindFor,dbCur,dbConn,dbWiping,dbUnhold,db,dbGone,dbRetry,dbMark,txFail,txs,tx,metaGet,metaPut,connReady,connKeep,connRestored,atomic,addTombstones,cleanStored,cleanStoredSettings,putRaw,stillCur,fixupRedraw,put,del,cropSwatch,generateSwatch,refreshSwatch,texSwatches,updateSwatchParam,aiError,aiModel,busyLabelFor,fitNav,fitNavSoon,afterScripts,afterDom,aiLabel,ask,normTag,imgOf,loadImg,DEAD_MSG,deadCanvas,deadPic,shrink,fill,cap1,S,announce,keepFocus,setSel,setView,setFlt,setAiError,setAiModel,setConnReady,setDbConn,setDbCur,setDbWiping,ENDED,inviteEnded,endedAnswer,storeFailure,storeFailText,cardOf,qAt,cardAt,cardIx,editing,ENDED_NEW,ENDED_GONE,endedTold,storeErr,storeFull,setEditing};
 serve('meta-put',metaPut);serve('txs',txs);   // the restructure S6b: what required and today-no-picture files ask of this file (bus.js need)
 serve('ended-answer',endedAnswer);serve('invite-ended',inviteEnded);   // the restructure S6f: photo-keys.js (it loads before this file) hears an ended invitation
