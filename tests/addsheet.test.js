@@ -17,7 +17,8 @@ async function run(eng,browser,{ok,url,WARDROBES,settle,w,h,scheme}){
     if(q.method()==='OPTIONS')return route.fulfill({status:204,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'content-type,x-app-token','access-control-allow-methods':'GET,POST,PUT,DELETE,OPTIONS'}});
     if(u.pathname==='/me')return route.fulfill({status:200,headers:H,body:JSON.stringify({id:'owner',role:'owner',caps:null,used:{}})});
     return route.fulfill({status:503,headers:H,body:'{"error":"server"}'})});   // (no /sync, no reading: nothing paid)
-  await ctx.addInitScript(()=>{localStorage.setItem('worker_url','https://w.test/');localStorage.setItem('app_token','tok');localStorage.setItem('tour_seen','1')});
+  // (the theme chosen to match the device: with no saved choice the app is dark, 2026-12-08)
+  await ctx.addInitScript(th=>{localStorage.setItem('worker_url','https://w.test/');localStorage.setItem('app_token','tok');localStorage.setItem('tour_seen','1');localStorage.setItem('theme',th)},scheme);
   const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.setDefaultTimeout(8000);
   await p.goto(url);await p.waitForFunction(()=>window.appReady);await p.evaluate(()=>{HOOK.CK_OPEN['*']=true});
   await p.evaluate(W=>{HOOK.rememberRole({role:'owner'});const w=(0,eval)(W);HOOK.items=w.realistic.map(i=>({...i}));HOOK.settings.setupDone=1;HOOK.cache={};HOOK.queue.length=0;HOOK.show('wardrobe');HOOK.openAdd()},WARDROBES);

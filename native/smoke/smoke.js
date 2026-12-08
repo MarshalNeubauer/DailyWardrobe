@@ -118,6 +118,13 @@ async function run(){
     try{H.renderRemindUI();const b=document.querySelector('#remind-box');o.box=b?b.textContent.replace(/\s+/g,' ').slice(0,160):null;o.switch=!!document.querySelector('#remind-sw');o.connOnly=!!b&&b.classList.contains('conn-only')}catch(e){o.box='failed: '+errText(e)}
     o.ok=['prompt','granted','denied'].includes(o.permission)&&typeof o.pending==='number'&&o.listener===true&&o.notes===1&&o.at&&o.switch&&!o.connOnly&&!/browser|Home Screen/i.test(o.box||'');
     return o});
+  // dark by default (2026-12-08): a fresh install starts dark (data-theme set by the head script before first paint), the page and
+  // the status bar plugin agree; the simulator runs in light mode, so this is the default, not the phone's setting
+  await step('theme',async()=>{const SB=window.Capacitor?.Plugins?.SystemBars,o={};let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+    o.saved=saved;o.theme=document.documentElement.dataset.theme||'';o.bg=getComputedStyle(document.body).backgroundColor;
+    o.phoneDark=matchMedia('(prefers-color-scheme: dark)').matches;o.button=document.querySelector('#theme-btn')?.getAttribute('aria-label')||null;
+    o.systemBars=!!SB;if(SB&&SB.setStyle){try{await SB.setStyle({style:'DARK'});o.setStyle=true}catch(e){o.setStyle='failed: '+errText(e)}}
+    o.ok=saved===null&&o.theme==='dark'&&o.bg==='rgb(13, 20, 27)'&&o.button==='Theme: dark'&&o.systemBars&&o.setStyle===true;return o});
   // a photo through Add's "One item" file input, as a picked photo arrives: the card gets its picture (not connected: no reading is asked)
   await step('fileInput',async()=>{const tab=document.querySelector('[data-act="tabTap"][data-page="add"]');if(tab)tab.click();await sleep(400);
     const input=/** @type {HTMLInputElement} */(document.querySelector('#add-one input[type=file]'));if(!input)return {ok:false,why:'no #add-one input'};
@@ -131,7 +138,7 @@ async function run(){
   R.pageErrors=pageErrors.slice(0,20);R.errLogAfter=localStorage.getItem('err_log');R.totalMs=ms();
   const s=R.steps;R.summary={appReady:R.started,asmWorker:!!s.asmWorker?.ok,asmWorkerGl:!!s.asmWorker?.answer?.gl,analysisWorker:!!s.analysisWorker?.ok,calWorker:!!s.calWorker?.ok,
     workerWebgl2:!!s.smokeWorker?.answer?.webgl2?.ok,pageWebgl2:!!s.pageWebgl2?.ok,cachesRelative:s.caches?.relative===true,cachesHttps:s.caches?.https===true,
-    indexedDB:!!s.indexedDB?.ok,indexedDBBlob:s.indexedDB?.blob===true,fileInput:!!s.fileInput?.ok,noServiceWorker:!s.env?.serviceWorker,plugins:(s.env?.plugins||[]).includes('Filesystem'),nativeMode:!!s.nativeMode?.ok,reminders:!!s.reminders?.ok,
+    indexedDB:!!s.indexedDB?.ok,indexedDBBlob:s.indexedDB?.blob===true,fileInput:!!s.fileInput?.ok,noServiceWorker:!s.env?.serviceWorker,plugins:(s.env?.plugins||[]).includes('Filesystem'),nativeMode:!!s.nativeMode?.ok,reminders:!!s.reminders?.ok,darkDefault:!!s.theme?.ok,
     layoutFits:!!(s.layoutToday?.noSideScroll&&s.layoutToday?.contentInSafe&&s.layoutToday?.navButtonsInSafe)};
   const text=JSON.stringify(R);console.log('DW-SMOKE '+text);
   const C=window.Capacitor,FS=C&&C.Plugins&&C.Plugins.Filesystem;

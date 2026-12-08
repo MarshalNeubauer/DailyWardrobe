@@ -213,7 +213,8 @@ const setup=async({ok,chromium,url,settle})=>{
 
     /* ---- nothing scrolls sideways: 320, 390 and 626px, light and dark ---- */
     for(const scheme of['light','dark'])for(const width of[320,390,626]){
-      const v=await open({viewport:{width,height:700},colorScheme:scheme});const bad=[];
+      // (the theme chosen to match the device: with no saved choice the app is dark, 2026-12-08)
+      const v=await open({viewport:{width,height:700},colorScheme:scheme},`try{localStorage.setItem('theme','${scheme}')}catch(e){}`);const bad=[];
       if(!await noSide(v))bad.push('welcome');
       for(const k of['week','wear','weather','connect','done']){await next(v,k);
         if(k==='weather'){await v.fill('#su-city','Testv');await v.click('#su-find');await v.waitForFunction(()=>document.querySelectorAll('#su-cities button').length===1);if(!await noSide(v))bad.push('weather results');await v.click('#su-cities button')}   // (picked: Next on results not picked says so first, setupCityOpen)

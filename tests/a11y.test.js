@@ -200,9 +200,10 @@ const a11yround3=async({ok,chromium,url})=>{
     ok(await p.evaluate(()=>!!document.querySelector('#today .wxretry')),'a location with no forecast read says so, with a way to try again');
     await p.evaluate(()=>{HOOK.settings.location=null;HOOK.renderToday()});
 
-    // W2-14-13: the theme button's first tap changes what is on screen and says so
-    const th=await p.evaluate(()=>{try{localStorage.removeItem('theme')}catch{}HOOK.applyTheme('auto');HOOK.cycleTheme();const r={t:document.documentElement.dataset.theme,msg:document.querySelector('#toast').textContent};HOOK.cycleTheme();r.t2=document.documentElement.dataset.theme;HOOK.cycleTheme();r.t3=document.documentElement.dataset.theme||'auto';return r});
-    ok(th.t==='dark'&&/Dark theme/.test(th.msg)&&th.t2==='light'&&th.t3==='auto',`on a light phone the first tap goes dark, then light, then automatic (${JSON.stringify(th)})`);
+    // W2-14-13: the theme button's first tap changes what is on screen and says so (dark by default since 2026-12-08: from no saved
+    // choice, dark, the first tap goes light)
+    const th=await p.evaluate(()=>{try{localStorage.removeItem('theme')}catch{}HOOK.applyTheme(null);const r={t0:document.documentElement.dataset.theme};HOOK.cycleTheme();r.t=document.documentElement.dataset.theme;r.msg=document.querySelector('#toast').textContent;HOOK.cycleTheme();r.t2=document.documentElement.dataset.theme||'auto';r.msg2=document.querySelector('#toast').textContent;HOOK.cycleTheme();r.t3=document.documentElement.dataset.theme;return r});
+    ok(th.t0==='dark'&&th.t==='light'&&/Light theme/.test(th.msg)&&th.t2==='auto'&&/follows the phone \(light now\)/.test(th.msg2)&&th.t3==='dark',`with no saved choice it is dark; on a light phone the first tap goes light, then the phone's own, then dark (${JSON.stringify(th)})`);
 
     // W2-14-06 and W2-14-07: a double tap on the tour's Next moves one card; after the setup the first card says what comes
     await p.evaluate(()=>HOOK.tourOpen(()=>{},'Add my first item'));await p.waitForTimeout(200);
