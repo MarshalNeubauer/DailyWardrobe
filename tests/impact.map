@@ -1,6 +1,5 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
-# tested	99d8ade9b94bc41162a5
-# tested	bd0e451152be1b8f19a2
+# tested	211f3c0c339346310737
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -7439,6 +7438,7 @@ csp.test.js	tests/fixtures/cm/vest/part-lapelR.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-sleeveL.png	<any>
 csp.test.js	tests/fixtures/cm/vest/part-sleeveR.png	<any>
 csp.test.js	tests/side.js	<any>
+csp.test.js	tests/webkit.js	<any>
 csp.test.js	theme.js	<any>	<loaded>	applyTheme
 csp.test.js	toast.js	<any>	<loaded>	toast	toastDrop	toastOff	undoOff
 csp.test.js	today-gestures.js	<any>	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointerup	@{constel$today}>@document.addEventListenerkeydown	@{constel$today}>@el.addEventListenerclick	@{constel$today}>@el.addEventListenerpointerdown	@{constel$today}>@el.addEventListenertouchstart	@{constel$today}>end	@{constel$today}>slide	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>@root.addEventListenerclick	@{constroot$today}>@root.addEventListenerpointerdown	@{constroot$today}>@root.addEventListenertouchend	@{constroot$today}>@root.addEventListenertouchstart	@{constroot$today}>cancelHold	todayBusy	todayCovered	todayFree
@@ -10654,6 +10654,7 @@ invite.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	backed
 invite.test.js	tag-request.js	<loaded>	customForTag	ownMatsForTag	tagExtras	tagFixes
 invite.test.js	tagging.js	<loaded>
 invite.test.js	tests/fixedplan.js	<any>
+invite.test.js	tests/webkit.js	<any>
 invite.test.js	theme.js	<loaded>	applyTheme
 invite.test.js	toast.js	<loaded>	toast	toastOff
 invite.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold	todayBusy
@@ -19789,7 +19790,6 @@ sett.test.js	tests/fixedplan.js	<any>
 sett.test.js	tests/fixtures/blazer-windowpane-closeup.jpg	<loaded>
 sett.test.js	tests/fixtures/blazer-windowpane.jpg	<loaded>
 sett.test.js	tests/fixtures/tie-plaid.jpg	<loaded>
-sett.test.js	tests/webkit.js	<any>
 sett.test.js	theme.js	<loaded>	applyTheme
 sett.test.js	toast.js	<loaded>	toast	toastDrop	toastOff	undoHere	undoOff
 sett.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold
@@ -22615,6 +22615,7 @@ sync.test.js	sync.js	<loaded>	adoptBackupSettings	afterPull	applyMerged	backedUp
 sync.test.js	tag-request.js	<loaded>
 sync.test.js	tagging.js	<loaded>
 sync.test.js	tests/fixedplan.js	<any>
+sync.test.js	tests/webkit.js	<any>
 sync.test.js	theme.js	<loaded>	applyTheme
 sync.test.js	toast.js	<loaded>	toast
 sync.test.js	today-gestures.js	<loaded>	@{constel$today}	@{constel$today}>@addEventListenerpointermove	@{constel$today}>@addEventListenerpointerup	@{constel$today}>todayTouch	@{constroot$today}	@{constroot$today}>@addEventListenerpointermove	@{constroot$today}>@addEventListenerpointerup	@{constroot$today}>cancelHold	todayBusy
