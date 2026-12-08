@@ -191,6 +191,7 @@
 - at 340px and under, tab names (`min(.9375rem, max(15px, 5.6vw))`) and header title (`min(1.3125rem, 7vw)`, may wrap) shrink; Today's cards grow when titles wrap (`height:auto`, min 76px); card titles and lines grow with Larger Text only as width allows (`min(1rem, max(16px, 4.6vw))`, `min(.8125rem, max(13px, 3.75vw))`)
 - the item sheet title wraps to two lines (three with `html.bigtext`); `.colnm` wraps
 - landscape phone (`orientation:landscape`, height ≤ 500px): the picker takes the full height, six pieces across
+- side safe areas on portrait and near-square screens (`max-aspect-ratio:8/5`, the iPhone Duo's displays; N12): main's sides, the bottom sheets (`left`/`right` = `--sal`/`--sar`), Settings', setup's and the item sheet's insides, the toast and busy pill, and the centered panels from 600px stay clear of `--sal`/`--sar`; with no side inset every value equals the old one; landscape iPhones (aspect over 1.6) keep theirs; `tests/duoinsets.test.js`
 - `tools/cssdiff.js` proves a stylesheet change looks the same: every computed property (and `::before`, `::after`, `::placeholder`, `::marker`) and box under origin/main's styles.css vs the checkout's, 34 screens in 15 cells on the replay lab's WebKit iPhone; `--empty`, `--show <out>`, `--shots <dir>`
 
 ### `merge.js`
@@ -2643,6 +2644,15 @@
 - a real tap (idb, run 47903364250) on a `capture="environment"` input opens iOS's menu, "Photo Library" and "Choose File" (no "Take Photo": the simulator has no camera), and the app keeps running; the camera itself is checked on a phone (N8)
 - `window.Capacitor.Plugins` holds Filesystem, Geolocation, LocalNotifications, Share, SplashScreen and the built-ins (CapacitorCookies, CapacitorHttp, Console, SystemBars, WebView); a plain page script calls them with no bundler (the smoke check's `Filesystem.writeFile`)
 - the splash screen hides itself 500 ms after launch (`launchAutoHide`; Capacitor logs that the page should call `SplashScreen.hide()`)
+#### the iPhone Duo (N12)
+- ios.yml's jobs run on GitHub's `xcode-27` runner with its newest Xcode 27 (27.2, iOS 27.2 SDK); macos-15 and macos-26 have Xcode 26 at most and no Duo simulator (run 47998031056)
+- Apple's Prepare page (developer.apple.com/iphone-duo/prepare): an app built with the iOS 26 SDK runs on the Duo at a familiar iPhone size, centered on the inner display and left of the status bar outside; the iOS 27 SDK fills most of the inner display; 27.1 and later fill both, edge to edge
+- the `iPhone Duo` simulator (iOS 27.1+, iPhone19,4) has two displays, 1398x2034 (outer, `--display=1`) and 2007x2853 (inner, `--display=3`); `simctl io screenshot` needs `--display` on it (smoke.sh `shot`); simctl has no fold or posture command, so CI runs on the outer display only
+- in the app on the Duo's outer display (run 48002236908): viewport 466x678 CSS px at 3x, safe areas top 0, right 84 (the status bar and camera column), bottom 34, left 0; the inner display's viewport and insets are not measured (Safari 27.1 reports 669 wide upright, 951 in landscape)
+- Info.plist needs no Duo key; Apple: the inner display ignores the supported orientations
+- the smoke check's `layout` / `layoutToday` steps record viewport, scale, safe areas and whether the content column and tab bar fit (`layoutFits`); `SMOKE_DEVICE` picks the device type, the runtime is the newest that runs it (Xcode 27 adds a Duo-only runtime)
+- on iOS 27 simulators LocalNotifications `checkPermissions` can take 80 s or more: smoke.js waits up to 100 s per call, ios.yml `SMOKE_WAIT` 480
+- App Store Duo screenshots (optional): 2007x2853 and 1398x2034, made by C:\code\appstore\store\make-screenshots.js with the outer display's insets
 #### native mode in the web code (N2)
 - core.js `isNative()` = `globalThis.Capacitor.isNativePlatform()` (false in browsers, workers and Node); `nativePlugin(name)` gives a plugin or null; `Capacitor` is in tests/bridge.test.js `GLOBALS`
 - in the app `homeStandalone()` and `standaloneApp()` are true, so no Home Screen step, sheet, About button, Safari notes (account.js, sync-status.js, kit.js `safariRemind`) or the reminders' Home Screen line

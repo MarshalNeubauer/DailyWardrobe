@@ -2129,3 +2129,19 @@ button.cpw-row{width:100%;text-align:left;background:none;border:0;border-top:1p
 .lkform .lkerr{margin:0}
 .lkownf .btns{display:flex;gap:8px}
 .lkownf .btns button{flex:1;min-height:44px}
+/* ---- side safe areas on portrait and near-square screens (the iPhone Duo's displays keep the status bar and camera on one side): content, sheets and centered panels stay clear of them; with no side inset (every other iPhone upright, browsers) each value is the one above; landscape iPhones keep theirs ---- */
+@media (max-aspect-ratio:8/5){
+  main{padding-left:max(16px,var(--sal));padding-right:max(16px,var(--sar))}
+  #pick-sheet,#ask-sheet,#col-sheet,#cu-sheet,#rd-sheet,#nps-sheet,#shop-sheet,#aic-sheet,#kitsheet.kbs{left:var(--sal);right:var(--sar)}
+  .sbody,.su-in,.ivin,.ivbar{padding-left:max(16px,var(--sal));padding-right:max(16px,var(--sar))}
+  .ivhead,.aic-head{padding-right:max(16px,var(--sar))}
+  #toast,#busy{left:calc(50% + (var(--sal) - var(--sar)) / 2);max-width:calc(100% - 32px - var(--sal) - var(--sar))}
+}
+@media (max-aspect-ratio:8/5) and (max-width:599.98px){
+  #item-view{left:var(--sal);right:var(--sar)}
+  .ivin,.ivbar{padding-left:16px;padding-right:16px}
+}
+@media (max-aspect-ratio:8/5) and (min-width:600px){
+  #item-view{width:min(900px,calc(96vw - var(--sal) - var(--sar)));margin-left:calc(min(900px,calc(96vw - var(--sal) - var(--sar))) / -2 + (var(--sal) - var(--sar)) / 2)}
+  #settings-modal,#setup{left:calc(50% + (var(--sal) - var(--sar)) / 2);width:min(600px,calc(94vw - var(--sal) - var(--sar)))}
+}
