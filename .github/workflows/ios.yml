@@ -80,6 +80,16 @@ jobs:
           X=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -n 1)
           if [ -n "$X" ]; then sudo xcode-select -s "$X/Contents/Developer"; fi
           xcodebuild -version
+      # both simulators boot in the background while the app builds: a new iOS 27 simulator's notification service answers only
+      # about 10 minutes after it is created, and the smoke check starts the app once it does (native/ci/smoke.sh)
+      - name: Boot the simulators (in the background)
+        run: |
+          mkdir -p "$RUNNER_TEMP/smoke" "$RUNNER_TEMP/smoke-duo"
+          nohup bash native/ci/smoke.sh --boot "$RUNNER_TEMP/smoke" > "$RUNNER_TEMP/smoke/boot.txt" 2>&1 &
+          if xcrun simctl list devicetypes | grep -q 'iPhone Duo'; then
+            SMOKE_DEVICE="iPhone Duo" nohup bash native/ci/smoke.sh --boot "$RUNNER_TEMP/smoke-duo" > "$RUNNER_TEMP/smoke-duo/boot.txt" 2>&1 &
+          fi
+          echo "started"
       - name: Capacitor (native/package-lock.json)
         working-directory: native
         run: npm ci --no-audit --no-fund

@@ -3,10 +3,22 @@
 # `copy-web.js --smoke`, starts it and waits for the page's results (Documents/dw-smoke.json, written by native/smoke/smoke.js through
 # the Filesystem plugin). Keeps the results, two screenshots, the app's console and system log in $OUT.
 #   native/ci/smoke.sh <App.app> <out dir>
+#   native/ci/smoke.sh --boot <out dir>   creates and boots the simulator only (the workflow starts it in the background before the
+#     build), writes udid.txt, keeps the notification service's log in notify.log and writes booted.txt; a later run with the same
+#     out dir uses that simulator
+# A new iOS 27 simulator's notification service (SpringBoard's) answers no app, system ones included, until about 10 minutes after
+# the simulator is created (runs 48029952496 and 48055214470: requests from the app, remindd and weatherd all answered in the same
+# second, 9-11 minutes in). The app is started only once it answers (NOTIFY_WAIT, from the boot), and the wait is in notify-ready.txt.
 set -uo pipefail
-APP="$1"; OUT="$2"; BUNDLE=io.github.marshalneubauer.dailywardrobe; WAIT=${SMOKE_WAIT:-240}
+BOOT=0; if [ "${1:-}" = "--boot" ]; then BOOT=1; shift; APP=""; OUT="$1"; else APP="$1"; OUT="$2"; fi
+BUNDLE=io.github.marshalneubauer.dailywardrobe; WAIT=${SMOKE_WAIT:-240}; NOTIFY_WAIT=${NOTIFY_WAIT:-1200}
 mkdir -p "$OUT"
+# the notification service answering: any process's "Got notification settings" or SpringBoard's own notification lines
+NOTIFY_UP='Got notification settings|Got delivered notifications|SpringBoard\[[0-9:a-f]*\] \[com\.apple\.UserNotifications'
 
+# --boot (in the background) leaves boot.done when it ends, booted or not
+if [ "$BOOT" = 1 ]; then trap 'date +%s > "$OUT/boot.done"' EXIT; fi
+if [ "$BOOT" = 1 ] || [ ! -e "$OUT/boot.txt" ]; then
 # an iPhone (the newest Pro), or the device type SMOKE_DEVICE names (the workflow's second run: "iPhone Duo"), on the newest iOS runtime
 # that runs it (Xcode 27 adds a runtime made for the Duo alone, iOS-27-2-iPhone19-4, which other iPhones can't use)
 DT=$(xcrun simctl list devicetypes -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devicetypes.filter(d=>/^iPhone \d+/.test(d.name)&&!/(Plus|Max|mini|Air|e)$/.test(d.name.trim()));d.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));const pro=d.filter(x=>/Pro$/.test(x.name));console.log((pro.pop()||d.pop()).identifier)')
@@ -14,11 +26,34 @@ if [ -n "${SMOKE_DEVICE:-}" ]; then
   DT=$(xcrun simctl list devicetypes -j | SMOKE_DEVICE="$SMOKE_DEVICE" node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devicetypes.find(d=>d.name===process.env.SMOKE_DEVICE);if(!d)process.exit(1);console.log(d.identifier)') || { echo "no device type named $SMOKE_DEVICE"; exit 1; }
 fi
 RT=$(xcrun simctl list runtimes available -j | DT="$DT" node -e 'const r=JSON.parse(require("fs").readFileSync(0)).runtimes.filter(r=>r.platform==="iOS"&&(r.supportedDeviceTypes||[]).some(t=>t.identifier===process.env.DT)).sort((a,b)=>a.version.localeCompare(b.version,undefined,{numeric:true}));const x=r.pop();if(!x)process.exit(1);console.log(x.identifier)') || { echo "no iOS runtime for $DT"; xcrun simctl list runtimes; exit 1; }
-echo "runtime $RT, device type $DT"
-UDID=$(xcrun simctl create dw-smoke "$DT" "$RT") || exit 1
-echo "simulator $UDID"
-xcrun simctl boot "$UDID" || exit 1
-xcrun simctl bootstatus "$UDID" -b || true
+  echo "runtime $RT, device type $DT"
+  date +%s > "$OUT/created.txt"
+  UDID=$(xcrun simctl create dw-smoke "$DT" "$RT") || exit 1
+  echo "$UDID" > "$OUT/udid.txt"
+  echo "simulator $UDID"
+  xcrun simctl boot "$UDID" || exit 1
+  xcrun simctl bootstatus "$UDID" -b || true
+  # the notification service apart (usernotificationsd and its subsystem; the app starts once it answers), at info level
+  nohup xcrun simctl spawn "$UDID" log stream --level info --style compact --predicate 'process == "usernotificationsd" OR subsystem == "com.apple.UserNotifications"' > "$OUT/notify.log" 2>&1 &
+  echo $! > "$OUT/notify.pid"
+  date +%s > "$OUT/booted.txt"
+  echo "booted after $(( $(cat "$OUT/booted.txt") - $(cat "$OUT/created.txt") )) s"
+  [ "$BOOT" = 1 ] && exit 0
+else
+  # booted by an earlier --boot run (in the background, its output in boot.txt): wait for it
+  T0=$(date +%s); while [ ! -e "$OUT/boot.done" ] && [ $(( $(date +%s) - T0 )) -lt 900 ]; do sleep 5; done
+  cat "$OUT/boot.txt"
+  [ -s "$OUT/booted.txt" ] || { echo "the simulator started in the background did not boot"; exit 1; }
+  UDID=$(cat "$OUT/udid.txt"); echo "simulator $UDID (booted in the background $(( $(date +%s) - $(cat "$OUT/booted.txt") )) s ago)"
+fi
+# the notification service answering before the app starts (see the top); a service that never answers still fails the reminders step
+C0=$(cat "$OUT/created.txt"); up=0
+while [ $(( $(date +%s) - C0 )) -lt "$NOTIFY_WAIT" ]; do
+  if grep -Eq "$NOTIFY_UP" "$OUT/notify.log" 2>/dev/null; then up=1; break; fi
+  sleep 5
+done
+if [ "$up" = 1 ]; then echo "notification service answering $(( $(date +%s) - C0 )) s after the simulator was created" | tee "$OUT/notify-ready.txt"
+else echo "notification service NOT answering $(( $(date +%s) - C0 )) s after the simulator was created" | tee "$OUT/notify-ready.txt"; fi
 xcrun simctl list devices | grep "$UDID" | tee "$OUT/device.txt"
 # the device's displays as the simulator reports them (the Duo has two), and the simctl commands on offer (a fold or posture command?)
 xcrun simctl io "$UDID" enumerate > "$OUT/displays.txt" 2>&1 || true
@@ -35,9 +70,7 @@ xcrun simctl install "$UDID" "$APP" || exit 1
 # the system log (WebKit's and the app's lines) and the app's own console (Capacitor prints the page's console.log there in a Debug build)
 xcrun simctl spawn "$UDID" log stream --level debug --style compact --predicate 'process == "App" OR process CONTAINS "WebContent" OR process CONTAINS "com.apple.WebKit"' > "$OUT/system.log" 2>&1 &
 LOGPID0=$!
-# the notification service apart (usernotificationsd and its subsystem; the reminders step waits for its first answer), at info level
-xcrun simctl spawn "$UDID" log stream --level info --style compact --predicate 'process == "usernotificationsd" OR subsystem == "com.apple.UserNotifications"' > "$OUT/notify.log" 2>&1 &
-LOGPID=$!
+LOGPID=$(cat "$OUT/notify.pid" 2>/dev/null || echo "")
 xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BUNDLE" > "$OUT/console.log" 2>&1 &
 APPPID=$!
 
@@ -68,7 +101,7 @@ sleep 2
 # the app's storage after the run (what WebKit keeps where, for the native-mode work)
 ( cd "$DATA" && find . -maxdepth 6 | head -n 200 ) > "$OUT/container.txt" 2>&1 || true
 
-kill "$APPPID" "$LOGPID" "$LOGPID0" 2>/dev/null || true
+kill "$APPPID" $LOGPID "$LOGPID0" 2>/dev/null || true
 xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
 xcrun simctl shutdown "$UDID" 2>/dev/null || true
 grep -h "DW-SMOKE" "$OUT/console.log" "$OUT/system.log" | cut -c1-400 | head -n 20 || true
