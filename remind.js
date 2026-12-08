@@ -58,7 +58,7 @@ async function localSchedule(notes){const LN=remindLocal();if(!LN)return;
 async function localAllow(){const LN=remindLocal();let r=await LN.checkPermissions();if(r&&r.display==='granted')return;
   r=await LN.requestPermissions();if(!r||r.display!=='granted')throw new Error(LOCAL_OFF)}
 /* a tapped notification opens the app on Today, as a tap on the Today tab does (at a cold start the app opens there anyway) */
-function remindOpened(a){const n=a&&a.notification;if(n&&n.extra&&n.extra.dw&&n.extra.dw!=='remind')return;if(!window.appReady)return;const t=document.querySelector('#n-today');if(t)t.click()}   // (as the Today tab: today.js todayTabTap)
+function remindOpened(a){const n=a&&a.notification;if(n&&n.extra&&n.extra.dw&&n.extra.dw!=='remind')return;if(!window.appReady)return;const t=/** @type {HTMLElement|null} */(document.querySelector('#n-today'));if(t)t.click()}   // (as the Today tab: today.js todayTabTap)
 async function remindCall(body){const r=await acctCall('push',{method:'POST',body:JSON.stringify(body)});if(r.status!==200)throw new Error(r.j&&r.j.message||'The reminder couldn’t be set. Try again.');return r.j}
 const remindTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch{return 'UTC'}};
 const remindSig=(dates,p)=>dates.join()+'|'+p.time+'|'+remindTz();
