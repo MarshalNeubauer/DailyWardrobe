@@ -8,10 +8,12 @@
 #     out dir uses that simulator
 # A new iOS 27 simulator's notification service (SpringBoard's) answers no app, system ones included, until about 10 minutes after
 # the simulator is created (runs 48029952496 and 48055214470: requests from the app, remindd and weatherd all answered in the same
-# second, 9-11 minutes in). The app is started only once it answers (NOTIFY_WAIT, from the boot), and the wait is in notify-ready.txt.
+# second, 9-18 minutes in). It starts a few seconds after ScreenTimeSettingsAgent first runs (SpringBoard's log, run 48069682552:
+# "Managed profile was changed", then the notification store loads). The app is started only once it answers (NOTIFY_WAIT, from the
+# simulator's creation), and the wait is in notify-ready.txt.
 set -uo pipefail
 BOOT=0; if [ "${1:-}" = "--boot" ]; then BOOT=1; shift; APP=""; OUT="$1"; else APP="$1"; OUT="$2"; fi
-BUNDLE=io.github.marshalneubauer.dailywardrobe; WAIT=${SMOKE_WAIT:-240}; NOTIFY_WAIT=${NOTIFY_WAIT:-1200}
+BUNDLE=io.github.marshalneubauer.dailywardrobe; WAIT=${SMOKE_WAIT:-240}; NOTIFY_WAIT=${NOTIFY_WAIT:-1500}
 mkdir -p "$OUT"
 # the notification service answering: any process's "Got notification settings" or SpringBoard's own notification lines
 NOTIFY_UP='Got notification settings|Got delivered notifications|SpringBoard\[[0-9:a-f]*\] \[com\.apple\.UserNotifications'
@@ -36,9 +38,6 @@ RT=$(xcrun simctl list runtimes available -j | DT="$DT" node -e 'const r=JSON.pa
   # the notification service apart (usernotificationsd and its subsystem; the app starts once it answers), at info level
   nohup xcrun simctl spawn "$UDID" log stream --level info --style compact --predicate 'process == "usernotificationsd" OR subsystem == "com.apple.UserNotifications"' > "$OUT/notify.log" 2>&1 &
   echo $! > "$OUT/notify.pid"
-  # SpringBoard's own log until the app starts (what it is busy with while its notification service doesn't answer), at most 30 MB
-  nohup sh -c "xcrun simctl spawn '$UDID' log stream --style compact --predicate 'process == \"SpringBoard\"' | head -c 30000000" > "$OUT/springboard.log" 2>&1 &
-  echo $! > "$OUT/springboard.pid"
   date +%s > "$OUT/booted.txt"
   echo "booted after $(( $(cat "$OUT/booted.txt") - $(cat "$OUT/created.txt") )) s"
   [ "$BOOT" = 1 ] && exit 0
@@ -57,7 +56,6 @@ while [ $(( $(date +%s) - C0 )) -lt "$NOTIFY_WAIT" ]; do
   if [ $(( $(date +%s) - L0 )) -ge 60 ]; then L0=$(date +%s); { echo "== $(date -u +%H:%M:%S) $(( L0 - C0 )) s"; top -l 2 -s 1 -n 12 -o cpu -stats pid,command,cpu,mem 2>&1 | tail -n 20; } >> "$OUT/load.txt"; fi
   sleep 5
 done
-kill $(cat "$OUT/springboard.pid" 2>/dev/null) 2>/dev/null || true
 if [ "$up" = 1 ]; then echo "notification service answering $(( $(date +%s) - C0 )) s after the simulator was created" | tee "$OUT/notify-ready.txt"
 else echo "notification service NOT answering $(( $(date +%s) - C0 )) s after the simulator was created" | tee "$OUT/notify-ready.txt"; fi
 xcrun simctl list devices | grep "$UDID" | tee "$OUT/device.txt"
