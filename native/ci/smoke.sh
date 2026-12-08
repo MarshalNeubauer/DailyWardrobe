@@ -34,6 +34,9 @@ xcrun simctl install "$UDID" "$APP" || exit 1
 
 # the system log (WebKit's and the app's lines) and the app's own console (Capacitor prints the page's console.log there in a Debug build)
 xcrun simctl spawn "$UDID" log stream --level debug --style compact --predicate 'process == "App" OR process CONTAINS "WebContent" OR process CONTAINS "com.apple.WebKit"' > "$OUT/system.log" 2>&1 &
+LOGPID0=$!
+# the notification service apart (usernotificationsd and its subsystem; the reminders step waits for its first answer), at info level
+xcrun simctl spawn "$UDID" log stream --level info --style compact --predicate 'process == "usernotificationsd" OR subsystem == "com.apple.UserNotifications"' > "$OUT/notify.log" 2>&1 &
 LOGPID=$!
 xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BUNDLE" > "$OUT/console.log" 2>&1 &
 APPPID=$!
@@ -65,7 +68,7 @@ sleep 2
 # the app's storage after the run (what WebKit keeps where, for the native-mode work)
 ( cd "$DATA" && find . -maxdepth 6 | head -n 200 ) > "$OUT/container.txt" 2>&1 || true
 
-kill "$APPPID" "$LOGPID" 2>/dev/null || true
+kill "$APPPID" "$LOGPID" "$LOGPID0" 2>/dev/null || true
 xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
 xcrun simctl shutdown "$UDID" 2>/dev/null || true
 grep -h "DW-SMOKE" "$OUT/console.log" "$OUT/system.log" | cut -c1-400 | head -n 20 || true

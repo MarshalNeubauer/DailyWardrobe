@@ -2651,7 +2651,8 @@
 - in the app on the Duo's outer display (run 48002236908): viewport 466x678 CSS px at 3x, safe areas top 0, right 84 (the status bar and camera column), bottom 34, left 0; the inner display's viewport and insets are not measured (Safari 27.1 reports 669 wide upright, 951 in landscape)
 - Info.plist needs no Duo key; Apple: the inner display ignores the supported orientations
 - the smoke check's `layout` / `layoutToday` steps record viewport, scale, safe areas and whether the content column and tab bar fit (`layoutFits`); `SMOKE_DEVICE` picks the device type, the runtime is the newest that runs it (Xcode 27 adds a Duo-only runtime)
-- on iOS 27 simulators LocalNotifications `checkPermissions` can take 80 s or more: smoke.js waits up to 100 s per call, ios.yml `SMOKE_WAIT` 480
+- on a freshly booted iOS 27 simulator the system's notification service answers the app's first request 1-4 minutes late, after which every call answers at once (system log: "Getting notification settings" at launch, "Got notification settings" 66-232 s later; runs 48029952496 and N12's): smoke.js asks it as the check starts (`notifyReady`, up to `NOTIFY_READY_MS` 300 s, reported as `readyMs` and in the summary), and the reminders step then wants each call within 100 s; ios.yml `SMOKE_WAIT` 480
+- smoke.sh keeps the notification service's own log (`notify.log`: usernotificationsd and the UserNotifications subsystem)
 - App Store Duo screenshots (optional): 2007x2853 and 1398x2034, made by C:\code\appstore\store\make-screenshots.js with the outer display's insets
 #### native mode in the web code (N2)
 - core.js `isNative()` = `globalThis.Capacitor.isNativePlatform()` (false in browsers, workers and Node); `nativePlugin(name)` gives a plugin or null; `Capacitor` is in tests/bridge.test.js `GLOBALS`
