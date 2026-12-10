@@ -4,9 +4,11 @@ name: iOS app
 #              app and reports what WKWebView on capacitor://localhost gives the app (workers, WebGL2, Cache Storage, IndexedDB, a photo
 #              through Add's file input) in the run's summary; artifacts: `smoke` (results, screenshots, logs) and `ios-project` (native/ios
 #              after `cap sync`, to commit when Capacitor changed it). Fails only when the app doesn't start or a usage string is missing.
-#   upload     archives, signs (cloud-managed, the App Store Connect API key) and uploads to App Store Connect / TestFlight. Only on a
-#              tag ios-v* or "Run workflow" with upload checked, and only with the secrets ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 and the
-#              variable APPLE_TEAM_ID (PLAN.md, owner to-do 6): without them it says so and ends successfully, doing nothing.
+#   upload     archives a Release build signed automatically with the App Store Connect API key (-allowProvisioningUpdates), checks
+#              the archive (name, icon, launch screen, versions, encryption answer, team), exports it with destination upload to App
+#              Store Connect / TestFlight, then asks the API for the build and its processing state (native/ci/asc-build.js). Only on
+#              a tag ios-v* or "Run workflow" with upload checked, and only with the repo secrets ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8
+#              and the variable APPLE_TEAM_ID (no environment): without them it says so and ends successfully, doing nothing.
 # Runs on pull requests that touch native/ or this file, never on every push; it deploys nothing to GitHub Pages or the worker.
 # A pull request's run never fails on GitHub (the owner: "stop GitHub from emailing me when a test fails"; GitHub emails whoever
 # started a failed run, and agents use his token): `devices` and `simulator` have continue-on-error on pull_request, so the run ends
@@ -170,9 +172,10 @@ jobs:
   upload:
     if: startsWith(github.ref, 'refs/tags/ios-v') || (github.event_name == 'workflow_dispatch' && inputs.upload)
     runs-on: xcode-27
-    timeout-minutes: 60
+    # archive + export/upload take ~15 min; then up to 30 min waiting for Apple's processing (native/ci/asc-build.js)
+    timeout-minutes: 75
     steps:
-      # no secrets (none are set before the owner's Apple enrollment): say so and stop, successfully
+      # no secrets: say so and stop, successfully. The secrets are repo-level (no environment)
       - name: The Apple secrets
         id: gate
         env:
@@ -203,34 +206,98 @@ jobs:
         run: |
           (cd native && npm ci --no-audit --no-fund)
           node native/copy-web.js | tee "$RUNNER_TEMP/copy.txt"
-          echo "web=$(sed -n 's/^web version //p' "$RUNNER_TEMP/copy.txt")" >> "$GITHUB_OUTPUT"
+          web=$(sed -n 's/^web version //p' "$RUNNER_TEMP/copy.txt")
+          echo "web=$web" >> "$GITHUB_OUTPUT"
           echo "marketing=$(node -p "require('./native/version.json').marketing")" >> "$GITHUB_OUTPUT"
-      - name: Archive and upload (signed in the cloud with the API key)
+          echo "build=$web.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+      # the API key goes to a file only for this job; never printed; removed by the always() step below
+      - name: The API key
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          umask 077; printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+          if openssl pkey -in "$RUNNER_TEMP/AuthKey.p8" -noout 2>/dev/null; then echo "key file ok"; else echo "::error::ASC_KEY_P8 is not a readable .p8 private key (paste the whole file, BEGIN/END lines included)"; exit 1; fi
+      - name: Archive (Release, signed automatically with the API key)
         if: steps.gate.outputs.ok == 'true'
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
         run: |
-          KEY="$RUNNER_TEMP/AuthKey.p8"; printf '%s\n' "$ASC_KEY_P8" > "$KEY"; chmod 600 "$KEY"
-          trap 'rm -f "$KEY"' EXIT
-          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
           mkdir -p "$RUNNER_TEMP/keep"; code=0
           xcodebuild -project native/ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/App.xcarchive" archive DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
-            MARKETING_VERSION=${{ steps.web.outputs.marketing }} CURRENT_PROJECT_VERSION=${{ steps.web.outputs.web }}.${{ github.run_number }} \
-            "${AUTH[@]}" > "$RUNNER_TEMP/keep/archive.log" 2>&1 || code=$?
-          grep -E 'error:|ARCHIVE (SUCCEEDED|FAILED)' "$RUNNER_TEMP/keep/archive.log" | sort -u | head -n 80 || true
+            MARKETING_VERSION=${{ steps.web.outputs.marketing }} CURRENT_PROJECT_VERSION=${{ steps.web.outputs.build }} \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$RUNNER_TEMP/keep/archive.log" 2>&1 || code=$?
+          grep -E 'error:|warning: .*(sign|provision|profile|certificate)|ARCHIVE (SUCCEEDED|FAILED)' "$RUNNER_TEMP/keep/archive.log" | sort -u | head -n 80 || true
           [ $code -eq 0 ] || { tail -n 60 "$RUNNER_TEMP/keep/archive.log"; exit $code; }
+      # what the phone will show: name, icon, launch screen, versions, encryption answer, device family, signing team
+      - name: The archive's app
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          A="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"; P="$A/Info.plist"; bad=0
+          v() { /usr/libexec/PlistBuddy -c "Print :$1" "$P" 2>/dev/null; }
+          chk() { if [ "$2" = "$3" ]; then echo "- $1: $2"; else echo "- **$1: '$2', expected '$3'**"; bad=1; fi; }
+          {
+            echo "## The archive (App.app)"
+            chk "home-screen name (CFBundleDisplayName)" "$(v CFBundleDisplayName)" "Daily Wardrobe"
+            chk "bundle ID" "$(v CFBundleIdentifier)" "$BUNDLE_ID"
+            chk "version" "$(v CFBundleShortVersionString)" "${{ steps.web.outputs.marketing }}"
+            chk "build" "$(v CFBundleVersion)" "${{ steps.web.outputs.build }}"
+            chk "ITSAppUsesNonExemptEncryption" "$(v ITSAppUsesNonExemptEncryption)" "false"
+            chk "launch screen" "$(v UILaunchStoryboardName)" "LaunchScreen"
+            chk "device family (1 = iPhone)" "$(v UIDeviceFamily | tr -d ' {}\n' | sed 's/Array//')" "1"
+            chk "icon name" "$(v CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName)" "AppIcon"
+            n=$(ls "$A"/AppIcon*.png 2>/dev/null | wc -l | tr -d ' '); [ "$n" -gt 0 ] && echo "- icon files: $(cd "$A" && ls AppIcon*.png | tr '\n' ' ')" || { echo "- **no AppIcon*.png in the app**"; bad=1; }
+            xcrun assetutil --info "$A/Assets.car" 2>/dev/null | grep -c '"Name" : "AppIcon"' | sed 's/^/- AppIcon renditions in Assets.car: /'
+            [ -d "$A/Base.lproj/LaunchScreen.storyboardc" ] && echo "- LaunchScreen.storyboardc: yes" || { echo "- **no compiled LaunchScreen**"; bad=1; }
+            [ -f "$A/public/index.html" ] && echo "- web app: public/index.html, $(find "$A/public" -type f | wc -l | tr -d ' ') files" || { echo "- **no public/index.html**"; bad=1; }
+            team=$(codesign -dv "$A" 2>&1 | sed -n 's/^TeamIdentifier=//p')
+            chk "signing team" "$team" "$APPLE_TEAM_ID"
+            echo "- signed by: $(codesign -dvv "$A" 2>&1 | sed -n 's/^Authority=//p' | head -n 1)"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          exit $bad
+      - name: Export and upload to App Store Connect (TestFlight)
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          code=0
           sed "s/__TEAM__/$APPLE_TEAM_ID/" native/ExportOptions.plist > "$RUNNER_TEMP/ExportOptions.plist"
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
-            -exportPath "$RUNNER_TEMP/out" "${AUTH[@]}" > "$RUNNER_TEMP/keep/export.log" 2>&1 || code=$?
-          tail -n 40 "$RUNNER_TEMP/keep/export.log"
-          [ $code -eq 0 ] || exit $code
+            -exportPath "$RUNNER_TEMP/out" -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$RUNNER_TEMP/keep/export.log" 2>&1 || code=$?
+          grep -iE 'error|upload|EXPORT (SUCCEEDED|FAILED)' "$RUNNER_TEMP/keep/export.log" | head -n 80 || true
+          [ $code -eq 0 ] || { tail -n 60 "$RUNNER_TEMP/keep/export.log"; exit $code; }
           cp -R "$RUNNER_TEMP/App.xcarchive/dSYMs" "$RUNNER_TEMP/keep/" 2>/dev/null || true
           cp "$RUNNER_TEMP"/out/*.ipa "$RUNNER_TEMP/keep/" 2>/dev/null || true
-          echo "Uploaded build ${{ steps.web.outputs.marketing }} (${{ steps.web.outputs.web }}.${{ github.run_number }})" >> "$GITHUB_STEP_SUMMARY"
+          echo "## Uploaded: version ${{ steps.web.outputs.marketing }}, build ${{ steps.web.outputs.build }}" >> "$GITHUB_STEP_SUMMARY"
+      # the App Store Connect API (same key): the build is there, and its processing state (waits up to 30 min)
+      - name: The build in App Store Connect
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          ASC_KEY_PATH="$RUNNER_TEMP/AuthKey.p8" node native/ci/asc-build.js "$BUNDLE_ID" "${{ steps.web.outputs.marketing }}" "${{ steps.web.outputs.build }}" 1800 | tee -a "$GITHUB_STEP_SUMMARY"
+      # always: delete the key; take the key and issuer IDs out of the kept logs (GitHub masks them only in its own log)
+      - name: Remove the API key
+        if: always() && steps.gate.outputs.ok == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          rm -f "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/ExportOptions.plist"
+          for L in "$RUNNER_TEMP"/keep/*.log; do [ -f "$L" ] && sed -i '' -e "s/$ASC_KEY_ID/[key id]/g" -e "s/$ASC_ISSUER_ID/[issuer id]/g" "$L"; done
+          rm -rf "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" 2>/dev/null || true
+          echo "removed"
       - uses: actions/upload-artifact@v4
         if: always() && steps.gate.outputs.ok == 'true'
         with:
