@@ -139,7 +139,13 @@ async function run(o){
   {const r=await api('GET',`/v1/appStoreVersions/${ver.id}/appStoreReviewDetail`,null,{ok404:true}),rd=r&&r.data;
     const d=diff('review',rd?rd.attributes:{},cfg.review);
     say(`  review.contactPhone: ${rd&&rd.attributes.contactPhone?'set (not shown; left as it is)':'empty (left empty: the owner adds it)'}`);
-    if(!rd){did('create the App Review details');if(write)await api('POST','/v1/appStoreReviewDetails',{data:{type:'appStoreReviewDetails',attributes:cfg.review,relationships:{appStoreVersion:{data:{type:'appStoreVersions',id:ver.id}}}}})}
+    // Apple won't create App Review details without a contact phone (run 48623233018: ENTITY_ERROR.ATTRIBUTE.REQUIRED on
+    // /data/attributes/contactPhone); the phone never comes from here, so that refusal is reported and the run goes on. Once the owner
+    // saves the phone on the website, a re-run fills in the rest by PATCH and leaves the phone as it is.
+    if(!rd){did('create the App Review details');
+      if(write)try{await api('POST','/v1/appStoreReviewDetails',{data:{type:'appStoreReviewDetails',attributes:cfg.review,relationships:{appStoreVersion:{data:{type:'appStoreVersions',id:ver.id}}}}})}
+      catch(e){if(!(e instanceof AppleError)||!e.errors.length||!e.errors.every(x=>((x.source||{}).pointer||'')==='/data/attributes/contactPhone'))throw e;
+        softFails.push('App Review details (needs the phone first): '+e.message);say('  NOT SET (Apple requires the contact phone, which this tool never sends): '+e.message)}}
     else if(Object.keys(d).length){did('update '+Object.keys(d).join(', '));if(write)await api('PATCH',`/v1/appStoreReviewDetails/${rd.id}`,{data:{type:'appStoreReviewDetails',id:rd.id,attributes:d}})}}
 
   say('\n## Screenshots');
