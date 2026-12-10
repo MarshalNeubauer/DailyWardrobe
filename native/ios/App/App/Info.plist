@@ -26,6 +26,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Daily Wardrobe uses the camera to photograph your clothes and their fabric.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Your location sets the weather forecast your outfits follow. It is sent to Open-Meteo, not kept by Daily Wardrobe.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Your location sets the weather forecast your outfits follow. It is sent to Open-Meteo, not kept by Daily Wardrobe.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

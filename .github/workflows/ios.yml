@@ -254,7 +254,35 @@ jobs:
             xcrun assetutil --info "$A/Assets.car" 2>/dev/null | grep -c '"Name" : "AppIcon"' | sed 's/^/- AppIcon renditions in Assets.car: /'
             [ -d "$A/Base.lproj/LaunchScreen.storyboardc" ] && echo "- LaunchScreen.storyboardc: yes" || { echo "- **no compiled LaunchScreen**"; bad=1; }
             [ -f "$A/public/index.html" ] && echo "- web app: public/index.html, $(find "$A/public" -type f | wc -l | tr -d ' ') files" || { echo "- **no public/index.html**"; bad=1; }
-          } | tee -a "$GITHUB_STEP_SUMMARY"
+            # purpose strings Apple's scan asks for (ITMS-90683 on build 598.36: NSLocationAlwaysAndWhenInUseUsageDescription, as the
+            # geolocation library references requestAlwaysAuthorization): each linked framework / API in the binaries needs its key
+            echo "### Purpose strings for what the binaries use"
+            bins=$(find "$A" -maxdepth 3 -type f -perm -u+x ! -name '*.png' | while read -r f; do file "$f" | grep -q Mach-O && echo "$f"; done)
+            libs=$(for f in $bins; do otool -L "$f"; done | awk '{print $1}' | sed -n 's#.*/\([A-Za-z]*\)\.framework/.*#\1#p' | sort -u)
+            syms=$(for f in $bins; do strings -a "$f"; done | grep -oE 'requestAlwaysAuthorization|requestWhenInUseAuthorization|requestRecordPermission|recordPermission|AVAudioRecorder|requestAccessForMediaType' | sort -u)
+            echo "- frameworks: $(echo $libs)"
+            echo "- APIs seen: $(echo $syms)"
+            need() { if [ -n "$(v "$2")" ]; then echo "- $2: set ($1)"; else echo "- **$2 missing ($1)**"; bad=1; fi; }
+            has() { echo "$libs" | grep -qx "$1"; }; uses() { echo "$syms" | grep -qx "$1"; }
+            uses requestAlwaysAuthorization && need "requestAlwaysAuthorization" NSLocationAlwaysAndWhenInUseUsageDescription
+            has CoreLocation && need CoreLocation NSLocationWhenInUseUsageDescription
+            { uses requestRecordPermission || uses recordPermission || uses AVAudioRecorder; } && need "microphone API" NSMicrophoneUsageDescription
+            uses requestAccessForMediaType && need "camera access API" NSCameraUsageDescription
+            has Photos && need Photos NSPhotoLibraryUsageDescription
+            has CoreMotion && need CoreMotion NSMotionUsageDescription
+            has Contacts && need Contacts NSContactsUsageDescription
+            has AppTrackingTransparency && need AppTrackingTransparency NSUserTrackingUsageDescription
+            has CoreBluetooth && need CoreBluetooth NSBluetoothAlwaysUsageDescription
+            has EventKit && need EventKit NSCalendarsFullAccessUsageDescription
+            has Speech && need Speech NSSpeechRecognitionUsageDescription
+            has LocalAuthentication && need LocalAuthentication NSFaceIDUsageDescription
+            has HealthKit && need HealthKit NSHealthShareUsageDescription
+            has CoreNFC && need CoreNFC NFCReaderUsageDescription
+            has MediaPlayer && need MediaPlayer NSAppleMusicUsageDescription
+            true
+          } > "$RUNNER_TEMP/app.md"
+          # bad is set in this shell (a { } | tee pipeline ran it in a subshell, so a failed check never failed the step)
+          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/app.md"
           exit $bad
       - name: Export and upload to App Store Connect (TestFlight)
         if: steps.gate.outputs.ok == 'true'

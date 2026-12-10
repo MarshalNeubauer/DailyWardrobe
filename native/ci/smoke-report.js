@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const out = process.argv[2] || '.', read = f => { try { return fs.readFileSync(path.join(out, f), 'utf8'); } catch (e) { return null; } };
 const lines = ['## iOS smoke check (simulator' + (process.argv[3] ? ': ' + process.argv[3] : '') + ')', ''], bad = [];
 const plist = read('Info.plist.txt') || '';
-const KEYS = ['NSCameraUsageDescription', 'NSPhotoLibraryUsageDescription', 'NSPhotoLibraryAddUsageDescription', 'NSLocationWhenInUseUsageDescription', 'ITSAppUsesNonExemptEncryption'];
+const KEYS = ['NSCameraUsageDescription', 'NSPhotoLibraryUsageDescription', 'NSPhotoLibraryAddUsageDescription', 'NSLocationWhenInUseUsageDescription', 'NSLocationAlwaysAndWhenInUseUsageDescription', 'ITSAppUsesNonExemptEncryption'];
 for (const k of KEYS) if (!plist.includes(k)) bad.push('Info.plist has no ' + k);
 const device = (read('device.txt') || '').trim();
 if (device) lines.push('Device: `' + device.replace(/\s+/g, ' ') + '`', '');
