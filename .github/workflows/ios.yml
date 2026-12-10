@@ -218,26 +218,24 @@ jobs:
         run: |
           umask 077; printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
           if openssl pkey -in "$RUNNER_TEMP/AuthKey.p8" -noout 2>/dev/null; then echo "key file ok"; else echo "::error::ASC_KEY_P8 is not a readable .p8 private key (paste the whole file, BEGIN/END lines included)"; exit 1; fi
-      - name: Archive (Release, signed automatically with the API key)
+      # unsigned: a signed archive needs a development profile, which Apple makes only for a team with registered devices
+      # (run 48568684470: "Your team has no devices from which to generate a provisioning profile"); the export signs it for the store
+      - name: Archive (Release, unsigned; signed at export)
         if: steps.gate.outputs.ok == 'true'
         env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
         run: |
           mkdir -p "$RUNNER_TEMP/keep"; code=0
           xcodebuild -project native/ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/App.xcarchive" archive DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" archive DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             MARKETING_VERSION=${{ steps.web.outputs.marketing }} CURRENT_PROJECT_VERSION=${{ steps.web.outputs.build }} \
-            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$RUNNER_TEMP/keep/archive.log" 2>&1 || code=$?
+            > "$RUNNER_TEMP/keep/archive.log" 2>&1 || code=$?
           grep -E 'error:|warning: .*(sign|provision|profile|certificate)|ARCHIVE (SUCCEEDED|FAILED)' "$RUNNER_TEMP/keep/archive.log" | sort -u | head -n 80 || true
           [ $code -eq 0 ] || { tail -n 60 "$RUNNER_TEMP/keep/archive.log"; exit $code; }
-      # what the phone will show: name, icon, launch screen, versions, encryption answer, device family, signing team
+      # what the phone will show: name, icon, launch screen, versions, encryption answer, device family
       - name: The archive's app
         if: steps.gate.outputs.ok == 'true'
-        env:
-          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
         run: |
           A="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"; P="$A/Info.plist"; bad=0
           v() { /usr/libexec/PlistBuddy -c "Print :$1" "$P" 2>/dev/null; }
@@ -256,9 +254,6 @@ jobs:
             xcrun assetutil --info "$A/Assets.car" 2>/dev/null | grep -c '"Name" : "AppIcon"' | sed 's/^/- AppIcon renditions in Assets.car: /'
             [ -d "$A/Base.lproj/LaunchScreen.storyboardc" ] && echo "- LaunchScreen.storyboardc: yes" || { echo "- **no compiled LaunchScreen**"; bad=1; }
             [ -f "$A/public/index.html" ] && echo "- web app: public/index.html, $(find "$A/public" -type f | wc -l | tr -d ' ') files" || { echo "- **no public/index.html**"; bad=1; }
-            team=$(codesign -dv "$A" 2>&1 | sed -n 's/^TeamIdentifier=//p')
-            chk "signing team" "$team" "$APPLE_TEAM_ID"
-            echo "- signed by: $(codesign -dvv "$A" 2>&1 | sed -n 's/^Authority=//p' | head -n 1)"
           } | tee -a "$GITHUB_STEP_SUMMARY"
           exit $bad
       - name: Export and upload to App Store Connect (TestFlight)
@@ -276,7 +271,18 @@ jobs:
           grep -iE 'error|upload|EXPORT (SUCCEEDED|FAILED)' "$RUNNER_TEMP/keep/export.log" | head -n 80 || true
           [ $code -eq 0 ] || { tail -n 60 "$RUNNER_TEMP/keep/export.log"; exit $code; }
           cp -R "$RUNNER_TEMP/App.xcarchive/dSYMs" "$RUNNER_TEMP/keep/" 2>/dev/null || true
-          cp "$RUNNER_TEMP"/out/*.ipa "$RUNNER_TEMP/keep/" 2>/dev/null || true
+          cp "$RUNNER_TEMP"/out/*.ipa "$RUNNER_TEMP"/out/*.plist "$RUNNER_TEMP"/out/*.log "$RUNNER_TEMP/keep/" 2>/dev/null || true
+          ls "$RUNNER_TEMP/out"
+          # how the export signed it (DistributionSummary.plist): team, certificate, profile
+          S="$RUNNER_TEMP/out/DistributionSummary.plist"
+          if [ -f "$S" ]; then
+            { echo "## Signed at export"; plutil -convert json -o - "$S" | node -e '
+              const j = JSON.parse(require("fs").readFileSync(0, "utf8"));
+              for (const [ipa, list] of Object.entries(j)) for (const a of list) {
+                const c = a.certificate || {}, p = a.profile || {};
+                console.log("- " + ipa + ": " + a.name + ", team " + (a.team && a.team.id) + ", certificate " + (c.type || "?") + ", profile " + (p.name || "?"));
+              }'; } | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
           echo "## Uploaded: version ${{ steps.web.outputs.marketing }}, build ${{ steps.web.outputs.build }}" >> "$GITHUB_STEP_SUMMARY"
       # the App Store Connect API (same key): the build is there, and its processing state (waits up to 30 min)
       - name: The build in App Store Connect
