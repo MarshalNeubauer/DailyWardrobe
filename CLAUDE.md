@@ -2310,6 +2310,14 @@
 
 - `tools/fill-material.js --apply` saves approved materials; stamps come from core.js `itemFields`, so only `material` is restamped; `tests/fillmaterial.test.js`
 
+### `tools/asc-metadata.js`
+
+- fills in the App Store Connect record (app 6845582258, version 1.0) through the App Store Connect API from `native/store/listing.json` and `native/store/screenshots/<WxH>/01-05*.png`: app info name, subtitle, privacy URL, categories, age rating (all None/No), content rights, copyright, version texts, What's New, App Review details, screenshots, free price, all territories
+- `.github/workflows/asc-metadata.yml`: "Run workflow" on main with `apply` = the changes, else a dry run (GETs only, the plan); then a Read-back step (`--read`); a pull request touching the files runs the dry run (continue-on-error, so read the `listing` job's conclusion)
+- never submits, creates a review submission or releases (`NEVER` refuses those endpoints); never sends, reads out or prints the review phone; the key is a JWT (ES256) made from the secrets, never printed
+- idempotent: a field already right isn't sent; a screenshot set holding the same files (name + MD5) in order, all COMPLETE, is left; else its screenshots are deleted and uploaded again
+- Apple's refusal stops the run with Apple's status, code and detail; What's New alone is reported and skipped (Apple may refuse it on a first version); `tests/ascmeta.test.js` runs it against a stand-in App Store Connect
+
 ### `worker.js`
 
 - Cloudflare Worker entry: `ROUTES`, `serve`, `corsFor`, fetch/queue/scheduled handlers, `export { RenderHub }`; every route's handler lives in an ES module in `worker/`
