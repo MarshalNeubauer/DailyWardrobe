@@ -272,7 +272,8 @@ jobs:
           [ $code -eq 0 ] || { tail -n 60 "$RUNNER_TEMP/keep/export.log"; exit $code; }
           cp -R "$RUNNER_TEMP/App.xcarchive/dSYMs" "$RUNNER_TEMP/keep/" 2>/dev/null || true
           cp "$RUNNER_TEMP"/out/*.ipa "$RUNNER_TEMP"/out/*.plist "$RUNNER_TEMP"/out/*.log "$RUNNER_TEMP/keep/" 2>/dev/null || true
-          ls "$RUNNER_TEMP/out"
+          # destination upload sends the .ipa to Apple and may leave no out/ folder (run 48616928971)
+          ls "$RUNNER_TEMP/out" 2>/dev/null || echo "no export folder (destination upload)"
           # how the export signed it (DistributionSummary.plist): team, certificate, profile
           S="$RUNNER_TEMP/out/DistributionSummary.plist"
           if [ -f "$S" ]; then
