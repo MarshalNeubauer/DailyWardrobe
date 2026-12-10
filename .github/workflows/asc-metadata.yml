@@ -1,0 +1,62 @@
+# App Store listing (App Store run N9): fills in the App Store Connect record of the iOS app from native/store/listing.json and
+# native/store/screenshots with tools/asc-metadata.js. It never submits for review, never creates a review submission, never releases.
+# "Run workflow" (main) with apply unchecked = a dry run (GETs only, prints the plan); apply checked = the changes, then a read-back.
+# A pull request touching these files runs the dry run. It needs the secrets ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 and ends
+# successfully doing nothing without them. The key is written nowhere and never printed (GitHub masks the secrets as well).
+# Pull request runs never fail on GitHub (the owner: no emails for branch runs): the job has continue-on-error there, so read the
+# `listing` job's conclusion (gh run view <id> --json jobs), not the run's.
+name: App Store listing
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Make the changes (unchecked: dry run, GETs only)'
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - '.github/workflows/asc-metadata.yml'
+      - 'tools/asc-metadata.js'
+      - 'native/store/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: asc-metadata
+  cancel-in-progress: false
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Secrets present?
+        id: have
+        env:
+          K: ${{ secrets.ASC_KEY_ID }}
+          I: ${{ secrets.ASC_ISSUER_ID }}
+          P: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          if [ -n "$K" ] && [ -n "$I" ] && [ -n "$P" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "ok=0" >> "$GITHUB_OUTPUT"; echo "No App Store Connect key in the secrets: nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"; fi
+      - name: Listing (${{ github.event_name == 'workflow_dispatch' && inputs.apply && github.ref == 'refs/heads/main' && 'apply' || 'dry run' }})
+        if: steps.have.outputs.ok == '1'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.apply && github.ref == 'refs/heads/main' && '--apply' || '--dry-run' }}
+        run: node tools/asc-metadata.js "$MODE"
+      - name: Read-back
+        if: always() && steps.have.outputs.ok == '1'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: node tools/asc-metadata.js --read
