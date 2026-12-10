@@ -1,5 +1,6 @@
 # What each test uses (written by tests/run.js; see tests/impact.js): test, file, then functions / CSS rules, <loaded> or <any>.
 # tested	86701dc22adc6244da57
+# tested	aad290f51c547b206a2b
 a11y.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 a11y.test.js	account.js	<loaded>	@serveacctwhy	@serveinvitechecking	acctSettingsPart	acctStart	loadAccount	renderAccountUI
 a11y.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actNone	actPath	actTaps	acts	addEventListener.once
@@ -1341,6 +1342,20 @@ appversion.test.js	worker/photostore.js	<loaded>	isPhoto	phCollect	putPhotos	spl
 appversion.test.js	worker/records.js	<loaded>	colOk	itemWrong	recCheck
 appversion.test.js	worker/render.js	<loaded>	RenderHub	fetch	hubCall	hubOf	logHub	logOp	serial	sget	sput
 appversion.test.js	worker/tag.js	<loaded>	accOpts	badPics	claudeCall	cleanCustom	cleanOwnMaterials	cleanTag	colorText	correctionsText	customText	handleTagOne	knownOf	knownTypes	knowsCoat	knowsCombat	knowsSock	lightText	matTypes	materialExtra	materialRules	materialSchema	measuredText	multiPrompt	orNull	ownMaterialsText	promptFor	promptOf	readAiBody	tagKinds	tagPatterns	tagRules	tagSchema	tagTypes	tagWithClaude	wbOf
+ascmeta.test.js	.github/workflows/asc-metadata.yml	<any>
+ascmeta.test.js	native/store/listing.json	<any>
+ascmeta.test.js	native/store/screenshots/1206x2622/01-today.png	<any>
+ascmeta.test.js	native/store/screenshots/1206x2622/02-week.png	<any>
+ascmeta.test.js	native/store/screenshots/1206x2622/03-wardrobe.png	<any>
+ascmeta.test.js	native/store/screenshots/1206x2622/04-insights.png	<any>
+ascmeta.test.js	native/store/screenshots/1206x2622/05-packing.png	<any>
+ascmeta.test.js	native/store/screenshots/1320x2868/01-today.png	<any>
+ascmeta.test.js	native/store/screenshots/1320x2868/02-week.png	<any>
+ascmeta.test.js	native/store/screenshots/1320x2868/03-wardrobe.png	<any>
+ascmeta.test.js	native/store/screenshots/1320x2868/04-insights.png	<any>
+ascmeta.test.js	native/store/screenshots/1320x2868/05-packing.png	<any>
+ascmeta.test.js	tests/webkit.js	<any>
+ascmeta.test.js	tools/asc-metadata.js	<any>
 asmahead.test.js	about.js	<loaded>	aboutAdopt	aboutLatest	aboutReadVersion	aboutReg	aboutShow	aboutStart	aboutSwGuard	aboutTidy	checkForUpdate	swVersionOf
 asmahead.test.js	account.js	<loaded>	acctStart
 asmahead.test.js	act.js	<loaded>	@document.addEventListenerclick	actAttr	actFire	actListen	actPath	actTaps	acts	addEventListener.once

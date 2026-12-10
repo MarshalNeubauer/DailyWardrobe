@@ -1,0 +1,37 @@
+{
+  "_about": "The App Store listing of the iOS app, filled in by tools/asc-metadata.js (.github/workflows/asc-metadata.yml). Public texts only: the review phone and the App Review invite link never go here. Approved texts: C:\\code\\appstore\\store\\listing.md and submission.md (owner OK 2026-12-08).",
+  "appId": "6845582258",
+  "bundleId": "io.github.marshalneubauer.dailywardrobe",
+  "version": "1.0",
+  "platform": "IOS",
+  "locale": "en-US",
+  "appInfo": {
+    "name": "Daily Wardrobe Planner",
+    "subtitle": "Your workday outfit, planned",
+    "privacyPolicyUrl": "https://marshalneubauer.github.io/DailyWardrobe/privacy.html"
+  },
+  "primaryCategory": "LIFESTYLE",
+  "secondaryCategory": "PRODUCTIVITY",
+  "contentRightsDeclaration": "USES_THIRD_PARTY_CONTENT",
+  "copyright": "2026 Marshal Neubauer",
+  "versionLocalization": {
+    "description": "Daily Wardrobe plans what you wear to work each day from the clothes you own.\n\nIt rotates your suits, shirts, ties and vests so nothing is worn out or forgotten, keeps the colors working together, and follows the weather and your calendar. Each outfit is shown as a painted picture, so you can see it before you get dressed.\n\nPLAN THE WEEK\n• An outfit for every workday, chosen from your own wardrobe\n• Fair rotation: pieces you haven't worn lately come back first\n• Suit days and blazer days, with or without a tie or vest\n• Swap a piece and the plan stays balanced\n\nFOLLOWS YOUR DAY\n• The weather forecast for your city\n• Your calendar: a wedding, a formal dinner or a trip sets the day's outfit\n• Public holidays and your days off\n\nSEE IT FIRST\n• Each outfit painted on your phone in the real colors and fabrics\n• Wardrobe, history and insights into what you wear most and least\n• Packing lists for trips\n• Laundry and care reminders\n\nADD YOUR CLOTHES\n• By hand: pick the type and colors yourself\n• With an invitation: take a photo and the item is read for you, with a backup that keeps your devices in step\n\nTry the sample wardrobe to see how it works before adding your own clothes.\n\nYour wardrobe lives on your phone. Photos are read only after you agree, and outfit pictures are painted on the device.",
+    "keywords": "outfit,suit,tie,shirt,vest,closet,menswear,office,dress code,rotation,weather,work clothes",
+    "promotionalText": "Plan every workday outfit from the clothes you already own, matched to the weather and your calendar.",
+    "supportUrl": "https://marshalneubauer.github.io/DailyWardrobe/support.html"
+  },
+  "whatsNew": "First release.",
+  "review": {
+    "contactFirstName": "Marshal",
+    "contactLastName": "Neubauer",
+    "contactEmail": "marshal.neubauer@outlook.com",
+    "demoAccountRequired": false,
+    "notes": "Daily Wardrobe plans what to wear to work each day from the clothes the user owns. It is intended for Unlisted distribution: it is used by a small invited group, and we will request Unlisted distribution after this review.\n\nUSING THE APP WITHOUT AN ACCOUNT\nNo sign-in is needed. On first launch, go through the short setup. On its last step, tap \"Try a sample wardrobe\" to load sample clothes, then swipe through the days on Today to see the planned, painted outfits. Items can also be added by hand: Add, then pick the type and colors.\n\nPHOTO READING AND BACKUP (OPTIONAL)\nAn invitation link connects the app to a backup server run by the developer, and turns on reading of item photos. To try it:\n1. Copy this link: [OWNER: PASTE THE APP REVIEW INVITE LINK HERE BEFORE SUBMITTING]\n2. Open Settings (gear) → Connection, or the setup's Connect step, and paste the link.\n3. Tap Add and take or choose a photo of a piece of clothing.\nBefore the first photo is sent, the app asks for permission and names who reads it (Anthropic). Photos are sent to OpenAI only when the user taps \"Generate item pictures\" on an item. Outfit pictures are painted on the device.\n\nACCOUNT DELETION\nSettings → About → \"Delete my data\" → \"Delete everything\" deletes the backup, photos and feedback on the server and ends the invitation. This option shows while connected; \"Delete from this device only\" is always available.\n\nOTHER\n• Location is used only for the weather forecast (Open-Meteo), and only if the user taps \"Use my location\"; a city can be typed instead.\n• Camera and photo library are used to add clothes.\n• Reminders are local notifications scheduled on the device.\n• No ads, no tracking, no in-app purchases.\n\nContact: Marshal Neubauer, marshal.neubauer@outlook.com"
+  },
+  "price": { "baseTerritory": "USA", "customerPrice": 0 },
+  "availability": { "allTerritories": true, "availableInNewTerritories": true },
+  "screenshots": [
+    { "displayType": "APP_IPHONE_67", "dir": "screenshots/1320x2868", "width": 1320, "height": 2868, "device": "iPhone 6.9-inch" },
+    { "displayType": "APP_IPHONE_61", "dir": "screenshots/1206x2622", "width": 1206, "height": 2622, "device": "iPhone 6.3-inch" }
+  ]
+}
