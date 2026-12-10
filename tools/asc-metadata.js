@@ -66,9 +66,20 @@ async function run(o){
     if(res.status===404&&ok404&&!((j&&j.errors)||[]).some(e=>/path provided does not match/i.test(e.detail||'')))return null;
     if(!res.ok)throw new AppleError(method,p.split('?')[0],res.status,j&&j.errors);
     return j}
-  const all=async p=>{let r=await api('GET',p),data=[...(r.data||[])],inc=[...(r.included||[])];
+  const all=async(p,o)=>{let r=await api('GET',p,null,o);if(!r)return null;let data=[...(r.data||[])],inc=[...(r.included||[])];
     while(r.links&&r.links.next){r=await api('GET',r.links.next.replace(BASE,''));data.push(...(r.data||[]));inc.push(...(r.included||[]))}
     return {data,included:inc}};
+  /* the price now: Apple answers the app's appPriceSchedule with the app's own id even when none was ever set, and its manual prices
+     with 404 then (dry run on PR #746), so "none" = no manual prices to read */
+  const priceNow=async()=>{const sch=await api('GET',`/v1/apps/${app.id}/appPriceSchedule`,null,{ok404:true});if(!sch||!sch.data)return null;
+    const m=await all(`/v1/appPriceSchedules/${sch.data.id}/manualPrices?include=appPricePoint,territory&limit=200`,{ok404:true});if(!m)return null;
+    const b=await api('GET',`/v1/appPriceSchedules/${sch.data.id}/baseTerritory`,null,{ok404:true});
+    const pp=Object.fromEntries(m.included.filter(x=>x.type==='appPricePoints').map(x=>[x.id,x.attributes.customerPrice]));
+    return {base:(b&&b.data&&b.data.id)||'?',prices:m.data.map(x=>({t:((x.relationships.territory||{}).data||{}).id||'?',p:pp[x.relationships.appPricePoint.data.id],from:x.attributes.startDate,to:x.attributes.endDate}))}};
+  /* availability now (the same care: a 404 under it = none set) */
+  const availNow=async()=>{const av=await api('GET',`/v1/apps/${app.id}/appAvailabilityV2`,null,{ok404:true});if(!av||!av.data)return null;
+    const ta=await all(`/v2/appAvailabilities/${av.data.id}/territoryAvailabilities?include=territory&limit=200`,{ok404:true});if(!ta)return null;
+    return {nt:av.data.attributes.availableInNewTerritories,list:ta.data.map(x=>({id:x.id,t:x.relationships.territory.data.id,on:x.attributes.available,st:x.attributes.contentStatuses||[]}))}};
   const diff=(label,cur,want)=>{const keys=Object.keys(want).filter(k=>!same(cur[k],want[k]));
     for(const k of Object.keys(want))say(`  ${label}.${k}: ${keys.includes(k)?short(cur[k])+' -> '+short(want[k]):'ok '+short(want[k])}`);
     const d={};for(const k of keys)d[k]=want[k];return d};
@@ -132,8 +143,8 @@ async function run(o){
     else if(Object.keys(d).length){did('update '+Object.keys(d).join(', '));if(write)await api('PATCH',`/v1/appStoreReviewDetails/${rd.id}`,{data:{type:'appStoreReviewDetails',id:rd.id,attributes:d}})}}
 
   say('\n## Screenshots');
-  if(!write&&vl){const e=await api('GET',`/v1/appStoreVersionLocalizations/${vl.id}/appScreenshotSets?filter[screenshotDisplayType]=NOT_A_TYPE`).then(()=>null,x=>x);
-    say('  display types Apple accepts (from its answer to an unknown one): '+(e?e.message.split('\n').slice(1).join(' ').trim():'(no error: unknown)'))}
+  // (Apple's ScreenshotDisplayType has no iPhone Duo type, 2026-12-10: only APP_IPHONE_67/65/61/58/55/47/40/35 for iPhones, so the
+  // Duo's 2007x2853 and 1398x2034 shots are not uploaded; 6.9-inch = APP_IPHONE_67, 6.3-inch = APP_IPHONE_61)
   for(const s of cfg.screenshots){
     const dir=path.join(root,'native/store',s.dir),files=fs.readdirSync(dir).filter(f=>/\.png$/i.test(f)).sort();
     const want=files.map(f=>{const b=fs.readFileSync(path.join(dir,f)),i=pngInfo(b);return {f,b,md5:md5(b),i}});
@@ -165,13 +176,10 @@ async function run(o){
     say('    ordered '+want.map(w=>w.f.slice(0,2)).join(', '))}
 
   say('\n## Price');
-  {const sch=await api('GET',`/v1/apps/${app.id}/appPriceSchedule`,null,{ok404:true});let free=false;
-    if(sch&&sch.data){const m=await all(`/v1/appPriceSchedules/${sch.data.id}/manualPrices?include=appPricePoint,territory&limit=200`);
-      const pp=Object.fromEntries(m.included.filter(x=>x.type==='appPricePoints').map(x=>[x.id,x.attributes.customerPrice]));
-      const cur=m.data.filter(x=>!x.attributes.endDate).map(x=>({t:x.relationships.territory&&x.relationships.territory.data&&x.relationships.territory.data.id,p:pp[x.relationships.appPricePoint.data.id]}));
-      say('  now: '+(cur.map(c=>`${c.t} ${c.p}`).join(', ')||'(no manual prices)'));
-      free=cur.length>0&&cur.every(c=>+c.p===0)}
-    else say('  now: no price schedule');
+  {const pn=await priceNow();let free=false;
+    if(pn){const cur=pn.prices.filter(x=>!x.to);say(`  now: base ${pn.base}; `+(cur.map(c=>`${c.t} ${c.p}`).join(', ')||'(no manual prices)'));
+      free=pn.base===cfg.price.baseTerritory&&cur.length>0&&cur.every(c=>+c.p===cfg.price.customerPrice)}
+    else say('  now: no price set');
     if(free)say('  price: ok free');
     else{let point=null,r=await api('GET',`/v1/apps/${app.id}/appPricePoints?filter[territory]=${cfg.price.baseTerritory}&limit=200`);
       for(;;){point=(r.data||[]).find(x=>+x.attributes.customerPrice===cfg.price.customerPrice);if(point||!r.links||!r.links.next)break;r=await api('GET',r.links.next.replace(BASE,''))}
@@ -181,11 +189,11 @@ async function run(o){
         included:[{type:'appPrices',id:'${price0}',attributes:{startDate:null},relationships:{appPricePoint:{data:{type:'appPricePoints',id:point.id}}}}]})}}
 
   say('\n## Availability');
-  {const av=await api('GET',`/v1/apps/${app.id}/appAvailabilityV2`,null,{ok404:true});
-    if(av&&av.data){const ta=await all(`/v2/appAvailabilities/${av.data.id}/territoryAvailabilities?include=territory&limit=200`),off=ta.data.filter(x=>!x.attributes.available);
-      say(`  now: ${ta.data.length-off.length} of ${ta.data.length} territories available, new territories ${av.data.attributes.availableInNewTerritories?'yes':'no'}`);
-      if(!av.data.attributes.availableInNewTerritories&&cfg.availability.availableInNewTerritories)say('  NOTE: "available in new territories" is off and the API has no way to change it on an existing availability: left as it is');
-      if(off.length){did(`make ${off.length} more territories available (${off.map(x=>x.relationships.territory.data.id).join(' ')})`);
+  {const an=await availNow();
+    if(an){const off=an.list.filter(x=>!x.on);
+      say(`  now: ${an.list.length-off.length} of ${an.list.length} territories available, new territories ${an.nt?'yes':'no'}`);
+      if(!an.nt&&cfg.availability.availableInNewTerritories)say('  NOTE: "available in new territories" is off and the API has no way to change it on an existing availability: left as it is');
+      if(off.length){did(`make ${off.length} more territories available (${off.map(x=>x.t).join(' ')})`);
         if(write)for(const x of off)await api('PATCH',`/v1/territoryAvailabilities/${x.id}`,{data:{type:'territoryAvailabilities',id:x.id,attributes:{available:true}}})}
       else say('  availability: ok all territories')}
     else{const ts=(await all('/v1/territories?limit=200')).data.map(x=>x.id);
@@ -207,8 +215,9 @@ async function run(o){
       say(`appInfo ${st}: categories ${(p&&p.data&&p.data.id)||'-'} / ${(s&&s.data&&s.data.id)||'-'}`);
       for(const l of (await all(`/v1/appInfos/${inf.id}/appInfoLocalizations`)).data){const x=l.attributes;say(`  ${x.locale}: name ${short(x.name)}, subtitle ${short(x.subtitle)}, privacy ${short(x.privacyPolicyUrl)}`)}
       const ar=(await api('GET',`/v1/appInfos/${inf.id}/ageRatingDeclaration`,null,{ok404:true}));
-      if(ar&&ar.data){const x=ar.data.attributes,notNone=Object.keys(x).filter(k=>(AGE_ENUM.includes(k)&&x[k]!=='NONE')||(AGE_BOOL.includes(k)&&x[k]!==false));
-        say(`  age rating: ${Object.keys(x).filter(k=>AGE_ENUM.includes(k)||AGE_BOOL.includes(k)).length} questions, not None/No: ${notNone.length?notNone.map(k=>k+'='+x[k]).join(', '):'none'}; override ${x.ageRatingOverrideV2||'-'}`)}}
+      if(ar&&ar.data){const x=ar.data.attributes,q=Object.keys(x).filter(k=>AGE_ENUM.includes(k)||AGE_BOOL.includes(k)),blank=q.filter(k=>x[k]==null);
+        const notNone=q.filter(k=>x[k]!=null&&x[k]!=='NONE'&&x[k]!==false),other=Object.keys(x).filter(k=>!q.includes(k)&&x[k]!=null);
+        say(`  age rating: ${q.length} questions, unanswered ${blank.length}, not None/No: ${notNone.length?notNone.map(k=>k+'='+x[k]).join(', '):'none'}; ${other.map(k=>k+' '+x[k]).join(', ')||'no override'}`)}}
     for(const v of (await all(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=${cfg.platform}`)).data){const x=v.attributes;
       say(`version ${x.versionString} (${x.platform}): state ${x.appVersionState||x.appStoreState}, copyright ${short(x.copyright)}, release ${x.releaseType||'-'}`);
       const r=await api('GET',`/v1/appStoreVersions/${v.id}/appStoreReviewDetail`,null,{ok404:true});
@@ -220,18 +229,12 @@ async function run(o){
         for(const st of (await all(`/v1/appStoreVersionLocalizations/${l.id}/appScreenshotSets`)).data){
           const sh=(await all(`/v1/appScreenshotSets/${st.id}/appScreenshots?limit=50`)).data;
           say(`    screenshots ${st.attributes.screenshotDisplayType}: ${sh.length}: ${sh.map(h=>{const d=h.attributes.imageAsset||{};return `${h.attributes.fileName} ${d.width||'?'}x${d.height||'?'} ${(h.attributes.assetDeliveryState||{}).state||'?'}`}).join(', ')}`)}}}
-    {const sch=await api('GET',`/v1/apps/${app.id}/appPriceSchedule`,null,{ok404:true});
-      if(sch&&sch.data){const b=await api('GET',`/v1/appPriceSchedules/${sch.data.id}/baseTerritory`,null,{ok404:true});
-        const m=await all(`/v1/appPriceSchedules/${sch.data.id}/manualPrices?include=appPricePoint,territory&limit=200`);
-        const pp=Object.fromEntries(m.included.filter(x=>x.type==='appPricePoints').map(x=>[x.id,x.attributes.customerPrice]));
-        say(`price: base ${(b&&b.data&&b.data.id)||'?'}; manual ${m.data.map(x=>`${(x.relationships.territory&&x.relationships.territory.data||{}).id||'?'} ${pp[x.relationships.appPricePoint.data.id]} from ${x.attributes.startDate||'now'}${x.attributes.endDate?' to '+x.attributes.endDate:''}`).join(', ')||'none'}`)}
-      else say('price: no schedule')}
-    {const av=await api('GET',`/v1/apps/${app.id}/appAvailabilityV2`,null,{ok404:true});
-      if(av&&av.data){const ta=await all(`/v2/appAvailabilities/${av.data.id}/territoryAvailabilities?include=territory&limit=200`);
-        const on=ta.data.filter(x=>x.attributes.available),stat={};for(const x of ta.data)for(const c of x.attributes.contentStatuses||[])stat[c]=(stat[c]||0)+1;
-        const offIds=ta.data.filter(x=>!x.attributes.available).map(x=>x.relationships.territory.data.id);
-        say(`availability: ${on.length} of ${ta.data.length} territories, new territories ${av.data.attributes.availableInNewTerritories?'yes':'no'}${offIds.length?'; not available: '+offIds.join(' '):''}; content statuses ${Object.entries(stat).map(([k,n])=>k+' '+n).join(', ')||'-'}`)}
-      else say('availability: none')}
+    {const pn=await priceNow();
+      say(pn?`price: base ${pn.base}; manual ${pn.prices.map(x=>`${x.t} ${x.p} from ${x.from||'now'}${x.to?' to '+x.to:''}`).join(', ')||'none'}`:'price: none set')}
+    {const an=await availNow();
+      if(an){const stat={};for(const x of an.list)for(const c of x.st)stat[c]=(stat[c]||0)+1;const offIds=an.list.filter(x=>!x.on).map(x=>x.t);
+        say(`availability: ${an.list.length-offIds.length} of ${an.list.length} territories, new territories ${an.nt?'yes':'no'}${offIds.length?'; not available: '+offIds.join(' '):''}; content statuses ${Object.entries(stat).map(([k,n])=>k+' '+n).join(', ')||'-'}`)}
+      else say('availability: none set')}
     return {out,changes,softFails}}
 }
 

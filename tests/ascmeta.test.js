@@ -44,7 +44,6 @@ module.exports=async({ok,ROOT})=>{
       if(m==='POST'&&q==='/v1/appStoreReviewDetails'){S.review={id:'rd1',attributes:{contactPhone:null,...b.data.attributes}};return J(201,{data:S.review})}
       if(m==='PATCH'&&q==='/v1/appStoreReviewDetails/rd1'){Object.assign(S.review.attributes,b.data.attributes);return one(S.review)}
       if(q==='/v1/appStoreVersionLocalizations/vl1/appScreenshotSets'){const t=(/screenshotDisplayType\]=([A-Z_0-9]+)/.exec(p)||[])[1];
-        if(t==='NOT_A_TYPE')return E(400,'PARAMETER_ERROR.INVALID',"'NOT_A_TYPE' is not a valid value. Valid values are APP_IPHONE_67, APP_IPHONE_61");
         return J(200,{data:S.sets.filter(s=>!t||s.attributes.screenshotDisplayType===t),links:{}})}
       if(m==='POST'&&q==='/v1/appScreenshotSets'){x={id:'set'+(++S.n),attributes:b.data.attributes,ids:[]};S.sets.push(x);return J(201,{data:x})}
       if((x=/^\/v1\/appScreenshotSets\/([^/]+)\/appScreenshots$/.exec(q)))return J(200,{data:S.sets.find(s=>s.id===x[1]).ids.map(i=>S.shots[i]),links:{}});
@@ -58,7 +57,9 @@ module.exports=async({ok,ROOT})=>{
       if(m==='GET'&&(x=/^\/v1\/appScreenshots\/([^/]+)$/.exec(q))){const s=S.shots[x[1]];if(s.attributes.assetDeliveryState.state==='UPLOAD_COMPLETE')s.attributes.assetDeliveryState={state:'COMPLETE'};
         else if(s.attributes.assetDeliveryState.state==='COMPLETE')s.attributes.imageAsset={width:1,height:1};return one(s)}
       if(m==='DELETE'&&(x=/^\/v1\/appScreenshots\/([^/]+)$/.exec(q))){delete S.shots[x[1]];for(const s of S.sets)s.ids=s.ids.filter(i=>i!==x[1]);return J(204,null)}
-      if(q===`/v1/apps/${cfg.appId}/appPriceSchedule`)return S.sched?one({id:'ps1'}):E(404,'NOT_FOUND','There is no resource of type appPriceSchedules');
+      // as Apple answers (PR #746's dry run): a schedule with the app's id even when none was set, and 404 under it
+      if(q===`/v1/apps/${cfg.appId}/appPriceSchedule`)return one({id:S.sched?'ps1':cfg.appId});
+      if(q.startsWith(`/v1/appPriceSchedules/${cfg.appId}/`))return E(404,'NOT_FOUND',`There is no resource of type 'null' with id '${cfg.appId}'`);
       if(q==='/v1/appPriceSchedules/ps1/manualPrices')return J(200,{data:[{id:'mp1',attributes:{startDate:null,endDate:null},relationships:{appPricePoint:{data:{id:S.sched}},territory:{data:{id:'USA'}}}}],included:[{type:'appPricePoints',id:S.sched,attributes:{customerPrice:S.sched==='pp0'?'0.0':'0.99'}}],links:{}});
       if(q==='/v1/appPriceSchedules/ps1/baseTerritory')return one({type:'territories',id:'USA'});
       if(q===`/v1/apps/${cfg.appId}/appPricePoints`)return J(200,{data:[{id:'pp1',attributes:{customerPrice:'0.99'}},{id:'pp0',attributes:{customerPrice:'0.0'}}],links:{}});
@@ -76,7 +77,7 @@ module.exports=async({ok,ROOT})=>{
   /* ---- the dry run reads only */
   const S=fake();let d=await go(S,'dry');
   ok(writes(S).length===0&&d.r.changes>=10&&/WOULD /.test(d.text)&&S.cats.p===null&&S.sets.length===0,`the dry run only reads and prints the plan (${d.r.changes} changes planned, ${S.log.length} GETs)`);
-  ok(/Valid values are APP_IPHONE_67/.test(d.text),'the dry run prints the display types Apple accepts');
+  ok(/now: no price set/.test(d.text)&&/WOULD set the price to free/.test(d.text),'no price yet (Apple answers a schedule with the app’s id and 404 under it): the plan sets it');
   {const a=S.log[0].auth.split(' ')[1].split('.'),h=JSON.parse(Buffer.from(a[0],'base64url')),pl=JSON.parse(Buffer.from(a[1],'base64url'));
     const good=crypto.verify('sha256',Buffer.from(a[0]+'.'+a[1]),{key:publicKey,dsaEncoding:'ieee-p1363'},Buffer.from(a[2],'base64url'));
     ok(good&&h.alg==='ES256'&&h.kid===env.ASC_KEY_ID&&pl.iss===env.ASC_ISSUER_ID&&pl.aud==='appstoreconnect-v1'&&pl.exp-pl.iat<=20*60,'the token is an ES256 JWT Apple accepts (kid, iss, aud, at most 20 minutes)');
