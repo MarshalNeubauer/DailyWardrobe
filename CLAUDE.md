@@ -2317,6 +2317,8 @@
 - never submits, creates a review submission or releases (`NEVER` refuses those endpoints); never sends, reads out or prints the review phone; the key is a JWT (ES256) made from the secrets, never printed
 - idempotent: a field already right isn't sent; a screenshot set holding the same files (name + MD5) in order, all COMPLETE, is left; else its screenshots are deleted and uploaded again
 - Apple's refusal stops the run with Apple's status, code and detail; What's New alone is reported and skipped (Apple may refuse it on a first version); `tests/ascmeta.test.js` runs it against a stand-in App Store Connect
+- Apple won't create App Review details without `contactPhone` (run 48623233018); that refusal is reported and the run goes on; once the owner saves the phone on the website, a re-run fills the rest in by PATCH and keeps the phone
+- Apple refused What's New on version 1.0 (409 STATE_ERROR "Attribute 'whatsNew' cannot be edited at this time", run 48623233018): a first version has none
 
 ### `worker.js`
 

@@ -18,13 +18,13 @@ module.exports=async({ok,ROOT})=>{
       vloc:{id:'vl1',attributes:{locale:'en-US',description:null,keywords:null,promotionalText:null,supportUrl:null,marketingUrl:null,whatsNew:null}},
       review:null,sets:[],shots:{},n:0,sched:null,avail:null,terr:['USA','KWT','DEU'],log:[],refuse:{},bytes:0};
     const J=(status,body)=>({status,ok:status<300,text:async()=>body==null?'':JSON.stringify(body)});
-    const E=(status,code,detail)=>J(status,{errors:[{status:String(status),code,title:'Refused',detail}]});
+    const E=(status,code,detail,source)=>J(status,{errors:[{status:String(status),code,title:'Refused',detail,...(source?{source}:{})}]});
     const one=d=>J(200,{data:d,links:{}});
     S.fetch=async(url,o={})=>{const m=o.method||'GET';
       if(url.startsWith('https://upload.test/')){S.log.push({m,p:'UPLOAD'});S.bytes+=o.body.length;return J(200,null)}
       const p=url.replace('https://api.appstoreconnect.apple.com',''),q=p.split('?')[0],b=o.body?JSON.parse(o.body):null;
       S.log.push({m,p,b,auth:o.headers&&o.headers.Authorization});
-      for(const [re,r] of Object.entries(S.refuse))if(new RegExp(re).test(m+' '+q)&&(!r.when||r.when(b)))return E(r.status,r.code,r.detail);
+      for(const [re,r] of Object.entries(S.refuse))if(new RegExp(re).test(m+' '+q)&&(!r.when||r.when(b)))return E(r.status,r.code,r.detail,r.source);
       let x;
       if(m==='GET'&&q===`/v1/apps/${cfg.appId}`)return one(S.app);
       if(m==='PATCH'&&q===`/v1/apps/${cfg.appId}`){Object.assign(S.app.attributes,b.data.attributes);return one(S.app)}
@@ -117,6 +117,14 @@ module.exports=async({ok,ROOT})=>{
   {const R=fake();R.refuse['PATCH /v1/appStoreVersionLocalizations/vl1']={status:409,code:'ENTITY_ERROR.ATTRIBUTE.INVALID',detail:'whatsNew can not be edited at this time',when:b=>'whatsNew' in b.data.attributes};
     const x=await go(R,'apply');
     ok(x.r.softFails.length===1&&/whatsNew can not be edited/.test(x.r.softFails[0])&&R.sets.length===2&&R.avail,'What’s New refused on a first version: reported with Apple’s words, the rest still done')}
+  {const R=fake();R.refuse['POST /v1/appStoreReviewDetails']={status:409,code:'ENTITY_ERROR.ATTRIBUTE.REQUIRED',detail:"You must provide a value for the attribute 'contactPhone' with this request",source:{pointer:'/data/attributes/contactPhone'}};
+    const x=await go(R,'apply');
+    ok(!R.review&&x.r.softFails.length===1&&/contactPhone/.test(x.r.softFails[0])&&R.sets.length===2&&R.sched&&R.avail,'App Review details refused without a phone (as Apple does): reported, never worked around, the rest still done');
+    delete R.refuse['POST /v1/appStoreReviewDetails'];R.review={id:'rd1',attributes:{contactPhone:PHONE,contactFirstName:'Marshal'}};R.log=[];   // the owner saved the phone on the website
+    const y=await go(R,'apply');
+    ok(R.review.attributes.contactPhone===PHONE&&R.review.attributes.notes===cfg.review.notes&&R.log.some(l=>l.m==='PATCH'&&l.p==='/v1/appStoreReviewDetails/rd1')&&!y.text.includes(PHONE),'once the owner saved the phone, a re-run fills in the rest and keeps the phone')}
+  {const R=fake();R.refuse['POST /v1/appStoreReviewDetails']={status:409,code:'ENTITY_ERROR',detail:'Something else'};let e=null;try{await go(R,'apply')}catch(x){e=x}
+    ok(e instanceof T.AppleError&&/Something else/.test(e.message),'any other refusal of the App Review details stops the run')}
   {const R=fake();R.refuse['POST /v2/appAvailabilities']={status:409,code:'ENTITY_ERROR',detail:'You must accept the Free Apps agreement'};
     let e=null;try{await go(R,'apply')}catch(x){e=x}
     ok(e instanceof T.AppleError&&/HTTP 409/.test(e.message)&&/ENTITY_ERROR: Refused \| You must accept the Free Apps agreement/.test(e.message),'any other refusal stops the run with Apple’s status, code and detail')}
