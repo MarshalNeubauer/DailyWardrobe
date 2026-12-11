@@ -235,13 +235,36 @@ async function run(o){
         for(const st of (await all(`/v1/appStoreVersionLocalizations/${l.id}/appScreenshotSets`)).data){
           const sh=(await all(`/v1/appScreenshotSets/${st.id}/appScreenshots?limit=50`)).data;
           say(`    screenshots ${st.attributes.screenshotDisplayType}: ${sh.length}: ${sh.map(h=>{const d=h.attributes.imageAsset||{};return `${h.attributes.fileName} ${d.width||'?'}x${d.height||'?'} ${(h.attributes.assetDeliveryState||{}).state||'?'}`}).join(', ')}`)}}}
+    await duoProbe();
     {const pn=await priceNow();
-      say(pn?`price: base ${pn.base}; manual ${pn.prices.map(x=>`${x.t} ${x.p} from ${x.from||'now'}${x.to?' to '+x.to:''}`).join(', ')||'none'}`:'price: none set')}
+      say(pn?`price:base ${pn.base}; manual ${pn.prices.map(x=>`${x.t} ${x.p} from ${x.from||'now'}${x.to?' to '+x.to:''}`).join(', ')||'none'}`:'price: none set')}
     {const an=await availNow();
       if(an){const stat={};for(const x of an.list)for(const c of x.st)stat[c]=(stat[c]||0)+1;const offIds=an.list.filter(x=>!x.on).map(x=>x.t);
         say(`availability: ${an.list.length-offIds.length} of ${an.list.length} territories, new territories ${an.nt?'yes':'no'}${offIds.length?'; not available: '+offIds.join(' '):''}; content statuses ${Object.entries(stat).map(([k,n])=>k+' '+n).join(', ')||'-'}`)}
       else say('availability: none set')}
     return {out,changes,softFails}}
+
+  /* ---- PROBE (temporary, read-only): what Apple's App Asset Library says about the iPhone Duo */
+  async function duoProbe(){
+    say('\n# Asset library probe (GETs only)');
+    const cut=(o,n=1500)=>{const s=JSON.stringify(o);return s.length>n?s.slice(0,n)+'…('+s.length+')':s};
+    const rd=await api('GET','/v1/appAssetLibraryRefData',null,{ok404:true});
+    if(!rd){say('refdata: 404');}else{
+      const d=Array.isArray(rd.data)?rd.data[0]:rd.data,a=(d&&d.attributes)||{};
+      say(`refdata: id ${d&&d.id}, keys ${Object.keys(a).join(',')}`);
+      for(const k of Object.keys(a)){const v=a[k];if(!Array.isArray(v))continue;say(`  ${k}: ${v.length} entries; first ${cut(v[0],400)}`);
+        for(const x of v)if(/DUO/.test(JSON.stringify(x)))say(`  ${k} DUO: ${cut(x,2500)}`)}}
+    const lib=await api('GET',`/v1/apps/${app.id}/assetLibrary`,null,{ok404:true});
+    say(`assetLibrary: ${lib&&lib.data?lib.data.id:'none'}`);
+    if(lib&&lib.data){const im=await all(`/v1/appAssetLibraries/${lib.data.id}/images?limit=200`,{ok404:true});
+      say(`  images: ${im?im.data.length:'?'}${im&&im.data[0]?'; first '+cut(im.data[0].attributes,600):''}`)}
+    const v=(await all(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=${cfg.platform}`)).data;
+    for(const ver of v){for(const l of (await all(`/v1/appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).data){
+      const pl=await all(`/v1/appStoreVersionLocalizations/${l.id}/placements?limit=200`,{ok404:true});
+      if(!pl){say(`  ${ver.attributes.versionString} ${l.attributes.locale}: placements 404`);continue}
+      const g={};for(const p of pl.data){const k=p.attributes.placementType+'/'+p.attributes.placementGroup+'/'+p.attributes.state;g[k]=(g[k]||0)+1}
+      say(`  ${ver.attributes.versionString} ${l.attributes.locale}: ${pl.data.length} placements ${JSON.stringify(g)}`)}}
+  }
 }
 
 module.exports={run,makeToken,pngInfo,AppleError,NEVER,AGE_ENUM,AGE_BOOL};
