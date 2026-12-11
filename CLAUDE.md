@@ -2319,6 +2319,10 @@
 - Apple's refusal stops the run with Apple's status, code and detail; What's New alone is reported and skipped (Apple may refuse it on a first version); `tests/ascmeta.test.js` runs it against a stand-in App Store Connect
 - Apple won't create App Review details without `contactPhone` (run 48623233018); that refusal is reported and the run goes on; once the owner saves the phone on the website, a re-run fills the rest in by PATCH and keeps the phone
 - Apple refused What's New on version 1.0 (409 STATE_ERROR "Attribute 'whatsNew' cannot be edited at this time", run 48623233018): a first version has none
+- iPhone Duo screenshots: `ScreenshotDisplayType` (appScreenshotSets) has no Duo type; the App Asset Library has one (`listing.json` `duo`): reference data `/v1/appAssetLibraryRefData` lists group `IPHONE_DUO_PROFILE` (display class `IPHONE_DUO`, inner and outer sizes in ONE group, at most 10), found by display class, not hard-coded
+- Duo upload (`duoShots`): images in the app's asset library (`/v1/appAssetLibraryImages`, referenceName "<WxH> <file> <md5 first 12>" is the idempotence key, reused when already there), then placements (`/v1/appAssetLibraryPlacements`) on the version's localization, inner 01-05 then outer 01-05, then an ordering request; the read-back lists every localization's placements and the Duo group in full
+- "Run workflow" input `only` = duo (`--only=duo`): just the Duo screenshots; no other field is read or sent (a full run would also PATCH App Review notes with the `[OWNER:` placeholder and What's New when they differ from Apple's)
+- the asset library also shows the set-based screenshots: Apple lists them as `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE` / `_MEDIUM_PROFILE` placements (PR #748's dry run)
 
 ### `worker.js`
 

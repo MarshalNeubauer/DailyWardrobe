@@ -33,5 +33,12 @@
   "screenshots": [
     { "displayType": "APP_IPHONE_67", "dir": "screenshots/1320x2868", "width": 1320, "height": 2868, "device": "iPhone 6.9-inch" },
     { "displayType": "APP_IPHONE_61", "dir": "screenshots/1206x2622", "width": 1206, "height": 2622, "device": "iPhone 6.3-inch" }
-  ]
+  ],
+  "duo": {
+    "displayClass": "IPHONE_DUO", "platform": "IPHONE_APP_STORE",
+    "sets": [
+      { "dir": "screenshots/2007x2853", "width": 2007, "height": 2853, "device": "iPhone Duo inner display" },
+      { "dir": "screenshots/1398x2034", "width": 1398, "height": 2034, "device": "iPhone Duo outer display" }
+    ]
+  }
 }
