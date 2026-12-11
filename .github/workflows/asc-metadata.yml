@@ -1,6 +1,7 @@
 # App Store listing (App Store run N9): fills in the App Store Connect record of the iOS app from native/store/listing.json and
 # native/store/screenshots with tools/asc-metadata.js. It never submits for review, never creates a review submission, never releases.
 # "Run workflow" (main) with apply unchecked = a dry run (GETs only, prints the plan); apply checked = the changes, then a read-back.
+# only = duo: just the iPhone Duo screenshots (App Asset Library placements); no other field is read or sent.
 # A pull request touching these files runs the dry run. It needs the secrets ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 and ends
 # successfully doing nothing without them. The key is written nowhere and never printed (GitHub masks the secrets as well).
 # Pull request runs never fail on GitHub (the owner: no emails for branch runs): the job has continue-on-error there, so read the
@@ -14,6 +15,11 @@ on:
         description: 'Make the changes (unchecked: dry run, GETs only)'
         type: boolean
         default: false
+      only:
+        description: 'What to fill in: everything, or only the iPhone Duo screenshots'
+        type: choice
+        options: [all, duo]
+        default: all
   pull_request:
     paths:
       - '.github/workflows/asc-metadata.yml'
@@ -52,7 +58,8 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.apply && github.ref == 'refs/heads/main' && '--apply' || '--dry-run' }}
-        run: node tools/asc-metadata.js "$MODE"
+          ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.only == 'duo' && '--only=duo' || '' }}
+        run: node tools/asc-metadata.js "$MODE" $ONLY
       - name: Read-back
         if: always() && steps.have.outputs.ok == '1'
         env:

@@ -5,6 +5,7 @@
 //   node tools/asc-metadata.js --dry-run   GETs only: prints what would change (the plan)
 //   node tools/asc-metadata.js --apply     makes the changes
 //   node tools/asc-metadata.js --read      the read-back alone
+//   add --only=duo to --dry-run / --apply  only the iPhone Duo screenshots (no other field read or sent)
 //
 // Env: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (the .p8's text). They are never printed; neither is a request's body or an upload
 // address. Texts and screenshots come from native/store/listing.json. Idempotent: a field already right is not sent again, and a
@@ -90,6 +91,13 @@ async function run(o){
   say(`App ${app.id}: ${app.attributes.name} (${app.attributes.bundleId}), primary locale ${app.attributes.primaryLocale}`);
   if(app.attributes.bundleId!==cfg.bundleId)throw new Error(`bundle ID ${app.attributes.bundleId} is not ${cfg.bundleId}: stopping`);
   if(mode==='read')return readBack();
+  if(o.only==='duo'){   // the Duo screenshots alone: every other field is read nowhere and sent nowhere
+    const v=(await all(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=${cfg.platform}&filter[versionString]=${encodeURIComponent(cfg.version)}`)).data[0];
+    if(!v)throw new Error(`the app has no ${cfg.platform} version ${cfg.version}: stopping`);
+    say(`Version ${v.attributes.versionString}: state ${v.attributes.appVersionState||v.attributes.appStoreState} (only the iPhone Duo screenshots)`);
+    const l=(await all(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`)).data.find(x=>x.attributes.locale===cfg.locale)||null;
+    if(cfg.duo)await duoShots(l);
+    say(`\n${write?'Changes made':'Changes planned'}: ${changes}`);return {out,changes,softFails}}
 
   say('\n## App information');
   const infos=(await all(`/v1/apps/${app.id}/appInfos`)).data;
@@ -181,7 +189,7 @@ async function run(o){
     await api('PATCH',`/v1/appScreenshotSets/${set.id}/relationships/appScreenshots`,{data:ids.map(id=>({type:'appScreenshots',id}))});
     say('    ordered '+want.map(w=>w.f.slice(0,2)).join(', '))}
 
-  if(cfg.duo)await duoShots();
+  if(cfg.duo)await duoShots(vl);
 
   say('\n## Price');
   {const pn=await priceNow();let free=false;
@@ -249,7 +257,7 @@ async function run(o){
   /* ---- the iPhone Duo screenshots: App Asset Library images, placed in the Duo group of the version's localization, in order.
      Idempotent by each image's referenceName ("<dir> <file> <md5 first 12>"): the same placements in the same order are left alone,
      an image already in the library is placed again rather than uploaded again; otherwise the group's placements are replaced. */
-  async function duoShots(){
+  async function duoShots(loc){
     say('\n## iPhone Duo screenshots (App Asset Library)');
     const ref=await duoRef();
     if(!ref.group){say(`  Apple's reference data lists no ${cfg.duo.displayClass} placement group: nothing to do`);return}
@@ -263,8 +271,8 @@ async function run(o){
         want.push({f,b,md5:m,spec:sp.id,ref:`${path.basename(s.dir)} ${f} ${m.slice(0,12)}`,dev:s.device})}}
     if(want.length>ref.max)throw new Error(`${want.length} Duo screenshots, but Apple takes at most ${ref.max}`);
     say(`  want ${want.length}: ${want.map(w=>w.ref.split(' ').slice(0,2).join('/')).join(', ')}`);
-    if(!vl){did(`place ${want.length} Duo screenshots (once the ${cfg.locale} localization exists)`);return}
-    const have=await duoNow(vl.id,ref.group);
+    if(!loc){did(`place ${want.length} Duo screenshots (once the ${cfg.locale} localization exists)`);return}
+    const have=await duoNow(loc.id,ref.group);
     const bad=x=>/FAILED|ARCHIVED|AWAITING_UPLOAD/.test(x.img.state);
     const ok=have.length===want.length&&have.every((h,k)=>h.img.ref===want[k].ref&&!bad(h));
     say(`    Apple has ${have.length?have.length+' ('+have.map(h=>`${h.img.ref||h.img.fileName}: ${h.img.state} / ${h.state}`).join(', ')+')':'none'}${ok?': same images in order, left alone':''}`);
@@ -292,10 +300,10 @@ async function run(o){
     for(const h of have)await api('DELETE',`/v1/appAssetLibraryPlacements/${h.id}`);
     const pl=[];
     for(let k=0;k<ids.length;k++){const p=(await api('POST','/v1/appAssetLibraryPlacements',{data:{type:'appAssetLibraryPlacements',attributes:{placementType:'APP_SCREENSHOT',placementGroup:ref.group},
-      relationships:{image:{data:{type:'appAssetLibraryImages',id:ids[k]}},appStoreVersionLocalization:{data:{type:'appStoreVersionLocalizations',id:vl.id}}}}})).data;
+      relationships:{image:{data:{type:'appAssetLibraryImages',id:ids[k]}},appStoreVersionLocalization:{data:{type:'appStoreVersionLocalizations',id:loc.id}}}}})).data;
       pl.push(p.id);say(`    placed ${want[k].ref}: ${p.attributes.state}`)}
     await api('POST','/v1/appAssetLibraryPlacementOrderingRequests',{data:{type:'appAssetLibraryPlacementOrderingRequests',attributes:{placementGroup:ref.group},
-      relationships:{orderedPlacements:{data:pl.map(id=>({type:'appAssetLibraryPlacements',id}))},appStoreVersionLocalization:{data:{type:'appStoreVersionLocalizations',id:vl.id}}}}});
+      relationships:{orderedPlacements:{data:pl.map(id=>({type:'appAssetLibraryPlacements',id}))},appStoreVersionLocalization:{data:{type:'appStoreVersionLocalizations',id:loc.id}}}}});
     say(`    ordered ${want.map(w=>w.ref.split(' ').slice(0,2).join('/')).join(', ')}`)}
 
   /* ---- the App Asset Library's view of every version's screenshots (placements), the Duo group in full */
@@ -336,8 +344,9 @@ module.exports={run,makeToken,pngInfo,AppleError,NEVER,AGE_ENUM,AGE_BOOL};
 
 if(require.main===module){
   const mode=process.argv.includes('--apply')?'apply':process.argv.includes('--read')?'read':'dry';
+  const only=process.argv.includes('--only=duo')?'duo':null;
   const sum=process.env.GITHUB_STEP_SUMMARY;
-  run({mode}).then(r=>{if(sum)fs.appendFileSync(sum,`### App Store listing (${mode})\n\n\`\`\`\n${r.out.join('\n')}\n\`\`\`\n`);
+  run({mode,only}).then(r=>{if(sum)fs.appendFileSync(sum,`### App Store listing (${mode})\n\n\`\`\`\n${r.out.join('\n')}\n\`\`\`\n`);
     if(r.softFails&&r.softFails.length)console.log('\nRefused by Apple (reported, not worked around):\n'+r.softFails.join('\n'))},
   e=>{console.error('\nSTOPPED: '+e.message);if(sum)fs.appendFileSync(sum,`### App Store listing (${mode}): STOPPED\n\n\`\`\`\n${e.message}\n\`\`\`\n`);process.exit(1)});
 }

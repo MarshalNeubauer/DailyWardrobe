@@ -170,6 +170,10 @@ module.exports=async({ok,ROOT})=>{
     ok(R.log.filter(l=>l.m==='POST'&&l.p==='/v1/appAssetLibraryImages').length===0&&R.pl.length===10,'re-run after the refusal: the 10 uploaded images are reused, not uploaded again')}
   {const R=fake();R.imgFail=true;let e=null;try{await go(R,'apply')}catch(x){e=x}
     ok(e&&/ended FAILED/.test(e.message)&&R.pl.length===0,'an image Apple fails to process stops the run before any placement')}
+  {const R=fake(),lines=[];await T.run({mode:'apply',only:'duo',env,fetch:R.fetch,root:ROOT,log:s=>lines.push(s),sleep:async()=>{}});
+    const other=R.log.filter(l=>l.m!=='GET'&&!/appAssetLibrary|^UPLOAD$/.test(l.p||''));
+    ok(R.pl.length===10&&other.length===0&&R.cats.p===null&&R.sets.length===0&&!R.review&&!R.sched&&/only the iPhone Duo screenshots/.test(lines.join('\n')),`only=duo places the 10 Duo screenshots and sends nothing else (${other.length} other writes)`);
+    ok(/inputs\.only == 'duo' && '--only=duo'/.test(fs.readFileSync(path.join(ROOT,'.github','workflows','asc-metadata.yml'),'utf8')),'the workflow passes only=duo to the tool')}
   {const R=fake();R.noDuo=true;const x=await go(R,'apply');
     ok(/lists no IPHONE_DUO placement group: nothing to do/.test(x.text)&&R.pl.length===0&&R.sets.length===2,'no Duo group in Apple’s reference data: reported, the rest still done')}
   {const R=fake();R.app.attributes.bundleId='com.example.other';let e=null;try{await go(R,'apply')}catch(x){e=x}
