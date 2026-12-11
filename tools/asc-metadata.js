@@ -1,6 +1,6 @@
 // Fills in the App Store listing of the iOS app through the App Store Connect API (App Store run N9): the app info's name, subtitle
 // and privacy policy URL, categories, age rating, content rights, version 1.0's texts, copyright and App Review details, the
-// screenshots, the price (free) and availability. Never submits for review, never creates a review submission, never releases.
+// screenshots (iPhone Duo ones through the App Asset Library), the price (free) and availability. Never submits for review, never creates a review submission, never releases.
 //
 //   node tools/asc-metadata.js --dry-run   GETs only: prints what would change (the plan)
 //   node tools/asc-metadata.js --apply     makes the changes
@@ -149,8 +149,8 @@ async function run(o){
     else if(Object.keys(d).length){did('update '+Object.keys(d).join(', '));if(write)await api('PATCH',`/v1/appStoreReviewDetails/${rd.id}`,{data:{type:'appStoreReviewDetails',id:rd.id,attributes:d}})}}
 
   say('\n## Screenshots');
-  // (Apple's ScreenshotDisplayType has no iPhone Duo type, 2026-12-10: only APP_IPHONE_67/65/61/58/55/47/40/35 for iPhones, so the
-  // Duo's 2007x2853 and 1398x2034 shots are not uploaded; 6.9-inch = APP_IPHONE_67, 6.3-inch = APP_IPHONE_61)
+  // (6.9-inch = APP_IPHONE_67, 6.3-inch = APP_IPHONE_61. Apple's ScreenshotDisplayType has no iPhone Duo type: the Duo's shots go
+  // through the App Asset Library below, which also shows these sets as placements)
   for(const s of cfg.screenshots){
     const dir=path.join(root,'native/store',s.dir),files=fs.readdirSync(dir).filter(f=>/\.png$/i.test(f)).sort();
     const want=files.map(f=>{const b=fs.readFileSync(path.join(dir,f)),i=pngInfo(b);return {f,b,md5:md5(b),i}});
@@ -180,6 +180,8 @@ async function run(o){
       if(st!=='COMPLETE')throw new Error(`${a.fileName} ended ${st||'without a state'}: ${JSON.stringify((a.assetDeliveryState||{}).errors||[])}`)}
     await api('PATCH',`/v1/appScreenshotSets/${set.id}/relationships/appScreenshots`,{data:ids.map(id=>({type:'appScreenshots',id}))});
     say('    ordered '+want.map(w=>w.f.slice(0,2)).join(', '))}
+
+  if(cfg.duo)await duoShots();
 
   say('\n## Price');
   {const pn=await priceNow();let free=false;
@@ -235,36 +237,99 @@ async function run(o){
         for(const st of (await all(`/v1/appStoreVersionLocalizations/${l.id}/appScreenshotSets`)).data){
           const sh=(await all(`/v1/appScreenshotSets/${st.id}/appScreenshots?limit=50`)).data;
           say(`    screenshots ${st.attributes.screenshotDisplayType}: ${sh.length}: ${sh.map(h=>{const d=h.attributes.imageAsset||{};return `${h.attributes.fileName} ${d.width||'?'}x${d.height||'?'} ${(h.attributes.assetDeliveryState||{}).state||'?'}`}).join(', ')}`)}}}
-    await duoProbe();
+    if(cfg.duo)await placementsBack();
     {const pn=await priceNow();
-      say(pn?`price:base ${pn.base}; manual ${pn.prices.map(x=>`${x.t} ${x.p} from ${x.from||'now'}${x.to?' to '+x.to:''}`).join(', ')||'none'}`:'price: none set')}
+      say(pn?`price: base ${pn.base}; manual ${pn.prices.map(x=>`${x.t} ${x.p} from ${x.from||'now'}${x.to?' to '+x.to:''}`).join(', ')||'none'}`:'price: none set')}
     {const an=await availNow();
       if(an){const stat={};for(const x of an.list)for(const c of x.st)stat[c]=(stat[c]||0)+1;const offIds=an.list.filter(x=>!x.on).map(x=>x.t);
         say(`availability: ${an.list.length-offIds.length} of ${an.list.length} territories, new territories ${an.nt?'yes':'no'}${offIds.length?'; not available: '+offIds.join(' '):''}; content statuses ${Object.entries(stat).map(([k,n])=>k+' '+n).join(', ')||'-'}`)}
       else say('availability: none set')}
     return {out,changes,softFails}}
 
-  /* ---- PROBE (temporary, read-only): what Apple's App Asset Library says about the iPhone Duo */
-  async function duoProbe(){
-    say('\n# Asset library probe (GETs only)');
-    const cut=(o,n=1500)=>{const s=JSON.stringify(o);return s.length>n?s.slice(0,n)+'…('+s.length+')':s};
-    const rd=await api('GET','/v1/appAssetLibraryRefData',null,{ok404:true});
-    if(!rd){say('refdata: 404');}else{
-      const d=Array.isArray(rd.data)?rd.data[0]:rd.data,a=(d&&d.attributes)||{};
-      say(`refdata: id ${d&&d.id}, keys ${Object.keys(a).join(',')}`);
-      for(const k of Object.keys(a)){const v=a[k];if(!Array.isArray(v))continue;say(`  ${k}: ${v.length} entries; first ${cut(v[0],400)}`);
-        for(const x of v)if(/DUO/.test(JSON.stringify(x)))say(`  ${k} DUO: ${cut(x,2500)}`)}}
-    const lib=await api('GET',`/v1/apps/${app.id}/assetLibrary`,null,{ok404:true});
-    say(`assetLibrary: ${lib&&lib.data?lib.data.id:'none'}`);
-    if(lib&&lib.data){const im=await all(`/v1/appAssetLibraries/${lib.data.id}/images?limit=200`,{ok404:true});
-      say(`  images: ${im?im.data.length:'?'}${im&&im.data[0]?'; first '+cut(im.data[0].attributes,600):''}`)}
-    const v=(await all(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=${cfg.platform}`)).data;
-    for(const ver of v){for(const l of (await all(`/v1/appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).data){
-      const pl=await all(`/v1/appStoreVersionLocalizations/${l.id}/placements?limit=200`,{ok404:true});
-      if(!pl){say(`  ${ver.attributes.versionString} ${l.attributes.locale}: placements 404`);continue}
-      const g={};for(const p of pl.data){const k=p.attributes.placementType+'/'+p.attributes.placementGroup+'/'+p.attributes.state;g[k]=(g[k]||0)+1}
-      say(`  ${ver.attributes.versionString} ${l.attributes.locale}: ${pl.data.length} placements ${JSON.stringify(g)}`)}}
-  }
+  /* ---- the iPhone Duo screenshots: App Asset Library images, placed in the Duo group of the version's localization, in order.
+     Idempotent by each image's referenceName ("<dir> <file> <md5 first 12>"): the same placements in the same order are left alone,
+     an image already in the library is placed again rather than uploaded again; otherwise the group's placements are replaced. */
+  async function duoShots(){
+    say('\n## iPhone Duo screenshots (App Asset Library)');
+    const ref=await duoRef();
+    if(!ref.group){say(`  Apple's reference data lists no ${cfg.duo.displayClass} placement group: nothing to do`);return}
+    say(`  group ${ref.group}: accepts ${ref.specs.map(s=>s.dims).join(' or ')||'(no screenshot specs)'}, at most ${ref.max}`);
+    const want=[];
+    for(const s of cfg.duo.sets){const dir=path.join(root,'native/store',s.dir);
+      for(const f of fs.readdirSync(dir).filter(f=>/\.png$/i.test(f)).sort()){const b=fs.readFileSync(path.join(dir,f)),i=pngInfo(b),m=md5(b);
+        if(!i||i.w!==s.width||i.h!==s.height||i.colorType!==2)throw new Error(`${s.dir}/${f} is not an opaque ${s.width}x${s.height} PNG`);
+        const sp=ref.specs.find(x=>x.dm.minWidth<=i.w&&i.w<=x.dm.maxWidth&&x.dm.minHeight<=i.h&&i.h<=x.dm.maxHeight);
+        if(!sp)throw new Error(`${s.dir}/${f} (${i.w}x${i.h}) fits none of Apple's ${ref.group} specs (${ref.specs.map(x=>x.dims).join(', ')})`);
+        want.push({f,b,md5:m,spec:sp.id,ref:`${path.basename(s.dir)} ${f} ${m.slice(0,12)}`,dev:s.device})}}
+    if(want.length>ref.max)throw new Error(`${want.length} Duo screenshots, but Apple takes at most ${ref.max}`);
+    say(`  want ${want.length}: ${want.map(w=>w.ref.split(' ').slice(0,2).join('/')).join(', ')}`);
+    if(!vl){did(`place ${want.length} Duo screenshots (once the ${cfg.locale} localization exists)`);return}
+    const have=await duoNow(vl.id,ref.group);
+    const bad=x=>/FAILED|ARCHIVED|AWAITING_UPLOAD/.test(x.img.state);
+    const ok=have.length===want.length&&have.every((h,k)=>h.img.ref===want[k].ref&&!bad(h));
+    say(`    Apple has ${have.length?have.length+' ('+have.map(h=>`${h.img.ref||h.img.fileName}: ${h.img.state} / ${h.state}`).join(', ')+')':'none'}${ok?': same images in order, left alone':''}`);
+    if(ok)return;
+    did(`${have.length?'remove '+have.length+' placements, ':''}place ${want.length} in order (upload what the library doesn't hold)`);
+    if(!write)return;
+    const lib=(await api('GET',`/v1/apps/${app.id}/assetLibrary`)).data.id;
+    const ids=[];
+    for(const w of want){
+      let img=((await all(`/v1/appAssetLibraries/${lib}/images?filter[referenceName]=${encodeURIComponent(w.ref)}&limit=50`)).data)
+        .find(x=>x.attributes.referenceName===w.ref&&!/FAILED|ARCHIVED|AWAITING_UPLOAD/.test(x.attributes.state||''));
+      if(img){say(`    in the library: ${w.ref} (${img.attributes.state})`);ids.push(img.id);continue}
+      const r=(await api('POST','/v1/appAssetLibraryImages',{data:{type:'appAssetLibraryImages',attributes:{fileName:w.f,fileSize:w.b.length,category:'APP_SCREENSHOTS_AND_PREVIEWS',referenceName:w.ref},
+        relationships:{assetLibrary:{data:{type:'appAssetLibraries',id:lib}}}}})).data;
+      for(const op of r.attributes.uploadOperations||[]){const h={};for(const x of op.requestHeaders||[])h[x.name]=x.value;
+        const u=await F(op.url,{method:op.method,headers:h,body:w.b.subarray(op.offset,op.offset+op.length)});
+        if(!u.ok)throw new Error(`the upload of ${w.ref} (part at ${op.offset}) was refused: HTTP ${u.status}`)}
+      await api('PATCH',`/v1/appAssetLibraryImages/${r.id}`,{data:{type:'appAssetLibraryImages',id:r.id,attributes:{uploaded:true}}});
+      ids.push(r.id);say(`    uploaded ${w.ref} (${w.b.length} bytes)`)}
+    for(let k=0;k<ids.length;k++){let a=null;
+      for(let n=0;n<90;n++){a=(await api('GET',`/v1/appAssetLibraryImages/${ids[k]}`)).data.attributes;if(!/AWAITING_UPLOAD|UPLOAD_COMPLETE/.test(a.state||''))break;await sleep(4000)}
+      say(`    ${want[k].ref}: ${a.state}${a.imageAsset?' '+a.imageAsset.width+'x'+a.imageAsset.height:''}`);
+      if(/FAILED|AWAITING_UPLOAD|UPLOAD_COMPLETE/.test(a.state||''))throw new Error(`${want[k].ref} ended ${a.state}: ${JSON.stringify(a.stateDetails||null)}`);
+      if(a.specId&&a.specId!==want[k].spec)throw new Error(`${want[k].ref} matched Apple's spec ${a.specId}, not the Duo spec ${want[k].spec}`)}
+    for(const h of have)await api('DELETE',`/v1/appAssetLibraryPlacements/${h.id}`);
+    const pl=[];
+    for(let k=0;k<ids.length;k++){const p=(await api('POST','/v1/appAssetLibraryPlacements',{data:{type:'appAssetLibraryPlacements',attributes:{placementType:'APP_SCREENSHOT',placementGroup:ref.group},
+      relationships:{image:{data:{type:'appAssetLibraryImages',id:ids[k]}},appStoreVersionLocalization:{data:{type:'appStoreVersionLocalizations',id:vl.id}}}}})).data;
+      pl.push(p.id);say(`    placed ${want[k].ref}: ${p.attributes.state}`)}
+    await api('POST','/v1/appAssetLibraryPlacementOrderingRequests',{data:{type:'appAssetLibraryPlacementOrderingRequests',attributes:{placementGroup:ref.group},
+      relationships:{orderedPlacements:{data:pl.map(id=>({type:'appAssetLibraryPlacements',id}))},appStoreVersionLocalization:{data:{type:'appStoreVersionLocalizations',id:vl.id}}}}});
+    say(`    ordered ${want.map(w=>w.ref.split(' ').slice(0,2).join('/')).join(', ')}`)}
+
+  /* ---- the App Asset Library's view of every version's screenshots (placements), the Duo group in full */
+  async function placementsBack(){
+    const ref=await duoRef();
+    say(`asset library: Duo group ${ref.group||'(none in Apple’s reference data)'}${ref.group?`, accepts ${ref.specs.map(s=>s.dims).join(' or ')}, at most ${ref.max}`:''}`);
+    for(const v of (await all(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=${cfg.platform}`)).data)
+      for(const l of (await all(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`)).data){
+        const pl=await all(`/v1/appStoreVersionLocalizations/${l.id}/placements?limit=200`,{ok404:true});
+        if(!pl){say(`  ${v.attributes.versionString} ${l.attributes.locale}: no placements`);continue}
+        const g={};for(const p of pl.data){const k=p.attributes.placementGroup+' '+p.attributes.state;g[k]=(g[k]||0)+1}
+        say(`  ${v.attributes.versionString} ${l.attributes.locale} placements: ${Object.entries(g).map(([k,n])=>k+' '+n).join(', ')||'none'}`);
+        if(ref.group){const d=await duoNow(l.id,ref.group);
+          say(`  ${v.attributes.versionString} ${l.attributes.locale} ${ref.group}: ${d.length}${d.length?': '+d.map(x=>`${x.img.fileName||'?'} ${x.img.w}x${x.img.h} ${x.img.state} / ${x.state}`).join(', '):''}`)}}}
+
+  /* Apple's reference data for the iPhone Duo: its placement group (by display class), the screenshot specs it accepts, the limit */
+  async function duoRef(){
+    if(duoRef.memo)return duoRef.memo;
+    const r=await api('GET','/v1/appAssetLibraryRefData',null,{ok404:true}),d=r&&(Array.isArray(r.data)?r.data[0]:r.data),a=(d&&d.attributes)||{};
+    const g=(a.placementProfileGroups||[]).find(x=>x.displayClassId===cfg.duo.displayClass&&x.platform===cfg.duo.platform);
+    const out={group:g?g.placementProfileGroupId:null,specs:[],max:0};
+    if(g){const t=(a.placementTypes||[]).find(x=>x.placementTypeId==='APP_SCREENSHOT'),m=t&&(t.specMappings||[]).find(x=>x.placementGroupId===out.group);
+      out.specs=((m&&m.specs)||[]).map(id=>(a.imageSpecs||[]).find(s=>s.specId===id)).filter(Boolean)
+        .map(s=>({id:s.specId,dm:s.dimensions,alpha:s.alphaAllowed,dims:`${s.dimensions.minWidth}x${s.dimensions.minHeight}`}));
+      const f=(a.features||[]).find(x=>x.featureId==='APP_STORE_VERSIONS'),p=f&&(f.placementPolicies||[]).find(x=>x.placementType==='APP_SCREENSHOT');
+      const lim=p&&(p.groupLimits||[]).find(x=>(x.groupIds||[]).includes(out.group));out.max=lim?lim.maxCount:0}
+    return duoRef.memo=out}
+  /* the Duo group's placements on a localization, in display order, with their images */
+  async function duoNow(locId,group){
+    const r=await all(`/v1/appStoreVersionLocalizations/${locId}/placements?filter[placementType]=APP_SCREENSHOT&filter[placementGroup]=${group}&sort=placementGroupPosition&include=image&limit=50`,{ok404:true});
+    if(!r)return [];
+    const im=Object.fromEntries(r.included.filter(x=>x.type==='appAssetLibraryImages').map(x=>[x.id,x]));
+    return r.data.map(p=>{const i=im[((p.relationships.image||{}).data||{}).id]||{attributes:{}},x=i.attributes,ia=x.imageAsset||{};
+      return {id:p.id,state:p.attributes.state,img:{id:i.id,ref:x.referenceName,fileName:x.fileName,state:x.state||'?',specId:x.specId,w:ia.width||'?',h:ia.height||'?'}}})}
 }
 
 module.exports={run,makeToken,pngInfo,AppleError,NEVER,AGE_ENUM,AGE_BOOL};

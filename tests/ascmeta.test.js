@@ -16,7 +16,7 @@ module.exports=async({ok,ROOT})=>{
       infoLoc:{id:'il1',attributes:{locale:'en-US',name:'Daily Wardrobe Planner',subtitle:null,privacyPolicyUrl:null}},cats:{p:null,s:null},
       age:{id:'ar1',attributes:age},ver:{id:'v1',attributes:{versionString:'1.0',platform:'IOS',appVersionState:'PREPARE_FOR_SUBMISSION',copyright:null}},
       vloc:{id:'vl1',attributes:{locale:'en-US',description:null,keywords:null,promotionalText:null,supportUrl:null,marketingUrl:null,whatsNew:null}},
-      review:null,sets:[],shots:{},n:0,sched:null,avail:null,terr:['USA','KWT','DEU'],log:[],refuse:{},bytes:0};
+      review:null,sets:[],shots:{},imgs:{},pl:[],n:0,sched:null,avail:null,terr:['USA','KWT','DEU'],log:[],refuse:{},bytes:0};
     const J=(status,body)=>({status,ok:status<300,text:async()=>body==null?'':JSON.stringify(body)});
     const E=(status,code,detail,source)=>J(status,{errors:[{status:String(status),code,title:'Refused',detail,...(source?{source}:{})}]});
     const one=d=>J(200,{data:d,links:{}});
@@ -57,6 +57,30 @@ module.exports=async({ok,ROOT})=>{
       if(m==='GET'&&(x=/^\/v1\/appScreenshots\/([^/]+)$/.exec(q))){const s=S.shots[x[1]];if(s.attributes.assetDeliveryState.state==='UPLOAD_COMPLETE')s.attributes.assetDeliveryState={state:'COMPLETE'};
         else if(s.attributes.assetDeliveryState.state==='COMPLETE')s.attributes.imageAsset={width:1,height:1};return one(s)}
       if(m==='DELETE'&&(x=/^\/v1\/appScreenshots\/([^/]+)$/.exec(q))){delete S.shots[x[1]];for(const s of S.sets)s.ids=s.ids.filter(i=>i!==x[1]);return J(204,null)}
+      // the App Asset Library, shaped as Apple answered PR #748's dry run (reference data, library, images, placements)
+      if(q==='/v1/appAssetLibraryRefData'){const sp=(id,w,h)=>({specId:id,shortName:'i'+w+'x'+h,dimensions:{minWidth:w,maxWidth:w,minHeight:h,maxHeight:h},alphaAllowed:false});
+        const groups=[{placementProfileGroupId:'IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE',platform:'IPHONE_APP_STORE',displayClassId:'IPHONE_DYNAMIC_ISLAND_LARGE_DISPLAY'},
+          ...(S.noDuo?[]:[{placementProfileGroupId:'IPHONE_DUO_PROFILE',platform:'IPHONE_APP_STORE',displayClassId:'IPHONE_DUO'},{placementProfileGroupId:'IMESSAGE_IPHONE_DUO_PROFILE',platform:'IMESSAGE_APP_STORE',displayClassId:'IPHONE_DUO'}])];
+        return J(200,{data:[{type:'appAssetLibraryRefData',id:'1',attributes:{placementProfileGroups:groups,
+          imageSpecs:[sp('in',2007,2853),sp('inL',2853,2007),sp('out',1398,2034),sp('outL',2034,1398),sp('big',1320,2868)],
+          placementTypes:[{placementTypeId:'APP_SCREENSHOT',specMappings:[{placementGroupId:'IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE',specs:['big']},{placementGroupId:'IPHONE_DUO_PROFILE',specs:['in','inL','out','outL']}]}],
+          features:[{featureId:'APP_STORE_VERSIONS',placementPolicies:[{placementType:'APP_SCREENSHOT',groupLimits:[{groupIds:['IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE','IPHONE_DUO_PROFILE'],maxCount:10}]}]}]}}],links:{}})}
+      if(q===`/v1/apps/${cfg.appId}/assetLibrary`)return one({type:'appAssetLibraries',id:'lib1'});
+      if(q==='/v1/appAssetLibraries/lib1/images'){const r=decodeURIComponent((/filter\[referenceName\]=([^&]+)/.exec(p)||[])[1]||'');
+        return J(200,{data:Object.values(S.imgs).filter(i=>!r||i.attributes.referenceName===r),links:{}})}
+      if(m==='POST'&&q==='/v1/appAssetLibraryImages'){const id='im'+(++S.n),a=b.data.attributes,size=a.fileSize;S.imgs[id]={type:'appAssetLibraryImages',id,attributes:{...a,state:'AWAITING_UPLOAD',specId:null,imageAsset:null,
+          uploadOperations:[{method:'PUT',url:'https://upload.test/'+id,offset:0,length:size,requestHeaders:[{name:'Content-Type',value:'image/png'}]}]}};return J(201,{data:S.imgs[id]})}
+      if(m==='PATCH'&&(x=/^\/v1\/appAssetLibraryImages\/([^/]+)$/.exec(q))){const i=S.imgs[x[1]];if(b.data.attributes.uploaded)i.attributes.state='UPLOAD_COMPLETE';return one(i)}
+      if(m==='GET'&&(x=/^\/v1\/appAssetLibraryImages\/([^/]+)$/.exec(q))){const i=S.imgs[x[1]].attributes;
+        if(i.state==='UPLOAD_COMPLETE'){const inner=/^2007x2853 /.test(i.referenceName);Object.assign(i,{state:S.imgFail?'FAILED':'PREPARE_FOR_SUBMISSION',specId:inner?'in':'out',imageAsset:inner?{width:2007,height:2853}:{width:1398,height:2034}})}
+        return one(S.imgs[x[1]])}
+      if(q==='/v1/appStoreVersionLocalizations/vl1/placements'){const g=(/filter\[placementGroup\]=([A-Z_]+)/.exec(p)||[])[1],d=S.pl.filter(x=>!g||x.attributes.placementGroup===g);
+        return J(200,{data:d,included:/include=image/.test(p)?d.map(x=>S.imgs[x.relationships.image.data.id]):[],links:{}})}
+      if(m==='POST'&&q==='/v1/appAssetLibraryPlacements'){const x2={type:'appAssetLibraryPlacements',id:'pl'+(++S.n),attributes:{...b.data.attributes,state:'PARENT_PREPARE_FOR_SUBMISSION'},relationships:{image:b.data.relationships.image}};
+        S.pl.push(x2);return J(201,{data:x2})}
+      if(m==='DELETE'&&(x=/^\/v1\/appAssetLibraryPlacements\/([^/]+)$/.exec(q))){S.pl=S.pl.filter(y=>y.id!==x[1]);return J(204,null)}
+      if(m==='POST'&&q==='/v1/appAssetLibraryPlacementOrderingRequests'){const ids=b.data.relationships.orderedPlacements.data.map(d=>d.id);
+        S.pl.sort((a2,b2)=>ids.indexOf(a2.id)-ids.indexOf(b2.id));S.ordered=ids;return J(201,{data:{id:'or'+(++S.n)}})}
       // as Apple answers (PR #746's dry run): a schedule with the app's id even when none was set, and 404 under it
       if(q===`/v1/apps/${cfg.appId}/appPriceSchedule`)return one({id:S.sched?'ps1':cfg.appId});
       if(q.startsWith(`/v1/appPriceSchedules/${cfg.appId}/`))return E(404,'NOT_FOUND',`There is no resource of type 'null' with id '${cfg.appId}'`);
@@ -93,6 +117,10 @@ module.exports=async({ok,ROOT})=>{
   ok(S.app.attributes.contentRightsDeclaration===cfg.contentRightsDeclaration&&S.sched==='pp0'&&S.avail&&S.avail.nt&&S.avail.t.length===3&&S.avail.t.every(t=>t.attributes.available),'content rights, a free price and every territory are set');
   {const sets=S.sets.map(s=>[s.attributes.screenshotDisplayType,s.ids.map(id=>S.shots[id].attributes.fileName.slice(0,2)).join(''),s.ids.every(id=>S.shots[id].attributes.assetDeliveryState.state==='COMPLETE')]);
     ok(JSON.stringify(sets)===JSON.stringify([['APP_IPHONE_67','0102030405',true],['APP_IPHONE_61','0102030405',true]]),'both screenshot sets hold 01-05 in order, each COMPLETE: '+JSON.stringify(sets))}
+  const duoOrder=R=>R.pl.filter(x=>x.attributes.placementGroup==='IPHONE_DUO_PROFILE').map(x=>{const a=R.imgs[x.relationships.image.data.id].attributes;return a.referenceName.split(' ').slice(0,2).join('/')+':'+a.state}).join(',');
+  {const exp=['2007x2853','1398x2034'].flatMap(s=>['01-today','02-week','03-wardrobe','04-insights','05-packing'].map(f=>`${s}/${f}.png:PREPARE_FOR_SUBMISSION`)).join(',');
+    ok(duoOrder(S)===exp&&S.ordered&&S.ordered.length===10&&S.pl.every(x=>x.attributes.placementType==='APP_SCREENSHOT'),'the iPhone Duo group holds the inner 01-05 then the outer 01-05, in order, each processed: '+duoOrder(S));
+    ok(/IPHONE_DUO_PROFILE: accepts 2007x2853 or 2853x2007 or 1398x2034 or 2034x1398, at most 10/.test(d.text)&&/WOULD place 10 in order/.test(d.text),'the dry run names the Duo group Apple lists (by display class), its sizes and limit, and plans 10 placements')}
   ok(!S.log.some(l=>T.NEVER.test(l.p||''))&&!S.log.some(l=>/submission|release/i.test(l.p||'')),'nothing reaches a review submission or release endpoint');
 
   /* ---- a second run changes nothing */
@@ -104,6 +132,12 @@ module.exports=async({ok,ROOT})=>{
   a=await go(S,'apply');
   ok(S.sets[1].ids.length===5&&!S.shots[first]&&S.log.filter(l=>l.m==='DELETE').length===5&&S.log.filter(l=>l.m==='POST'&&l.p==='/v1/appScreenshots').length===5&&S.sets[0].ids.length===5,'a changed screenshot: that set is deleted and uploaded again, still 5 (the other set untouched)');
 
+  /* ---- a changed Duo screenshot: the group is placed again, only the changed file uploaded */
+  {S.log=[];const p0=S.pl[0],i0=S.imgs[p0.relationships.image.data.id];i0.attributes.referenceName='2007x2853 01-today.png 000000000000';
+    a=await go(S,'apply');
+    const ups=S.log.filter(l=>l.m==='POST'&&l.p==='/v1/appAssetLibraryImages').length,dels=S.log.filter(l=>l.m==='DELETE'&&/appAssetLibraryPlacements/.test(l.p)).length;
+    ok(ups===1&&dels===10&&S.pl.length===10&&/^2007x2853\/01-today.png:PREPARE/.test(duoOrder(S))&&/in the library: 1398x2034 05-packing.png/.test(a.text),`a changed Duo screenshot: 10 placements replaced, 1 upload, 9 images reused from the library (${ups} uploads, ${dels} deletes)`)}
+
   /* ---- the phone: kept by Apple, never sent, never printed */
   S.review.attributes.contactPhone=PHONE;S.review.attributes.notes='old';S.log=[];
   a=await go(S,'apply');const rb=await go(S,'read');
@@ -111,6 +145,7 @@ module.exports=async({ok,ROOT})=>{
   ok(!JSON.stringify(cfg).includes('contactPhone')&&!/\d{3}[ -.]?\d{3}[ -.]?\d{4}/.test(JSON.stringify(cfg).replace(cfg.appId,'')),'listing.json holds no phone number');
   ok(writes(S).length===0||rb.r&&/# Read-back/.test(rb.text),'the read-back runs');
   {const L=S.log.length;await go(S,'read');ok(S.log.slice(L).every(l=>l.m==='GET'),'the read-back only reads')}
+  ok(/1\.0 en-US IPHONE_DUO_PROFILE: 10: 01-today\.png 2007x2853 PREPARE_FOR_SUBMISSION \/ PARENT_PREPARE_FOR_SUBMISSION/.test(rb.text)&&/placements: IPHONE_DUO_PROFILE PARENT_PREPARE_FOR_SUBMISSION 10/.test(rb.text),'the read-back lists the Duo placements with sizes and states');
   ok(/screenshots APP_IPHONE_67: 5: 01-today.png/.test(rb.text)&&/availability: 3 of 3/.test(rb.text)&&/price: base USA; manual USA 0.0/.test(rb.text),'the read-back lists every screenshot set, the price and availability');
 
   /* ---- Apple's refusals */
@@ -128,6 +163,15 @@ module.exports=async({ok,ROOT})=>{
   {const R=fake();R.refuse['POST /v2/appAvailabilities']={status:409,code:'ENTITY_ERROR',detail:'You must accept the Free Apps agreement'};
     let e=null;try{await go(R,'apply')}catch(x){e=x}
     ok(e instanceof T.AppleError&&/HTTP 409/.test(e.message)&&/ENTITY_ERROR: Refused \| You must accept the Free Apps agreement/.test(e.message),'any other refusal stops the run with Apple’s status, code and detail')}
+  {const R=fake();R.refuse['POST /v1/appAssetLibraryPlacements']={status:409,code:'STATE_ERROR.INVALID_STATE',detail:"Creating a placement is not permitted in AppStoreVersion's current state"};
+    let e=null;try{await go(R,'apply')}catch(x){e=x}
+    ok(e instanceof T.AppleError&&/STATE_ERROR\.INVALID_STATE/.test(e.message)&&/current state/.test(e.message)&&R.pl.length===0&&!R.log.some(l=>/ReviewSubmission|reviewSubmission|appStoreVersionSubmissions/.test(l.p||'')),'a version Apple won’t take placements on (in review): the run stops with Apple’s words, nothing else tried');
+    R.log=[];delete R.refuse['POST /v1/appAssetLibraryPlacements'];await go(R,'apply');
+    ok(R.log.filter(l=>l.m==='POST'&&l.p==='/v1/appAssetLibraryImages').length===0&&R.pl.length===10,'re-run after the refusal: the 10 uploaded images are reused, not uploaded again')}
+  {const R=fake();R.imgFail=true;let e=null;try{await go(R,'apply')}catch(x){e=x}
+    ok(e&&/ended FAILED/.test(e.message)&&R.pl.length===0,'an image Apple fails to process stops the run before any placement')}
+  {const R=fake();R.noDuo=true;const x=await go(R,'apply');
+    ok(/lists no IPHONE_DUO placement group: nothing to do/.test(x.text)&&R.pl.length===0&&R.sets.length===2,'no Duo group in Apple’s reference data: reported, the rest still done')}
   {const R=fake();R.app.attributes.bundleId='com.example.other';let e=null;try{await go(R,'apply')}catch(x){e=x}
     ok(e&&/is not io\.github/.test(e.message)&&writes(R).length===0,'another app’s record stops the run before any change')}
   ok(T.NEVER.test('/v1/reviewSubmissions')&&T.NEVER.test('/v1/reviewSubmissionItems')&&T.NEVER.test('/v1/appStoreVersionSubmissions')&&T.NEVER.test('/v1/appStoreVersionReleaseRequests')&&T.NEVER.test('/v1/appStoreVersionPhasedReleases')&&!T.NEVER.test('/v1/appScreenshots')&&!T.NEVER.test('/v1/appStoreReviewDetails'),'submission and release endpoints are refused by the tool itself');
